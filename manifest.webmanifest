@@ -1,0 +1,18 @@
+{
+  "name": "IELvo | IELTS Evolution & Exam Studio",
+  "short_name": "IELvo",
+  "description": "Ứng dụng luyện thi IELTS 4 kỹ năng, đồng bộ Firestore & Kho đề Google Drive, hỗ trợ học Offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f24",
+  "theme_color": "#0a0f24",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

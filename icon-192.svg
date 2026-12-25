@@ -1,0 +1,23 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="55%" stop-color="#11183a"/>
+      <stop offset="100%" stop-color="#0a0f24"/>
+    </radialGradient>
+    <linearGradient id="goldEmblem" x1="28" y1="28" x2="164" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF3C4"/>
+      <stop offset="0.55" stop-color="#F6D37B"/>
+      <stop offset="1" stop-color="#D99B26"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bgGlow)"/>
+  <circle cx="46" cy="40" r="2.2" fill="#FFF3C4" opacity="0.7"/>
+  <circle cx="152" cy="54" r="2.6" fill="#C7D2FE" opacity="0.65"/>
+  <circle cx="144" cy="146" r="1.9" fill="#F6D37B" opacity="0.6"/>
+  <g transform="translate(22, 16) scale(3.36)">
+    <path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldEmblem)" stroke-width="2.1" fill="rgba(246,211,123,0.16)"/>
+    <path d="M22 21V37" stroke="url(#goldEmblem)" stroke-width="1.8"/>
+    <path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldEmblem)"/>
+  </g>
+</svg>

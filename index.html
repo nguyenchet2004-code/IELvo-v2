@@ -2,6 +2,9 @@
 <html lang="vi" class="light-theme"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0f24">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg">
   <title>IELvo | IELTS Evolution &amp; Exam Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" crossorigin="anonymous"></script>
@@ -2674,6 +2677,52 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     -webkit-appearance: none;
     margin: 0;
   }
+  html.dark-theme #imp-panel-drive .drive-sub-card,
+  html.dark-theme #modal-offline-pack .offline-stat-card,
+  html.dark-theme #modal-offline-pack .offline-book-row {
+    background-color: var(--surface-elevated) !important;
+    border-color: var(--border-soft) !important;
+    color: var(--text-main) !important;
+  }
+  html.dark-theme #imp-panel-drive .drive-item-row {
+    background-color: var(--surface-elevated) !important;
+    border-color: var(--border-soft) !important;
+  }
+  html.dark-theme #imp-panel-drive .bg-purple-50,
+  html.dark-theme #imp-panel-drive .bg-purple-50\/70,
+  html.dark-theme #modal-offline-pack .bg-indigo-50\/70,
+  html.dark-theme #modal-offline-pack .bg-purple-50\/70 {
+    background-color: rgba(139, 92, 246, 0.14) !important;
+    border-color: rgba(167, 139, 250, 0.35) !important;
+  }
+  html.dark-theme #imp-panel-drive .text-purple-900,
+  html.dark-theme #imp-panel-drive .text-purple-800,
+  html.dark-theme #imp-panel-drive .text-purple-800\/90,
+  html.dark-theme #imp-panel-drive .text-purple-800\/90 strong,
+  html.dark-theme #modal-offline-pack .text-indigo-900,
+  html.dark-theme #modal-offline-pack .text-purple-900 {
+    color: #e9d5ff !important;
+  }
+  html.dark-theme #imp-panel-drive .bg-blue-50\/70,
+  html.dark-theme #modal-offline-pack .bg-emerald-50\/70 {
+    background-color: rgba(30, 41, 59, 0.72) !important;
+    border-color: rgba(148, 163, 184, 0.30) !important;
+  }
+  html.dark-theme #imp-panel-drive .text-blue-900,
+  html.dark-theme #modal-offline-pack .text-emerald-900 {
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #imp-panel-drive code {
+    color: #fde68a !important;
+  }
+  #view-hub header > div {
+    max-width: 80rem;
+  }
+  #view-hub header .hub-tab-btn {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    font-size: 0.8125rem;
+  }
 </style>
 
 </head>
@@ -2964,9 +3013,14 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
           <button type="button" data-hub-tab="settings" class="hub-tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition manager-only">Cài đặt</button>
         </nav>
         <div class="flex items-center gap-2 shrink-0 relative">
-          <button type="button" id="net-status-badge" class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 cursor-pointer transition" title="Online - Đang đồng bộ dữ liệu...">
+          <button type="button" id="net-status-badge" class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 cursor-pointer transition shrink-0" title="Online - Đang đồng bộ dữ liệu...">
             <span id="net-status-dot" class="w-2 h-2 rounded-full bg-amber-400 ring-2 ring-amber-300/40 animate-pulse transition-colors shrink-0"></span>
             <span id="net-status-text" class="hidden md:inline text-[11px] font-semibold text-indigo-100 whitespace-nowrap">Cloud</span>
+          </button>
+          <button type="button" id="btn-offline-pack" class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 text-indigo-100 cursor-pointer transition shrink-0" title="Gói Offline & Cài đặt App (PWA)">
+            <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
+            <span class="hidden xl:inline text-[11px] font-semibold whitespace-nowrap">Offline</span>
+            <span id="offline-pack-count-badge" class="hidden min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-400 text-[#0a0f24] text-[9px] font-extrabold items-center justify-center">0</span>
           </button>
           <button type="button" id="btn-header-theme-toggle" class="w-8 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 flex items-center justify-center text-amber-200 transition cursor-pointer" title="Chuyển nhanh Light Study / Dark Mode" aria-label="Chuyển chế độ hiển thị">
             <svg id="hdr-theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path></svg>
@@ -3132,10 +3186,13 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
         <div class="cosmic-bg text-white pt-5 pb-12 relative">
           <div class="star w-1 h-1 top-5 left-[14%]" style="--dur:3.1s;--op:0.75"></div>
           <div class="star w-1.5 h-1.5 top-7 right-[18%]" style="--dur:3.8s;--op:0.8"></div>
-          <div class="max-w-6xl mx-auto px-4 relative z-10">
-            <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Studio Biên soạn</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Nhập đề thi &amp; Tài liệu mới</h2>
-            <p class="text-xs text-indigo-100/80 mt-0.5">Hỗ trợ JSON, TXT, DOCX, PDF và tự động đồng bộ lên Cloud cho toàn bộ lớp.</p>
+          <div class="max-w-6xl mx-auto px-4 relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Studio Biên soạn</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Nhập đề thi &amp; Tài liệu mới</h2>
+              <p class="text-xs text-indigo-100/80 mt-0.5">Nhập thủ công tự lưu lên Drive, hoặc quét hàng loạt từ kho Cambridge trên Google Drive.</p>
+            </div>
+            <button type="button" id="btn-imp-open-drive-tab" class="px-4 py-2 rounded-xl cosmic-glass-gold text-amber-100 hover:bg-amber-300/20 text-xs font-bold transition cursor-pointer shrink-0">Quản lý Kho Drive</button>
           </div>
           <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-9 block">
@@ -3155,6 +3212,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
               <button type="button" data-imp-skill="writing" class="imp-skill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Writing</button>
               <button type="button" data-imp-skill="speaking" class="imp-skill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Speaking</button>
               <button type="button" data-imp-skill="material" class="imp-skill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tài liệu</button>
+              <button type="button" data-imp-skill="drive" class="imp-skill-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-purple-100 text-purple-800 hover:bg-purple-200">Kho Google Drive</button>
             </div>
           </div>
 
@@ -3343,6 +3401,71 @@ What are the drawbacks of mass tourism?"></textarea>
                 <button type="button" id="btn-imp-goto-materials" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold">Mở kho Tài liệu</button>
               </div>
             </div>
+          </div>
+
+          <!-- PANEL 6: QUẢN LÝ KHO GOOGLE DRIVE (2 CHIỀU) -->
+          <div id="imp-panel-drive" class="hidden space-y-4">
+            <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-purple-900">Kho dữ liệu Google Drive (Đồng bộ 2 chiều)</span>
+                  <span id="drive-lib-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Chưa quét</span>
+                </div>
+                <p class="text-[11px] text-purple-800/90 leading-relaxed">
+                  Gốc đề JSON: <strong>Cambridge - IELvo</strong> &middot; Chuẩn thư mục Audio: <strong>Cambridge - IELvo / Audio / Cam 19 / Test 2 / Part 1.mp3</strong>
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" id="btn-drive-lib-copy-code" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-white hover:bg-purple-100 text-purple-800 text-xs font-bold cursor-pointer">Copy Code.gs v3</button>
+                <button type="button" id="btn-drive-scan" class="px-3.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">Quét Kho Drive &amp; Lọc đề</button>
+              </div>
+            </div>
+
+            <div class="drive-sub-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" id="drive-prefer-v3" checked class="rounded border-slate-300 accent-purple-700">
+                <span>Ưu tiên bản v3 Standard khi trùng đề</span>
+              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-drive-select-new" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Chọn đề mới</button>
+                <button type="button" id="btn-drive-import-selected" class="px-3.5 py-1.5 rounded-lg btn-cobalt text-xs font-bold cursor-pointer">Nhập đề đã chọn vào App</button>
+                <button type="button" id="btn-drive-push-local" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer">Đẩy đề thủ công lên Drive</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <select id="drive-filter-skill" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+                <option value="all">Tất cả kỹ năng</option>
+                <option value="listening">Listening</option>
+                <option value="reading">Reading</option>
+                <option value="writing">Writing</option>
+                <option value="speaking">Speaking</option>
+              </select>
+              <select id="drive-filter-book" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+                <option value="all">Tất cả bộ sách</option>
+              </select>
+              <select id="drive-filter-status" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="new">Chỉ đề mới / cập nhật</option>
+                <option value="synced">Đã có trong App</option>
+              </select>
+              <input type="text" id="drive-filter-search" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800" placeholder="Tìm tên file / Test...">
+            </div>
+
+            <div id="drive-import-progress-wrap" class="hidden p-3 rounded-xl border border-blue-200 bg-blue-50/70 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-900">
+                <span id="drive-import-progress-text">Đang chuẩn bị...</span>
+                <span id="drive-import-progress-pct">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-blue-100 overflow-hidden">
+                <div id="drive-import-progress-bar" class="h-full bg-blue-600 transition-all duration-200" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div id="drive-catalog-summary" class="text-xs text-slate-600">
+              Bấm <strong>Quét Kho Drive &amp; Lọc đề</strong> để tải danh sách file JSON và tự ghép Audio từ <code>Cambridge - IELvo</code>. Lưu ý: đề nhập thủ công ở các tab bên cạnh vẫn hoạt động bình thường và tự động đồng bộ lên Drive khi Online.
+            </div>
+            <div id="drive-catalog-list" class="space-y-2 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
           </div>
         </div>
 
@@ -4696,6 +4819,82 @@ Write ONE WORD ONLY for each answer.</div>
 
 
   <!-- MANAGER: ATTACH / SYNC LISTENING AUDIO TO CLOUD MODAL -->
+  <!-- MODAL: OFFLINE PACK & PWA INSTALL -->
+  <div id="modal-offline-pack" class="hidden fixed inset-0 z-[97] bg-slate-900/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0a0f24] text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">Gói Offline &amp; Cài đặt App (PWA)</h3>
+          <p class="text-[11px] text-indigo-200/85">Lưu đề thi &amp; MP3 vào IndexedDB trên máy để mở 0 giây, làm bài không cần mạng.</p>
+        </div>
+        <button type="button" id="btn-close-offline-pack" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center cursor-pointer">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4 text-xs">
+        <!-- PWA Install -->
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5 min-w-0">
+            <div class="font-bold text-indigo-900">Ứng dụng Offline (PWA)</div>
+            <div id="offline-sw-status" class="text-[11px] text-slate-600">Đang kiểm tra Service Worker...</div>
+          </div>
+          <button type="button" id="btn-pwa-install" class="px-3.5 py-1.5 rounded-lg btn-cobalt text-xs font-bold cursor-pointer shrink-0">Cài ứng dụng</button>
+        </div>
+
+        <!-- IndexedDB Stats -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="offline-stat-card p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Đề thi Offline</div>
+            <div id="offline-stat-tests" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+          </div>
+          <div class="offline-stat-card p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Audio MP3 Offline</div>
+            <div id="offline-stat-audio" class="text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+          </div>
+          <div class="offline-stat-card p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Bộ nhớ đã dùng</div>
+            <div id="offline-stat-quota" class="text-lg font-extrabold text-slate-900 mt-0.5">...</div>
+          </div>
+        </div>
+
+        <!-- Differential Test Sync -->
+        <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5 min-w-0">
+            <div class="font-bold text-purple-900">Đồng bộ đề mới từ Kho Google Drive</div>
+            <div id="offline-tests-sync-note" class="text-[11px] text-slate-600">Chỉ tải các đề mới hoặc vừa chỉnh sửa về IndexedDB (không tải lại đề cũ).</div>
+          </div>
+          <button type="button" id="btn-offline-sync-tests" class="px-3.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer shrink-0">Kiểm tra &amp; Tải đề mới</button>
+        </div>
+
+        <!-- Progress bar -->
+        <div id="offline-pack-progress-wrap" class="hidden p-3 rounded-xl border border-emerald-200 bg-emerald-50/70 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-emerald-900">
+            <span id="offline-pack-progress-text">Đang tải...</span>
+            <span id="offline-pack-progress-pct">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-emerald-100 overflow-hidden">
+            <div id="offline-pack-progress-bar" class="h-full bg-emerald-600 transition-all duration-200" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Audio by Book -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-slate-800">Tải Audio MP3 Listening theo bộ sách</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-offline-dl-all-audio" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer">Tải toàn bộ Audio</button>
+              <button type="button" id="btn-offline-cancel-dl" class="hidden px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold cursor-pointer">Dừng tải</button>
+              <button type="button" id="btn-offline-clear-audio" class="px-3 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold cursor-pointer">Xóa cache Audio</button>
+            </div>
+          </div>
+          <div id="offline-audio-books-list" class="space-y-2"></div>
+        </div>
+
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Lưu ý: Các đề mới chưa tải gói Offline vẫn có thể mở làm trực tuyến bình thường. Khi làm bài Offline, tiến độ, điểm số và bài nộp sẽ tự đồng bộ lên Firestore ngay khi có mạng trở lại.
+        </p>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-attach-audio" class="hidden fixed inset-0 z-[98] bg-slate-900/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-3.5 bg-[#0a0f24] text-white flex items-center justify-between gap-3 shrink-0 border-b border-white/10">
@@ -8834,7 +9033,20 @@ ${numberedScript}`;
       })
       .filter(Boolean);
     const customTests = safeGet(STORAGE_KEYS.TESTS, []);
-    const baseTests = [...activeBuiltins, ...customTests];
+    const delIds = typeof getDeletedIdSet === 'function' ? getDeletedIdSet() : new Set();
+    const mergedMap = new Map();
+    const putTest = (t, preferReplace) => {
+      if (!t || !t.id || deleted.has(t.id) || delIds.has(t.id)) return;
+      const prev = mergedMap.get(t.id);
+      if (!prev) { mergedMap.set(t.id, t); return; }
+      const pTs = Number(prev.updatedAt || prev._driveUpdatedAt || 0) || 0;
+      const cTs = Number(t.updatedAt || t._driveUpdatedAt || 0) || 0;
+      if (cTs > pTs || (preferReplace && cTs === pTs)) mergedMap.set(t.id, t);
+    };
+    activeBuiltins.forEach(t => putTest(t, false));
+    (Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache : []).forEach(t => putTest(t, true));
+    (Array.isArray(customTests) ? customTests : []).forEach(t => putTest(t, true));
+    const baseTests = Array.from(mergedMap.values());
 
     const activeBuiltinFts = BUILTIN_FULLTESTS.filter(f => !deleted.has(f.id));
     const customFullTests = safeGet(STORAGE_KEYS.FULLTESTS, []);
@@ -10723,6 +10935,12 @@ ${numberedScript}`;
     let test = overrideTest || state.tests.find(t => t.id === testId);
     if (!test) {
       showToast('Không tìm thấy đề thi.', 'error');
+      return;
+    }
+    if (test._driveFileId && (!Array.isArray(test.parts) || !test.parts.length) && typeof loadDriveTestOnDemand === 'function') {
+      loadDriveTestOnDemand(test).then(loaded => {
+        if (loaded) startExam(loaded.id, reviewAttempt, isFullTest, loaded);
+      });
       return;
     }
     if (!overrideTest && reviewAttempt && reviewAttempt.singlePartId && Array.isArray(test.parts)) {
@@ -12677,18 +12895,155 @@ ${numberedScript}`;
     return '0.0';
   }
 
+  let _idbDriveTestsCache = [];
+  let _driveCatalogCache = null;
+
   function openAudioDB() {
     return new Promise((resolve, reject) => {
       if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
-      const req = indexedDB.open('LexiIELTS_AudioDB', 1);
+      const req = indexedDB.open('LexiIELTS_AudioDB', 2);
       req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains('recordings')) {
-          req.result.createObjectStore('recordings', { keyPath: 'id' });
+        const db = req.result;
+        if (!db.objectStoreNames.contains('recordings')) {
+          db.createObjectStore('recordings', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('tests_pack')) {
+          db.createObjectStore('tests_pack', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('drive_meta')) {
+          db.createObjectStore('drive_meta', { keyPath: 'key' });
         }
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
     });
+  }
+
+  async function saveTestToOfflineIDB(testObj) {
+    if (!testObj || !testObj.id) return false;
+    try {
+      const db = await openAudioDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('tests_pack', 'readwrite');
+        tx.objectStore('tests_pack').put(Object.assign({}, testObj, { _savedToIdbAt: Date.now() }));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      const idx = _idbDriveTestsCache.findIndex(t => t && t.id === testObj.id);
+      if (idx >= 0) _idbDriveTestsCache[idx] = testObj;
+      else _idbDriveTestsCache.unshift(testObj);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  async function saveTestsBatchToOfflineIDB(testsArr) {
+    const valid = (Array.isArray(testsArr) ? testsArr : []).filter(t => t && t.id);
+    if (!valid.length) return 0;
+    try {
+      const db = await openAudioDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('tests_pack', 'readwrite');
+        const store = tx.objectStore('tests_pack');
+        const now = Date.now();
+        valid.forEach(t => store.put(Object.assign({}, t, { _savedToIdbAt: now })));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      const byId = new Map(_idbDriveTestsCache.map(t => [t.id, t]));
+      valid.forEach(t => byId.set(t.id, t));
+      _idbDriveTestsCache = Array.from(byId.values());
+      return valid.length;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  async function loadAllTestsFromOfflineIDB() {
+    try {
+      const db = await openAudioDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction('tests_pack', 'readonly');
+        const req = tx.objectStore('tests_pack').getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  async function deleteTestFromOfflineIDB(id) {
+    if (!id) return;
+    _idbDriveTestsCache = _idbDriveTestsCache.filter(t => t && t.id !== id);
+    try {
+      const db = await openAudioDB();
+      await new Promise(resolve => {
+        const tx = db.transaction('tests_pack', 'readwrite');
+        tx.objectStore('tests_pack').delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (e) {}
+  }
+
+  async function saveDriveMetaToIDB(key, value) {
+    try {
+      const db = await openAudioDB();
+      await new Promise(resolve => {
+        const tx = db.transaction('drive_meta', 'readwrite');
+        tx.objectStore('drive_meta').put({ key, value, savedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    } catch (e) {}
+  }
+
+  async function loadDriveMetaFromIDB(key) {
+    try {
+      const db = await openAudioDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction('drive_meta', 'readonly');
+        const req = tx.objectStore('drive_meta').get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function listCachedAudioIdsFromIDB() {
+    try {
+      const db = await openAudioDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction('recordings', 'readonly');
+        const req = tx.objectStore('recordings').getAllKeys();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result.map(String) : []);
+        req.onerror = () => resolve([]);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  async function deleteAudioKeysFromIDB(ids) {
+    const arr = (Array.isArray(ids) ? ids : []).filter(Boolean);
+    if (!arr.length) return 0;
+    try {
+      const db = await openAudioDB();
+      await new Promise(resolve => {
+        const tx = db.transaction('recordings', 'readwrite');
+        const st = tx.objectStore('recordings');
+        arr.forEach(id => st.delete(id));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+      return arr.length;
+    } catch (e) {
+      return 0;
+    }
   }
 
   async function saveAudioBlobToDB(id, blob, meta) {
@@ -15497,8 +15852,11 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     const custom = safeGet(STORAGE_KEYS.TESTS, []);
     const list = Array.isArray(custom) ? custom : [];
     list.unshift(testObj);
+    if (!testObj.updatedAt) testObj.updatedAt = Date.now();
     const ok = safeSet(STORAGE_KEYS.TESTS, list);
-    if (!ok) return { status: 'error', reason: 'Bộ nhớ trình duyệt đầy (localStorage quota)' };
+    if (typeof saveTestToOfflineIDB === 'function') saveTestToOfflineIDB(testObj);
+    if (typeof pushTestJsonToDrive === 'function') pushTestJsonToDrive(testObj, { silent: true });
+    if (!ok && typeof saveTestToOfflineIDB !== 'function') return { status: 'error', reason: 'Bộ nhớ trình duyệt đầy (localStorage quota)' };
     reloadStateTests();
     return { status: 'added', label: testObj.promptTitle || testObj.source || testObj.title };
   }
@@ -16217,10 +16575,12 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     const custom = safeGet(STORAGE_KEYS.TESTS, []);
     const list = Array.isArray(custom) ? custom : [];
     list.unshift(target);
+    if (!target.updatedAt) target.updatedAt = Date.now();
     const savedOk = safeSet(STORAGE_KEYS.TESTS, list);
+    if (typeof saveTestToOfflineIDB === 'function') saveTestToOfflineIDB(target);
+    if (typeof pushTestJsonToDrive === 'function') pushTestJsonToDrive(target, { silent: true });
     if (!savedOk) {
-      showToast('Không thể lưu đề (bộ nhớ trình duyệt đầy). Hãy xóa bớt đề cũ hoặc kết nối Cloudflare R2 cho ảnh/audio.', 'error');
-      return;
+      showToast(`Bộ nhớ localStorage đầy, đã lưu "${target.title}" vào IndexedDB Offline.`, 'info');
     }
     reloadStateTests();
     state.filter = 'all';
@@ -17353,7 +17713,9 @@ ${essay}`;
         document.getElementById('imp-panel-writing').classList.toggle('hidden', state.importSkill !== 'writing');
         document.getElementById('imp-panel-speaking').classList.toggle('hidden', state.importSkill !== 'speaking');
         document.getElementById('imp-panel-material')?.classList.toggle('hidden', state.importSkill !== 'material');
+        document.getElementById('imp-panel-drive')?.classList.toggle('hidden', state.importSkill !== 'drive');
         document.getElementById('import-preview-card').classList.add('hidden');
+        if (state.importSkill === 'drive' && typeof renderDriveCatalogList === 'function') renderDriveCatalogList();
       });
     });
 
@@ -22071,8 +22433,10 @@ ${essay}`;
 // Sau đó bấm Deploy > Manage deployments > Edit (biểu tượng bút) > Version: New version > Deploy
 // (Execute as: Me, Who has access: Anyone)
 const SECRET_TOKEN = 'ielvo-drive-2026';
-const ROOT_FOLDER_ID = '1AIAUJX5wYOAQ7jBvENItqFoqlrYRpRBy'; // Thư mục "IELvo - Bai nop" (tự tạo nếu không tồn tại)
+const ROOT_FOLDER_ID = '1AIAUJX5wYOAQ7jBvENItqFoqlrYRpRBy'; // Thư mục "IELvo - Bai nop" (bài nộp Speaking, tài liệu)
 const ROOT_FOLDER_NAME = 'IELvo - Bai nop';
+const LIBRARY_ROOT_ID = '1REnBGjDkZWKxKvQVgqSd5rYSeBMxrcsT'; // Thư mục "Cambridge - IELvo" (Kho đề JSON + Audio)
+const LIBRARY_ROOT_NAME = 'Cambridge - IELvo';
 
 function getRootFolder() {
   if (ROOT_FOLDER_ID) {
@@ -22082,9 +22446,27 @@ function getRootFolder() {
   return it.hasNext() ? it.next() : DriveApp.getRootFolder().createFolder(ROOT_FOLDER_NAME);
 }
 
+function getLibraryRootFolder() {
+  if (LIBRARY_ROOT_ID) {
+    try { return DriveApp.getFolderById(LIBRARY_ROOT_ID); } catch (e) {}
+  }
+  const it = DriveApp.getRootFolder().getFoldersByName(LIBRARY_ROOT_NAME);
+  return it.hasNext() ? it.next() : DriveApp.getRootFolder().createFolder(LIBRARY_ROOT_NAME);
+}
+
 function getOrCreateFolder(parent, name) {
-  const it = parent.getFoldersByName(name);
-  return it.hasNext() ? it.next() : parent.createFolder(name);
+  const clean = String(name || 'misc').trim() || 'misc';
+  const it = parent.getFoldersByName(clean);
+  return it.hasNext() ? it.next() : parent.createFolder(clean);
+}
+
+function getOrCreatePath(root, pathStr) {
+  const segs = String(pathStr || '').split('/').map(function(s) { return s.trim(); }).filter(Boolean);
+  let cur = root;
+  for (let i = 0; i < segs.length; i++) {
+    cur = getOrCreateFolder(cur, segs[i]);
+  }
+  return cur;
 }
 
 function jsonOut(obj) {
@@ -22092,15 +22474,258 @@ function jsonOut(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+function isSkippedFolderName(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return true;
+  if (n.indexOf('_') === 0) return true;
+  return /(old|backup|cũ|cu\\b)/.test(n);
+}
+
+function parseCanonicalKey(nameOrPath, fallbackModule) {
+  const s = String(nameOrPath || '').toLowerCase();
+  let mod = String(fallbackModule || '').toLowerCase();
+  if (!mod) {
+    if (s.indexOf('listening') >= 0) mod = 'listening';
+    else if (s.indexOf('reading') >= 0) mod = 'reading';
+    else if (s.indexOf('writing') >= 0) mod = 'writing';
+    else if (s.indexOf('speaking') >= 0) mod = 'speaking';
+  }
+  let bookKey = '';
+  let bookLabel = '';
+  const mBook = s.match(/(?:cambridge|cam|ielts)\\s*0*(\\d{1,2})/i);
+  if (mBook) {
+    const num = parseInt(mBook[1], 10);
+    bookKey = 'cam' + num;
+    bookLabel = 'Cam ' + num;
+  }
+  let testNum = 0;
+  const mTest = s.match(/(?:^|[\\s_\\-/])(?:test|t)\\s*0*(\\d{1,2})(?=$|[\\s_\\-./])/i);
+  if (mTest) testNum = parseInt(mTest[1], 10);
+
+  let partNum = 0;
+  const sNoExt = s.replace(/\\.[a-z0-9]{2,5}$/i, '');
+  const mPart = sNoExt.match(/(?:^|[\\s_\\-/])(?:part|section|sec|p)\\s*0*([1-4])(?=$|[\\s_\\-/])/i);
+  if (mPart) partNum = parseInt(mPart[1], 10);
+
+  const canonTestKey = (bookKey && testNum) ? (bookKey + '-t' + testNum + (mod ? '-' + mod : '')) : '';
+  const audioGroupKey = (bookKey && testNum) ? (bookKey + '-t' + testNum) : '';
+  return {
+    module: mod,
+    bookKey: bookKey,
+    bookLabel: bookLabel,
+    testNum: testNum,
+    partNum: partNum,
+    canonTestKey: canonTestKey,
+    audioGroupKey: audioGroupKey
+  };
+}
+
+function scanAudioFolderRecursive(folder, relPath, audioMap, stats) {
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    const fname = f.getName();
+    if (!/\\.(mp3|m4a|wav|ogg|aac)$/i.test(fname)) continue;
+    const fullPath = relPath ? (relPath + '/' + fname) : fname;
+    const info = parseCanonicalKey(fullPath, 'listening');
+    const fid = f.getId();
+    const entry = {
+      fileId: fid,
+      name: fname,
+      path: fullPath,
+      size: f.getSize(),
+      mimeType: f.getMimeType() || 'audio/mpeg',
+      updatedAt: f.getLastUpdated().getTime(),
+      streamUrl: 'https://drive.usercontent.google.com/download?id=' + fid + '&export=download&confirm=t',
+      viewUrl: 'https://drive.google.com/file/d/' + fid + '/view'
+    };
+    stats.totalAudioFiles++;
+    const key = info.audioGroupKey || ('other-' + relPath.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    if (!audioMap[key]) {
+      audioMap[key] = {
+        key: key,
+        book: info.bookLabel || 'Khac',
+        testNum: info.testNum || 0,
+        folderPath: relPath,
+        full: null,
+        parts: [null, null, null, null]
+      };
+    }
+    if (info.partNum >= 1 && info.partNum <= 4) {
+      audioMap[key].parts[info.partNum - 1] = entry;
+    } else if (/full/i.test(fname) || !audioMap[key].full) {
+      audioMap[key].full = entry;
+    }
+  }
+  const subs = folder.getFolders();
+  while (subs.hasNext()) {
+    const sub = subs.next();
+    const sname = sub.getName();
+    if (isSkippedFolderName(sname)) continue;
+    scanAudioFolderRecursive(sub, relPath ? (relPath + '/' + sname) : sname, audioMap, stats);
+  }
+}
+
+function scanJsonFolderRecursive(folder, mod, relPath, outList) {
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    const fname = f.getName();
+    if (!/\\.json$/i.test(fname)) continue;
+    if (/^catalog\\.json$/i.test(fname)) continue;
+    const fullPath = relPath ? (relPath + '/' + fname) : fname;
+    const parsed = parseCanonicalKey(fullPath, mod);
+    const isV3 = /v3|standard/i.test(relPath);
+    outList.push({
+      fileId: f.getId(),
+      name: fname,
+      path: fullPath,
+      folderPath: relPath,
+      module: mod,
+      book: parsed.bookLabel || 'Khac',
+      bookKey: parsed.bookKey || 'khac',
+      testNum: parsed.testNum || 0,
+      canonKey: parsed.canonTestKey || (mod + ':' + fname.replace(/\\.json$/i, '').toLowerCase()),
+      audioGroupKey: parsed.audioGroupKey || '',
+      isV3: isV3,
+      size: f.getSize(),
+      updatedAt: f.getLastUpdated().getTime()
+    });
+  }
+  const subs = folder.getFolders();
+  while (subs.hasNext()) {
+    const sub = subs.next();
+    const sname = sub.getName();
+    if (isSkippedFolderName(sname)) continue;
+    scanJsonFolderRecursive(sub, mod, relPath ? (relPath + '/' + sname) : sname, outList);
+  }
+}
+
+function scanLibraryCatalog(preferV3) {
+  const root = getLibraryRootFolder();
+  const audioMap = {};
+  const stats = { totalAudioFiles: 0 };
+  const audioIt = root.getFoldersByName('Audio');
+  if (audioIt.hasNext()) {
+    scanAudioFolderRecursive(audioIt.next(), 'Audio', audioMap, stats);
+  }
+
+  const modFolders = [
+    { name: 'Listening', mod: 'listening' },
+    { name: 'Reading', mod: 'reading' },
+    { name: 'Writing', mod: 'writing' },
+    { name: 'Speaking', mod: 'speaking' }
+  ];
+  const rawItems = [];
+  for (let i = 0; i < modFolders.length; i++) {
+    const mf = modFolders[i];
+    const it = root.getFoldersByName(mf.name);
+    if (it.hasNext()) {
+      scanJsonFolderRecursive(it.next(), mf.mod, mf.name, rawItems);
+    }
+  }
+
+  const bestMap = {};
+  for (let i = 0; i < rawItems.length; i++) {
+    const cur = rawItems[i];
+    const prev = bestMap[cur.canonKey];
+    if (!prev) {
+      bestMap[cur.canonKey] = cur;
+      continue;
+    }
+    if (preferV3 && cur.isV3 !== prev.isV3) {
+      if (cur.isV3) bestMap[cur.canonKey] = cur;
+    } else if (cur.updatedAt > prev.updatedAt) {
+      bestMap[cur.canonKey] = cur;
+    }
+  }
+
+  const items = [];
+  const keys = Object.keys(bestMap);
+  for (let i = 0; i < keys.length; i++) {
+    const it = bestMap[keys[i]];
+    if (it.module === 'listening' && it.audioGroupKey && audioMap[it.audioGroupKey]) {
+      it.audio = audioMap[it.audioGroupKey];
+    } else {
+      it.audio = null;
+    }
+    items.push(it);
+  }
+  items.sort(function(a, b) {
+    if (a.book !== b.book) return a.book.localeCompare(b.book, undefined, { numeric: true });
+    if (a.testNum !== b.testNum) return a.testNum - b.testNum;
+    return a.module.localeCompare(b.module);
+  });
+
+  return {
+    ok: true,
+    version: Date.now(),
+    libraryRootId: root.getId(),
+    libraryRootName: root.getName(),
+    totalRawJson: rawItems.length,
+    totalTests: items.length,
+    totalAudioFiles: stats.totalAudioFiles,
+    audioMap: audioMap,
+    items: items
+  };
+}
+
+function getModuleFolderName(mod) {
+  const m = String(mod || '').toLowerCase();
+  if (m === 'listening') return 'Listening';
+  if (m === 'reading') return 'Reading';
+  if (m === 'writing') return 'Writing';
+  if (m === 'speaking') return 'Speaking';
+  return 'Other';
+}
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
-    if (!p.id) {
-      return jsonOut({ ok: true, service: 'IELvo Drive Proxy v2', supportsGetProxy: true });
+    const action = String(p.action || '').trim();
+    if (action === 'ping' || (!p.id && !action)) {
+      return jsonOut({
+        ok: true,
+        service: 'IELvo Drive Sync v3',
+        version: 3,
+        supportsGetProxy: true,
+        supportsCatalog: true,
+        supportsSaveTestJson: true,
+        libraryRootId: LIBRARY_ROOT_ID
+      });
     }
     if (SECRET_TOKEN && p.token !== SECRET_TOKEN) {
       return jsonOut({ ok: false, error: 'Sai token' });
     }
+    if (action === 'catalog') {
+      const preferV3 = p.preferV3 !== '0';
+      return jsonOut(scanLibraryCatalog(preferV3));
+    }
+    if (action === 'testJson') {
+      const rawIds = String(p.fileIds || p.fileId || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean).slice(0, 10);
+      if (!rawIds.length) {
+        return jsonOut({ ok: false, error: 'Thieu fileId / fileIds' });
+      }
+      const files = [];
+      for (let i = 0; i < rawIds.length; i++) {
+        try {
+          const f = DriveApp.getFileById(rawIds[i]);
+          const txt = f.getBlob().getDataAsString('UTF-8');
+          const parsed = JSON.parse(txt);
+          files.push({
+            fileId: f.getId(),
+            name: f.getName(),
+            size: f.getSize(),
+            updatedAt: f.getLastUpdated().getTime(),
+            data: parsed
+          });
+        } catch (fileErr) {
+          files.push({ fileId: rawIds[i], error: String(fileErr) });
+        }
+      }
+      return jsonOut({ ok: true, files: files });
+    }
+    // Default: CORS audio/media proxy by fileId
     const file = DriveApp.getFileById(String(p.id).trim());
     const size = file.getSize();
     if (size > 20 * 1024 * 1024) {
@@ -22122,20 +22747,59 @@ function doGet(e) {
 
 function doPost(e) {
   try {
-    const body = JSON.parse(e.postData.contents || '{}');
+    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (SECRET_TOKEN && body.token !== SECRET_TOKEN) {
       return jsonOut({ ok: false, error: 'Sai token' });
     }
-    const root = getRootFolder();
-    const sub = getOrCreateFolder(root, String(body.folder || 'listening'));
+    const action = String(body.action || 'uploadMedia').trim();
+    if (action === 'saveTestJson') {
+      const modFolderName = getModuleFolderName(body.module);
+      const libRoot = getLibraryRootFolder();
+      const targetDir = body.subPath
+        ? getOrCreatePath(libRoot, String(body.subPath))
+        : getOrCreateFolder(libRoot, modFolderName);
+      const rawName = String(body.fileName || ('test_' + Date.now() + '.json')).trim();
+      const fileName = /\\.json$/i.test(rawName) ? rawName : (rawName + '.json');
+      const jsonStr = typeof body.json === 'string' ? body.json : JSON.stringify(body.test || body.data || {}, null, 2);
+      const existing = targetDir.getFilesByName(fileName);
+      let file;
+      if (existing.hasNext()) {
+        file = existing.next();
+        file.setContent(jsonStr);
+      } else {
+        file = targetDir.createFile(Utilities.newBlob(jsonStr, 'application/json', fileName));
+      }
+      return jsonOut({
+        ok: true,
+        action: 'saveTestJson',
+        fileId: file.getId(),
+        fileName: file.getName(),
+        folderPath: body.subPath || modFolderName,
+        updatedAt: file.getLastUpdated().getTime()
+      });
+    }
+    // Upload media (audio / image / pdf)
+    const root = body.root === 'library' ? getLibraryRootFolder() : getRootFolder();
+    const targetPath = body.subPath ? String(body.subPath) : String(body.folder || 'listening');
+    const sub = getOrCreatePath(root, targetPath);
     const bytes = Utilities.base64Decode(String(body.base64 || ''));
-    const blob = Utilities.newBlob(bytes, String(body.mimeType || 'audio/mpeg'), String(body.fileName || ('audio_' + Date.now() + '.mp3')));
-    const file = sub.createFile(blob);
+    const fileName = String(body.fileName || ('audio_' + Date.now() + '.mp3')).trim();
+    const mimeType = String(body.mimeType || 'audio/mpeg');
+    const existingMedia = sub.getFilesByName(fileName);
+    let file;
+    if (existingMedia.hasNext() && body.replaceExisting !== false) {
+      const old = existingMedia.next();
+      try { old.setTrashed(true); } catch (e) {}
+    }
+    const blob = Utilities.newBlob(bytes, mimeType, fileName);
+    file = sub.createFile(blob);
     file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
     const id = file.getId();
     return jsonOut({
       ok: true,
       id: id,
+      fileName: file.getName(),
+      folderPath: targetPath,
       viewUrl: 'https://drive.google.com/file/d/' + id + '/view',
       streamUrl: 'https://drive.usercontent.google.com/download?id=' + id + '&export=download&confirm=t'
     });
@@ -22211,23 +22875,28 @@ service cloud.firestore {
     });
   }
 
-  async function uploadMediaToGoogleDrive(blob, folder, filename) {
+  async function uploadMediaToGoogleDrive(blob, folder, filename, opts = {}) {
     const cfg = getCloudConfig();
     if (!cfg || !cfg.driveUploadUrl || !blob) return null;
     if (blob.size > 12 * 1024 * 1024) {
-      throw new Error('File ghi âm vượt quá giới hạn 12MB khi tải lên Google Drive.');
+      throw new Error('File vượt quá giới hạn 12MB khi tải qua Apps Script. Hãy tách lẻ từng Part hoặc tải trực tiếp lên Google Drive.');
     }
     const base64 = await blobToBase64Pure(blob);
+    const bodyObj = {
+      action: 'uploadMedia',
+      token: cfg.driveUploadToken || '',
+      folder: folder || 'speaking',
+      mimeType: blob.type || 'audio/webm',
+      fileName: filename || `audio_${Date.now()}.webm`,
+      base64
+    };
+    if (opts && opts.root) bodyObj.root = opts.root;
+    if (opts && opts.subPath) bodyObj.subPath = opts.subPath;
+    if (opts && opts.replaceExisting === false) bodyObj.replaceExisting = false;
     const resp = await fetch(cfg.driveUploadUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        token: cfg.driveUploadToken || '',
-        folder: folder || 'speaking',
-        mimeType: blob.type || 'audio/webm',
-        fileName: filename || `audio_${Date.now()}.webm`,
-        base64
-      })
+      body: JSON.stringify(bodyObj)
     });
     if (!resp.ok) {
       throw new Error(`Google Drive Upload lỗi HTTP ${resp.status}`);
@@ -27916,7 +28585,10 @@ service cloud.firestore {
             if (file.size > 12 * 1024 * 1024) {
               throw new Error('File lớn hơn 12MB. Hãy tải lên Drive thủ công và dán link chia sẻ vào ô bên cạnh.');
             }
-            const up = await uploadMediaToGoogleDrive(file, 'listening', file.name);
+            const target = typeof deriveDriveAudioTarget === 'function' ? deriveDriveAudioTarget(test, idxOrFull, file.name) : null;
+            const up = target
+              ? await uploadMediaToGoogleDrive(file, 'listening', target.fileName, { root: 'library', subPath: target.subPath })
+              : await uploadMediaToGoogleDrive(file, 'listening', file.name);
             const raw = (up && (up.streamUrl || up.viewUrl)) || '';
             finalUrl = buildPlayableAudioCandidates(raw)[0] || raw;
           } else {
@@ -28012,6 +28684,11 @@ service cloud.firestore {
       }
     }
     safeSet(STORAGE_KEYS.TESTS, customTests);
+    const updatedTestObj = customTests.find(t => t && t.id === _attachAudioTestId);
+    if (updatedTestObj) {
+      if (typeof saveTestToOfflineIDB === 'function') saveTestToOfflineIDB(updatedTestObj);
+      if (typeof pushTestJsonToDrive === 'function') pushTestJsonToDrive(updatedTestObj, { silent: true });
+    }
 
     const fullTests = safeGet(STORAGE_KEYS.FULLTESTS, []);
     let ftChanged = false;
@@ -28037,6 +28714,598 @@ service cloud.firestore {
   document.getElementById('modal-attach-audio')?.addEventListener('click', e => {
     if (e.target.id === 'modal-attach-audio') closeAttachAudioModal();
   });
+
+  // =========================================================================
+  // PART 7: TWO-WAY GOOGLE DRIVE LIBRARY, OFFLINE PACK (INDEXEDDB) & PWA
+  // =========================================================================
+  window._ielvoInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    window._ielvoInstallPrompt = e;
+    const btn = document.getElementById('btn-pwa-install');
+    if (btn) { btn.classList.remove('hidden'); btn.textContent = 'Cài ứng dụng'; }
+  });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        const st = document.getElementById('offline-sw-status');
+        if (st) st.textContent = 'Sẵn sàng chạy Offline (Service Worker đã kích hoạt).';
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              if (typeof showToast === 'function') showToast('Có phiên bản IELvo mới. Tải lại trang để cập nhật!', 'info');
+            }
+          });
+        });
+      }).catch(() => {});
+    });
+  }
+
+  function deriveDriveAudioTarget(testObj, idxOrFull, origFileName) {
+    const rawExt = String(origFileName || '').match(/(\.[a-z0-9]{2,5})$/i);
+    const ext = rawExt ? rawExt[1].toLowerCase() : '.mp3';
+    const srcText = `${testObj?.source || ''} ${testObj?.title || ''} ${testObj?.id || ''}`.trim();
+    const mCam = srcText.match(/(?:cambridge|cam|ielts)\s*0*(\d{1,2})/i);
+    const mTest = srcText.match(/(?:test|t)\s*0*(\d{1,2})(?=$|[\s_\-.,:])/i);
+    const bookDir = mCam ? `Cam ${parseInt(mCam[1], 10)}` : (String(testObj?.source || 'Khac').split(/[-–]/)[0].trim().replace(/[\\/:*?"<>|]/g, '_') || 'Khac');
+    const testDir = mTest ? `Test ${parseInt(mTest[1], 10)}` : (String(testObj?.id || 'Test').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32) || 'Test');
+    const fileName = idxOrFull === 'full' ? `Full${ext}` : `Part ${Number(idxOrFull) + 1}${ext}`;
+    return {
+      root: 'library',
+      subPath: `Audio/${bookDir}/${testDir}`,
+      fileName
+    };
+  }
+
+  function deriveDriveJsonFilename(testObj) {
+    const rawId = String(testObj?.id || `test_${Date.now()}`).replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-|-$/g, '');
+    return `${rawId || ('test_' + Date.now())}.json`;
+  }
+
+  async function pushTestJsonToDrive(testObj, opts = {}) {
+    if (!testObj || !testObj.id || !isDriveUploadConfigured() || !navigator.onLine) return null;
+    try {
+      const cfg = getCloudConfig();
+      const fileName = deriveDriveJsonFilename(testObj);
+      const cleanObj = Object.assign({}, testObj);
+      delete cleanObj._savedToIdbAt;
+      const resp = await fetch(cfg.driveUploadUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'saveTestJson',
+          token: cfg.driveUploadToken || '',
+          module: cleanObj.module || 'reading',
+          fileName,
+          json: JSON.stringify(cleanObj, null, 2)
+        })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const ct = resp.headers.get('content-type') || '';
+      if (!ct.includes('json')) {
+        if (!opts.silent) showToast('Apps Script chưa cập nhật Code.gs v3 để tự lưu đề JSON lên Drive.', 'info');
+        return null;
+      }
+      const data = await resp.json();
+      if (!data || !data.ok) {
+        if (!opts.silent) showToast('Lưu đề lên Drive thất bại: ' + ((data && data.error) || ''), 'error');
+        return null;
+      }
+      if (!opts.silent) showToast(`Đã lưu "${fileName}" lên Cambridge - IELvo/${data.folderPath || ''}!`, 'success');
+      return data;
+    } catch (err) {
+      if (!opts.silent) showToast('Lỗi đẩy đề lên Drive: ' + (err.message || err), 'error');
+      return null;
+    }
+  }
+
+  async function fetchDriveCatalog(preferV3 = true) {
+    if (!isDriveUploadConfigured() || !navigator.onLine) {
+      throw new Error('Chưa kết nối Google Drive Apps Script hoặc đang Offline.');
+    }
+    const cfg = getCloudConfig();
+    const sep = cfg.driveUploadUrl.includes('?') ? '&' : '?';
+    const url = `${cfg.driveUploadUrl}${sep}action=catalog&preferV3=${preferV3 ? '1' : '0'}&token=${encodeURIComponent(cfg.driveUploadToken || '')}`;
+    const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+    if (!resp.ok) throw new Error(`Drive Catalog HTTP ${resp.status}`);
+    const ct = resp.headers.get('content-type') || '';
+    if (!ct.includes('json')) {
+      throw new Error('Apps Script chưa cập nhật Code.gs v3. Hãy bấm "Copy Code.gs v3", dán vào IELvo Drive Uploader và Deploy phiên bản mới.');
+    }
+    const data = await resp.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) || 'Không đọc được danh mục kho Drive.');
+    }
+    _driveCatalogCache = data;
+    await saveDriveMetaToIDB('catalog', data);
+    return data;
+  }
+
+  async function fetchDriveTestJsonBatch(fileIds) {
+    const ids = (Array.isArray(fileIds) ? fileIds : []).filter(Boolean);
+    if (!ids.length) return [];
+    const cfg = getCloudConfig();
+    const sep = cfg.driveUploadUrl.includes('?') ? '&' : '?';
+    const url = `${cfg.driveUploadUrl}${sep}action=testJson&fileIds=${encodeURIComponent(ids.join(','))}&token=${encodeURIComponent(cfg.driveUploadToken || '')}`;
+    const resp = await fetch(url, { method: 'GET', cache: 'no-store' });
+    if (!resp.ok) throw new Error(`Drive testJson HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Lỗi tải JSON từ Drive.');
+    return Array.isArray(data.files) ? data.files : [];
+  }
+
+  function mergeDriveAudioIntoTest(testData, catalogItem) {
+    if (!testData || typeof testData !== 'object') return null;
+    const obj = Object.assign({}, testData);
+    if (!obj.id) {
+      obj.id = String(catalogItem?.name || ('drive_' + Date.now())).replace(/\.json$/i, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+    }
+    if (!obj.module && catalogItem?.module) obj.module = catalogItem.module;
+    obj._driveFileId = catalogItem?.fileId || obj._driveFileId || '';
+    obj._driveUpdatedAt = Number(catalogItem?.updatedAt || Date.now());
+    obj.updatedAt = Math.max(Number(obj.updatedAt || 0), obj._driveUpdatedAt);
+    if (catalogItem?.audio && obj.module === 'listening') {
+      const a = catalogItem.audio;
+      if (a.full && a.full.streamUrl) obj.audioUrl = a.full.streamUrl;
+      if (Array.isArray(a.parts) && a.parts.some(Boolean)) {
+        const urls = a.parts.map(p => (p && p.streamUrl) ? p.streamUrl : null);
+        obj.partAudioUrls = urls;
+        if (Array.isArray(obj.parts)) {
+          obj.parts.forEach((pt, idx) => {
+            if (urls[idx]) pt.audioUrl = urls[idx];
+          });
+        }
+      }
+    }
+    return obj;
+  }
+
+  async function loadDriveTestOnDemand(stubTest) {
+    if (!stubTest || !stubTest._driveFileId) return null;
+    showToast(`Đang tải đề "${stubTest.source || stubTest.title}" từ Google Drive...`, 'info');
+    try {
+      const files = await fetchDriveTestJsonBatch([stubTest._driveFileId]);
+      const hit = files.find(f => f && f.data && !f.error);
+      if (!hit) throw new Error('Không tải được dữ liệu đề.');
+      const merged = mergeDriveAudioIntoTest(hit.data, { fileId: hit.fileId, name: hit.name, updatedAt: hit.updatedAt, module: stubTest.module });
+      await saveTestToOfflineIDB(merged);
+      reloadStateTests();
+      return merged;
+    } catch (err) {
+      showToast('Lỗi tải đề từ Drive: ' + (err.message || err), 'error');
+      return null;
+    }
+  }
+
+  function getDriveItemSyncStatus(item) {
+    const canonId = String(item?.name || '').replace(/\.json$/i, '');
+    const all = Array.isArray(state.tests) ? state.tests : [];
+    const hit = all.find(t => t && (t._driveFileId === item.fileId || t.id === canonId || (item.canonKey && t.id === item.canonKey)));
+    if (!hit) return 'new';
+    const localTs = Number(hit._driveUpdatedAt || hit.updatedAt || 0);
+    if (Number(item.updatedAt || 0) > localTs + 5000) return 'update';
+    return 'synced';
+  }
+
+  function populateDriveBookFilter() {
+    const sel = document.getElementById('drive-filter-book');
+    if (!sel) return;
+    const prev = sel.value || 'all';
+    const books = Array.from(new Set((_driveCatalogCache?.items || []).map(x => x.book || 'Khac'))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    sel.innerHTML = '<option value="all">Tất cả bộ sách</option>' + books.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+    if (books.includes(prev)) sel.value = prev;
+  }
+
+  function getFilteredDriveItems() {
+    const items = (_driveCatalogCache && Array.isArray(_driveCatalogCache.items)) ? _driveCatalogCache.items : [];
+    const sk = document.getElementById('drive-filter-skill')?.value || 'all';
+    const bk = document.getElementById('drive-filter-book')?.value || 'all';
+    const st = document.getElementById('drive-filter-status')?.value || 'all';
+    const q = (document.getElementById('drive-filter-search')?.value || '').trim().toLowerCase();
+    return items.filter(it => {
+      if (sk !== 'all' && it.module !== sk) return false;
+      if (bk !== 'all' && (it.book || 'Khac') !== bk) return false;
+      const syncSt = getDriveItemSyncStatus(it);
+      if (st === 'new' && syncSt === 'synced') return false;
+      if (st === 'synced' && syncSt !== 'synced') return false;
+      if (q && !`${it.name} ${it.path} ${it.book} ${it.module}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderDriveCatalogList() {
+    const listEl = document.getElementById('drive-catalog-list');
+    const sumEl = document.getElementById('drive-catalog-summary');
+    const badge = document.getElementById('drive-lib-status-badge');
+    if (!listEl) return;
+    if (!_driveCatalogCache || !Array.isArray(_driveCatalogCache.items)) {
+      if (badge) { badge.textContent = 'Chưa quét'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700'; }
+      listEl.innerHTML = '';
+      return;
+    }
+    const allItems = _driveCatalogCache.items;
+    const newCount = allItems.filter(it => getDriveItemSyncStatus(it) !== 'synced').length;
+    if (badge) {
+      badge.textContent = `${allItems.length} đề (${newCount} mới)`;
+      badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+    }
+    populateDriveBookFilter();
+    const filtered = getFilteredDriveItems();
+    if (sumEl) {
+      sumEl.innerHTML = `Tìm thấy <strong>${allItems.length}</strong> đề JSON và <strong>${_driveCatalogCache.totalAudioFiles || 0}</strong> file Audio trên Drive &middot; Đang hiển thị <strong>${filtered.length}</strong> đề.`;
+    }
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">Không có đề nào khớp bộ lọc hiện tại.</div>';
+      return;
+    }
+    const modCls = {
+      listening: 'bg-purple-100 text-purple-800',
+      reading: 'bg-blue-100 text-blue-800',
+      writing: 'bg-amber-100 text-amber-800',
+      speaking: 'bg-emerald-100 text-emerald-800'
+    };
+    listEl.innerHTML = filtered.map(it => {
+      const syncSt = getDriveItemSyncStatus(it);
+      const stBadge = syncSt === 'synced'
+        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">Đã có</span>'
+        : (syncSt === 'update'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 whitespace-nowrap">Cập nhật</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 whitespace-nowrap">Mới</span>');
+      let audBadge = '';
+      if (it.module === 'listening') {
+        const partCnt = it.audio && Array.isArray(it.audio.parts) ? it.audio.parts.filter(Boolean).length : 0;
+        if (partCnt > 0) audBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">${partCnt}/4 Part MP3</span>`;
+        else if (it.audio && it.audio.full) audBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">Full MP3</span>';
+        else audBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap">Chưa có MP3</span>';
+      }
+      const checked = syncSt !== 'synced' ? 'checked' : '';
+      return `
+        <label class="drive-item-row p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-400 flex items-center justify-between gap-3 cursor-pointer transition">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <input type="checkbox" data-drive-check="${escapeHtml(it.fileId)}" ${checked} class="mt-0.5 accent-purple-700 shrink-0">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${modCls[it.module] || 'bg-slate-100 text-slate-700'}">${escapeHtml(it.module)}</span>
+                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(it.name)}</span>
+              </div>
+              <div class="text-[10.5px] text-slate-500 truncate mt-0.5">${escapeHtml(it.path)} &middot; ${Math.max(1, Math.round((it.size || 0) / 1024))} KB</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">${audBadge}${stBadge}</div>
+        </label>`;
+    }).join('');
+  }
+
+  async function importDriveCatalogItems(itemsToImport, progPrefix = 'drive-import') {
+    const list = (Array.isArray(itemsToImport) ? itemsToImport : []).filter(Boolean);
+    if (!list.length) return 0;
+    const wrap = document.getElementById(`${progPrefix}-progress-wrap`);
+    const txt = document.getElementById(`${progPrefix}-progress-text`);
+    const pctEl = document.getElementById(`${progPrefix}-progress-pct`);
+    const bar = document.getElementById(`${progPrefix}-progress-bar`);
+    wrap?.classList.remove('hidden');
+    let done = 0;
+    let imported = 0;
+    const batchSize = 5;
+    for (let i = 0; i < list.length; i += batchSize) {
+      const slice = list.slice(i, i + batchSize);
+      if (txt) txt.textContent = `Đang tải lô ${Math.min(i + batchSize, list.length)} / ${list.length} đề từ Drive...`;
+      const resFiles = await fetchDriveTestJsonBatch(slice.map(x => x.fileId));
+      const toSave = [];
+      for (const rf of resFiles) {
+        if (!rf || !rf.data || rf.error) continue;
+        const meta = slice.find(x => x.fileId === rf.fileId);
+        const merged = mergeDriveAudioIntoTest(rf.data, meta);
+        if (merged) toSave.push(merged);
+      }
+      if (toSave.length) {
+        await saveTestsBatchToOfflineIDB(toSave);
+        imported += toSave.length;
+      }
+      done += slice.length;
+      const pct = Math.round((done / list.length) * 100);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+    reloadStateTests();
+    if (typeof renderLibrary === 'function') renderLibrary(true);
+    renderDriveCatalogList();
+    updateOfflineHeaderPill();
+    if (txt) txt.textContent = `Hoàn tất! Đã nhập ${imported} / ${list.length} đề vào IndexedDB.`;
+    return imported;
+  }
+
+  let _offlineCancelDl = false;
+
+  async function updateOfflineHeaderPill() {
+    const badge = document.getElementById('offline-pack-count-badge');
+    if (!badge) return;
+    const cnt = Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache.length : 0;
+    if (cnt > 0) {
+      badge.textContent = String(cnt);
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+    } else {
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+    }
+  }
+
+  function collectAudioBooksMap() {
+    const books = new Map();
+    const ensure = name => {
+      const k = String(name || 'Khac').trim() || 'Khac';
+      if (!books.has(k)) books.set(k, { book: k, items: new Map() });
+      return books.get(k);
+    };
+    const addAudioUrl = (bookName, rawUrl, label) => {
+      const fid = extractGoogleDriveFileId(rawUrl);
+      if (!fid) return;
+      ensure(bookName).items.set(fid, { fileId: fid, label: label || fid });
+    };
+    if (_driveCatalogCache && _driveCatalogCache.audioMap) {
+      Object.values(_driveCatalogCache.audioMap).forEach(grp => {
+        if (!grp) return;
+        const b = grp.book || 'Khac';
+        if (grp.full && grp.full.fileId) ensure(b).items.set(grp.full.fileId, { fileId: grp.full.fileId, label: grp.full.name || 'Full MP3' });
+        if (Array.isArray(grp.parts)) {
+          grp.parts.forEach((p, idx) => {
+            if (p && p.fileId) ensure(b).items.set(p.fileId, { fileId: p.fileId, label: p.name || `Part ${idx + 1}` });
+          });
+        }
+      });
+    }
+    (state.tests || []).forEach(t => {
+      if (!t || t.module !== 'listening') return;
+      const m = `${t.source || ''} ${t.title || ''}`.match(/(?:cambridge|cam|ielts)\s*0*(\d{1,2})/i);
+      const b = m ? `Cam ${parseInt(m[1], 10)}` : (String(t.source || 'Khac').split(/[-–]/)[0].trim() || 'Khac');
+      if (t.audioUrl) addAudioUrl(b, t.audioUrl, `${t.source || t.title} Full`);
+      if (Array.isArray(t.partAudioUrls)) t.partAudioUrls.forEach((u, i) => u && addAudioUrl(b, u, `${t.source || t.title} P${i + 1}`));
+      if (Array.isArray(t.parts)) t.parts.forEach((p, i) => p && p.audioUrl && addAudioUrl(b, p.audioUrl, `${t.source || t.title} P${i + 1}`));
+    });
+    return Array.from(books.values()).sort((a, b) => a.book.localeCompare(b.book, undefined, { numeric: true }));
+  }
+
+  async function renderOfflinePackModal() {
+    const statTests = document.getElementById('offline-stat-tests');
+    const statAudio = document.getElementById('offline-stat-audio');
+    const statQuota = document.getElementById('offline-stat-quota');
+    const swSt = document.getElementById('offline-sw-status');
+    const listEl = document.getElementById('offline-audio-books-list');
+    const allAudioIds = await listCachedAudioIdsFromIDB();
+    const audioIdSet = new Set(allAudioIds);
+    const cachedDriveAudioCnt = allAudioIds.filter(id => id.startsWith('gdrive_')).length;
+    if (statTests) statTests.textContent = String((_idbDriveTestsCache || []).length);
+    if (statAudio) statAudio.textContent = String(cachedDriveAudioCnt);
+    if (statQuota) {
+      if (navigator.storage && navigator.storage.estimate) {
+        try {
+          const est = await navigator.storage.estimate();
+          const mb = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+          statQuota.textContent = `${mb} MB`;
+        } catch (e) { statQuota.textContent = 'San sang'; }
+      } else {
+        statQuota.textContent = 'San sang';
+      }
+    }
+    if (swSt) {
+      swSt.textContent = ('serviceWorker' in navigator && navigator.serviceWorker.controller)
+        ? 'Đã kích hoạt Service Worker. Mở lại app không cần mạng.'
+        : 'Mở qua HTTPS / GitHub Pages và chọn "Cài ứng dụng" để dùng Offline.';
+    }
+    if (!listEl) return;
+    const books = collectAudioBooksMap();
+    if (!books.length) {
+      listEl.innerHTML = '<div class="p-4 rounded-xl border border-dashed border-slate-300 text-center text-slate-500">Chưa có file Audio Google Drive nào. Khi giáo viên gắn MP3 hoặc quét Kho Drive, danh sách theo từng bộ sách sẽ hiện tại đây.</div>';
+      return;
+    }
+    listEl.innerHTML = books.map(b => {
+      const fids = Array.from(b.items.keys());
+      const cachedCnt = fids.filter(fid => audioIdSet.has(`gdrive_${fid}`)).length;
+      const done = cachedCnt === fids.length && fids.length > 0;
+      return `
+        <div class="offline-book-row p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900">${escapeHtml(b.book)}</div>
+            <div class="text-[11px] text-slate-500">Đã lưu Offline: <strong>${cachedCnt}/${fids.length}</strong> file Audio</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${done
+              ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">Đã đủ</span>'
+              : `<button type="button" data-dl-book-audio="${escapeHtml(b.book)}" class="px-3 py-1 rounded-lg btn-cobalt text-[11px] font-bold cursor-pointer">Tải Audio</button>`}
+            ${cachedCnt > 0 ? `<button type="button" data-clr-book-audio="${escapeHtml(b.book)}" class="px-2.5 py-1 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold cursor-pointer">Xóa</button>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+    listEl.querySelectorAll('[data-dl-book-audio]').forEach(btn => {
+      btn.addEventListener('click', () => downloadOfflineAudioForBook(btn.dataset.dlBookAudio));
+    });
+    listEl.querySelectorAll('[data-clr-book-audio]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const target = books.find(x => x.book === btn.dataset.clrBookAudio);
+        if (!target) return;
+        await deleteAudioKeysFromIDB(Array.from(target.items.keys()).map(fid => `gdrive_${fid}`));
+        showToast(`Đã xóa cache Audio bộ ${target.book}.`, 'info');
+        renderOfflinePackModal();
+      });
+    });
+  }
+
+  async function downloadOfflineAudioForBook(bookNameOrAll) {
+    if (!isDriveUploadConfigured() || !navigator.onLine) {
+      showToast('Cần kết nối mạng và Google Drive Apps Script để tải Audio Offline.', 'error');
+      return;
+    }
+    const books = collectAudioBooksMap();
+    const targets = [];
+    const cachedIds = new Set(await listCachedAudioIdsFromIDB());
+    books.forEach(b => {
+      if (bookNameOrAll !== '__all__' && b.book !== bookNameOrAll) return;
+      b.items.forEach((info, fid) => {
+        if (!cachedIds.has(`gdrive_${fid}`)) targets.push({ fid, label: `${b.book} - ${info.label}` });
+      });
+    });
+    if (!targets.length) {
+      showToast('Tất cả file Audio đã được lưu sẵn Offline trên máy!', 'success');
+      return;
+    }
+    _offlineCancelDl = false;
+    const wrap = document.getElementById('offline-pack-progress-wrap');
+    const txt = document.getElementById('offline-pack-progress-text');
+    const pctEl = document.getElementById('offline-pack-progress-pct');
+    const bar = document.getElementById('offline-pack-progress-bar');
+    const cancelBtn = document.getElementById('btn-offline-cancel-dl');
+    wrap?.classList.remove('hidden');
+    cancelBtn?.classList.remove('hidden');
+    let done = 0;
+    for (const item of targets) {
+      if (_offlineCancelDl) break;
+      if (txt) txt.textContent = `Đang tải ${item.label} (${done + 1}/${targets.length})...`;
+      try {
+        await fetchGoogleDriveBlobViaScript(item.fid);
+      } catch (err) {
+        console.warn('[Offline Audio]', item.fid, err);
+      }
+      done++;
+      const pct = Math.round((done / targets.length) * 100);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+    cancelBtn?.classList.add('hidden');
+    if (txt) txt.textContent = _offlineCancelDl ? `Đã dừng (${done}/${targets.length}).` : `Hoàn tất tải ${done}/${targets.length} file Audio Offline!`;
+    showToast(_offlineCancelDl ? 'Đã tạm dừng tải Audio.' : `Đã lưu ${done} file Audio vào máy để học Offline!`, 'success');
+    renderOfflinePackModal();
+  }
+
+  async function initDriveOfflineStorage() {
+    try {
+      const [savedTests, savedCat] = await Promise.all([
+        loadAllTestsFromOfflineIDB(),
+        loadDriveMetaFromIDB('catalog')
+      ]);
+      if (Array.isArray(savedTests) && savedTests.length) {
+        _idbDriveTestsCache = savedTests;
+      }
+      if (savedCat && Array.isArray(savedCat.items)) {
+        _driveCatalogCache = savedCat;
+      }
+      reloadStateTests();
+      if (typeof renderLibrary === 'function') renderLibrary(true);
+      updateOfflineHeaderPill();
+    } catch (e) {}
+  }
+
+  // Bind Drive Manager UI inside #hub-tab-import
+  document.getElementById('btn-imp-open-drive-tab')?.addEventListener('click', () => {
+    document.querySelector('.imp-skill-btn[data-imp-skill="drive"]')?.click();
+  });
+  document.getElementById('btn-drive-lib-copy-code')?.addEventListener('click', () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(DRIVE_APPS_SCRIPT_TEMPLATE).then(() => showToast('Đã copy Code.gs v3!', 'success'));
+    } else {
+      showToast('Hãy mở Cài đặt > Đồng bộ Cloud > Tab 3 để copy Code.gs v3.', 'info');
+    }
+  });
+  document.getElementById('btn-drive-scan')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-drive-scan');
+    const preferV3 = Boolean(document.getElementById('drive-prefer-v3')?.checked);
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang quét Drive...'; }
+    try {
+      const cat = await fetchDriveCatalog(preferV3);
+      renderDriveCatalogList();
+      showToast(`Đã quét xong ${cat.totalTests} đề JSON và ${cat.totalAudioFiles} file Audio trên Drive!`, 'success');
+    } catch (err) {
+      showToast('Lỗi quét Drive: ' + (err.message || err), 'error');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Quét Kho Drive & Lọc đề'; }
+    }
+  });
+  ['drive-filter-skill', 'drive-filter-book', 'drive-filter-status'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', renderDriveCatalogList);
+  });
+  document.getElementById('drive-filter-search')?.addEventListener('input', renderDriveCatalogList);
+  document.getElementById('btn-drive-select-new')?.addEventListener('click', () => {
+    const filtered = getFilteredDriveItems();
+    const newIds = new Set(filtered.filter(it => getDriveItemSyncStatus(it) !== 'synced').map(it => it.fileId));
+    document.querySelectorAll('#drive-catalog-list [data-drive-check]').forEach(cb => {
+      cb.checked = newIds.has(cb.dataset.driveCheck);
+    });
+  });
+  document.getElementById('btn-drive-import-selected')?.addEventListener('click', async () => {
+    const checkedIds = new Set(Array.from(document.querySelectorAll('#drive-catalog-list [data-drive-check]:checked')).map(cb => cb.dataset.driveCheck));
+    const items = (_driveCatalogCache?.items || []).filter(it => checkedIds.has(it.fileId));
+    if (!items.length) { showToast('Hãy chọn ít nhất 1 đề cần nhập.', 'info'); return; }
+    const btn = document.getElementById('btn-drive-import-selected');
+    if (btn) btn.disabled = true;
+    try {
+      const n = await importDriveCatalogItems(items, 'drive-import');
+      showToast(`Đã nhập ${n} đề từ Google Drive vào App (lưu IndexedDB Offline)!`, 'success');
+    } catch (err) {
+      showToast('Lỗi nhập đề từ Drive: ' + (err.message || err), 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+  document.getElementById('btn-drive-push-local')?.addEventListener('click', async () => {
+    const customs = safeGet(STORAGE_KEYS.TESTS, []).filter(t => t && t.id && Array.isArray(t.parts) && t.parts.length);
+    if (!customs.length) { showToast('Không có đề thủ công nào trong máy để đẩy lên Drive.', 'info'); return; }
+    let okCnt = 0;
+    for (const t of customs) {
+      const res = await pushTestJsonToDrive(t, { silent: true });
+      if (res && res.ok) okCnt++;
+    }
+    showToast(`Đã đẩy ${okCnt} / ${customs.length} đề thủ công lên Cambridge - IELvo!`, okCnt ? 'success' : 'error');
+  });
+
+  // Bind Offline Pack Modal
+  document.getElementById('btn-offline-pack')?.addEventListener('click', () => {
+    renderOfflinePackModal();
+    document.getElementById('modal-offline-pack')?.classList.remove('hidden');
+  });
+  document.getElementById('btn-close-offline-pack')?.addEventListener('click', () => {
+    document.getElementById('modal-offline-pack')?.classList.add('hidden');
+  });
+  document.getElementById('modal-offline-pack')?.addEventListener('click', e => {
+    if (e.target.id === 'modal-offline-pack') document.getElementById('modal-offline-pack')?.classList.add('hidden');
+  });
+  document.getElementById('btn-pwa-install')?.addEventListener('click', async () => {
+    if (window._ielvoInstallPrompt) {
+      window._ielvoInstallPrompt.prompt();
+      await window._ielvoInstallPrompt.userChoice;
+      window._ielvoInstallPrompt = null;
+    } else {
+      showToast('Trên Chrome/Edge: bấm biểu tượng cài đặt trên thanh địa chỉ. Trên iPhone/Safari: Chia sẻ > Thêm vào MH chính.', 'info');
+    }
+  });
+  document.getElementById('btn-offline-sync-tests')?.addEventListener('click', async () => {
+    try {
+      const cat = await fetchDriveCatalog(true);
+      const pending = (cat.items || []).filter(it => getDriveItemSyncStatus(it) !== 'synced');
+      if (!pending.length) {
+        showToast('Bộ đề Offline trên máy đã là bản mới nhất!', 'success');
+        renderOfflinePackModal();
+        return;
+      }
+      const n = await importDriveCatalogItems(pending, 'offline-pack');
+      showToast(`Đã cập nhật thêm ${n} đề mới về máy!`, 'success');
+      renderOfflinePackModal();
+    } catch (err) {
+      showToast('Lỗi cập nhật gói Offline: ' + (err.message || err), 'error');
+    }
+  });
+  document.getElementById('btn-offline-dl-all-audio')?.addEventListener('click', () => downloadOfflineAudioForBook('__all__'));
+  document.getElementById('btn-offline-cancel-dl')?.addEventListener('click', () => { _offlineCancelDl = true; });
+  document.getElementById('btn-offline-clear-audio')?.addEventListener('click', async () => {
+    const ids = (await listCachedAudioIdsFromIDB()).filter(id => id.startsWith('gdrive_'));
+    await deleteAudioKeysFromIDB(ids);
+    showToast(`Đã xóa ${ids.length} file Audio cache trên máy.`, 'info');
+    renderOfflinePackModal();
+  });
+
+  // Hydrate IndexedDB tests & cached Drive catalog on startup
+  initDriveOfflineStorage();
 
 })();
 </script>
