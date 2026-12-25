@@ -2723,6 +2723,32 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     padding-right: 0.7rem;
     font-size: 0.8125rem;
   }
+  html.dark-theme #history-panel-card .history-item-row,
+  html.dark-theme #imp-panel-drive .drive-book-card,
+  html.dark-theme #imp-panel-drive .drive-book-subrow {
+    background-color: var(--surface-elevated) !important;
+    border-color: var(--border-soft) !important;
+  }
+  html.dark-theme #history-panel-card .history-retake-badge {
+    background-color: rgba(139, 92, 246, 0.25) !important;
+    color: #e9d5ff !important;
+  }
+  html.dark-theme #history-count-badge {
+    background-color: rgba(148, 163, 184, 0.18) !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #imp-panel-drive .drive-skill-pill.bg-slate-900,
+  html.dark-theme #history-panel-card .hist-skill-tab.bg-slate-900 {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+  }
+  html.dark-theme #imp-panel-drive .drive-skill-pill:not(.bg-slate-900),
+  html.dark-theme #history-panel-card .hist-skill-tab:not(.bg-slate-900) {
+    background-color: var(--surface-elevated) !important;
+    color: #cbd5e1 !important;
+    border-color: var(--border-soft) !important;
+  }
 </style>
 
 </head>
@@ -3081,51 +3107,51 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
         </div>
 
         <div class="max-w-6xl w-full mx-auto px-4 pt-2 pb-12 space-y-5">
-          <!-- Aurora Halo Module Filter & Practice Mode Toggle -->
-          <div id="lib-top-toolbar" class="flex flex-wrap items-center justify-between gap-3 pb-1">
-            <div class="flex flex-nowrap items-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-3 px-2 -my-1">
-              <button type="button" data-filter="all" class="filter-chip skill-halo-btn is-active flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center text-[11px] font-extrabold" style="color:var(--halo-stroke)">ALL</span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Tất cả</span>
+          <!-- Aurora Halo Module Filter & Practice Mode Toggle (Strict Single Row) -->
+          <div id="lib-top-toolbar" class="flex flex-nowrap items-center justify-between gap-2 pb-1 overflow-x-auto no-scrollbar">
+            <div class="flex flex-nowrap items-center gap-2 xl:gap-2.5 py-2 px-1 shrink-0">
+              <button type="button" data-filter="all" class="filter-chip skill-halo-btn is-active flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center text-[10px] font-extrabold" style="color:var(--halo-stroke)">ALL</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Tất cả</span>
               </button>
-              <button type="button" data-filter="fulltest" class="filter-chip skill-halo-btn flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <button type="button" data-filter="fulltest" class="filter-chip skill-halo-btn flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Full Test</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Full Test</span>
               </button>
-              <button type="button" data-filter="listening" class="filter-chip skill-halo-btn flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <button type="button" data-filter="listening" class="filter-chip skill-halo-btn flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                 </span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Listening</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Listening</span>
               </button>
-              <button type="button" data-filter="reading" class="filter-chip skill-halo-btn flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M2 5a2 2 0 0 1 2-2h5a4 4 0 0 1 3 1.5A4 4 0 0 1 15 3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 2 3 3 0 0 0-3-2H4a2 2 0 0 1-2-2V5z"/><path d="M12 4.5V20"/></svg>
+              <button type="button" data-filter="reading" class="filter-chip skill-halo-btn flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M2 5a2 2 0 0 1 2-2h5a4 4 0 0 1 3 1.5A4 4 0 0 1 15 3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 2 3 3 0 0 0-3-2H4a2 2 0 0 1-2-2V5z"/><path d="M12 4.5V20"/></svg>
                 </span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Reading</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Reading</span>
               </button>
-              <button type="button" data-filter="writing" class="filter-chip skill-halo-btn flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18l5-5-2-2-5 5v2h2z"/></svg>
+              <button type="button" data-filter="writing" class="filter-chip skill-halo-btn flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18l5-5-2-2-5 5v2h2z"/></svg>
                 </span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Writing</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Writing</span>
               </button>
-              <button type="button" data-filter="speaking" class="filter-chip skill-halo-btn flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer">
-                <span class="skill-halo w-10 h-10 flex items-center justify-center">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
+              <button type="button" data-filter="speaking" class="filter-chip skill-halo-btn flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
+                <span class="skill-halo w-8 h-8 flex items-center justify-center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.9"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
                 </span>
-                <span class="skill-label text-xs sm:text-sm font-semibold text-theme-muted">Speaking</span>
+                <span class="skill-label text-xs font-semibold text-theme-muted">Speaking</span>
               </button>
             </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <div id="lib-mode-toggle-wrap" class="inline-flex items-center rounded-xl border border-slate-300 bg-white p-0.5 text-xs font-semibold shrink-0 shadow-xs">
-                <button type="button" data-lib-mode="full" class="lib-mode-btn px-2.5 py-1.5 rounded-lg whitespace-nowrap bg-slate-900 text-white transition">Đề trọn bộ</button>
-                <button type="button" data-lib-mode="single" class="lib-mode-btn px-2.5 py-1.5 rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition">Làm đề lẻ</button>
+            <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
+              <div id="lib-mode-toggle-wrap" class="inline-flex items-center rounded-xl border border-slate-300 bg-white p-0.5 text-[11px] font-semibold shrink-0 shadow-xs">
+                <button type="button" data-lib-mode="full" class="lib-mode-btn px-2 py-1 rounded-lg whitespace-nowrap bg-slate-900 text-white transition">Đề trọn bộ</button>
+                <button type="button" data-lib-mode="single" class="lib-mode-btn px-2 py-1 rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition">Làm đề lẻ</button>
               </div>
-              <button type="button" id="btn-open-vocab-book" class="study-card px-3 py-1.5 rounded-xl text-xs font-semibold text-theme-main whitespace-nowrap shrink-0 transition inline-flex items-center gap-1.5">📘 Từ đã lưu (<span id="vocab-book-count">0</span>)</button>
-              <button type="button" id="btn-open-sp-mixer-lib" class="manager-only hidden px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold whitespace-nowrap shrink-0 transition">+ Ghép Speaking</button>
+              <button type="button" id="btn-open-vocab-book" class="study-card px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-theme-main whitespace-nowrap shrink-0 transition inline-flex items-center gap-1">Từ đã lưu (<span id="vocab-book-count">0</span>)</button>
+              <button type="button" id="btn-open-sp-mixer-lib" class="manager-only hidden px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-semibold whitespace-nowrap shrink-0 transition">+ Ghép Speaking</button>
             </div>
           </div>
 
@@ -3186,13 +3212,10 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
         <div class="cosmic-bg text-white pt-5 pb-12 relative">
           <div class="star w-1 h-1 top-5 left-[14%]" style="--dur:3.1s;--op:0.75"></div>
           <div class="star w-1.5 h-1.5 top-7 right-[18%]" style="--dur:3.8s;--op:0.8"></div>
-          <div class="max-w-6xl mx-auto px-4 relative z-10 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Studio Biên soạn</div>
-              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Nhập đề thi &amp; Tài liệu mới</h2>
-              <p class="text-xs text-indigo-100/80 mt-0.5">Nhập thủ công tự lưu lên Drive, hoặc quét hàng loạt từ kho Cambridge trên Google Drive.</p>
-            </div>
-            <button type="button" id="btn-imp-open-drive-tab" class="px-4 py-2 rounded-xl cosmic-glass-gold text-amber-100 hover:bg-amber-300/20 text-xs font-bold transition cursor-pointer shrink-0">Quản lý Kho Drive</button>
+          <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Studio Biên soạn</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Nhập đề thi &amp; Tài liệu mới</h2>
+            <p class="text-xs text-indigo-100/80 mt-0.5">Nhập thủ công tự lưu lên Drive, hoặc mở tab Kho Google Drive để nạp nhanh theo từng bộ sách.</p>
           </div>
           <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-9 block">
@@ -3403,53 +3426,40 @@ What are the drawbacks of mass tourism?"></textarea>
             </div>
           </div>
 
-          <!-- PANEL 6: QUẢN LÝ KHO GOOGLE DRIVE (2 CHIỀU) -->
-          <div id="imp-panel-drive" class="hidden space-y-4">
-            <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-3">
-              <div class="space-y-1 min-w-0">
+          <!-- PANEL 6: KHO GOOGLE DRIVE (BOOK-CARD STREAMLINED) -->
+          <div id="imp-panel-drive" class="hidden space-y-3.5">
+            <div class="drive-sub-card p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-extrabold text-purple-900">Kho dữ liệu Google Drive (Đồng bộ 2 chiều)</span>
+                  <span class="text-sm font-extrabold text-purple-900">Kho Google Drive (Cambridge - IELvo)</span>
                   <span id="drive-lib-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Chưa quét</span>
                 </div>
-                <p class="text-[11px] text-purple-800/90 leading-relaxed">
-                  Gốc đề JSON: <strong>Cambridge - IELvo</strong> &middot; Chuẩn thư mục Audio: <strong>Cambridge - IELvo / Audio / Cam 19 / Test 2 / Part 1.mp3</strong>
+                <p class="text-[11px] text-purple-800/90 mt-0.5">
+                  Tự ghép Audio theo chuẩn: <strong>Audio / Cam 19 / Test 2 / Part 1.mp3</strong> &middot;
+                  <button type="button" id="btn-drive-lib-copy-code" class="underline font-bold cursor-pointer">Copy Code.gs</button>
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button type="button" id="btn-drive-lib-copy-code" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-white hover:bg-purple-100 text-purple-800 text-xs font-bold cursor-pointer">Copy Code.gs v3</button>
-                <button type="button" id="btn-drive-scan" class="px-3.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold cursor-pointer">Quét Kho Drive &amp; Lọc đề</button>
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-purple-900 cursor-pointer mr-1">
+                  <input type="checkbox" id="drive-prefer-v3" checked class="rounded border-purple-300 accent-purple-700">
+                  <span>Bản v3</span>
+                </label>
+                <button type="button" id="btn-drive-scan" class="px-3 py-1.5 rounded-lg border border-purple-300 bg-white hover:bg-purple-100 text-purple-900 text-xs font-bold cursor-pointer">Quét lại</button>
+                <button type="button" id="btn-drive-import-all-new" class="px-3.5 py-1.5 rounded-lg btn-cobalt text-xs font-bold cursor-pointer">Nạp tất cả đề mới</button>
+                <button type="button" id="btn-drive-cancel-import" class="hidden px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer">Dừng</button>
+                <button type="button" id="btn-drive-push-local" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer">Đẩy đề thủ công</button>
               </div>
             </div>
 
-            <div class="drive-sub-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
-              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" id="drive-prefer-v3" checked class="rounded border-slate-300 accent-purple-700">
-                <span>Ưu tiên bản v3 Standard khi trùng đề</span>
-              </label>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-drive-select-new" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Chọn đề mới</button>
-                <button type="button" id="btn-drive-import-selected" class="px-3.5 py-1.5 rounded-lg btn-cobalt text-xs font-bold cursor-pointer">Nhập đề đã chọn vào App</button>
-                <button type="button" id="btn-drive-push-local" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer">Đẩy đề thủ công lên Drive</button>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="drive-skill-pills" class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-drive-skill="all" class="drive-skill-pill px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer">Tất cả</button>
+                <button type="button" data-drive-skill="listening" class="drive-skill-pill px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Listening</button>
+                <button type="button" data-drive-skill="reading" class="drive-skill-pill px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Reading</button>
+                <button type="button" data-drive-skill="writing" class="drive-skill-pill px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Writing</button>
+                <button type="button" data-drive-skill="speaking" class="drive-skill-pill px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Speaking</button>
               </div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <select id="drive-filter-skill" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
-                <option value="all">Tất cả kỹ năng</option>
-                <option value="listening">Listening</option>
-                <option value="reading">Reading</option>
-                <option value="writing">Writing</option>
-                <option value="speaking">Speaking</option>
-              </select>
-              <select id="drive-filter-book" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
-                <option value="all">Tất cả bộ sách</option>
-              </select>
-              <select id="drive-filter-status" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
-                <option value="all">Tất cả trạng thái</option>
-                <option value="new">Chỉ đề mới / cập nhật</option>
-                <option value="synced">Đã có trong App</option>
-              </select>
-              <input type="text" id="drive-filter-search" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs text-slate-800" placeholder="Tìm tên file / Test...">
+              <input type="search" id="drive-filter-search" class="w-48 sm:w-56 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:border-purple-500" placeholder="Tìm Cam 19, Test 2...">
             </div>
 
             <div id="drive-import-progress-wrap" class="hidden p-3 rounded-xl border border-blue-200 bg-blue-50/70 space-y-1.5">
@@ -3463,9 +3473,9 @@ What are the drawbacks of mass tourism?"></textarea>
             </div>
 
             <div id="drive-catalog-summary" class="text-xs text-slate-600">
-              Bấm <strong>Quét Kho Drive &amp; Lọc đề</strong> để tải danh sách file JSON và tự ghép Audio từ <code>Cambridge - IELvo</code>. Lưu ý: đề nhập thủ công ở các tab bên cạnh vẫn hoạt động bình thường và tự động đồng bộ lên Drive khi Online.
+              Đang tự động kết nối kho đề Google Drive khi bạn mở tab này...
             </div>
-            <div id="drive-catalog-list" class="space-y-2 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
+            <div id="drive-catalog-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-start max-h-[480px] overflow-y-auto custom-scroll pr-1"></div>
           </div>
         </div>
 
@@ -3613,16 +3623,25 @@ What are the drawbacks of mass tourism?"></textarea>
         <div class="text-xs text-slate-500">Chưa có dữ liệu dạng bài. Hoàn thành 1 bài Reading hoặc Listening để xem thống kê điểm yếu.</div>
       </div>
 
-        <!-- Per-Skill History Tabs -->
-        <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
-          <button type="button" data-hist-skill="listening" class="hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Listening</button>
-          <button type="button" data-hist-skill="reading" class="hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Reading</button>
-          <button type="button" data-hist-skill="writing" class="hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Writing</button>
-          <button type="button" data-hist-skill="speaking" class="hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Speaking</button>
-          <button type="button" data-hist-skill="material" class="hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Tài liệu</button>
+        <!-- Bounded Scrollable History Panel -->
+        <div id="history-panel-card" class="study-card rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button type="button" data-hist-skill="listening" class="hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap shrink-0">Listening</button>
+              <button type="button" data-hist-skill="reading" class="hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0">Reading</button>
+              <button type="button" data-hist-skill="writing" class="hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0">Writing</button>
+              <button type="button" data-hist-skill="speaking" class="hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0">Speaking</button>
+              <button type="button" data-hist-skill="material" class="hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0">Tài liệu</button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input type="search" id="history-search-input" class="w-44 sm:w-56 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-800 focus:outline-none focus:border-blue-500" placeholder="Tìm đề trong lịch sử...">
+              <span id="history-count-badge" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold whitespace-nowrap">0 lượt</span>
+            </div>
+          </div>
+          <div id="history-list-scroll" class="max-h-[420px] overflow-y-auto custom-scroll pr-1">
+            <div id="history-list" class="space-y-2.5"></div>
+          </div>
         </div>
-
-        <div id="history-list" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -7711,8 +7730,8 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     updateFilterChipUI('all');
     document.querySelectorAll('.lib-mode-btn').forEach(b => {
       b.className = b.dataset.libMode === 'single'
-        ? 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap bg-slate-900 text-white transition'
-        : 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
+        ? 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap bg-slate-900 text-white transition'
+        : 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
     });
     switchHubTab('library');
     renderLibrary(true);
@@ -9800,8 +9819,8 @@ ${numberedScript}`;
       modeWrap.querySelectorAll('.lib-mode-btn').forEach(b => {
         const act = b.dataset.libMode === state.libraryMode;
         b.className = act
-          ? 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap bg-slate-900 text-white transition'
-          : 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
+          ? 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap bg-slate-900 text-white transition'
+          : 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
       });
     }
     const mixBtn = document.getElementById('btn-open-sp-mixer-lib');
@@ -10531,18 +10550,52 @@ ${numberedScript}`;
 
     const list = document.getElementById('history-list');
     const scopedIds = new Set(scoped.map(x => x.id));
-    const filtered = state.history
+    const rawSkillItems = state.history
       .map((h, origIdx) => ({ h, origIdx }))
       .filter(item => scopedIds.has(item.h.id) && item.h.module === state.historySkill);
 
+    // Compute retake numbering per testId (oldest = Lần #1, newest = Lần #N)
+    const testKeyOf = h => String(h.testId || `${h.testSource || ''}|${h.testTitle || ''}`);
+    const totalByKey = new Map();
+    rawSkillItems.forEach(({ h }) => {
+      const k = testKeyOf(h);
+      totalByKey.set(k, (totalByKey.get(k) || 0) + 1);
+    });
+    const attemptNumById = new Map();
+    const seenFromOldest = new Map();
+    for (let i = rawSkillItems.length - 1; i >= 0; i--) {
+      const h = rawSkillItems[i].h;
+      const k = testKeyOf(h);
+      const nextN = (seenFromOldest.get(k) || 0) + 1;
+      seenFromOldest.set(k, nextN);
+      attemptNumById.set(h.id, nextN);
+    }
+
+    const histQ = (document.getElementById('history-search-input')?.value || '').trim().toLowerCase();
+    const filtered = histQ
+      ? rawSkillItems.filter(({ h }) => {
+          const refTest = state.tests.find(t => t.id === h.testId);
+          const det = h.testDetail || (refTest ? getHistoryTestDetail(refTest) : (h.testSource || ''));
+          return `${h.testTitle || ''} ${h.testSource || ''} ${det} ${h.dateStr || ''}`.toLowerCase().includes(histQ);
+        })
+      : rawSkillItems;
+
+    const countBadge = document.getElementById('history-count-badge');
+    if (countBadge) countBadge.textContent = `${filtered.length} lượt`;
+
     if (!filtered.length) {
-      list.innerHTML = `<div class="study-card p-6 text-center text-xs text-theme-muted">Chưa có bài làm ${state.historySkill.toUpperCase()} nào.</div>`;
+      list.innerHTML = histQ
+        ? `<div class="p-6 text-center text-xs text-theme-muted">Không tìm thấy lượt làm nào khớp "${escapeHtml(histQ)}".</div>`
+        : `<div class="p-6 text-center text-xs text-theme-muted">Chưa có bài làm ${state.historySkill.toUpperCase()} nào.</div>`;
       return;
     }
 
     list.innerHTML = filtered.map(({ h, origIdx }) => {
       const refTest = state.tests.find(t => t.id === h.testId);
       const detailText = h.testDetail || (refTest ? getHistoryTestDetail(refTest) : (h.testSource || ''));
+      const k = testKeyOf(h);
+      const totalAttempts = totalByKey.get(k) || 1;
+      const attemptNum = attemptNumById.get(h.id) || 1;
       const scoreSummary = h.module === 'writing'
         ? `${h.wordCount || 0} từ${h.band && h.band !== 'Self' ? ` - Band ${h.band}` : ''}`
         : (h.module === 'speaking'
@@ -10551,11 +10604,12 @@ ${numberedScript}`;
             ? `${h.correct || 0}/${h.total || 0} câu tự động đúng${h.finalScore ? ` - Điểm GV: ${h.finalScore}` : ''}`
             : `${h.correct}/${h.total} - Band ${h.band}`));
       return `
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between gap-3">
+        <div class="history-item-row bg-white rounded-xl border border-slate-200 p-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-bold text-slate-900 text-sm">${escapeHtml(h.testTitle)}</span>
               ${h.testSource ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(h.testSource)}</span>` : ''}
+              ${totalAttempts >= 2 ? `<span class="history-retake-badge px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold">Lần #${attemptNum}</span>` : ''}
               ${h.isFullTest ? '<span class="px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-semibold">Full Test</span>' : ''}
               ${h.isSinglePart ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold">Đề lẻ</span>' : ''}
             </div>
@@ -17386,8 +17440,8 @@ ${essay}`;
         document.querySelectorAll('.lib-mode-btn').forEach(b => {
           const act = b.dataset.libMode === nextMode;
           b.className = act
-            ? 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap bg-slate-900 text-white transition'
-            : 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
+            ? 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap bg-slate-900 text-white transition'
+            : 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
         });
         // Reset sub-filters when switching mode so the very first click always shows matching items
         state.libPart = 'all';
@@ -17534,6 +17588,7 @@ ${essay}`;
             recordDeletedId(delId);
             const custom = safeGet(STORAGE_KEYS.TESTS, []).filter(t => t.id !== delId);
             safeSet(STORAGE_KEYS.TESTS, custom);
+            if (typeof deleteTestFromOfflineIDB === 'function') deleteTestFromOfflineIDB(delId);
           }
           reloadStateTests();
           renderLibrary(true);
@@ -17580,8 +17635,8 @@ ${essay}`;
         state.historySkill = btn.dataset.histSkill;
         document.querySelectorAll('.hist-skill-tab').forEach(b => {
           b.className = b.dataset.histSkill === state.historySkill
-            ? 'hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
-            : 'hist-skill-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+            ? 'hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white whitespace-nowrap shrink-0'
+            : 'hist-skill-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 whitespace-nowrap shrink-0';
         });
         renderHistory();
       });
@@ -17715,7 +17770,10 @@ ${essay}`;
         document.getElementById('imp-panel-material')?.classList.toggle('hidden', state.importSkill !== 'material');
         document.getElementById('imp-panel-drive')?.classList.toggle('hidden', state.importSkill !== 'drive');
         document.getElementById('import-preview-card').classList.add('hidden');
-        if (state.importSkill === 'drive' && typeof renderDriveCatalogList === 'function') renderDriveCatalogList();
+        if (state.importSkill === 'drive') {
+          if (typeof renderDriveCatalogList === 'function') renderDriveCatalogList();
+          if (typeof ensureDriveCatalogAutoScanned === 'function') ensureDriveCatalogAutoScanned();
+        }
       });
     });
 
@@ -19382,8 +19440,8 @@ ${essay}`;
     document.querySelectorAll('.lib-mode-btn').forEach(b => {
       const act = b.dataset.libMode === 'full';
       b.className = act
-        ? 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap bg-slate-900 text-white transition'
-        : 'lib-mode-btn px-2.5 py-1 rounded-md whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
+        ? 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap bg-slate-900 text-white transition'
+        : 'lib-mode-btn px-2 py-1 text-[11px] rounded-lg whitespace-nowrap text-slate-700 hover:bg-slate-100 transition';
     });
     renderLibrary(true);
     showToast(`Đã ghép và lưu "${title}".`, 'success');
@@ -28840,7 +28898,7 @@ service cloud.firestore {
     if (!testData || typeof testData !== 'object') return null;
     const obj = Object.assign({}, testData);
     if (!obj.id) {
-      obj.id = String(catalogItem?.name || ('drive_' + Date.now())).replace(/\.json$/i, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+      obj.id = String(catalogItem?.canonKey || catalogItem?.name || ('drive_' + Date.now())).replace(/\.json$/i, '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
     }
     if (!obj.module && catalogItem?.module) obj.module = catalogItem.module;
     obj._driveFileId = catalogItem?.fileId || obj._driveFileId || '';
@@ -28879,40 +28937,62 @@ service cloud.firestore {
     }
   }
 
+  let _driveActiveSkill = 'all';
+  let _driveExpandedBooks = new Set();
+  let _driveImportCancelled = false;
+  let _driveScanning = false;
+
+  function normDriveTestId(raw) {
+    return String(raw || '').replace(/\.json$/i, '').toLowerCase().replace(/-test(\d+)-/g, '-t$1-').replace(/[^a-z0-9_-]+/g, '-');
+  }
+
+  function clearDeletedTombstonesForIds(ids) {
+    const rmSet = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String));
+    if (!rmSet.size) return;
+    try {
+      const dIds = safeGet(STORAGE_KEYS.DELETED_IDS, []);
+      if (Array.isArray(dIds)) {
+        const next = dIds.filter(id => !rmSet.has(String(id)));
+        if (next.length !== dIds.length) safeSet(STORAGE_KEYS.DELETED_IDS, next);
+      }
+      const dB = safeGet(STORAGE_KEYS.DELETED_BUILTINS, []);
+      if (Array.isArray(dB)) {
+        const nextB = dB.filter(id => !rmSet.has(String(id)));
+        if (nextB.length !== dB.length) safeSet(STORAGE_KEYS.DELETED_BUILTINS, nextB);
+      }
+    } catch (e) {}
+  }
+
   function getDriveItemSyncStatus(item) {
-    const canonId = String(item?.name || '').replace(/\.json$/i, '');
+    const canonNorm = normDriveTestId(item?.canonKey || '');
+    const fileNorm = normDriveTestId(item?.name || '');
     const all = Array.isArray(state.tests) ? state.tests : [];
-    const hit = all.find(t => t && (t._driveFileId === item.fileId || t.id === canonId || (item.canonKey && t.id === item.canonKey)));
+    const hit = all.find(t => {
+      if (!t) return false;
+      if (t._driveFileId && t._driveFileId === item.fileId) return true;
+      const tNorm = normDriveTestId(t.id || '');
+      return Boolean(tNorm && (tNorm === canonNorm || tNorm === fileNorm));
+    });
     if (!hit) return 'new';
     const localTs = Number(hit._driveUpdatedAt || hit.updatedAt || 0);
     if (Number(item.updatedAt || 0) > localTs + 5000) return 'update';
     return 'synced';
   }
 
-  function populateDriveBookFilter() {
-    const sel = document.getElementById('drive-filter-book');
-    if (!sel) return;
-    const prev = sel.value || 'all';
-    const books = Array.from(new Set((_driveCatalogCache?.items || []).map(x => x.book || 'Khac'))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    sel.innerHTML = '<option value="all">Tất cả bộ sách</option>' + books.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
-    if (books.includes(prev)) sel.value = prev;
-  }
-
   function getFilteredDriveItems() {
     const items = (_driveCatalogCache && Array.isArray(_driveCatalogCache.items)) ? _driveCatalogCache.items : [];
-    const sk = document.getElementById('drive-filter-skill')?.value || 'all';
-    const bk = document.getElementById('drive-filter-book')?.value || 'all';
-    const st = document.getElementById('drive-filter-status')?.value || 'all';
+    const sk = _driveActiveSkill || 'all';
     const q = (document.getElementById('drive-filter-search')?.value || '').trim().toLowerCase();
     return items.filter(it => {
       if (sk !== 'all' && it.module !== sk) return false;
-      if (bk !== 'all' && (it.book || 'Khac') !== bk) return false;
-      const syncSt = getDriveItemSyncStatus(it);
-      if (st === 'new' && syncSt === 'synced') return false;
-      if (st === 'synced' && syncSt !== 'synced') return false;
       if (q && !`${it.name} ${it.path} ${it.book} ${it.module}`.toLowerCase().includes(q)) return false;
       return true;
     });
+  }
+
+  function extractBookSortNum(bookName) {
+    const m = String(bookName || '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : -1;
   }
 
   function renderDriveCatalogList() {
@@ -28921,8 +29001,8 @@ service cloud.firestore {
     const badge = document.getElementById('drive-lib-status-badge');
     if (!listEl) return;
     if (!_driveCatalogCache || !Array.isArray(_driveCatalogCache.items)) {
-      if (badge) { badge.textContent = 'Chưa quét'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700'; }
-      listEl.innerHTML = '';
+      if (badge) { badge.textContent = _driveScanning ? 'Đang quét...' : 'Chưa quét'; badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700'; }
+      listEl.innerHTML = _driveScanning ? '<div class="col-span-full p-6 rounded-xl border border-dashed border-purple-300 text-center text-xs text-slate-500">Đang quét thư mục Cambridge - IELvo trên Google Drive...</div>' : '';
       return;
     }
     const allItems = _driveCatalogCache.items;
@@ -28931,89 +29011,243 @@ service cloud.firestore {
       badge.textContent = `${allItems.length} đề (${newCount} mới)`;
       badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
     }
-    populateDriveBookFilter();
     const filtered = getFilteredDriveItems();
+    const groupsMap = new Map();
+    filtered.forEach(it => {
+      const b = it.book && it.book !== 'Khac' ? it.book : 'Khác';
+      if (!groupsMap.has(b)) groupsMap.set(b, []);
+      groupsMap.get(b).push(it);
+    });
+    const bookGroups = Array.from(groupsMap.entries()).sort((a, b) => {
+      const na = extractBookSortNum(a[0]);
+      const nb = extractBookSortNum(b[0]);
+      if (na !== nb) return nb - na;
+      return a[0].localeCompare(b[0], undefined, { numeric: true });
+    });
     if (sumEl) {
-      sumEl.innerHTML = `Tìm thấy <strong>${allItems.length}</strong> đề JSON và <strong>${_driveCatalogCache.totalAudioFiles || 0}</strong> file Audio trên Drive &middot; Đang hiển thị <strong>${filtered.length}</strong> đề.`;
+      sumEl.innerHTML = `Tìm thấy <strong>${bookGroups.length}</strong> bộ sách (<strong>${filtered.length}</strong>/${allItems.length} đề JSON, <strong>${_driveCatalogCache.totalAudioFiles || 0}</strong> file Audio). Bấm <strong>Nạp bộ này</strong> để tải nhanh cả cuốn.`;
     }
-    if (!filtered.length) {
-      listEl.innerHTML = '<div class="p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">Không có đề nào khớp bộ lọc hiện tại.</div>';
+    if (!bookGroups.length) {
+      listEl.innerHTML = '<div class="col-span-full p-6 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-500">Không có bộ sách nào khớp bộ lọc hiện tại.</div>';
       return;
     }
-    const modCls = {
+    const modShortCls = {
       listening: 'bg-purple-100 text-purple-800',
       reading: 'bg-blue-100 text-blue-800',
       writing: 'bg-amber-100 text-amber-800',
       speaking: 'bg-emerald-100 text-emerald-800'
     };
-    listEl.innerHTML = filtered.map(it => {
-      const syncSt = getDriveItemSyncStatus(it);
-      const stBadge = syncSt === 'synced'
-        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">Đã có</span>'
-        : (syncSt === 'update'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 whitespace-nowrap">Cập nhật</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 whitespace-nowrap">Mới</span>');
-      let audBadge = '';
-      if (it.module === 'listening') {
-        const partCnt = it.audio && Array.isArray(it.audio.parts) ? it.audio.parts.filter(Boolean).length : 0;
-        if (partCnt > 0) audBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">${partCnt}/4 Part MP3</span>`;
-        else if (it.audio && it.audio.full) audBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">Full MP3</span>';
-        else audBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap">Chưa có MP3</span>';
-      }
-      const checked = syncSt !== 'synced' ? 'checked' : '';
+    listEl.innerHTML = bookGroups.map(([bookName, items]) => {
+      const total = items.length;
+      const syncedCnt = items.filter(x => getDriveItemSyncStatus(x) === 'synced').length;
+      const pendingCnt = total - syncedCnt;
+      const cL = items.filter(x => x.module === 'listening').length;
+      const cR = items.filter(x => x.module === 'reading').length;
+      const cW = items.filter(x => x.module === 'writing').length;
+      const cS = items.filter(x => x.module === 'speaking').length;
+      const audReady = items.filter(x => x.module === 'listening' && x.audio && ((Array.isArray(x.audio.parts) && x.audio.parts.some(Boolean)) || x.audio.full)).length;
+      const expanded = _driveExpandedBooks.has(bookName);
+      const stPill = pendingCnt === 0
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 whitespace-nowrap">Đã đủ ${syncedCnt}/${total}</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 whitespace-nowrap">Đã nạp ${syncedCnt}/${total}</span>`;
+      const btnLabel = pendingCnt === 0 ? 'Nạp lại' : (syncedCnt > 0 ? `Cập nhật ${pendingCnt} mới` : `Nạp bộ này (${total})`);
+      const btnCls = pendingCnt === 0
+        ? 'px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg btn-cobalt text-xs font-bold cursor-pointer';
+      const subRows = expanded ? `
+        <div class="mt-2.5 pt-2.5 border-t border-slate-200 space-y-1.5 max-h-52 overflow-y-auto custom-scroll pr-1">
+          ${items.sort((x, y) => (x.testNum || 0) - (y.testNum || 0) || x.module.localeCompare(y.module)).map(it => {
+            const st = getDriveItemSyncStatus(it);
+            const tag = st === 'synced'
+              ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9.5px] font-bold">Đã có</span>'
+              : (st === 'update' ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9.5px] font-bold">Cập nhật</span>' : '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[9.5px] font-bold">Mới</span>');
+            return `
+              <div class="drive-book-subrow flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase ${modShortCls[it.module] || 'bg-slate-100 text-slate-700'} shrink-0">${escapeHtml(it.module[0])}</span>
+                  <span class="truncate font-semibold text-slate-800">${escapeHtml(it.name.replace(/\.json$/i, ''))}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${tag}
+                  <button type="button" data-drive-import-one="${escapeHtml(it.fileId)}" class="px-2 py-0.5 rounded bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-bold cursor-pointer">Nạp</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>` : '';
       return `
-        <label class="drive-item-row p-3 rounded-xl border border-slate-200 bg-white hover:border-purple-400 flex items-center justify-between gap-3 cursor-pointer transition">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <input type="checkbox" data-drive-check="${escapeHtml(it.fileId)}" ${checked} class="mt-0.5 accent-purple-700 shrink-0">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${modCls[it.module] || 'bg-slate-100 text-slate-700'}">${escapeHtml(it.module)}</span>
-                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(it.name)}</span>
-              </div>
-              <div class="text-[10.5px] text-slate-500 truncate mt-0.5">${escapeHtml(it.path)} &middot; ${Math.max(1, Math.round((it.size || 0) / 1024))} KB</div>
+        <div class="drive-book-card rounded-xl border border-slate-200 bg-white p-3.5 flex flex-col justify-between shadow-xs hover:border-purple-400 transition">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-slate-900">${escapeHtml(bookName)}</div>
+              ${stPill}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">
+              ${cL ? `<span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800">L:${cL}</span>` : ''}
+              ${cR ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800">R:${cR}</span>` : ''}
+              ${cW ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">W:${cW}</span>` : ''}
+              ${cS ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">S:${cS}</span>` : ''}
+              ${cL ? `<span class="px-2 py-0.5 rounded ${audReady > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">Audio: ${audReady}/${cL}</span>` : ''}
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">${audBadge}${stBadge}</div>
-        </label>`;
+          <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-slate-100">
+            <button type="button" data-drive-import-book="${escapeHtml(bookName)}" class="${btnCls} flex-1 text-center">${btnLabel}</button>
+            <button type="button" data-drive-toggle-book="${escapeHtml(bookName)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">${expanded ? 'Thu gọn' : 'Chi tiết'}</button>
+          </div>
+          ${subRows}
+        </div>`;
     }).join('');
+
+    listEl.querySelectorAll('[data-drive-toggle-book]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const bk = btn.dataset.driveToggleBook;
+        if (_driveExpandedBooks.has(bk)) _driveExpandedBooks.delete(bk);
+        else _driveExpandedBooks.add(bk);
+        renderDriveCatalogList();
+      });
+    });
+    listEl.querySelectorAll('[data-drive-import-book]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const bk = btn.dataset.driveImportBook;
+        const grp = groupsMap.get(bk) || [];
+        const pending = grp.filter(x => getDriveItemSyncStatus(x) !== 'synced');
+        const target = pending.length ? pending : grp;
+        btn.disabled = true;
+        try {
+          const res = await importDriveCatalogItems(target, 'drive-import');
+          showToast(`Đã nạp ${res} đề bộ ${bk} vào App!`, res ? 'success' : 'info');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+    listEl.querySelectorAll('[data-drive-import-one]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const fid = btn.dataset.driveImportOne;
+        const it = allItems.find(x => x.fileId === fid);
+        if (!it) return;
+        btn.disabled = true;
+        try {
+          const res = await importDriveCatalogItems([it], 'drive-import');
+          showToast(`Đã nạp "${it.name}" vào App!`, res ? 'success' : 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+
+  async function scanDriveLibraryNow(silent = false) {
+    if (_driveScanning) return null;
+    _driveScanning = true;
+    const btn = document.getElementById('btn-drive-scan');
+    const preferV3 = Boolean(document.getElementById('drive-prefer-v3')?.checked !== false);
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang quét...'; }
+    renderDriveCatalogList();
+    try {
+      const cat = await fetchDriveCatalog(preferV3);
+      _driveScanning = false;
+      renderDriveCatalogList();
+      if (!silent) showToast(`Đã quét ${cat.totalTests} đề và ${cat.totalAudioFiles} file Audio trên Drive!`, 'success');
+      return cat;
+    } catch (err) {
+      _driveScanning = false;
+      renderDriveCatalogList();
+      if (!silent) showToast('Lỗi quét Drive: ' + (err.message || err), 'error');
+      return null;
+    } finally {
+      _driveScanning = false;
+      if (btn) { btn.disabled = false; btn.textContent = 'Quét lại'; }
+    }
+  }
+
+  function ensureDriveCatalogAutoScanned() {
+    if (!_driveCatalogCache && navigator.onLine && isDriveUploadConfigured()) {
+      scanDriveLibraryNow(true);
+    }
+  }
+
+  function buildSizeAwareDriveBatches(items, maxFiles = 4, maxBytes = 900 * 1024) {
+    const batches = [];
+    let cur = [];
+    let curBytes = 0;
+    for (const it of items) {
+      const sz = Math.max(1024, Number(it.size || 20000));
+      if (cur.length > 0 && (cur.length >= maxFiles || curBytes + sz > maxBytes)) {
+        batches.push(cur);
+        cur = [];
+        curBytes = 0;
+      }
+      cur.push(it);
+      curBytes += sz;
+    }
+    if (cur.length) batches.push(cur);
+    return batches;
   }
 
   async function importDriveCatalogItems(itemsToImport, progPrefix = 'drive-import') {
     const list = (Array.isArray(itemsToImport) ? itemsToImport : []).filter(Boolean);
     if (!list.length) return 0;
+    _driveImportCancelled = false;
     const wrap = document.getElementById(`${progPrefix}-progress-wrap`);
     const txt = document.getElementById(`${progPrefix}-progress-text`);
     const pctEl = document.getElementById(`${progPrefix}-progress-pct`);
     const bar = document.getElementById(`${progPrefix}-progress-bar`);
+    const cancelBtn = progPrefix === 'drive-import' ? document.getElementById('btn-drive-cancel-import') : null;
     wrap?.classList.remove('hidden');
+    cancelBtn?.classList.remove('hidden');
+    const batches = buildSizeAwareDriveBatches(list, 4, 900 * 1024);
     let done = 0;
     let imported = 0;
-    const batchSize = 5;
-    for (let i = 0; i < list.length; i += batchSize) {
-      const slice = list.slice(i, i + batchSize);
-      if (txt) txt.textContent = `Đang tải lô ${Math.min(i + batchSize, list.length)} / ${list.length} đề từ Drive...`;
-      const resFiles = await fetchDriveTestJsonBatch(slice.map(x => x.fileId));
-      const toSave = [];
-      for (const rf of resFiles) {
-        if (!rf || !rf.data || rf.error) continue;
-        const meta = slice.find(x => x.fileId === rf.fileId);
-        const merged = mergeDriveAudioIntoTest(rf.data, meta);
-        if (merged) toSave.push(merged);
+    let failed = 0;
+    for (let bi = 0; bi < batches.length; bi++) {
+      if (_driveImportCancelled) break;
+      const slice = batches[bi];
+      if (txt) txt.textContent = `Đang tải lô ${bi + 1}/${batches.length} (${Math.min(done + slice.length, list.length)}/${list.length} đề)...`;
+      let resFiles = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          resFiles = await fetchDriveTestJsonBatch(slice.map(x => x.fileId));
+          break;
+        } catch (err) {
+          if (attempt === 1) console.warn('[Drive Import Batch Failed]', bi, err);
+        }
       }
-      if (toSave.length) {
-        await saveTestsBatchToOfflineIDB(toSave);
-        imported += toSave.length;
+      if (Array.isArray(resFiles)) {
+        const toSave = [];
+        const undeleteIds = [];
+        for (const rf of resFiles) {
+          if (!rf || !rf.data || rf.error) { failed++; continue; }
+          const meta = slice.find(x => x.fileId === rf.fileId);
+          const merged = mergeDriveAudioIntoTest(rf.data, meta);
+          if (merged) {
+            toSave.push(merged);
+            undeleteIds.push(merged.id);
+            if (meta?.canonKey) undeleteIds.push(meta.canonKey);
+          }
+        }
+        if (toSave.length) {
+          clearDeletedTombstonesForIds(undeleteIds);
+          await saveTestsBatchToOfflineIDB(toSave);
+          imported += toSave.length;
+        }
+      } else {
+        failed += slice.length;
       }
       done += slice.length;
       const pct = Math.round((done / list.length) * 100);
       if (pctEl) pctEl.textContent = `${pct}%`;
       if (bar) bar.style.width = `${pct}%`;
     }
+    cancelBtn?.classList.add('hidden');
     reloadStateTests();
     if (typeof renderLibrary === 'function') renderLibrary(true);
     renderDriveCatalogList();
     updateOfflineHeaderPill();
-    if (txt) txt.textContent = `Hoàn tất! Đã nhập ${imported} / ${list.length} đề vào IndexedDB.`;
+    if (txt) {
+      txt.textContent = _driveImportCancelled
+        ? `Đã dừng (${imported}/${list.length} đề đã lưu).`
+        : (failed > 0 ? `Hoàn tất: đã nhập ${imported}/${list.length} đề (${failed} lỗi).` : `Hoàn tất! Đã nhập ${imported}/${list.length} đề vào IndexedDB.`);
+    }
     return imported;
   }
 
@@ -29197,9 +29431,9 @@ service cloud.firestore {
     } catch (e) {}
   }
 
-  // Bind Drive Manager UI inside #hub-tab-import
-  document.getElementById('btn-imp-open-drive-tab')?.addEventListener('click', () => {
-    document.querySelector('.imp-skill-btn[data-imp-skill="drive"]')?.click();
+  // Bind Streamlined Book-Card Drive Manager & History Search
+  document.getElementById('history-search-input')?.addEventListener('input', () => {
+    if (typeof renderHistory === 'function') renderHistory();
   });
   document.getElementById('btn-drive-lib-copy-code')?.addEventListener('click', () => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -29208,42 +29442,36 @@ service cloud.firestore {
       showToast('Hãy mở Cài đặt > Đồng bộ Cloud > Tab 3 để copy Code.gs v3.', 'info');
     }
   });
-  document.getElementById('btn-drive-scan')?.addEventListener('click', async () => {
-    const btn = document.getElementById('btn-drive-scan');
-    const preferV3 = Boolean(document.getElementById('drive-prefer-v3')?.checked);
-    if (btn) { btn.disabled = true; btn.textContent = 'Đang quét Drive...'; }
-    try {
-      const cat = await fetchDriveCatalog(preferV3);
-      renderDriveCatalogList();
-      showToast(`Đã quét xong ${cat.totalTests} đề JSON và ${cat.totalAudioFiles} file Audio trên Drive!`, 'success');
-    } catch (err) {
-      showToast('Lỗi quét Drive: ' + (err.message || err), 'error');
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Quét Kho Drive & Lọc đề'; }
-    }
-  });
-  ['drive-filter-skill', 'drive-filter-book', 'drive-filter-status'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', renderDriveCatalogList);
-  });
+  document.getElementById('btn-drive-scan')?.addEventListener('click', () => scanDriveLibraryNow(false));
+  document.getElementById('drive-prefer-v3')?.addEventListener('change', () => scanDriveLibraryNow(true));
   document.getElementById('drive-filter-search')?.addEventListener('input', renderDriveCatalogList);
-  document.getElementById('btn-drive-select-new')?.addEventListener('click', () => {
-    const filtered = getFilteredDriveItems();
-    const newIds = new Set(filtered.filter(it => getDriveItemSyncStatus(it) !== 'synced').map(it => it.fileId));
-    document.querySelectorAll('#drive-catalog-list [data-drive-check]').forEach(cb => {
-      cb.checked = newIds.has(cb.dataset.driveCheck);
+  document.querySelectorAll('[data-drive-skill]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      _driveActiveSkill = btn.dataset.driveSkill || 'all';
+      document.querySelectorAll('[data-drive-skill]').forEach(b => {
+        const active = (b.dataset.driveSkill || 'all') === _driveActiveSkill;
+        b.className = active
+          ? 'drive-skill-pill px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white cursor-pointer'
+          : 'drive-skill-pill px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer';
+      });
+      renderDriveCatalogList();
     });
   });
-  document.getElementById('btn-drive-import-selected')?.addEventListener('click', async () => {
-    const checkedIds = new Set(Array.from(document.querySelectorAll('#drive-catalog-list [data-drive-check]:checked')).map(cb => cb.dataset.driveCheck));
-    const items = (_driveCatalogCache?.items || []).filter(it => checkedIds.has(it.fileId));
-    if (!items.length) { showToast('Hãy chọn ít nhất 1 đề cần nhập.', 'info'); return; }
-    const btn = document.getElementById('btn-drive-import-selected');
+  document.getElementById('btn-drive-cancel-import')?.addEventListener('click', () => {
+    _driveImportCancelled = true;
+  });
+  document.getElementById('btn-drive-import-all-new')?.addEventListener('click', async () => {
+    if (!_driveCatalogCache) {
+      const cat = await scanDriveLibraryNow(true);
+      if (!cat) return;
+    }
+    const items = getFilteredDriveItems().filter(it => getDriveItemSyncStatus(it) !== 'synced');
+    if (!items.length) { showToast('Tất cả đề đang hiển thị đều đã được nạp!', 'success'); return; }
+    const btn = document.getElementById('btn-drive-import-all-new');
     if (btn) btn.disabled = true;
     try {
       const n = await importDriveCatalogItems(items, 'drive-import');
-      showToast(`Đã nhập ${n} đề từ Google Drive vào App (lưu IndexedDB Offline)!`, 'success');
-    } catch (err) {
-      showToast('Lỗi nhập đề từ Drive: ' + (err.message || err), 'error');
+      showToast(`Đã nạp ${n} đề mới từ Google Drive vào App!`, n ? 'success' : 'info');
     } finally {
       if (btn) btn.disabled = false;
     }
