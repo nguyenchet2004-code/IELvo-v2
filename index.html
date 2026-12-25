@@ -1535,6 +1535,414 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     display: none !important;
   }
 }
+
+  /* === PART 9: SPLIT RESIZER, CONTAINER QUERIES, TEACHING THEME & STICKY ANNOTATIONS === */
+  #split-container {
+    display: flex;
+    min-width: 0;
+  }
+  #left-pane,
+  #right-pane {
+    min-width: 0;
+    box-sizing: border-box;
+    position: relative;
+  }
+  #right-pane {
+    container-type: inline-size;
+    container-name: rightpane;
+  }
+  #split-container.is-split-dragging,
+  #split-container.is-split-dragging * {
+    user-select: none !important;
+    cursor: col-resize !important;
+  }
+  #split-container.is-split-dragging iframe,
+  #split-container.is-split-dragging canvas {
+    pointer-events: none !important;
+  }
+  .resizer-bar {
+    touch-action: none;
+    user-select: none;
+    z-index: 40;
+  }
+  .inspera-drag-match-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.9fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .inspera-drag-match-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .drop-slot {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  @container rightpane (max-width: 760px) {
+    .inspera-map-matrix-wrap {
+      flex-direction: column !important;
+    }
+    .inspera-map-matrix-wrap > div {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+  @container rightpane (max-width: 720px) {
+    .inspera-drag-match-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 1rem !important;
+    }
+  }
+  @container rightpane (max-width: 520px) {
+    .inspera-drag-match-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .inspera-drag-match-row .drop-slot {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100%;
+    }
+    .drop-slot.inline-slot,
+    .drop-slot.min-w-\[230px\] {
+      min-width: 120px !important;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+
+  /* Inline Teaching Exam Toolbar inside #view-exam > header */
+  #view-exam > header {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  #teach-exam-toolbar {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    scrollbar-width: none;
+    background: rgba(248, 250, 252, 0.96);
+    border: 1px solid #cbd5e1;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    z-index: 5;
+  }
+  #teach-exam-toolbar::-webkit-scrollbar { display: none; }
+  #teach-exam-toolbar .te-tool-btn {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+  #teach-exam-toolbar .te-color-dot {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+  #teach-exam-toolbar button,
+  #teach-exam-toolbar span {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  #teach-exam-toolbar .td-sep {
+    height: 16px;
+    margin: 0 2px;
+  }
+  body.teach-exam-active #exam-saved-status,
+  body.teach-exam-active #exam-wifi-indicator {
+    display: none !important;
+  }
+  @media (max-width: 1279px) {
+    body.teach-exam-active #exam-module-tag {
+      display: none !important;
+    }
+    body.teach-exam-active #teach-exam-toolbar {
+      padding: 2px 6px;
+      gap: 2px;
+    }
+    body.teach-exam-active #teach-exam-toolbar .te-tool-btn {
+      width: 24px;
+      height: 24px;
+    }
+    body.teach-exam-active #teach-exam-toolbar .te-label-desktop {
+      display: none !important;
+    }
+  }
+  body.contrast-dark #teach-exam-toolbar {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+  }
+  body.contrast-dark #teach-exam-toolbar .td-btn {
+    color: #f1f5f9 !important;
+  }
+  body.contrast-dark #teach-exam-toolbar .td-btn:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+  body.contrast-dark #teach-exam-toolbar .td-btn.is-active {
+    background: #3b82f6 !important;
+    color: #ffffff !important;
+  }
+  body.contrast-dark #teach-exam-toolbar .td-sep {
+    background: #475569 !important;
+  }
+  body.contrast-dark #teach-exam-toolbar .te-score-badge {
+    background: rgba(16, 185, 129, 0.25) !important;
+    color: #6ee7b7 !important;
+  }
+  body.contrast-yellow #teach-exam-toolbar {
+    background: #111827 !important;
+    border-color: #facc15 !important;
+    color: #fde047 !important;
+  }
+  body.contrast-yellow #teach-exam-toolbar .td-btn {
+    color: #fde047 !important;
+  }
+  body.contrast-yellow #teach-exam-toolbar .td-btn.is-active {
+    background: #facc15 !important;
+    color: #0f172a !important;
+  }
+  body.contrast-yellow #teach-exam-toolbar .td-sep {
+    background: rgba(250, 204, 21, 0.45) !important;
+  }
+
+  /* Content-anchored sticky-scroll annotation layer inside exam panes */
+  .te-pane-annot-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 35;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .te-pane-annot-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    touch-action: none;
+    mix-blend-mode: multiply;
+  }
+  body.contrast-dark .te-pane-annot-canvas,
+  body.contrast-yellow .te-pane-annot-canvas {
+    mix-blend-mode: normal;
+  }
+  .te-pane-text-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+  }
+  .te-pane-text-layer.td-passthrough,
+  .te-pane-text-layer.td-passthrough .td-text-box {
+    pointer-events: none !important;
+  }
+  .te-pane-text-layer .td-text-box {
+    position: absolute;
+    min-width: 72px;
+    max-width: 340px;
+    padding: 4px 20px 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(148, 163, 184, 0.65);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+    pointer-events: auto;
+    cursor: move;
+    touch-action: none;
+  }
+  .te-pane-text-layer .td-text-box.is-selected {
+    border-color: #2563eb;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+    z-index: 38;
+  }
+  .te-pane-text-layer .te-text-del {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    font-size: 11px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .te-pane-text-layer .te-text-del:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    opacity: 1;
+  }
+  body.contrast-dark .te-pane-text-layer .td-text-box,
+  body.contrast-yellow .te-pane-text-layer .td-text-box {
+    background: rgba(15, 23, 42, 0.94);
+    border-color: rgba(148, 163, 184, 0.55);
+  }
+
+  /* Teaching Mode Cosmic Dark Theme Sync */
+  #view-teach[data-td-theme="dark"],
+  html.dark-theme #view-teach {
+    --td-board: #0b1126;
+    --td-bar: #101731;
+    --td-ledge: #172042;
+    --td-text: #f1f5f9;
+    --td-muted: #94a3b8;
+    --td-line: rgba(148, 163, 184, 0.22);
+  }
+  html.dark-theme #view-teach .td-pane-menu,
+  #view-teach[data-td-theme="dark"] .td-pane-menu {
+    background: #141d3b !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+  }
+  html.dark-theme #view-teach .td-pane-menu button,
+  #view-teach[data-td-theme="dark"] .td-pane-menu button {
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #view-teach .td-pane-menu button:hover,
+  #view-teach[data-td-theme="dark"] .td-pane-menu button:hover {
+    background: rgba(59, 130, 246, 0.2) !important;
+  }
+  html.dark-theme #view-teach #td-title-a,
+  html.dark-theme #view-teach #td-title-b,
+  #view-teach[data-td-theme="dark"] #td-title-a,
+  #view-teach[data-td-theme="dark"] #td-title-b {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #view-teach #td-page-a,
+  html.dark-theme #view-teach #td-page-b,
+  #view-teach[data-td-theme="dark"] #td-page-a,
+  #view-teach[data-td-theme="dark"] #td-page-b {
+    background: #1b2648 !important;
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #view-teach .td-audiobar,
+  #view-teach[data-td-theme="dark"] .td-audiobar {
+    background: #101731 !important;
+    color: #f1f5f9 !important;
+    border-top-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  html.dark-theme #view-teach #td-audio-name,
+  #view-teach[data-td-theme="dark"] #td-audio-name {
+    color: #94a3b8 !important;
+  }
+  html.dark-theme #view-teach #td-audio-tracks,
+  html.dark-theme #view-teach #td-audio-speed,
+  #view-teach[data-td-theme="dark"] #td-audio-tracks,
+  #view-teach[data-td-theme="dark"] #td-audio-speed {
+    background: #1b2648 !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+  }
+  html.dark-theme #view-teach .td-docx-editbar,
+  #view-teach[data-td-theme="dark"] .td-docx-editbar {
+    background: #141d3b !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+  }
+  html.dark-theme #view-teach .td-docx-editbar button,
+  #view-teach[data-td-theme="dark"] .td-docx-editbar button {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+  }
+  html.dark-theme #view-teach #td-scroll-a .bg-white,
+  html.dark-theme #view-teach #td-scroll-b .bg-white {
+    background-color: #141d3b !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #view-teach #td-scroll-a .text-slate-700,
+  html.dark-theme #view-teach #td-scroll-b .text-slate-700,
+  html.dark-theme #view-teach #td-scroll-a .text-slate-600,
+  html.dark-theme #view-teach #td-scroll-b .text-slate-600,
+  html.dark-theme #view-teach #td-scroll-a .text-slate-500,
+  html.dark-theme #view-teach #td-scroll-b .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #teach-home .th-studio-card .bg-blue-100 {
+    background-color: rgba(59, 130, 246, 0.24) !important;
+    color: #93c5fd !important;
+  }
+  html.dark-theme #teach-home .th-studio-card .bg-purple-100 {
+    background-color: rgba(139, 92, 246, 0.28) !important;
+    color: #ddd6fe !important;
+  }
+  html.dark-theme #teach-home .th-studio-card .bg-emerald-100 {
+    background-color: rgba(16, 185, 129, 0.24) !important;
+    color: #6ee7b7 !important;
+  }
+  html.dark-theme #modal-teach-picker > div {
+    background: #101731 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #modal-teach-picker > div > div:first-child {
+    background: #141d3b !important;
+    border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  html.dark-theme #modal-teach-picker .bg-slate-50,
+  html.dark-theme #modal-teach-picker .bg-white {
+    background: #162040 !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #modal-teach-picker .text-slate-900 { color: #f8fafc !important; }
+  html.dark-theme #modal-teach-picker .text-slate-500,
+  html.dark-theme #modal-teach-picker .text-slate-600 { color: #cbd5e1 !important; }
+  html.dark-theme #modal-teach-picker .bg-blue-50\/50 {
+    background: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(96, 165, 250, 0.4) !important;
+  }
+  html.dark-theme #modal-teach-picker .bg-slate-900 {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+    color: #ffffff !important;
+  }
+  html.dark-theme #view-teach .td-btn.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(147, 197, 253, 0.65) !important;
+  }
+  .teach-theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0e7ff;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .teach-theme-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+  }
+
 </style>
 
 <style id="exam-display-overrides">
@@ -3914,6 +4322,45 @@ What are the drawbacks of mass tourism?"></textarea>
         </div>
       </div>
 
+      <div id="teach-exam-toolbar" class="hidden">
+        <span class="text-[10px] font-extrabold text-red-600 px-1 te-label-desktop">Chữa đề</span>
+        <button type="button" data-te-tool="select" class="td-btn te-tool-btn is-active" title="Chọn, cuộn, làm bài &amp; tra từ (V)">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4l7 16 2.5-6.5L20 11 4 4z"></path></svg>
+        </button>
+        <button type="button" data-te-tool="pen" class="td-btn te-tool-btn" title="Bút viết bám theo nội dung">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.1 2.1 0 112.97 2.97L7.5 18.79 3 20l1.21-4.5L16.862 3.487z"></path></svg>
+        </button>
+        <button type="button" data-te-tool="highlight" class="td-btn te-tool-btn" title="Highlight bám theo nội dung">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 14.536 8 16l1.464-4.536zM4 20h16"></path></svg>
+        </button>
+        <button type="button" data-te-tool="line" class="td-btn te-tool-btn" title="Kẻ đường thẳng">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 20L20 4"></path></svg>
+        </button>
+        <button type="button" data-te-tool="box" class="td-btn te-tool-btn" title="Khoanh khung chữ nhật">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"></rect></svg>
+        </button>
+        <button type="button" data-te-tool="text" class="td-btn te-tool-btn" title="Thêm ô ghi chú bám nội dung">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 6h14M12 6v13M9 19h6"></path></svg>
+        </button>
+        <button type="button" data-te-tool="laser" class="td-btn te-tool-btn" title="Con trỏ Laser">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#ef4444" stroke="#ef4444"></circle><path stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+        </button>
+        <button type="button" data-te-tool="eraser" class="td-btn te-tool-btn" title="Tẩy nét">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H9l-5.5-5.5a2.12 2.12 0 010-3L12 3a2.12 2.12 0 013 0l5.5 5.5a2.12 2.12 0 010 3L13 19"></path></svg>
+        </button>
+        <div class="td-sep"></div>
+        <button type="button" data-te-color="#ef4444" class="te-color-dot rounded-full bg-red-500 ring-2 ring-slate-900" title="Đỏ"></button>
+        <button type="button" data-te-color="#facc15" class="te-color-dot rounded-full bg-yellow-400 opacity-75" title="Vàng"></button>
+        <button type="button" data-te-color="#2563eb" class="te-color-dot rounded-full bg-blue-600 opacity-75" title="Xanh dương"></button>
+        <button type="button" data-te-color="#22c55e" class="te-color-dot rounded-full bg-emerald-500 opacity-75" title="Xanh lá"></button>
+        <div class="td-sep"></div>
+        <button type="button" id="btn-te-undo" class="td-btn px-1.5 h-6 text-[10px] font-bold" title="Hoàn tác">Hoàn tác</button>
+        <button type="button" id="btn-te-clear" class="td-btn px-1.5 h-6 text-[10px] font-bold" title="Xóa nét">Xóa nét</button>
+        <button type="button" id="btn-te-curtain" class="td-btn td-outline px-1.5 h-6 text-[10px] font-bold" title="Màn che">Màn che</button>
+        <button type="button" id="btn-te-spotlight" class="td-btn td-outline px-1.5 h-6 text-[10px] font-bold" title="Spotlight">Spotlight</button>
+        <span id="te-score-pill" class="te-score-badge hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold"></span>
+      </div>
+
       <!-- Right Inspera Icon Bar -->
       <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <span id="exam-strict-badge" class="hidden px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-200 text-[11px] font-bold">Strict: 0 chuyển tab</span>
@@ -3927,7 +4374,7 @@ What are the drawbacks of mass tourism?"></textarea>
         <button type="button" id="btn-view-summary" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold hidden">Bảng điểm</button>
 
         <!-- Wi-Fi icon -->
-        <span class="hidden sm:inline exam-theme-muted" title="Trạng thái kết nối">
+        <span id="exam-wifi-indicator" class="hidden sm:inline exam-theme-muted" title="Trạng thái kết nối">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
         </span>
 
@@ -4301,7 +4748,7 @@ Write ONE WORD ONLY for each answer.</div>
   </div>
 
   <!-- LISTENING MODE PICKER MODAL (Practice vs Exam Room) -->
-  <div id="modal-listening-mode" class="hidden fixed inset-0 z-[92] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+  <div id="modal-listening-mode" class="hidden fixed inset-0 z-[180] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
         <div>
@@ -4366,7 +4813,7 @@ Write ONE WORD ONLY for each answer.</div>
        MODALS: RESULTS, CONFIRM, NOTE, DICTIONARY
        ========================================================= -->
   <!-- LISTENING RE-PRACTICE FULL-PAGE VIEW (1: READ-ALONG SYNCED TRANSCRIPT, 2: 1-WORD CLOZE) -->
-  <div id="modal-listening-practice" class="hidden fixed inset-0 z-[96] w-screen h-screen flex flex-col">
+  <div id="modal-listening-practice" class="hidden fixed inset-0 z-[185] w-screen h-screen flex flex-col">
     <div class="lp-fullpage-shell w-full h-full flex flex-col overflow-hidden">
       <!-- Cosmic Header -->
       <div class="lp-header-bar px-5 py-3 bg-[#0a0f24] text-white border-b border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
@@ -4509,7 +4956,7 @@ Write ONE WORD ONLY for each answer.</div>
     </div>
   </div>
 
-  <div id="modal-confirm" class="fixed inset-0 z-[85] bg-slate-900/60 flex items-center justify-center p-4 hidden">
+  <div id="modal-confirm" class="fixed inset-0 z-[200] bg-slate-900/60 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
       <h3 id="confirm-title" class="text-base font-bold text-slate-900">Rời khỏi bài đang làm?</h3>
       <p id="confirm-message" class="text-sm text-slate-600">Bạn đang trong quá trình làm bài thi. Tiến trình chưa nộp sẽ không được lưu nếu chuyển sang trang khác.</p>
@@ -5675,7 +6122,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             <button type="button" data-teach-logo-home class="inline-flex items-center gap-2 font-extrabold text-lg tracking-tight hover:opacity-90 transition cursor-pointer" title="Về Trang chủ Giảng dạy"><svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0"><defs><linearGradient id="goldGradTeach1" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3C4"/><stop offset="0.55" stop-color="#F6D37B"/><stop offset="1" stop-color="#D99B26"/></linearGradient></defs><path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldGradTeach1)" stroke-width="2" fill="rgba(246,211,123,0.14)"/><path d="M22 21V37" stroke="url(#goldGradTeach1)" stroke-width="1.8"/><path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldGradTeach1)"/></svg><span><span class="text-white">IEL</span><span class="text-gold">vo</span></span></button>
             <span class="cosmic-glass-gold px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-200">Teaching Studio</span>
           </div>
-          <span class="text-[11px] text-indigo-200/75 hidden md:inline">Bấm nút Quản lý góc dưới để quay về Dashboard</span>
+          <div class="flex items-center gap-2.5 shrink-0"><span class="text-[11px] text-indigo-200/75 hidden md:inline">Bấm nút Quản lý góc dưới để quay về Dashboard</span><button type="button" class="teach-theme-toggle-btn" title="Đổi Light Study / Dark Mode"><svg class="teach-theme-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg><svg class="teach-theme-sun w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span class="teach-theme-label">Tối</span></button></div>
         </div>
       </header>
 
@@ -5750,7 +6197,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             <button type="button" data-teach-logo-home class="inline-flex items-center gap-2 font-extrabold text-lg tracking-tight hover:opacity-90 transition cursor-pointer" title="Về Trang chủ Giảng dạy"><svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0"><defs><linearGradient id="goldGradTeach2" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3C4"/><stop offset="0.55" stop-color="#F6D37B"/><stop offset="1" stop-color="#D99B26"/></linearGradient></defs><path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldGradTeach2)" stroke-width="2" fill="rgba(246,211,123,0.14)"/><path d="M22 21V37" stroke="url(#goldGradTeach2)" stroke-width="1.8"/><path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldGradTeach2)"/></svg><span><span class="text-white">IEL</span><span class="text-gold">vo</span></span></button>
             <span class="cosmic-glass-gold px-2.5 py-0.5 rounded-full text-[11px] font-bold text-amber-200">Chữa đề từ Kho đề thi</span>
           </div>
-          <span class="text-xs text-indigo-200/75 hidden sm:inline">Bấm logo IELvo để về Trang chủ Giảng dạy</span>
+          <div class="flex items-center gap-2.5 shrink-0"><span class="text-xs text-indigo-200/75 hidden sm:inline">Bấm logo IELvo để về Trang chủ Giảng dạy</span><button type="button" class="teach-theme-toggle-btn" title="Đổi Light Study / Dark Mode"><svg class="teach-theme-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg><svg class="teach-theme-sun w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span class="teach-theme-label">Tối</span></button></div>
         </div>
       </header>
       <div class="cosmic-bg text-white pt-5 pb-12 relative">
@@ -5983,44 +6430,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
   <div id="teach-exam-annot-wrap" class="hidden">
     <canvas id="teach-exam-annot-canvas"></canvas>
   </div>
-  <div id="teach-exam-toolbar" class="hidden">
-    <span class="text-[10px] font-extrabold text-red-600 px-1.5 hidden sm:inline">Chữa đề</span>
-    <button type="button" data-te-tool="select" class="td-btn te-tool-btn w-7 h-7 is-active" title="Chọn, làm bài &amp; double-click tra từ (V)">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4l7 16 2.5-6.5L20 11 4 4z"></path></svg>
-    </button>
-    <button type="button" data-te-tool="pen" class="td-btn te-tool-btn w-7 h-7" title="Bút viết lên đề">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.1 2.1 0 112.97 2.97L7.5 18.79 3 20l1.21-4.5L16.862 3.487z"></path></svg>
-    </button>
-    <button type="button" data-te-tool="highlight" class="td-btn te-tool-btn w-7 h-7" title="Highlight lên đề">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 14.536 8 16l1.464-4.536zM4 20h16"></path></svg>
-    </button>
-    <button type="button" data-te-tool="line" class="td-btn te-tool-btn w-7 h-7" title="Kẻ đường thẳng">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 20L20 4"></path></svg>
-    </button>
-    <button type="button" data-te-tool="box" class="td-btn te-tool-btn w-7 h-7" title="Khoanh khung chữ nhật">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"></rect></svg>
-    </button>
-    <button type="button" data-te-tool="text" class="td-btn te-tool-btn w-7 h-7" title="Thêm ô chữ lên đề">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 6h14M12 6v13M9 19h6"></path></svg>
-    </button>
-    <button type="button" data-te-tool="laser" class="td-btn te-tool-btn w-7 h-7" title="Con trỏ Laser">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="#ef4444" stroke="#ef4444"></circle><path stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
-    </button>
-    <button type="button" data-te-tool="eraser" class="td-btn te-tool-btn w-7 h-7" title="Tẩy nét">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H9l-5.5-5.5a2.12 2.12 0 010-3L12 3a2.12 2.12 0 013 0l5.5 5.5a2.12 2.12 0 010 3L13 19"></path></svg>
-    </button>
-    <div class="td-sep"></div>
-    <button type="button" data-te-color="#ef4444" class="te-color-dot w-3.5 h-3.5 rounded-full bg-red-500 ring-2 ring-slate-900"></button>
-    <button type="button" data-te-color="#facc15" class="te-color-dot w-3.5 h-3.5 rounded-full bg-yellow-400 opacity-75"></button>
-    <button type="button" data-te-color="#2563eb" class="te-color-dot w-3.5 h-3.5 rounded-full bg-blue-600 opacity-75"></button>
-    <button type="button" data-te-color="#22c55e" class="te-color-dot w-3.5 h-3.5 rounded-full bg-emerald-500 opacity-75"></button>
-    <div class="td-sep"></div>
-    <button type="button" id="btn-te-undo" class="td-btn px-1.5 h-6 text-[10px] font-bold" title="Hoàn tác">Hoàn tác</button>
-    <button type="button" id="btn-te-clear" class="td-btn px-1.5 h-6 text-[10px] font-bold" title="Xóa nét trên đề">Xóa nét</button>
-    <button type="button" id="btn-te-curtain" class="td-btn td-outline px-2 h-6 text-[10px] font-bold" title="Màn che">Màn che</button>
-    <button type="button" id="btn-te-spotlight" class="td-btn td-outline px-2 h-6 text-[10px] font-bold" title="Spotlight">Spotlight</button>
-    <span id="te-score-pill" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold"></span>
-  </div>
+
 
   <!-- SESSION PLAYLIST DRAWER -->
   <aside id="td-playlist-drawer" class="hidden">
@@ -6256,6 +6666,17 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       moon.classList.toggle('hidden', mode === 'dark');
       sun.classList.toggle('hidden', mode !== 'dark');
     }
+    const viewTeach = document.getElementById('view-teach');
+    if (viewTeach) {
+      if (mode === 'dark') viewTeach.setAttribute('data-td-theme', 'dark');
+      else viewTeach.removeAttribute('data-td-theme');
+    }
+    document.querySelectorAll('.teach-theme-toggle-btn').forEach(btn => {
+      btn.querySelector('.teach-theme-moon')?.classList.toggle('hidden', mode === 'dark');
+      btn.querySelector('.teach-theme-sun')?.classList.toggle('hidden', mode !== 'dark');
+      const lbl = btn.querySelector('.teach-theme-label');
+      if (lbl) lbl.textContent = mode === 'dark' ? 'Sáng' : 'Tối';
+    });
   }
 
   function setUiTheme(mode, persistUser = true) {
@@ -10932,21 +11353,28 @@ ${numberedScript}`;
 
   let pendingLisModeCallback = null;
   let pendingLisPracticeTarget = null;
-  function openListeningModePicker(title, onPick, practiceTestObj = null, practicePartIdx = 0) {
+  let pendingLisPracticeOpts = {};
+  function openListeningModePicker(title, onPick, practiceTestObj = null, practicePartIdx = 0, opts = {}) {
     pendingLisModeCallback = onPick;
     pendingLisPracticeTarget = practiceTestObj ? { test: practiceTestObj, partIdx: practicePartIdx || 0 } : null;
+    pendingLisPracticeOpts = opts || {};
     const modal = document.getElementById('modal-listening-mode');
     const sub = document.getElementById('lis-mode-modal-subtitle');
     if (sub) sub.textContent = title || 'Chọn hình thức làm bài nghe';
     const reBtn = document.getElementById('btn-pick-lis-repractice');
     if (reBtn) reBtn.classList.toggle('hidden', !practiceTestObj);
+    const examBtn = document.getElementById('btn-pick-lis-exam');
+    if (examBtn) examBtn.classList.toggle('hidden', Boolean(pendingLisPracticeOpts.hideExamRoom));
     if (modal) modal.classList.remove('hidden');
   }
   function closeListeningModePicker() {
     const modal = document.getElementById('modal-listening-mode');
     if (modal) modal.classList.add('hidden');
+    const examBtn = document.getElementById('btn-pick-lis-exam');
+    if (examBtn) examBtn.classList.remove('hidden');
     pendingLisModeCallback = null;
     pendingLisPracticeTarget = null;
+    pendingLisPracticeOpts = {};
   }
   function showFinishSectionScreen() {
     const scr = document.getElementById('exam-finish-screen');
@@ -11057,7 +11485,7 @@ ${numberedScript}`;
     state.speakingQuestionRevealed = false;
 
     if (!state.reviewMode) {
-      if (state.strictExamMode) {
+      if (state.strictExamMode && !state.teachExamMode) {
         try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
       }
       if (test.module === 'listening') {
@@ -11083,6 +11511,27 @@ ${numberedScript}`;
     }
   }
 
+  function applyExamSplitRatio(pct) {
+    const leftPane = document.getElementById('left-pane');
+    const rightPane = document.getElementById('right-pane');
+    if (!leftPane || !rightPane) return;
+    const clean = Math.round(Math.min(72, Math.max(25, Number(pct) || 50)) * 10) / 10;
+    state.examSplitPct = clean;
+    if (window.innerWidth >= 768) {
+      leftPane.classList.remove('md:w-1/2', 'w-full');
+      rightPane.classList.remove('md:w-1/2', 'w-full');
+      leftPane.style.width = '';
+      rightPane.style.width = '';
+      leftPane.style.flex = `0 0 ${clean}%`;
+      rightPane.style.flex = '1 1 0%';
+    } else {
+      leftPane.style.flex = '1 1 100%';
+      rightPane.style.flex = '1 1 100%';
+      leftPane.style.width = '100%';
+      rightPane.style.width = '100%';
+    }
+  }
+
   function configureExamLayout(moduleType) {
     const leftPane = document.getElementById('left-pane');
     const rightPane = document.getElementById('right-pane');
@@ -11092,22 +11541,22 @@ ${numberedScript}`;
 
     const isSpFullLive = (moduleType === 'speaking') && isSpeakingFullTestLive();
     if (moduleType === 'listening' && state.reviewMode) {
-      // Listening Review Mode: 2-column split-screen (Left: Transcript + sticky bottom audio bar, Right: Questions + answers)
       leftPane.classList.remove('hidden');
       resizer.classList.remove('hidden'); resizer.classList.add('md:flex');
       mobileTabs.classList.remove('hidden');
       rightPane.classList.remove('hidden');
-      rightPane.classList.add('md:w-1/2');
-      leftPane.style.width = '48%';
-      rightPane.style.width = '52%';
+      applyExamSplitRatio(48);
       audioBar.classList.add('hidden');
       syncMobilePanes();
     } else if (moduleType === 'listening') {
       leftPane.classList.add('hidden');
+      leftPane.style.flex = '';
+      leftPane.style.width = '';
       resizer.classList.remove('md:flex');
       resizer.classList.add('hidden');
       mobileTabs.classList.add('hidden');
       rightPane.classList.remove('hidden', 'md:w-1/2');
+      rightPane.style.flex = '1 1 100%';
       rightPane.style.width = '100%';
       audioBar.classList.remove('hidden');
       const customAudio = document.getElementById('custom-audio-el');
@@ -11117,21 +11566,22 @@ ${numberedScript}`;
         customAudio.load();
       }
     } else if (isSpFullLive) {
-      // Speaking Full Test Mode: clean single centered question + recording canvas
       leftPane.classList.add('hidden');
+      leftPane.style.flex = '';
+      leftPane.style.width = '';
       resizer.classList.remove('md:flex');
       resizer.classList.add('hidden');
       mobileTabs.classList.add('hidden');
       rightPane.classList.remove('hidden', 'md:w-1/2');
+      rightPane.style.flex = '1 1 100%';
       rightPane.style.width = '100%';
       audioBar.classList.add('hidden');
     } else {
       leftPane.classList.remove('hidden');
       resizer.classList.remove('hidden'); resizer.classList.add('md:flex');
       mobileTabs.classList.remove('hidden');
-      rightPane.classList.add('md:w-1/2');
-      leftPane.style.width = '50%';
-      rightPane.style.width = '50%';
+      rightPane.classList.remove('hidden');
+      applyExamSplitRatio(50);
       audioBar.classList.add('hidden');
       syncMobilePanes();
     }
@@ -11170,8 +11620,8 @@ ${numberedScript}`;
       submitBtn.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>';
     }
     if (typeof syncTeachExamOverlayVisibility === 'function') syncTeachExamOverlayVisibility();
-    const isListeningExam = (state.activeTest?.module === 'listening') && (isFT || state.strictExamMode || state.listeningMode === 'exam') && !isRev;
-    const lockControls = (isFT || (state.strictExamMode && !isRev) || isListeningExam);
+    const isListeningExam = (state.activeTest?.module === 'listening') && !isTeachEx && (isFT || state.strictExamMode || state.listeningMode === 'exam') && !isRev;
+    const lockControls = !isTeachEx && (isFT || (state.strictExamMode && !isRev) || isListeningExam);
     const rateWrap = document.getElementById('setting-tts-rate-wrap');
     if (rateWrap) rateWrap.classList.toggle('hidden', lockControls);
     const pracAudioWrap = document.getElementById('audio-practice-controls');
@@ -11191,12 +11641,17 @@ ${numberedScript}`;
     }
     const strictBadge = document.getElementById('exam-strict-badge');
     if (strictBadge) {
-      strictBadge.classList.toggle('hidden', !(state.strictExamMode && !isRev));
+      strictBadge.classList.toggle('hidden', !(state.strictExamMode && !isRev && !isTeachEx));
       strictBadge.textContent = `Strict: ${state.tabSwitches || 0} chuyển tab`;
     }
     document.getElementById('btn-view-summary').classList.toggle('hidden', !isRev);
     document.getElementById('btn-toggle-transcript')?.classList.add('hidden');
-    document.getElementById('btn-exam-listening-repractice')?.classList.toggle('hidden', !(isRev && state.activeTest.module === 'listening'));
+    const _lpReBtn = document.getElementById('btn-exam-listening-repractice');
+    if (_lpReBtn) {
+      const showLpRe = (isRev || isTeachEx) && state.activeTest?.module === 'listening';
+      _lpReBtn.classList.toggle('hidden', !showLpRe);
+      _lpReBtn.textContent = isTeachEx ? 'Transcript & Đục lỗ' : 'Luyện lại Listening';
+    }
     document.getElementById('review-flag-wrap')?.classList.add('hidden');
   }
 
@@ -11509,12 +11964,13 @@ ${numberedScript}`;
       } else {
         renderListeningPart(part, rightPane);
       }
+      if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
       return;
     }
 
     if (test.module === 'reading') {
       leftPane.innerHTML = `
-        <article class="space-y-5 max-w-[68ch] pb-14">
+        <article class="space-y-5 w-full max-w-none pb-14">
           <div class="space-y-1.5 pb-3 border-b exam-theme-border">
             <h2 class="text-xl font-bold leading-snug tracking-tight">${escapeHtml(part.title)}</h2>
             ${part.subtitle ? `<p class="text-sm exam-theme-muted italic">${escapeHtml(part.subtitle)}</p>` : ''}
@@ -11529,6 +11985,7 @@ ${numberedScript}`;
         </article>
       `;
       renderListeningPart(part, rightPane);
+      if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
       return;
     }
 
@@ -11574,6 +12031,7 @@ ${numberedScript}`;
       bindWritingEditor(part);
       const wrTopicSeed = `${test.topic || ''} ${test.promptTitle || ''} ${part.instructions || ''}`;
       document.getElementById('wr-lexi-vocab-strip')?.classList.add('hidden');
+      if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
       return;
     }
 
@@ -11838,6 +12296,7 @@ ${numberedScript}`;
           renderInsperaBottomNav();
         });
       }
+      if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
     }
   }
 
@@ -11991,7 +12450,7 @@ ${numberedScript}`;
           <section class="mb-10 max-w-6xl">
             ${headerHtml}
             ${hasMapVisual ? `
-            <div class="flex flex-col lg:flex-row items-start gap-5 mt-3">
+            <div class="inspera-map-matrix-wrap flex flex-col lg:flex-row items-start gap-5 mt-3">
               <div class="w-full lg:w-[46%] lg:max-w-[540px] shrink-0">${mapVisualHtml}</div>
               <div class="w-full lg:w-[54%] min-w-0 overflow-x-auto">
                 <table class="matrix-table map-compact text-sm">` : `
@@ -12084,7 +12543,7 @@ ${numberedScript}`;
         return `
           <section class="mb-10 max-w-5xl">
             ${headerHtml}
-            <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_minmax(270px,0.9fr)] items-start gap-6 lg:gap-10 mt-4">
+            <div class="inspera-drag-match-grid mt-4">
               <!-- Left Column: Items with Dashed Drop Slots -->
               <div class="space-y-2.5 min-w-0">
                 <div class="font-semibold text-sm mb-2">${escapeHtml(block.leftHeading || '')}</div>
@@ -12095,7 +12554,7 @@ ${numberedScript}`;
                     ? (checkAnswer(assignedKey, q.answer) ? 'border-emerald-600 bg-emerald-50' : 'border-red-500 bg-red-50')
                     : '';
                   return `
-                    <div id="q-card-${q.id}" data-q-card="${q.id}" class="flex items-center justify-between gap-4 py-1.5 border-b border-slate-100 last:border-b-0 text-sm">
+                    <div id="q-card-${q.id}" data-q-card="${q.id}" class="inspera-drag-match-row py-2 border-b border-slate-100 last:border-b-0 text-sm">
                       <span class="min-w-0 flex-1 leading-snug"><strong class="mr-1">${q.id}.</strong>${escapeHtml(q.prompt)}</span>
                       <div class="flex items-center gap-1.5 shrink-0">
                         <div data-drop-q="${q.id}" class="drop-slot min-w-[165px] max-w-[235px] ${assignedKey ? 'filled' : ''} ${revCls}">
@@ -14003,7 +14462,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
   // AUDIO PLAYBACK (UPLOADED FULL / PER-PART MP3 STITCHING & TTS FALLBACK)
   // =========================================================================
   function isListeningControlsLocked() {
-    if (state.reviewMode) return false;
+    if (state.reviewMode || state.teachExamMode) return false;
     return Boolean(state.fullTestMode || state.strictExamMode || state.listeningMode === 'exam');
   }
 
@@ -16664,44 +17123,75 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
   // RESIZER, MOBILE SYNC & EVENTS
   // =========================================================================
   function syncMobilePanes() {
-    if (!state.activeTest || state.activeTest.module === 'listening') return;
+    if (!state.activeTest) return;
+    if (state.activeTest.module === 'listening' && !state.reviewMode) return;
+    if (state.activeTest.module === 'speaking' && isSpeakingFullTestLive()) return;
     const leftPane = document.getElementById('left-pane');
     const rightPane = document.getElementById('right-pane');
     const tabL = document.getElementById('mobile-tab-left');
     const tabR = document.getElementById('mobile-tab-right');
+    if (!leftPane || !rightPane) return;
     if (window.innerWidth < 768) {
+      leftPane.style.flex = '1 1 100%';
+      rightPane.style.flex = '1 1 100%';
       leftPane.style.width = '100%';
       rightPane.style.width = '100%';
       leftPane.classList.toggle('hidden', state.mobilePane !== 'left');
       rightPane.classList.toggle('hidden', state.mobilePane !== 'right');
-      tabL.className = state.mobilePane === 'left' ? 'flex-1 py-2 text-xs font-bold border-b-2 border-blue-600 text-blue-600' : 'flex-1 py-2 text-xs font-semibold exam-theme-muted border-b-2 border-transparent';
-      tabR.className = state.mobilePane === 'right' ? 'flex-1 py-2 text-xs font-bold border-b-2 border-blue-600 text-blue-600' : 'flex-1 py-2 text-xs font-semibold exam-theme-muted border-b-2 border-transparent';
+      if (tabL) tabL.className = state.mobilePane === 'left' ? 'flex-1 py-2 text-xs font-bold border-b-2 border-blue-600 text-blue-600' : 'flex-1 py-2 text-xs font-semibold exam-theme-muted border-b-2 border-transparent';
+      if (tabR) tabR.className = state.mobilePane === 'right' ? 'flex-1 py-2 text-xs font-bold border-b-2 border-blue-600 text-blue-600' : 'flex-1 py-2 text-xs font-semibold exam-theme-muted border-b-2 border-transparent';
     } else {
       leftPane.classList.remove('hidden');
       rightPane.classList.remove('hidden');
-      if (!leftPane.style.width || leftPane.style.width === '100%') {
-        leftPane.style.width = '50%';
-        rightPane.style.width = '50%';
-      }
+      applyExamSplitRatio(state.examSplitPct || (state.activeTest.module === 'listening' && state.reviewMode ? 48 : 50));
     }
   }
 
   function initResizer() {
     const resizer = document.getElementById('split-resizer');
     const container = document.getElementById('split-container');
-    const leftPane = document.getElementById('left-pane');
-    const rightPane = document.getElementById('right-pane');
-    let isDragging = false;
-    resizer.addEventListener('mousedown', () => { isDragging = true; resizer.classList.add('dragging'); document.body.style.userSelect = 'none'; });
-    window.addEventListener('mousemove', e => {
-      if (!isDragging) return;
+    if (!resizer || !container) return;
+    let activePtrId = null;
+    const onMove = e => {
+      if (activePtrId === null || e.pointerId !== activePtrId) return;
       const rect = container.getBoundingClientRect();
-      const pct = Math.min(72, Math.max(28, ((e.clientX - rect.left) / rect.width) * 100));
-      leftPane.style.width = pct + '%';
-      rightPane.style.width = (100 - pct) + '%';
+      if (!rect.width) return;
+      const resizerW = resizer.offsetWidth || 10;
+      const minPanePx = Math.min(Math.max(300, rect.width * 0.25), rect.width * 0.42);
+      const rawLeft = e.clientX - rect.left;
+      const clampedLeft = Math.max(minPanePx, Math.min(rect.width - resizerW - minPanePx, rawLeft));
+      const pct = Math.round((clampedLeft / rect.width) * 1000) / 10;
+      applyExamSplitRatio(pct);
+      window.dispatchEvent(new Event('ielvo-split-resize'));
+    };
+    const endDrag = e => {
+      if (activePtrId === null) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== activePtrId) return;
+      try { resizer.releasePointerCapture?.(activePtrId); } catch (err) {}
+      activePtrId = null;
+      resizer.classList.remove('dragging');
+      container.classList.remove('is-split-dragging');
+      document.body.style.userSelect = '';
+      window.dispatchEvent(new Event('ielvo-split-resize'));
+    };
+    resizer.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      activePtrId = e.pointerId;
+      try { resizer.setPointerCapture?.(e.pointerId); } catch (err) {}
+      resizer.classList.add('dragging');
+      container.classList.add('is-split-dragging');
+      document.body.style.userSelect = 'none';
     });
-    window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; resizer.classList.remove('dragging'); document.body.style.userSelect = ''; } });
-    window.addEventListener('resize', syncMobilePanes);
+    resizer.addEventListener('pointermove', onMove);
+    resizer.addEventListener('pointerup', endDrag);
+    resizer.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('resize', () => {
+      syncMobilePanes();
+      window.dispatchEvent(new Event('ielvo-split-resize'));
+    });
   }
 
   function bindWritingEditor(part) {
@@ -17407,7 +17897,7 @@ ${essay}`;
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) return;
       const inExam = !document.getElementById('view-exam')?.classList.contains('hidden');
-      if (inExam && state.strictExamMode && !state.reviewMode && state.activeTest) {
+      if (inExam && state.strictExamMode && !state.reviewMode && !state.teachExamMode && state.activeTest) {
         state.tabSwitches = (state.tabSwitches || 0) + 1;
         const badge = document.getElementById('exam-strict-badge');
         if (badge) badge.textContent = `Strict: ${state.tabSwitches} chuyển tab`;
@@ -17957,7 +18447,11 @@ ${essay}`;
     // Exam Chrome
     document.getElementById('btn-exam-back').addEventListener('click', () => {
       if (state.teachExamMode) {
-        if (typeof exitTeachExamToLibrary === 'function') exitTeachExamToLibrary();
+        openConfirm(
+          'Thoát chế độ trình chiếu chữa đề?',
+          'Phiên chữa đề hiện tại sẽ đóng lại và quay về Kho đề giảng dạy.',
+          () => { if (typeof exitTeachExamToLibrary === 'function') exitTeachExamToLibrary(); }
+        );
         return;
       }
       if (state.reviewMode) exitToHub();
@@ -18014,11 +18508,18 @@ ${essay}`;
       closeListeningModePicker();
       if (cb) cb();
     });
-    document.getElementById('btn-pick-lis-repractice')?.addEventListener('click', () => {
+    document.getElementById('btn-pick-lis-repractice')?.addEventListener('click', async () => {
       const tgt = pendingLisPracticeTarget;
+      const opts = pendingLisPracticeOpts || {};
       closeListeningModePicker();
       if (tgt && tgt.test) {
-        state.activeTest = tgt.test;
+        let targetTest = tgt.test;
+        if (targetTest._driveFileId && (!Array.isArray(targetTest.parts) || !targetTest.parts.length) && typeof loadDriveTestOnDemand === 'function') {
+          targetTest = await loadDriveTestOnDemand(targetTest);
+          if (!targetTest) return;
+        }
+        lpState.openedFromTeach = Boolean(opts.fromTeachExams);
+        state.activeTest = targetTest;
         state.activePartIdx = tgt.partIdx || 0;
         openListeningRepracticeModal('readalong');
       }
@@ -24728,7 +25229,12 @@ service cloud.firestore {
   }
 
   function loadPdfJsOnce() {
-    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (window.pdfjsLib) {
+      if (window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+      return Promise.resolve(window.pdfjsLib);
+    }
     if (_matPdfJsPromise) return _matPdfJsPromise;
     _matPdfJsPromise = new Promise((resolve, reject) => {
       const sc = document.createElement('script');
@@ -26172,7 +26678,9 @@ service cloud.firestore {
   let _teachPlActiveItemIdx = -1;
   let _teachExamTool = 'select';
   let _teachExamColor = '#ef4444';
-  let _teachExamStrokes = [];
+  let _teachExamAnnots = {};
+  let _teachExamUndoStack = [];
+  let _teachExamResizeObs = null;
   const _teachExamState = {
     filter: 'all',
     mode: 'full',
@@ -26278,7 +26786,8 @@ service cloud.firestore {
   function launchExamInTeachingMode(testId, isFullTest = false) {
     state.teachExamMode = true;
     _teachExamTool = 'select';
-    _teachExamStrokes = [];
+    _teachExamAnnots = {};
+    _teachExamUndoStack = [];
     document.getElementById('view-teach')?.classList.add('hidden');
     document.getElementById('td-playlist-drawer')?.classList.add('hidden');
     if (isFullTest) {
@@ -26325,30 +26834,322 @@ service cloud.firestore {
     }
   }
 
+  function getTeachExamAnnotKey(paneId) {
+    const tid = (state.activeTest && state.activeTest.id) || 'none';
+    const pIdx = state.activePartIdx || 0;
+    return `${tid}::p${pIdx}::${paneId}`;
+  }
+
+  function getTeachExamAnnotList(pageKey) {
+    if (!Array.isArray(_teachExamAnnots[pageKey])) _teachExamAnnots[pageKey] = [];
+    return _teachExamAnnots[pageKey];
+  }
+
+  function drawTeachExamPaneCanvas(cv, items, previewItem = null) {
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const all = previewItem ? [...(items || []), previewItem] : (items || []);
+    all.forEach(it => {
+      if (!it || it.kind === 'text') return;
+      ctx.save();
+      ctx.strokeStyle = it.color || '#ef4444';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (it.kind === 'highlight') {
+        ctx.globalAlpha = 0.36;
+        ctx.lineWidth = it.lineWidth || 18;
+      } else {
+        ctx.globalAlpha = 0.94;
+        ctx.lineWidth = it.lineWidth || 2.6;
+      }
+      if (it.kind === 'line' && it.pts && it.pts.length >= 2) {
+        ctx.beginPath();
+        ctx.moveTo(it.pts[0][0], it.pts[0][1]);
+        ctx.lineTo(it.pts[1][0], it.pts[1][1]);
+        ctx.stroke();
+      } else if (it.kind === 'box' && it.pts && it.pts.length >= 2) {
+        const x1 = it.pts[0][0], y1 = it.pts[0][1], x2 = it.pts[1][0], y2 = it.pts[1][1];
+        ctx.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+      } else if (Array.isArray(it.pts) && it.pts.length >= 2) {
+        ctx.beginPath();
+        it.pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt[0], pt[1]);
+          else ctx.lineTo(pt[0], pt[1]);
+        });
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+
+  function renderTeachExamPaneTexts(layer, pageKey, autoEditId = null) {
+    const tLayer = layer && layer.querySelector('.te-pane-text-layer');
+    if (!tLayer) return;
+    tLayer.innerHTML = '';
+    const items = getTeachExamAnnotList(pageKey);
+    const isPassthrough = ['pen', 'highlight', 'line', 'box', 'eraser', 'laser'].includes(_teachExamTool);
+    tLayer.classList.toggle('td-passthrough', isPassthrough);
+    items.filter(x => x && x.kind === 'text').forEach(item => {
+      const box = document.createElement('div');
+      box.className = 'td-text-box' + (autoEditId === item.id ? ' is-selected' : '');
+      box.dataset.teTextId = item.id;
+      box.style.left = `${Math.max(4, item.x || 0)}px`;
+      box.style.top = `${Math.max(4, item.y || 0)}px`;
+      const content = document.createElement('div');
+      content.className = 'td-text-content';
+      content.dataset.placeholder = 'Ghi chú...';
+      content.style.color = item.color || '#ef4444';
+      content.style.fontSize = '14px';
+      content.textContent = item.text || '';
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'te-text-del';
+      delBtn.title = 'Xóa ghi chú';
+      delBtn.textContent = '×';
+      box.appendChild(content);
+      box.appendChild(delBtn);
+      tLayer.appendChild(box);
+
+      const startEd = () => {
+        box.classList.add('is-selected');
+        content.contentEditable = 'true';
+        content.focus();
+      };
+      delBtn.addEventListener('pointerdown', e => e.stopPropagation());
+      delBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
+        renderTeachExamPaneTexts(layer, pageKey);
+      });
+      content.addEventListener('blur', () => {
+        content.contentEditable = 'false';
+        box.classList.remove('is-selected');
+        const v = (content.innerText || '').trim();
+        if (!v) _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
+        else item.text = v;
+        renderTeachExamPaneTexts(layer, pageKey);
+      });
+      content.addEventListener('keydown', e => {
+        e.stopPropagation();
+        if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') {
+          e.preventDefault();
+          content.blur();
+        }
+      });
+      box.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        startEd();
+      });
+      // Drag text box in content coordinates
+      box.addEventListener('pointerdown', e => {
+        if (content.isContentEditable || e.target.closest('.te-text-del')) return;
+        e.stopPropagation();
+        const sx = e.clientX, sy = e.clientY;
+        const ox = item.x || 0, oy = item.y || 0;
+        let moved = false;
+        box.setPointerCapture?.(e.pointerId);
+        const onM = ev => {
+          const dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (!moved && Math.hypot(dx, dy) < 3) return;
+          moved = true;
+          item.x = Math.max(4, Math.round(ox + dx));
+          item.y = Math.max(4, Math.round(oy + dy));
+          box.style.left = `${item.x}px`;
+          box.style.top = `${item.y}px`;
+        };
+        const onU = () => {
+          box.removeEventListener('pointermove', onM);
+          box.removeEventListener('pointerup', onU);
+          box.removeEventListener('pointercancel', onU);
+        };
+        box.addEventListener('pointermove', onM);
+        box.addEventListener('pointerup', onU);
+        box.addEventListener('pointercancel', onU);
+      });
+      if (autoEditId === item.id) setTimeout(startEd, 0);
+    });
+  }
+
+  function bindTeachExamPaneCanvas(cv, layer, paneEl, paneId) {
+    if (!cv || cv.dataset.teBound === '1') return;
+    cv.dataset.teBound = '1';
+    let drawing = false, curItem = null, activeKey = '';
+    const getPt = e => {
+      const rect = paneEl.getBoundingClientRect();
+      return [
+        Math.round((e.clientX - rect.left + paneEl.scrollLeft) * 10) / 10,
+        Math.round((e.clientY - rect.top + paneEl.scrollTop) * 10) / 10
+      ];
+    };
+    const hitErase = (pt, pageKey) => {
+      const list = getTeachExamAnnotList(pageKey);
+      const next = list.filter(it => {
+        if (!it) return false;
+        if (it.kind === 'text') return Math.hypot((it.x || 0) - pt[0], (it.y || 0) - pt[1]) > 38;
+        if (Array.isArray(it.pts) && it.pts.some(p => Math.hypot(p[0] - pt[0], p[1] - pt[1]) < 18)) return false;
+        if (it.kind === 'line' && it.pts && it.pts.length >= 2) {
+          const [x1, y1] = it.pts[0], [x2, y2] = it.pts[1];
+          const len2 = (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
+          const t = len2 ? Math.max(0, Math.min(1, ((pt[0] - x1) * (x2 - x1) + (pt[1] - y1) * (y2 - y1)) / len2)) : 0;
+          return Math.hypot(pt[0] - (x1 + t * (x2 - x1)), pt[1] - (y1 + t * (y2 - y1))) > 18;
+        }
+        if (it.kind === 'box' && it.pts && it.pts.length >= 2) {
+          const minX = Math.min(it.pts[0][0], it.pts[1][0]), maxX = Math.max(it.pts[0][0], it.pts[1][0]);
+          const minY = Math.min(it.pts[0][1], it.pts[1][1]), maxY = Math.max(it.pts[0][1], it.pts[1][1]);
+          const nearV = (Math.abs(pt[0] - minX) < 16 || Math.abs(pt[0] - maxX) < 16) && pt[1] >= minY - 14 && pt[1] <= maxY + 14;
+          const nearH = (Math.abs(pt[1] - minY) < 16 || Math.abs(pt[1] - maxY) < 16) && pt[0] >= minX - 14 && pt[0] <= maxX + 14;
+          return !(nearV || nearH);
+        }
+        return true;
+      });
+      if (next.length !== list.length) {
+        _teachExamAnnots[pageKey] = next;
+        drawTeachExamPaneCanvas(cv, next);
+        renderTeachExamPaneTexts(layer, pageKey);
+      }
+    };
+    cv.addEventListener('pointerdown', e => {
+      if (_teachExamTool === 'select' || _teachExamTool === 'laser') return;
+      e.preventDefault();
+      e.stopPropagation();
+      activeKey = getTeachExamAnnotKey(paneId);
+      const pt = getPt(e);
+      if (_teachExamTool === 'text') {
+        const id = 'tet_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        getTeachExamAnnotList(activeKey).push({ id, kind: 'text', x: pt[0], y: pt[1], color: _teachExamColor, text: '' });
+        _teachExamUndoStack.push({ pageKey: activeKey, id });
+        renderTeachExamPaneTexts(layer, activeKey, id);
+        return;
+      }
+      drawing = true;
+      cv.setPointerCapture?.(e.pointerId);
+      if (_teachExamTool === 'eraser') {
+        hitErase(pt, activeKey);
+        return;
+      }
+      const id = 'tes_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+      curItem = {
+        id,
+        kind: _teachExamTool,
+        color: _teachExamColor,
+        lineWidth: _teachExamTool === 'highlight' ? 18 : 2.6,
+        pts: [pt, pt]
+      };
+      drawTeachExamPaneCanvas(cv, getTeachExamAnnotList(activeKey), curItem);
+    });
+    cv.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const pt = getPt(e);
+      if (_teachExamTool === 'eraser') {
+        hitErase(pt, activeKey);
+        return;
+      }
+      if (!curItem) return;
+      if (curItem.kind === 'line' || curItem.kind === 'box') {
+        let endPt = pt;
+        if (curItem.kind === 'line' && e.shiftKey) {
+          const dx = Math.abs(pt[0] - curItem.pts[0][0]), dy = Math.abs(pt[1] - curItem.pts[0][1]);
+          endPt = dx >= dy ? [pt[0], curItem.pts[0][1]] : [curItem.pts[0][0], pt[1]];
+        }
+        curItem.pts[1] = endPt;
+      } else {
+        curItem.pts.push(pt);
+      }
+      drawTeachExamPaneCanvas(cv, getTeachExamAnnotList(activeKey), curItem);
+    });
+    const endDraw = () => {
+      if (!drawing) return;
+      drawing = false;
+      if (curItem) {
+        getTeachExamAnnotList(activeKey).push(curItem);
+        _teachExamUndoStack.push({ pageKey: activeKey, id: curItem.id });
+        drawTeachExamPaneCanvas(cv, getTeachExamAnnotList(activeKey));
+        curItem = null;
+      }
+    };
+    cv.addEventListener('pointerup', endDraw);
+    cv.addEventListener('pointercancel', endDraw);
+  }
+
+  function mountTeachExamPaneAnnotations() {
+    const inExam = !document.getElementById('view-exam')?.classList.contains('hidden');
+    const active = Boolean(state.teachExamMode && inExam);
+    const leftPane = document.getElementById('left-pane');
+    const rightPane = document.getElementById('right-pane');
+    // Always keep legacy fixed viewport overlay hidden
+    document.getElementById('teach-exam-annot-wrap')?.classList.add('hidden');
+    if (!active) {
+      document.querySelectorAll('.te-pane-annot-layer').forEach(el => el.remove());
+      if (_teachExamResizeObs) { _teachExamResizeObs.disconnect(); _teachExamResizeObs = null; }
+      return;
+    }
+    const panes = [
+      { id: 'left', el: leftPane },
+      { id: 'right', el: rightPane }
+    ];
+    panes.forEach(({ id, el }) => {
+      if (!el) return;
+      if (el.classList.contains('hidden')) {
+        el.querySelector('.te-pane-annot-layer')?.remove();
+        return;
+      }
+      el.style.position = 'relative';
+      let layer = el.querySelector(`.te-pane-annot-layer[data-te-pane="${id}"]`);
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'te-pane-annot-layer';
+        layer.dataset.tePane = id;
+        layer.innerHTML = '<canvas class="te-pane-annot-canvas"></canvas><div class="td-text-layer te-pane-text-layer"></div>';
+        el.appendChild(layer);
+      } else if (layer.parentElement !== el) {
+        el.appendChild(layer);
+      }
+      const cv = layer.querySelector('.te-pane-annot-canvas');
+      const prevDisplay = layer.style.display;
+      layer.style.display = 'none';
+      const w = Math.max(el.clientWidth, el.scrollWidth, 300);
+      const h = Math.min(12000, Math.max(el.scrollHeight, el.clientHeight, 300));
+      layer.style.display = prevDisplay || '';
+      layer.style.width = `${w}px`;
+      layer.style.height = `${h}px`;
+      const pageKey = getTeachExamAnnotKey(id);
+      if (cv) {
+        if (cv.width !== w || cv.height !== h) {
+          cv.width = w;
+          cv.height = h;
+          cv.style.width = `${w}px`;
+          cv.style.height = `${h}px`;
+        }
+        bindTeachExamPaneCanvas(cv, layer, el, id);
+        drawTeachExamPaneCanvas(cv, getTeachExamAnnotList(pageKey));
+      }
+      renderTeachExamPaneTexts(layer, pageKey);
+    });
+    syncTeachExamToolbarUI();
+  }
+
   function syncTeachExamOverlayVisibility() {
     const inExam = !document.getElementById('view-exam')?.classList.contains('hidden');
     const active = Boolean(state.teachExamMode && inExam);
+    document.body.classList.toggle('teach-exam-active', active);
     document.getElementById('teach-exam-toolbar')?.classList.toggle('hidden', !active);
-    document.getElementById('teach-exam-annot-wrap')?.classList.toggle('hidden', !active);
+    document.getElementById('teach-exam-annot-wrap')?.classList.add('hidden');
     if (!active) {
       const pill = document.getElementById('te-score-pill');
       if (pill) pill.classList.add('hidden');
+      const dot = document.getElementById('teach-laser-dot');
+      if (dot) dot.style.display = 'none';
+      document.querySelectorAll('.te-pane-annot-layer').forEach(el => el.remove());
       return;
     }
-    syncTeachExamCanvasSize();
+    requestAnimationFrame(() => mountTeachExamPaneAnnotations());
     syncTeachExamToolbarUI();
   }
 
   function syncTeachExamCanvasSize() {
-    const cv = document.getElementById('teach-exam-annot-canvas');
-    if (!cv) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    if (cv.width !== w || cv.height !== h) {
-      cv.width = w;
-      cv.height = h;
-      drawTeachCanvasItems(cv, _teachExamStrokes);
-    }
+    mountTeachExamPaneAnnotations();
   }
 
   function syncTeachExamToolbarUI() {
@@ -26361,14 +27162,16 @@ service cloud.firestore {
       b.classList.toggle('ring-slate-900', act);
       b.classList.toggle('opacity-75', !act);
     });
-    const wrap = document.getElementById('teach-exam-annot-wrap');
-    const cv = document.getElementById('teach-exam-annot-canvas');
-    if (wrap && cv) {
-      const pass = (_teachExamTool === 'select');
-      wrap.style.pointerEvents = pass ? 'none' : 'auto';
-      cv.style.pointerEvents = pass ? 'none' : 'auto';
-      cv.style.cursor = _teachExamTool === 'text' ? 'text' : (_teachExamTool === 'eraser' ? 'cell' : (_teachExamTool === 'laser' ? 'none' : 'crosshair'));
-    }
+    const isInteractiveDraw = ['pen', 'highlight', 'line', 'box', 'text', 'eraser'].includes(_teachExamTool);
+    const isPassthrough = ['pen', 'highlight', 'line', 'box', 'eraser', 'laser'].includes(_teachExamTool);
+    const cursor = _teachExamTool === 'text' ? 'text' : (_teachExamTool === 'eraser' ? 'cell' : 'crosshair');
+    document.querySelectorAll('.te-pane-annot-canvas').forEach(cv => {
+      cv.style.pointerEvents = isInteractiveDraw ? 'auto' : 'none';
+      cv.style.cursor = cursor;
+    });
+    document.querySelectorAll('.te-pane-text-layer').forEach(tl => {
+      tl.classList.toggle('td-passthrough', isPassthrough);
+    });
     if (_teachExamTool !== 'laser') {
       const dot = document.getElementById('teach-laser-dot');
       if (dot) dot.style.display = 'none';
@@ -26376,108 +27179,45 @@ service cloud.firestore {
   }
 
   (() => {
-    const wrap = document.getElementById('teach-exam-annot-wrap');
-    const cv = document.getElementById('teach-exam-annot-canvas');
-    if (!wrap || !cv) return;
-    let drawing = false, curItem = null;
-    const norm = e => [
-      Math.round(Math.max(0, Math.min(1, e.clientX / Math.max(1, window.innerWidth))) * 10000) / 10000,
-      Math.round(Math.max(0, Math.min(1, e.clientY / Math.max(1, window.innerHeight))) * 10000) / 10000
-    ];
-    const renderExamTexts = (autoId = null) => {
-      let layer = wrap.querySelector('.td-text-layer');
-      if (!layer) {
-        layer = document.createElement('div');
-        layer.className = 'td-text-layer';
-        wrap.appendChild(layer);
-      }
-      layer.innerHTML = '';
-      _teachExamStrokes.filter(x => x && x.kind === 'text').forEach(item => {
-        const box = document.createElement('div');
-        box.className = 'td-text-box' + (autoId === item.id ? ' is-selected' : '');
-        box.style.left = `${item.x * 100}%`;
-        box.style.top = `${item.y * 100}%`;
-        box.style.background = 'rgba(255,255,255,0.92)';
-        const content = document.createElement('div');
-        content.className = 'td-text-content';
-        content.dataset.placeholder = 'Ghi chú...';
-        content.style.color = item.color || '#ef4444';
-        content.style.fontSize = '15px';
-        content.textContent = item.text || '';
-        box.appendChild(content);
-        layer.appendChild(box);
-        const startEd = () => { content.contentEditable = 'true'; content.focus(); };
-        content.addEventListener('blur', () => {
-          content.contentEditable = 'false';
-          const v = (content.innerText || '').trim();
-          if (!v) _teachExamStrokes = _teachExamStrokes.filter(s => s.id !== item.id);
-          else item.text = v;
-          renderExamTexts();
-        });
-        content.addEventListener('keydown', e => {
-          e.stopPropagation();
-          if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') { e.preventDefault(); content.blur(); }
-        });
-        box.addEventListener('dblclick', e => { e.stopPropagation(); startEd(); });
-        if (autoId === item.id) setTimeout(startEd, 0);
-      });
+    let syncRaf = null;
+    const scheduleSync = () => {
+      if (!state.teachExamMode) return;
+      if (syncRaf) cancelAnimationFrame(syncRaf);
+      syncRaf = requestAnimationFrame(() => { syncRaf = null; mountTeachExamPaneAnnotations(); });
     };
-    cv.addEventListener('pointerdown', e => {
-      if (_teachExamTool === 'select' || _teachExamTool === 'laser') return;
-      e.preventDefault();
-      const pt = norm(e);
-      if (_teachExamTool === 'text') {
-        const id = 'tet_' + Date.now();
-        _teachExamStrokes.push({ id, kind: 'text', x: pt[0], y: pt[1], color: _teachExamColor, text: '' });
-        renderExamTexts(id);
-        return;
-      }
-      drawing = true;
-      cv.setPointerCapture?.(e.pointerId);
-      if (_teachExamTool === 'eraser') {
-        _teachExamStrokes = _teachExamStrokes.filter(it => it.kind === 'text' ? Math.hypot(it.x - pt[0], it.y - pt[1]) > 0.05 : !(Array.isArray(it.pts) && it.pts.some(p => Math.hypot(p[0] - pt[0], p[1] - pt[1]) < 0.025)));
-        drawTeachCanvasItems(cv, _teachExamStrokes);
-        renderExamTexts();
-        return;
-      }
-      const sr = _teachExamTool === 'highlight' ? 0.018 : 0.0028;
-      curItem = { kind: _teachExamTool, color: _teachExamColor, sizeRatio: sr, pts: [pt, pt] };
+    window.addEventListener('resize', scheduleSync);
+    window.addEventListener('ielvo-split-resize', scheduleSync);
+    window.addEventListener('pointermove', e => {
+      if (!state.teachExamMode || _teachExamTool !== 'laser') return;
+      const inExam = !document.getElementById('view-exam')?.classList.contains('hidden');
+      if (!inExam) return;
+      const dot = document.getElementById('teach-laser-dot');
+      if (dot) { dot.style.display = 'block'; dot.style.left = `${e.clientX}px`; dot.style.top = `${e.clientY}px`; }
     });
-    cv.addEventListener('pointermove', e => {
-      if (_teachExamTool === 'laser') {
-        const dot = document.getElementById('teach-laser-dot');
-        if (dot) { dot.style.display = 'block'; dot.style.left = `${e.clientX}px`; dot.style.top = `${e.clientY}px`; }
-        return;
-      }
-      if (!drawing) return;
-      const pt = norm(e);
-      if (_teachExamTool === 'eraser') {
-        _teachExamStrokes = _teachExamStrokes.filter(it => it.kind === 'text' ? Math.hypot(it.x - pt[0], it.y - pt[1]) > 0.05 : !(Array.isArray(it.pts) && it.pts.some(p => Math.hypot(p[0] - pt[0], p[1] - pt[1]) < 0.025)));
-        drawTeachCanvasItems(cv, _teachExamStrokes);
-        renderExamTexts();
-        return;
-      }
-      if (!curItem) return;
-      if (curItem.kind === 'line' || curItem.kind === 'box') curItem.pts[1] = pt;
-      else curItem.pts.push(pt);
-      drawTeachCanvasItems(cv, _teachExamStrokes, curItem);
-    });
-    const endDraw = () => {
-      if (!drawing) return;
-      drawing = false;
-      if (curItem) {
-        _teachExamStrokes.push(curItem);
-        drawTeachCanvasItems(cv, _teachExamStrokes);
-        curItem = null;
-      }
-    };
-    cv.addEventListener('pointerup', endDraw);
-    cv.addEventListener('pointercancel', endDraw);
-    window.addEventListener('resize', () => { if (state.teachExamMode) syncTeachExamCanvasSize(); });
     document.querySelectorAll('.te-tool-btn').forEach(b => b.addEventListener('click', () => { _teachExamTool = b.dataset.teTool || 'select'; syncTeachExamToolbarUI(); }));
     document.querySelectorAll('.te-color-dot').forEach(b => b.addEventListener('click', () => { _teachExamColor = b.dataset.teColor || '#ef4444'; syncTeachExamToolbarUI(); }));
-    document.getElementById('btn-te-undo')?.addEventListener('click', () => { _teachExamStrokes.pop(); drawTeachCanvasItems(cv, _teachExamStrokes); renderExamTexts(); });
-    document.getElementById('btn-te-clear')?.addEventListener('click', () => { _teachExamStrokes = []; drawTeachCanvasItems(cv, []); renderExamTexts(); });
+    document.getElementById('btn-te-undo')?.addEventListener('click', () => {
+      while (_teachExamUndoStack.length) {
+        const entry = _teachExamUndoStack.pop();
+        const arr = _teachExamAnnots[entry.pageKey];
+        if (!Array.isArray(arr)) continue;
+        const idx = arr.findIndex(x => x && x.id === entry.id);
+        if (idx >= 0) {
+          arr.splice(idx, 1);
+          mountTeachExamPaneAnnotations();
+          break;
+        }
+      }
+    });
+    document.getElementById('btn-te-clear')?.addEventListener('click', () => {
+      ['left', 'right'].forEach(pid => {
+        delete _teachExamAnnots[getTeachExamAnnotKey(pid)];
+      });
+      const prefixes = [getTeachExamAnnotKey('left'), getTeachExamAnnotKey('right')];
+      _teachExamUndoStack = _teachExamUndoStack.filter(u => !prefixes.includes(u.pageKey));
+      mountTeachExamPaneAnnotations();
+      showToast('Đã xóa toàn bộ nét vẽ trên phần hiện tại.', 'info');
+    });
   })();
 
   // ---- FULL-PAGE TEACHING EXAM LIBRARY (#teach-exams) ----
@@ -26513,7 +27253,24 @@ service cloud.firestore {
         btn.addEventListener('click', () => launchExamInTeachingMode(btn.dataset.teOpenFt, true));
       });
       container.querySelectorAll('[data-te-start-test]').forEach(btn => {
-        btn.addEventListener('click', () => launchExamInTeachingMode(btn.dataset.teStartTest, false));
+        btn.addEventListener('click', () => {
+          const tid = btn.dataset.teStartTest;
+          const t = (state.tests || []).find(x => x.id === tid);
+          if (t && t.module === 'listening') {
+            openListeningModePicker(
+              t.title || t.source || 'Listening',
+              () => {
+                state.listeningMode = 'practice';
+                launchExamInTeachingMode(tid, false);
+              },
+              t,
+              0,
+              { hideExamRoom: true, fromTeachExams: true }
+            );
+            return;
+          }
+          launchExamInTeachingMode(tid, false);
+        });
       });
     };
 
@@ -27064,6 +27821,44 @@ service cloud.firestore {
     if (titleEl) titleEl.textContent = p.title || `Khung ${paneId.toUpperCase()}`;
     syncPaneZoomUI(paneId);
 
+    if (p.type === 'loading') {
+      scrollEl.innerHTML = `
+        <div class="h-full min-h-[340px] flex flex-col items-center justify-center text-center p-6 gap-3">
+          <div class="w-9 h-9 rounded-full border-3 border-blue-500/30 border-t-blue-600 animate-spin"></div>
+          <div class="text-sm font-bold">${escapeHtml(p.loadingText || 'Đang tải tài liệu...')}</div>
+          <div class="text-xs text-slate-500 max-w-sm truncate">${escapeHtml(p.title || '')}</div>
+        </div>
+      `;
+      updatePanePageBadge(paneId);
+      return;
+    }
+
+    if (p.type === 'error') {
+      scrollEl.innerHTML = `
+        <div class="h-full min-h-[340px] flex flex-col items-center justify-center text-center p-6">
+          <div class="max-w-md w-full rounded-2xl border border-red-200 bg-white p-6 space-y-3 shadow-sm">
+            <div class="text-sm font-extrabold text-red-600">Không trình chiếu được tài liệu</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.errorMsg || 'Đã xảy ra lỗi khi tải nội dung tài liệu.')}</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" data-td-err-pick="${paneId}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Chọn file từ máy</button>
+              <button type="button" data-td-err-board="${paneId}" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold">Mở bảng trắng</button>
+            </div>
+          </div>
+        </div>
+      `;
+      scrollEl.querySelector(`[data-td-err-pick="${paneId}"]`)?.addEventListener('click', () => {
+        _teachPickerTargetPane = paneId;
+        const inp = document.getElementById('td-file-input');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      scrollEl.querySelector(`[data-td-err-board="${paneId}"]`)?.addEventListener('click', () => {
+        p.type = 'whiteboard'; p.title = 'Bảng trắng'; p.docKey = `wb_${paneId}`; p.zoom = 1.0; p.boardPages = p.boardPages || 1;
+        renderTeachPane(paneId);
+      });
+      updatePanePageBadge(paneId);
+      return;
+    }
+
     if (p.type === 'empty') {
       scrollEl.innerHTML = `
         <div class="h-full min-h-[340px] flex flex-col items-center justify-center text-center p-6">
@@ -27326,11 +28121,30 @@ service cloud.firestore {
     }
   }
 
+  async function fetchTeachDocBytesFromUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) throw new Error('Tài liệu chưa có đường dẫn hợp lệ.');
+    const driveFid = (typeof extractGoogleDriveFileId === 'function') ? extractGoogleDriveFileId(raw) : '';
+    if (driveFid && typeof isDriveUploadConfigured === 'function' && isDriveUploadConfigured() && typeof fetchGoogleDriveBlobViaScript === 'function') {
+      const blob = await fetchGoogleDriveBlobViaScript(driveFid);
+      if (blob) {
+        const ab = await blob.arrayBuffer();
+        return { bytes: new Uint8Array(ab), blob, mimeType: blob.type || '', driveFileId: driveFid };
+      }
+    }
+    const resp = await fetch(raw);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const blob = await resp.blob();
+    const ab = await blob.arrayBuffer();
+    return { bytes: new Uint8Array(ab), blob, mimeType: blob.type || resp.headers.get('content-type') || '', driveFileId: driveFid };
+  }
+
   async function loadFileIntoTeachPane(paneId, file) {
     if (!file) return;
-    openTeachDesk(true);
     const p = _teachPanes[paneId];
     p.zoom = 1.0; p.title = file.name; p.docKey = `local_${file.name}_${file.size}`; p.ytId = '';
+    p.type = 'loading'; p.loadingText = 'Đang mở file từ máy tính...'; p.errorMsg = '';
+    openTeachDesk(true);
     const lower = file.name.toLowerCase();
     try {
       if (lower.endsWith('.pdf') || file.type === 'application/pdf') {
@@ -27351,22 +28165,42 @@ service cloud.firestore {
       } else if (file.type.startsWith('image/')) {
         p.imgUrl = URL.createObjectURL(file); p.type = 'image';
       } else {
-        showToast('Định dạng file chưa được hỗ trợ trình chiếu.', 'error'); return;
+        throw new Error('Định dạng file chưa được hỗ trợ trình chiếu (hỗ trợ PDF, Word .docx, Ảnh, Video).');
       }
       await renderTeachPane(paneId);
     } catch (err) {
-      showToast('Không mở được file: ' + (err.message || err), 'error');
+      p.type = 'error';
+      p.errorMsg = (err && err.message) || 'Không mở được file đã chọn.';
+      renderTeachPane(paneId);
+      showToast('Không mở được file: ' + p.errorMsg, 'error');
     }
   }
 
   async function loadMaterialIntoTeachPane(paneId, matId) {
     const item = getMaterials().find(m => m.id === matId);
     if (!item) return;
-    openTeachDesk(true);
     const p = _teachPanes[paneId];
     p.zoom = 1.0; p.title = item.title || 'Tài liệu'; p.docKey = `mat_${item.id}`; p.ytId = '';
+    p.type = 'loading'; p.loadingText = 'Đang nạp tài liệu từ kho...'; p.errorMsg = '';
+    openTeachDesk(true);
     try {
-      if (item.isSampleBuiltIn) {
+      let blob = null;
+      const lookupKey = item.dbId || item.fileBlobKey || '';
+      if (lookupKey && typeof loadAudioBlobFromDB === 'function') {
+        try {
+          const rec = await loadAudioBlobFromDB(lookupKey);
+          blob = rec instanceof Blob ? rec : (rec && rec.blob ? rec.blob : null);
+        } catch (e) {}
+      }
+      const mediaMap = (typeof safeGet === 'function' && typeof STORAGE_KEYS !== 'undefined') ? (safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {}) || {}) : {};
+      const url = item.url || item.fileUrl || item.viewUrl || (item.dbId ? (mediaMap[item.dbId] || '') : '');
+      const lowSrc = `${item.fileName || ''} ${url || ''} ${item.fileType || ''}`.toLowerCase();
+      const mime = String(item.mimeType || '').toLowerCase();
+      const isDocx = item.fileType === 'docx' || mime.includes('wordprocessingml') || /\.docx(\?|$)/i.test(lowSrc);
+      const isImg = item.fileType === 'image' || mime.startsWith('image/') || /\.(png|jpe?g|webp|gif)(\?|$)/i.test(lowSrc);
+      const isVideo = mime.startsWith('video/') || /\.(mp4|webm|mov|mkv)(\?|$)/i.test(lowSrc);
+
+      if ((item.isBuiltinSamplePdf || item.isSampleBuiltIn) && !blob && !url) {
         const pdfjsLib = await loadPdfJsOnce();
         const buf = buildSampleMaterialPdfArrayBuffer();
         const bytes = new Uint8Array(buf);
@@ -27376,26 +28210,65 @@ service cloud.firestore {
         await renderTeachPane(paneId);
         return;
       }
-      let blob = null;
-      if (item.fileBlobKey) { try { blob = await loadAudioBlobFromDB(item.fileBlobKey); } catch {} }
-      const url = item.fileUrl || '';
-      if (item.fileType === 'docx') {
-        const buf = blob ? await blob.arrayBuffer() : await (await fetch(url)).arrayBuffer();
-        const res = await window.mammoth.convertToHtml({ arrayBuffer: buf });
-        p.docxOrigHtml = res.value || ''; p.docxHtml = p.docxOrigHtml; p.type = 'docx';
-      } else if (item.fileType === 'image') {
-        p.imgUrl = blob ? URL.createObjectURL(blob) : url; p.type = 'image';
+
+      if (!blob && !url) {
+        throw new Error('Tài liệu này chưa có file đính kèm hoặc đường dẫn hợp lệ (có thể chỉ chứa bài tập trực tiếp).');
+      }
+
+      if (isDocx) {
+        if (!window.mammoth) throw new Error('Thiếu thư viện đọc Word (.docx).');
+        const ab = blob ? await blob.arrayBuffer() : (await fetchTeachDocBytesFromUrl(url)).bytes.buffer;
+        const res = await window.mammoth.convertToHtml({ arrayBuffer: ab });
+        p.docxOrigHtml = res.value || ''; p.docxHtml = p.docxOrigHtml;
+        p.type = 'docx';
+      } else if (isImg) {
+        if (blob) {
+          p.imgUrl = URL.createObjectURL(blob);
+        } else {
+          const driveFid = (typeof extractGoogleDriveFileId === 'function') ? extractGoogleDriveFileId(url) : '';
+          if (driveFid && typeof fetchGoogleDriveBlobViaScript === 'function' && isDriveUploadConfigured()) {
+            const dBlob = await fetchGoogleDriveBlobViaScript(driveFid);
+            p.imgUrl = dBlob ? URL.createObjectURL(dBlob) : url;
+          } else {
+            p.imgUrl = url;
+          }
+        }
+        p.type = 'image';
+      } else if (isVideo) {
+        p.videoUrl = blob ? URL.createObjectURL(blob) : url;
+        p.type = 'video';
       } else {
         const pdfjsLib = await loadPdfJsOnce();
-        const buf = blob ? await blob.arrayBuffer() : await (await fetch(url)).arrayBuffer();
-        const bytes = new Uint8Array(buf);
-        p.pdfBytes = bytes.slice();
-        p.pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
-        p.type = 'pdf';
+        if (blob) {
+          const bytes = new Uint8Array(await blob.arrayBuffer());
+          p.pdfBytes = bytes.slice();
+          p.pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+          p.type = 'pdf';
+        } else {
+          const driveFid = (typeof extractGoogleDriveFileId === 'function') ? extractGoogleDriveFileId(url) : '';
+          try {
+            const fetched = await fetchTeachDocBytesFromUrl(url);
+            p.pdfBytes = fetched.bytes.slice();
+            p.pdfDoc = await pdfjsLib.getDocument({ data: fetched.bytes }).promise;
+            p.type = 'pdf';
+          } catch (pdfErr) {
+            if (driveFid) {
+              p.type = 'web';
+              p.ytId = '';
+              p.webUrl = `https://drive.google.com/file/d/${driveFid}/preview`;
+              showToast('Đang mở bản xem trước Google Drive (file lớn hoặc giới hạn CORS).', 'info');
+            } else {
+              throw pdfErr;
+            }
+          }
+        }
       }
       await renderTeachPane(paneId);
     } catch (err) {
-      showToast('Không tải được tài liệu từ kho: ' + (err.message || err), 'error');
+      p.type = 'error';
+      p.errorMsg = (err && err.message) || 'Không tải được tài liệu từ kho.';
+      renderTeachPane(paneId);
+      showToast('Không tải được tài liệu từ kho: ' + p.errorMsg, 'error');
     }
   }
 
@@ -28080,7 +28953,17 @@ service cloud.firestore {
     if (!state.teachExamMode) return;
     e.stopImmediatePropagation();
     e.preventDefault();
-    openTeachHome(true);
+    openConfirm(
+      'Về Trang chủ Giảng dạy?',
+      'Bạn có chắc muốn thoát phiên chữa đề hiện tại để quay về Trang chủ Giảng dạy?',
+      () => {
+        try { stopAudio(); stopTimer(); } catch (err) {}
+        state.teachExamMode = false;
+        state.reviewMode = false;
+        syncTeachExamOverlayVisibility();
+        openTeachHome(true);
+      }
+    );
   }, true);
 
   // Teaching Home 3 Compact Feature Cards
@@ -28182,12 +29065,13 @@ service cloud.firestore {
   });
 
   // Theme, Fullscreen, Hide/Show Topbar
-  document.getElementById('btn-td-theme')?.addEventListener('click', () => {
-    const el = document.getElementById('view-teach');
-    if (!el) return;
-    if (el.getAttribute('data-td-theme') === 'dark') el.removeAttribute('data-td-theme');
-    else el.setAttribute('data-td-theme', 'dark');
-  });
+  const toggleGlobalUiThemeFromTeach = () => {
+    const next = getCurrentUiTheme() === 'dark' ? 'light' : 'dark';
+    setUiTheme(next, true);
+    showToast(next === 'dark' ? 'Đã bật Dark Mode' : 'Đã chuyển sang Light Study', 'info');
+  };
+  document.getElementById('btn-td-theme')?.addEventListener('click', toggleGlobalUiThemeFromTeach);
+  document.querySelectorAll('.teach-theme-toggle-btn').forEach(btn => btn.addEventListener('click', toggleGlobalUiThemeFromTeach));
   document.getElementById('btn-td-fullscreen')?.addEventListener('click', () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     else document.exitFullscreen?.().catch(() => {});
