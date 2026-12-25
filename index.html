@@ -1798,6 +1798,91 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     border-color: rgba(148, 163, 184, 0.55);
   }
 
+
+  /* === PART 10: SPEAKING MODE MODAL & RESULTS PER-QUESTION AI DARK MODE === */
+  html.dark-theme #modal-speaking-mode > div {
+    background: #101731 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #modal-speaking-mode > div > div:first-child {
+    border-bottom-color: rgba(148, 163, 184, 0.2) !important;
+  }
+  html.dark-theme #modal-speaking-mode h3,
+  html.dark-theme #modal-speaking-mode .text-slate-900 {
+    color: #f8fafc !important;
+  }
+  html.dark-theme #modal-speaking-mode .text-slate-600,
+  html.dark-theme #modal-speaking-mode .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #modal-speaking-mode .bg-blue-50\/50 {
+    background: rgba(37, 99, 235, 0.18) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+  }
+  html.dark-theme #modal-speaking-mode .bg-red-50\/40 {
+    background: rgba(220, 38, 38, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+  }
+  html.dark-theme #modal-speaking-mode .bg-blue-100 {
+    background: rgba(59, 130, 246, 0.3) !important;
+    color: #dbeafe !important;
+  }
+  html.dark-theme #modal-speaking-mode .bg-red-100 {
+    background: rgba(239, 68, 68, 0.28) !important;
+    color: #fecaca !important;
+  }
+  html.dark-theme #modal-speaking-mode .text-blue-800 { color: #93c5fd !important; }
+  html.dark-theme #modal-speaking-mode .text-red-700 { color: #fca5a5 !important; }
+  html.dark-theme #view-results .sp-slot-card {
+    background: #131c38 !important;
+    border-color: rgba(148, 163, 184, 0.26) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .bg-white {
+    background: #0f172f !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .bg-blue-50 {
+    background: rgba(37, 99, 235, 0.2) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    color: #dbeafe !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .text-slate-900,
+  html.dark-theme #view-results .sp-slot-card .text-slate-800 { color: #f8fafc !important; }
+  html.dark-theme #view-results .sp-slot-card .text-slate-700,
+  html.dark-theme #view-results .sp-slot-card .text-slate-600,
+  html.dark-theme #view-results .sp-slot-card .text-slate-500 { color: #cbd5e1 !important; }
+  html.dark-theme #view-results .sp-slot-card .text-blue-700,
+  html.dark-theme #view-results .sp-slot-card .text-blue-800 { color: #93c5fd !important; }
+  html.dark-theme #view-results .sp-slot-card .text-emerald-700,
+  html.dark-theme #view-results .sp-slot-card .text-emerald-800 { color: #6ee7b7 !important; }
+  html.dark-theme #view-results .sp-slot-card .text-red-600,
+  html.dark-theme #view-results .sp-slot-card .text-red-700 { color: #fca5a5 !important; }
+  html.dark-theme #view-results .sp-slot-card .bg-emerald-100 {
+    background: rgba(6, 95, 70, 0.5) !important;
+    color: #a7f3d0 !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .bg-amber-100 {
+    background: rgba(146, 64, 14, 0.5) !important;
+    color: #fef08a !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .bg-slate-100,
+  html.dark-theme #view-results .sp-slot-card .bg-slate-200 {
+    background: #1b2648 !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .bg-purple-50 {
+    background: rgba(109, 40, 217, 0.25) !important;
+    border-color: rgba(167, 139, 250, 0.45) !important;
+    color: #ede9fe !important;
+  }
+  html.dark-theme #view-results .sp-slot-card .text-purple-700,
+  html.dark-theme #view-results .sp-slot-card .text-purple-800 {
+    color: #ddd6fe !important;
+  }
+
   /* Teaching Mode Cosmic Dark Theme Sync */
   #view-teach[data-td-theme="dark"],
   html.dark-theme #view-teach {
@@ -2721,7 +2806,10 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
   html.dark-theme #modal-confirm .bg-slate-900,
   html.dark-theme #modal-material-form .bg-slate-900,
   html.dark-theme #view-teach .te-filter-chip.bg-slate-900,
-  html.dark-theme #view-teach .te-mode-btn.bg-slate-900 {
+  html.dark-theme #view-teach .te-mode-btn.bg-slate-900,
+  html.dark-theme #hub-tab-library button.bg-slate-900,
+  html.dark-theme #view-results button.bg-slate-900,
+  html.dark-theme #modal-speaking-mode button.bg-slate-900 {
     background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
     color: #ffffff !important;
     border-color: rgba(96, 165, 250, 0.55) !important;
@@ -4778,6 +4866,35 @@ Write ONE WORD ONLY for each answer.</div>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">Focus từ</span>
           </div>
           <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Giao diện toàn trang Cosmic: vừa nghe vừa đọc transcript chạy sáng theo từng từ hoặc điền đục lỗ 1 từ.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEAKING MODE PICKER MODAL (Practice vs Exam Room) -->
+  <div id="modal-speaking-mode" class="hidden fixed inset-0 z-[180] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-slate-900">Chọn chế độ thi Speaking</h3>
+          <p id="sp-mode-modal-subtitle" class="text-[11px] text-slate-500 mt-0.5 truncate max-w-[300px]">Chọn hình thức luyện tập phù hợp</p>
+        </div>
+        <button type="button" id="btn-close-sp-mode-modal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold text-base">×</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 gap-3">
+        <button type="button" id="btn-pick-sp-practice" class="text-left p-4 rounded-xl border-2 border-blue-200 bg-blue-50/50 hover:border-blue-500 hover:bg-blue-50 transition group cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-700">Chế độ Luyện tập</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">Linh hoạt</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Xem danh sách câu hỏi, chọn câu muốn trả lời, ghi âm lại thoải mái và viết ghi chú dàn ý.</p>
+        </button>
+        <button type="button" id="btn-pick-sp-exam" class="text-left p-4 rounded-xl border-2 border-red-200 bg-red-50/40 hover:border-red-500 hover:bg-red-50 transition group cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 group-hover:text-red-700">Chế độ Phòng thi</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Chuẩn thi thật</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Giám khảo đọc từng câu hỏi (ẩn đề), đếm ngược 5 giây chuẩn bị và tự động ghi âm nối tiếp như phòng thi thật.</p>
         </button>
       </div>
     </div>
@@ -7644,6 +7761,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     stuReportChart: null,
     strictExamMode: false,
     listeningMode: 'practice', // 'practice' (pause + speed) | 'exam' (no pause, 1.0x)
+    speakingMode: 'practice', // 'practice' | 'exam'
     tabSwitches: 0,
     partSeconds: {},
     speakingFlowMode: false,
@@ -10624,9 +10742,9 @@ ${numberedScript}`;
                   </div>
                   <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                     ${kind === 'auto'
-                      ? `<button type="button" data-start-auto-sp="${t.id}" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Thi Full Speaking</button>
+                      ? `<button type="button" data-start-auto-sp="${t.id}" class="flex-1 px-3 py-2 rounded-xl btn-cobalt text-xs font-bold transition cursor-pointer">Thi Full Speaking</button>
                          <button type="button" data-save-auto-sp="${t.id}" class="manager-only px-2.5 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold">Lưu</button>`
-                      : `<button type="button" data-start-test="${t.id}" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Thi Full Speaking</button>
+                      : `<button type="button" data-start-test="${t.id}" class="flex-1 px-3 py-2 rounded-xl btn-cobalt text-xs font-bold transition cursor-pointer">Thi Full Speaking</button>
                          <button type="button" data-assign-test="${t.id}" class="manager-only px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-semibold">Giao bài</button>
                          <button type="button" data-delete-test="${t.id}" class="manager-only px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold">Xóa</button>`}
                   </div>
@@ -10640,8 +10758,10 @@ ${numberedScript}`;
         const rolled = generateRandomStandardSpeakingFullTest();
         if (!rolled) { showToast('Cần ít nhất Part 1 và Part 2/3 trong kho đề Speaking để tự ghép.', 'error'); return; }
         rolled.isAutoRandomSpeaking = true;
-        state.speakingFlowMode = true;
-        startExam(rolled.id, null, false, rolled);
+        openSpeakingModePicker(rolled.title || 'Full Speaking ngẫu nhiên', mode => {
+          state.speakingFlowMode = (mode === 'exam');
+          startExam(rolled.id, null, false, rolled);
+        });
       });
       document.getElementById('btn-sp-full-open-mixer')?.addEventListener('click', openSpeakingMixerModal);
       return;
@@ -11200,6 +11320,7 @@ ${numberedScript}`;
   // FULL TEST LOBBY (Pre-test / Sound Check)
   // =========================================================================
   function openFullTestLobby(resetSession = true, fullTestId = null) {
+    if (typeof clearAllTeachExamAnnots === 'function') clearAllTeachExamAnnots();
     if (fullTestId) state.activeFullTestId = fullTestId;
     if (resetSession) {
       state.fullTestMode = true;
@@ -11351,6 +11472,20 @@ ${numberedScript}`;
     startExam(testId, null, false, buildSinglePartVirtualTest(baseTest, partIdx));
   }
 
+  let pendingSpModeCallback = null;
+  function openSpeakingModePicker(title, onPick) {
+    pendingSpModeCallback = onPick;
+    const modal = document.getElementById('modal-speaking-mode');
+    const sub = document.getElementById('sp-mode-modal-subtitle');
+    if (sub) sub.textContent = title || 'Chọn hình thức luyện tập Speaking';
+    if (modal) modal.classList.remove('hidden');
+  }
+  function closeSpeakingModePicker() {
+    const modal = document.getElementById('modal-speaking-mode');
+    if (modal) modal.classList.add('hidden');
+    pendingSpModeCallback = null;
+  }
+
   let pendingLisModeCallback = null;
   let pendingLisPracticeTarget = null;
   let pendingLisPracticeOpts = {};
@@ -11432,6 +11567,7 @@ ${numberedScript}`;
 
     stopTimer();
     stopAudio();
+    if (typeof clearAllTeachExamAnnots === 'function') clearAllTeachExamAnnots();
 
     state.activeTest = test;
     state.fullTestMode = Boolean(isFullTest && !reviewAttempt);
@@ -11595,9 +11731,9 @@ ${numberedScript}`;
     document.getElementById('review-mode-badge').classList.toggle('hidden', !isRev);
     const submitBtn = document.getElementById('btn-submit-exam');
     const isTeachEx = Boolean(state.teachExamMode);
-    submitBtn.classList.toggle('hidden', (!isTeachEx && isRev) || isSpeakingFullTestLive());
+    submitBtn.classList.toggle('hidden', !isTeachEx && isRev);
     const bottomNavWrap = document.getElementById('inspera-bottom-nav-wrap');
-    if (bottomNavWrap) bottomNavWrap.classList.toggle('hidden', isSpeakingFullTestLive());
+    if (bottomNavWrap) bottomNavWrap.classList.toggle('hidden', false);
     if (isRev) hideFinishSectionScreen();
     if (isTeachEx) {
       submitBtn.disabled = false;
@@ -11849,7 +11985,7 @@ ${numberedScript}`;
 
   function isSpeakingFullTestLive() {
     const t = state.activeTest;
-    return Boolean(t && t.module === 'speaking' && !t.isSinglePart && (t.parts || []).length >= 2 && !state.reviewMode);
+    return Boolean(t && t.module === 'speaking' && state.speakingMode === 'exam' && !state.reviewMode);
   }
 
   function cancelSpeakingExaminerAndTimers() {
@@ -12065,12 +12201,17 @@ ${numberedScript}`;
                   <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
                 </div>
                 <div class="space-y-1.5">
-                  <h2 class="text-lg font-bold text-slate-900">Phòng thi IELTS Speaking Full Test</h2>
-                  <p class="text-xs text-slate-600 leading-relaxed">Giám khảo sẽ đọc giới thiệu và từng câu hỏi tự động. Sau mỗi câu hỏi có 5 giây chuẩn bị trước khi tự động ghi âm và chuyển câu khi hết giờ.</p>
+                  <h2 class="text-lg font-bold text-slate-900">${(test.parts || []).length > 1 ? 'Phòng thi IELTS Speaking Full Test' : 'Phòng thi IELTS Speaking (' + escapeHtml(part.label || 'Practice') + ')'}</h2>
+                  <p class="text-xs text-slate-600 leading-relaxed">Giám khảo sẽ đọc giới thiệu và từng câu hỏi tự động. Sau mỗi câu hỏi có 5 giây chuẩn bị trước khi tự động ghi âm và chuyển câu khi hết giờ. Bạn vẫn có thể nộp bài giữa chừng bất cứ lúc nào.</p>
                 </div>
-                <button type="button" id="btn-sp-full-begin" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
-                  Bắt đầu thi Speaking
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                  <button type="button" id="btn-sp-full-begin" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                    Bắt đầu thi Speaking
+                  </button>
+                  <button type="button" id="btn-sp-full-submit-now" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                    Nộp bài Speaking
+                  </button>
+                </div>
               </div>
             ` : `
               <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
@@ -12118,9 +12259,13 @@ ${numberedScript}`;
                           ? 'Hết 1 phút chuẩn bị sẽ tự động bắt đầu ghi âm.'
                           : 'Đang chờ giám khảo hoàn tất...'))}
                   </div>
-                  ${state.speakingPhase === 'recording' ? `
-                    <button type="button" id="btn-sp-full-next-now" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Xong câu này &rarr;</button>
-                  ` : ''}
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">Đã ghi: ${Object.keys(state.speakingRecordings || {}).length}/${getSpeakingSlotsForTest(test).length} câu</span>
+                    ${state.speakingPhase === 'recording' ? `
+                      <button type="button" id="btn-sp-full-next-now" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer">Xong câu này &rarr;</button>
+                    ` : ''}
+                    <button type="button" id="btn-sp-full-submit-now" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Nộp bài Speaking</button>
+                  </div>
                 </div>
               </div>
             `}
@@ -12156,9 +12301,13 @@ ${numberedScript}`;
             try { state.speakingRecorder.stop(); } catch (e) {}
           }
         });
+        document.getElementById('btn-sp-full-submit-now')?.addEventListener('click', () => {
+          confirmAndSubmitSpeakingMidway();
+        });
         document.getElementById('speaking-notes')?.addEventListener('input', e => {
           state.answers[part.id] = e.target.value;
         });
+        if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
         return;
       }
 
@@ -12236,7 +12385,7 @@ ${numberedScript}`;
                 `}
                 ${part.questionsText && curQIdx > 0 ? `<button type="button" id="btn-sp-prev-q" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Câu trước</button>` : ''}
                 ${part.questionsText && curQIdx < qList.length - 1 ? `<button type="button" id="btn-sp-next-q" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Câu tiếp</button>` : ''}
-                <button type="button" id="btn-sp-finish-now" class="ml-auto px-3 py-2 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-semibold">Kết thúc bài test</button>
+                <button type="button" id="btn-sp-finish-now" class="ml-auto px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Nộp bài Speaking</button>
               </div>
             ` : ''}
 
@@ -12281,7 +12430,7 @@ ${numberedScript}`;
       document.getElementById('btn-sp-prev-q')?.addEventListener('click', () => { stopSpeakingPhaseAndRecorder(true); state.speakingQIdx = Math.max(0, curQIdx - 1); renderExamPart(); });
       document.getElementById('btn-sp-next-q')?.addEventListener('click', () => { stopSpeakingPhaseAndRecorder(true); state.speakingQIdx = Math.min(qList.length - 1, curQIdx + 1); renderExamPart(); });
       document.getElementById('btn-sp-finish-now')?.addEventListener('click', () => {
-        openConfirm('Kết thúc bài thi Speaking?', 'Hệ thống sẽ dừng ghi âm hiện tại và chuyển sang màn hình kết quả.', () => submitExam());
+        confirmAndSubmitSpeakingMidway();
       });
       rightPane.querySelectorAll('[data-dl-sp-rec]').forEach(b => {
         b.addEventListener('click', () => downloadSpeakingRecording(b.dataset.dlSpRec));
@@ -14164,7 +14313,12 @@ ${numberedScript}`;
         </div>
       `;
     } else if (record.module === 'speaking') {
-      const recEntries = Object.entries(state.speakingRecordings);
+      const spSlots = getSpeakingSlotsForTest(test, record);
+      const answeredCnt = spSlots.filter(s => Boolean(state.speakingRecordings[s.recKey])).length;
+      const overallQuota = getSpeakingAiQuotaStatus(record.testId || (test && test.id), 'overall');
+      const overallQuotaPill = overallQuota.isManager
+        ? '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">Không giới hạn (GV)</span>'
+        : `<span id="res-sp-overall-quota" class="px-2 py-0.5 rounded-full ${overallQuota.remaining > 0 ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-700'} text-[10px] font-bold">${overallQuota.remaining > 0 ? `Còn ${overallQuota.remaining}/${overallQuota.max} lượt/tuần` : `Hết lượt tuần này`}</span>`;
       mainContent = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="bg-slate-900 text-white rounded-xl p-5 text-center">
@@ -14172,33 +14326,35 @@ ${numberedScript}`;
             <div id="res-page-sp-band" class="text-4xl font-extrabold mt-1">${record.band && record.band !== 'Self' ? escapeHtml(String(record.band)) : '--'}</div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-5 text-center">
-            <div class="text-xs uppercase tracking-wider text-slate-500">Số bản ghi âm</div>
-            <div class="text-3xl font-extrabold text-slate-900 mt-1">${recEntries.length}</div>
+            <div class="text-xs uppercase tracking-wider text-slate-500">Đã trả lời</div>
+            <div id="res-sp-answered-count" class="text-3xl font-extrabold text-slate-900 mt-1">${answeredCnt} / ${spSlots.length}</div>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 p-5 text-center">
             <div class="text-xs uppercase tracking-wider text-slate-500">Thời gian thi</div>
             <div class="text-3xl font-extrabold text-slate-900 mt-1">${formatTime(record.elapsedSeconds)}</div>
           </div>
         </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Chấm tổng thể Speaking (4 tiêu chí IELTS)</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Nếu nộp giữa chừng, AI chỉ chấm các câu đã ghi âm/ghi chú. Trả lời lại từng câu không giới hạn; chấm AI giới hạn 2 lần/tuần cho mỗi câu (Học viên).</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${overallQuotaPill}
+              <button type="button" id="btn-res-grade-speaking" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">Chấm tổng thể bằng AI</button>
+            </div>
+          </div>
+          <div id="res-sp-ai-report" class="text-xs space-y-2.5"></div>
+        </div>
         <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Bản ghi âm của bạn</div>
-            <button type="button" id="btn-res-grade-speaking" class="manager-only px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm Speaking bằng AI</button>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Từng câu hỏi: Trả lời lại &amp; Chấm AI lẻ (4 tiêu chí)</div>
+            <span class="text-[11px] text-slate-500">Ghi âm lại không giới hạn</span>
           </div>
-          ${recEntries.length ? recEntries.map(([k, r]) => `
-            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div><strong>${escapeHtml(r.partLabel || k)}</strong> <span class="text-slate-600">(${r.durationSec}s)</span> - <span class="text-slate-700">${escapeHtml((r.questionText || '').slice(0, 95))}</span></div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-res-transcribe-sp="${k}" class="manager-only px-2.5 py-1 rounded border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold">Transcribe AI</button>
-                  <button type="button" data-res-dl-sp="${k}" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold">Lưu file ghi âm</button>
-                </div>
-              </div>
-              <audio controls src="${r.url}" class="w-full h-9"></audio>
-              <div id="res-sp-tr-${k}" class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2.5">${r.transcript ? '<span class="font-semibold text-slate-500">Transcript: </span>' + escapeHtml(r.transcript) : '<span class="text-slate-400 italic">Chưa có transcript tự động cho câu này.</span>'}</div>
-            </div>
-          `).join('') : '<div class="text-xs text-slate-500">Chưa có bản ghi âm nào được lưu trong lượt thi này.</div>'}
-          <div id="res-sp-ai-report" class="text-xs space-y-2.5 pt-2"></div>
+          <div class="space-y-3">
+            ${spSlots.length ? spSlots.map(slot => renderSpeakingResultSlotCardHtml(slot, record)).join('') : '<div class="text-xs text-slate-500">Không tìm thấy danh sách câu hỏi Speaking cho lượt thi này.</div>'}
+          </div>
         </div>
       `;
     }
@@ -14318,37 +14474,445 @@ ${numberedScript}`;
       });
     });
 
-    body.querySelectorAll('[data-res-dl-sp]').forEach(b => {
-      b.addEventListener('click', () => downloadSpeakingRecording(b.dataset.resDlSp));
-    });
     if (record.speakingAiGrade) {
       renderSpeakingAiReport(record.speakingAiGrade);
     }
     document.getElementById('btn-res-grade-speaking')?.addEventListener('click', () => {
-      if (!state.settings.geminiKey) {
-        showToast('Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.', 'info');
-        exitToHub();
-        switchHubTab('settings');
-        return;
-      }
       gradeSpeakingWithAI();
     });
-    body.querySelectorAll('[data-res-transcribe-sp]').forEach(btn => {
-      btn.addEventListener('click', () => transcribeSpeakingRecordingKey(btn.dataset.resTranscribeSp));
+    bindSpeakingResultSlotEvents(body, record);
+  }
+
+  const SP_AI_QUOTA_KEY = 'lexi_mock_sp_ai_quota_v1';
+  const SP_AI_WEEK_MS = 7 * 24 * 3600 * 1000;
+  const SP_AI_MAX_PER_WEEK = 2;
+  let _spResRecorder = null;
+  let _spResRecKey = null;
+  let _spResRecStream = null;
+  let _spResRecChunks = [];
+  let _spResRecStartMs = 0;
+  let _spResRecTimer = null;
+
+  function getSpeakingAiQuotaScope(testId, slotKey) {
+    const uid = (state.currentUser && state.currentUser.id) || 'anon';
+    return `${uid}::${testId || 'unknown'}::${slotKey || 'overall'}`;
+  }
+
+  function getSpeakingAiQuotaStatus(testId, slotKey) {
+    const isManager = Boolean(state.currentUser && state.currentUser.role === 'manager');
+    const map = safeGet(SP_AI_QUOTA_KEY, {}) || {};
+    const scope = getSpeakingAiQuotaScope(testId, slotKey);
+    const now = Date.now();
+    const arr = Array.isArray(map[scope]) ? map[scope].filter(ts => typeof ts === 'number' && (now - ts) < SP_AI_WEEK_MS).sort((a, b) => a - b) : [];
+    const used = arr.length;
+    const remaining = Math.max(0, SP_AI_MAX_PER_WEEK - used);
+    const nextResetDateStr = arr.length ? new Date(arr[0] + SP_AI_WEEK_MS).toLocaleDateString('vi-VN') : '';
+    return { isManager, used, max: SP_AI_MAX_PER_WEEK, remaining, nextResetDateStr, canGrade: isManager || remaining > 0 };
+  }
+
+  function recordSpeakingAiQuotaUse(testId, slotKey) {
+    if (state.currentUser && state.currentUser.role === 'manager') return;
+    const map = safeGet(SP_AI_QUOTA_KEY, {}) || {};
+    const scope = getSpeakingAiQuotaScope(testId, slotKey);
+    const now = Date.now();
+    const arr = Array.isArray(map[scope]) ? map[scope].filter(ts => typeof ts === 'number' && (now - ts) < SP_AI_WEEK_MS) : [];
+    arr.push(now);
+    map[scope] = arr;
+    safeSet(SP_AI_QUOTA_KEY, map);
+  }
+
+  function getSpeakingSlotsForTest(test, record = null) {
+    const slots = [];
+    if (test && Array.isArray(test.parts)) {
+      test.parts.forEach((p, pIdx) => {
+        const pNum = p.taskNum || (p.id === 'sp2' ? 2 : (p.id === 'sp3' ? 3 : pIdx + 1));
+        const partId = p.id || `sp${pIdx + 1}`;
+        const partLabel = p.label || `Part ${pNum}`;
+        if (p.cueCard) {
+          slots.push({ recKey: `${partId}_q0`, partId, partLabel, pNum, qIdx: 0, questionText: p.cueCard, isCueCard: true });
+        } else if (Array.isArray(p.questionsText) && p.questionsText.length) {
+          p.questionsText.forEach((qt, qi) => {
+            slots.push({ recKey: `${partId}_q${qi}`, partId, partLabel, pNum, qIdx: qi, questionText: qt, isCueCard: false });
+          });
+        }
+      });
+    }
+    if (!slots.length && record && Array.isArray(record.recordingKeys)) {
+      record.recordingKeys.forEach((rk, i) => {
+        slots.push({ recKey: rk.recKey, partId: rk.recKey.split('_')[0] || 'sp', partLabel: rk.partLabel || `Câu ${i + 1}`, pNum: 1, qIdx: i, questionText: rk.questionText || '', isCueCard: false });
+      });
+    }
+    return slots;
+  }
+
+  function stopSpeakingRecorderAndFlush() {
+    return new Promise(resolve => {
+      clearSpeakingPhaseTimer();
+      if (typeof cancelSpeakingExaminerAndTimers === 'function') cancelSpeakingExaminerAndTimers();
+      try { stopLiveSpeechRecognition(); } catch (e) {}
+      const rec = state.speakingRecorder;
+      if (rec && rec.state !== 'inactive') {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        const prevOnStop = rec.onstop;
+        rec._skipSave = false;
+        rec.onstop = ev => {
+          try { if (typeof prevOnStop === 'function') prevOnStop.call(rec, ev); } finally { finish(); }
+        };
+        try { rec.stop(); } catch (e) { finish(); }
+        setTimeout(finish, 1200);
+      } else {
+        if (state.speakingStream) {
+          try { state.speakingStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          state.speakingStream = null;
+        }
+        state.speakingPhase = 'idle';
+        resolve();
+      }
     });
   }
 
+  function confirmAndSubmitSpeakingMidway() {
+    const test = state.activeTest;
+    if (!test || test.module !== 'speaking' || state.reviewMode) return;
+    const total = getSpeakingSlotsForTest(test).length;
+    const activeExtra = (state.speakingRecorder && state.speakingRecorder.state !== 'inactive') ? 1 : 0;
+    const done = Math.min(total || 99, Object.keys(state.speakingRecordings || {}).length + activeExtra);
+    const msg = total > 0 && done < total
+      ? `Bạn đã ghi âm ${done}/${total} câu. Các câu đã làm vẫn sẽ được chấm AI, và bạn có thể trả lời bổ sung hoặc trả lời lại từng câu ngay trong trang kết quả.`
+      : `Bạn đã ghi âm ${done} câu. Xác nhận nộp bài để xem kết quả và chấm AI?`;
+    openConfirm('Nộp bài Speaking?', msg, async () => {
+      await stopSpeakingRecorderAndFlush();
+      submitExam();
+    });
+  }
+
+  function renderSpeakingCriteriaReportHtml(g, headingLabel = 'Band Speaking (quy tròn xuống 0.5)', showSampleAnswer = false) {
+    const c = g.criteria || {};
+    const labels = { FC: 'Fluency & Coherence', LR: 'Lexical Resource', GRA: 'Grammar', PR: 'Pronunciation' };
+    return `
+      <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg p-2.5">
+        <div>
+          <div class="font-bold text-slate-900">${escapeHtml(headingLabel)}</div>
+          ${g.modelUsed ? `<div class="text-[10px] text-slate-500">Model: ${escapeHtml(g.modelUsed)}</div>` : ''}
+        </div>
+        <span class="text-xl font-extrabold text-blue-700">${escapeHtml(String(g.overall))}</span>
+      </div>
+      ${g.examinerVerdict ? `<div class="bg-white border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong>Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${Object.keys(labels).map(k => c[k] ? `
+          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
+            <div class="flex items-center justify-between font-bold text-slate-900"><span>${k} - ${labels[k]}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(String(c[k].band))}</span></div>
+            <div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
+          </div>
+        ` : '').join('')}
+      </div>
+      ${Array.isArray(g.fixes) && g.fixes.length ? `
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5">
+          <div class="font-bold text-slate-800">Điểm cần sửa</div>
+          ${g.fixes.slice(0, 6).map(f => `<div class="text-[11px]"><span class="line-through text-red-600">${escapeHtml(f.original)}</span> &rarr; <strong class="text-emerald-700">${escapeHtml(f.better)}</strong> <span class="text-slate-500">(${escapeHtml(f.reason || '')})</span></div>`).join('')}
+        </div>
+      ` : ''}
+      ${showSampleAnswer && g.sampleAnswer ? `
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1">
+          <div class="font-bold text-slate-800">Câu trả lời mẫu Band 8.0+</div>
+          <div class="text-[11px] text-slate-700 leading-relaxed">${escapeHtml(g.sampleAnswer)}</div>
+        </div>
+      ` : ''}
+      ${Array.isArray(g.upgrades) && g.upgrades.length ? `
+        <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1">
+          <div class="font-bold text-slate-800">Gợi ý diễn đạt tự nhiên Band 8.0+</div>
+          ${g.upgrades.map(u => `<div class="text-[11px] text-slate-700">- ${escapeHtml(u)}</div>`).join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function renderSpeakingResultSlotCardHtml(slot, record) {
+    const k = slot.recKey;
+    const r = state.speakingRecordings[k] || null;
+    const tid = record.testId || (state.activeTest && state.activeTest.id);
+    const qQuota = getSpeakingAiQuotaStatus(tid, k);
+    const qGrade = (record.speakingQuestionGrades && record.speakingQuestionGrades[k]) || null;
+    const isRecThis = (_spResRecKey === k);
+    const statusBadge = r
+      ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Đã ghi (${r.durationSec || 1}s)${r.retryCount ? ` · Lần #${r.retryCount + 1}` : ''}</span>`
+      : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Chưa trả lời</span>';
+    const quotaBadge = qQuota.isManager
+      ? '<span class="px-2 py-0.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-[10px] font-bold">AI: Không giới hạn</span>'
+      : `<span data-res-sp-quota="${escapeHtml(k)}" class="px-2 py-0.5 rounded-full ${qQuota.remaining > 0 ? 'bg-blue-50 border border-blue-200 text-blue-700' : 'bg-red-50 border border-red-200 text-red-700'} text-[10px] font-bold">${qQuota.remaining > 0 ? `AI còn ${qQuota.remaining}/${qQuota.max}/tuần` : `Hết lượt AI tuần này`}</span>`;
+    return `
+      <div id="res-sp-slot-${escapeHtml(k)}" class="sp-slot-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <strong class="text-xs text-slate-900">${escapeHtml(slot.partLabel)}${slot.isCueCard ? ' - Cue Card' : ` - Câu ${slot.qIdx + 1}`}</strong>
+              ${statusBadge}
+              ${qGrade ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">Band ${escapeHtml(String(qGrade.overall))}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(slot.questionText || '')}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${quotaBadge}
+            <button type="button" data-res-rerecord-sp="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg ${isRecThis ? 'bg-red-600 text-white' : 'bg-slate-900 hover:bg-blue-700 text-white'} text-[11px] font-bold transition cursor-pointer">${isRecThis ? 'Dừng & Lưu' : (r ? 'Trả lời lại' : 'Trả lời ngay')}</button>
+            <button type="button" data-res-grade-sp-q="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer">Chấm AI câu này</button>
+            ${r ? `<button type="button" data-res-transcribe-sp="${escapeHtml(k)}" class="manager-only px-2.5 py-1.5 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold cursor-pointer">Transcribe AI</button>` : ''}
+            ${r ? `<button type="button" data-res-dl-sp="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold cursor-pointer">Lưu file</button>` : ''}
+          </div>
+        </div>
+        ${isRecThis ? `<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold"><span class="rec-dot"></span><span>Đang ghi âm lại câu này... <span id="res-sp-rec-timer-${escapeHtml(k)}" class="font-mono tabular-nums">00:00</span></span></div>` : ''}
+        ${r && r.url ? `<audio controls src="${r.url}" class="w-full h-9"></audio>` : ''}
+        <div id="res-sp-tr-${escapeHtml(k)}" class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2.5">${r && r.transcript ? '<span class="font-semibold text-slate-500">Transcript: </span>' + escapeHtml(r.transcript) : '<span class="text-slate-400 italic">Chưa có transcript cho câu này.</span>'}</div>
+        <div id="res-sp-q-ai-${escapeHtml(k)}" class="text-xs space-y-2">${qGrade ? renderSpeakingCriteriaReportHtml(qGrade, 'Band câu này (4 tiêu chí IELTS)', true) : ''}</div>
+      </div>
+    `;
+  }
+
+  function refreshSpeakingResultSlotCard(recKey, record) {
+    const slots = getSpeakingSlotsForTest(state.activeTest, record);
+    const slot = slots.find(s => s.recKey === recKey);
+    const card = document.getElementById(`res-sp-slot-${recKey}`);
+    if (!slot || !card) return;
+    card.outerHTML = renderSpeakingResultSlotCardHtml(slot, record);
+    const fresh = document.getElementById(`res-sp-slot-${recKey}`);
+    if (fresh) bindSpeakingResultSlotEvents(fresh.parentElement, record, recKey);
+    const ansEl = document.getElementById('res-sp-answered-count');
+    if (ansEl) {
+      const answeredCnt = slots.filter(s => Boolean(state.speakingRecordings[s.recKey])).length;
+      ansEl.textContent = `${answeredCnt} / ${slots.length}`;
+    }
+  }
+
+  function bindSpeakingResultSlotEvents(rootEl, record, onlyKey = null) {
+    if (!rootEl) return;
+    const scope = onlyKey ? document.getElementById(`res-sp-slot-${onlyKey}`) : rootEl;
+    if (!scope) return;
+    scope.querySelectorAll('[data-res-dl-sp]').forEach(b => {
+      b.addEventListener('click', () => downloadSpeakingRecording(b.dataset.resDlSp));
+    });
+    scope.querySelectorAll('[data-res-transcribe-sp]').forEach(btn => {
+      btn.addEventListener('click', () => transcribeSpeakingRecordingKey(btn.dataset.resTranscribeSp));
+    });
+    scope.querySelectorAll('[data-res-rerecord-sp]').forEach(btn => {
+      btn.addEventListener('click', () => toggleResultsSpeakingReRecord(btn.dataset.resRerecordSp, record));
+    });
+    scope.querySelectorAll('[data-res-grade-sp-q]').forEach(btn => {
+      btn.addEventListener('click', () => gradeSingleSpeakingQuestionWithAI(btn.dataset.resGradeSpQ));
+    });
+  }
+
+  async function toggleResultsSpeakingReRecord(recKey, record) {
+    if (!record) return;
+    if (_spResRecorder && _spResRecorder.state !== 'inactive') {
+      const prevKey = _spResRecKey;
+      try { _spResRecorder.stop(); } catch (e) {}
+      if (prevKey === recKey) return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      showToast('Trình duyệt không hỗ trợ ghi âm micro (MediaRecorder).', 'error');
+      return;
+    }
+    const slots = getSpeakingSlotsForTest(state.activeTest, record);
+    const slot = slots.find(s => s.recKey === recKey) || { recKey, partLabel: recKey, questionText: '' };
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      _spResRecStream = stream;
+      const mimeType = (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))
+        ? 'audio/webm;codecs=opus'
+        : ((MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '');
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      _spResRecorder = recorder;
+      _spResRecKey = recKey;
+      _spResRecChunks = [];
+      _spResRecStartMs = Date.now();
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) _spResRecChunks.push(e.data); };
+      recorder.onstop = () => {
+        clearInterval(_spResRecTimer); _spResRecTimer = null;
+        try { stopLiveSpeechRecognition(); } catch (e) {}
+        if (_spResRecStream) {
+          try { _spResRecStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          _spResRecStream = null;
+        }
+        const chunks = _spResRecChunks.slice();
+        const durSec = Math.max(1, Math.round((Date.now() - _spResRecStartMs) / 1000));
+        _spResRecorder = null;
+        _spResRecKey = null;
+        if (chunks.length) {
+          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          const prevRec = state.speakingRecordings[recKey];
+          const retryCount = prevRec ? ((prevRec.retryCount || 0) + 1) : 0;
+          const dbId = `rec_${Date.now()}_${recKey}`;
+          const capturedTr = ((state.speakingTranscripts && state.speakingTranscripts[recKey]) || '').trim();
+          state.speakingRecordings[recKey] = {
+            blob,
+            url: URL.createObjectURL(blob),
+            mimeType: blob.type || 'audio/webm',
+            durationSec: durSec,
+            partLabel: slot.partLabel,
+            questionText: slot.questionText,
+            transcript: capturedTr,
+            retryCount,
+            dbId
+          };
+          saveAudioBlobToDB(dbId, blob, { durationSec: durSec, partLabel: slot.partLabel, questionText: slot.questionText, transcript: capturedTr });
+          if (!Array.isArray(record.recordingKeys)) record.recordingKeys = [];
+          const existingIdx = record.recordingKeys.findIndex(x => x.recKey === recKey);
+          const rkObj = { recKey, dbId, durationSec: durSec, partLabel: slot.partLabel, questionText: slot.questionText, transcript: capturedTr, retryCount };
+          if (existingIdx >= 0) record.recordingKeys[existingIdx] = rkObj;
+          else record.recordingKeys.push(rkObj);
+          safeSet(STORAGE_KEYS.HISTORY, state.history);
+          const subRec = state.submissions.find(s => s.historyId === record.id);
+          if (subRec) {
+            subRec.recordingKeys = record.recordingKeys.slice();
+            safeSet(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+          }
+          showToast(`Đã lưu bản ghi mới cho ${slot.partLabel} (${durSec}s).`, 'success');
+        }
+        refreshSpeakingResultSlotCard(recKey, record);
+      };
+      recorder.start();
+      try { startLiveSpeechRecognition(recKey); } catch (e) {}
+      refreshSpeakingResultSlotCard(recKey, record);
+      _spResRecTimer = setInterval(() => {
+        const el = document.getElementById(`res-sp-rec-timer-${recKey}`);
+        if (el) el.textContent = formatTime(Math.floor((Date.now() - _spResRecStartMs) / 1000));
+      }, 500);
+    } catch (err) {
+      showToast('Không thể mở micro: ' + (err.message || 'Vui lòng cấp quyền micro.'), 'error');
+    }
+  }
+
+  async function gradeSingleSpeakingQuestionWithAI(recKey) {
+    const rec = state.history.find(h => h.id === state.activeRecordId);
+    if (!rec) return;
+    const tid = rec.testId || (state.activeTest && state.activeTest.id) || 'unknown';
+    const quota = getSpeakingAiQuotaStatus(tid, recKey);
+    const reportEl = document.getElementById(`res-sp-q-ai-${recKey}`);
+    if (!reportEl) return;
+    if (!quota.canGrade) {
+      const msg = `Bạn đã dùng hết ${quota.max} lượt chấm AI cho câu này trong tuần. Lượt mới mở lại từ ngày ${quota.nextResetDateStr}. Bạn vẫn có thể trả lời lại không giới hạn.`;
+      showToast(msg, 'info');
+      const prevGrade = (rec.speakingQuestionGrades && rec.speakingQuestionGrades[recKey]) || null;
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (prevGrade ? renderSpeakingCriteriaReportHtml(prevGrade, 'Band câu này (lần chấm gần nhất)', true) : '');
+      return;
+    }
+    if (!state.settings.geminiKey) {
+      const msg = (state.currentUser && state.currentUser.role === 'student')
+        ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
+        : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
+      showToast(msg, 'info');
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
+      return;
+    }
+    const r = state.speakingRecordings[recKey];
+    const slots = getSpeakingSlotsForTest(state.activeTest, rec);
+    const slot = slots.find(s => s.recKey === recKey) || { recKey, partLabel: r?.partLabel || recKey, questionText: r?.questionText || '' };
+    const noteText = (r && r.transcript) || (state.answers[slot.partId] || '').trim();
+    if (!r && !noteText) {
+      showToast('Hãy ghi âm câu trả lời trước khi bấm Chấm AI câu này.', 'info');
+      return;
+    }
+
+    reportEl.innerHTML = '<div class="text-blue-700 font-semibold">Đang chấm câu trả lời theo 4 tiêu chí IELTS Speaking...</div>';
+    const promptText = `Bạn là giám khảo IELTS Speaking chính thức. Hãy đánh giá RIÊNG câu trả lời sau đây theo IELTS Speaking Public Band Descriptors.
+Câu hỏi (${slot.partLabel}): ${slot.questionText}
+NGUYÊN TẮC:
+1. Chấm khách quan theo 4 tiêu chí (FC, LR, GRA, PR). MỖI tiêu chí BẮT BUỘC LÀ SỐ NGUYÊN TRÒN từ 1 đến 9.
+2. Overall là trung bình cộng 4 tiêu chí, quy tròn xuống theo nấc 0.5.
+3. Trả lời tiếng Việt ngắn gọn, CHỈ dùng dấu gạch nối chuẩn (-), TUYỆT ĐỐI không dùng dấu em-dash.
+4. TRẢ VỀ DUY NHẤT JSON HỢP LỆ:
+{
+  "transcript": "Nội dung thí sinh nói (nếu có audio)",
+  "examinerVerdict": "Nhận xét tổng quan 1-2 câu.",
+  "criteria": {
+    "FC": { "band": 7, "note": "Fluency & Coherence (1-2 câu)" },
+    "LR": { "band": 7, "note": "Lexical Resource (1-2 câu)" },
+    "GRA": { "band": 6, "note": "Grammatical Range & Accuracy (1-2 câu)" },
+    "PR": { "band": 7, "note": "Pronunciation (1-2 câu)" }
+  },
+  "fixes": [
+    { "original": "cụm cần sửa", "better": "cách nói tự nhiên hơn", "reason": "lý do ngắn" }
+  ],
+  "sampleAnswer": "Câu trả lời mẫu tự nhiên Band 8.0+ cho câu hỏi này."
+}
+${noteText ? '\nGhi chú / transcript hiện có:\n' + noteText : ''}`;
+
+    try {
+      const contentParts = [{ text: promptText }];
+      if (r && r.blob && r.blob.size < 6 * 1024 * 1024) {
+        const b64 = await blobToBase64(r.blob);
+        contentParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
+      }
+      const { text, model } = await callGeminiApi(contentParts, {
+        responseMimeType: 'application/json',
+        temperature: 0.3,
+        maxOutputTokens: 8192
+      }, { useThinking: true });
+      const parsed = extractJsonBlock(text);
+      const rawC = parsed.criteria || {};
+      const clampInt = v => Math.min(9, Math.max(1, Math.round(Number(v) || 5)));
+      const normCriteria = {
+        FC: { band: clampInt(rawC.FC?.band), note: rawC.FC?.note || '' },
+        LR: { band: clampInt(rawC.LR?.band), note: rawC.LR?.note || '' },
+        GRA: { band: clampInt(rawC.GRA?.band), note: rawC.GRA?.note || '' },
+        PR: { band: clampInt(rawC.PR?.band), note: rawC.PR?.note || '' }
+      };
+      const overall = floorToHalfBand((normCriteria.FC.band + normCriteria.LR.band + normCriteria.GRA.band + normCriteria.PR.band) / 4);
+      const qGrade = {
+        overall: overall.toFixed(1),
+        modelUsed: model,
+        examinerVerdict: parsed.examinerVerdict || '',
+        criteria: normCriteria,
+        fixes: Array.isArray(parsed.fixes) ? parsed.fixes : [],
+        sampleAnswer: parsed.sampleAnswer || '',
+        gradedAt: Date.now()
+      };
+      recordSpeakingAiQuotaUse(tid, recKey);
+      if (!rec.speakingQuestionGrades || typeof rec.speakingQuestionGrades !== 'object') rec.speakingQuestionGrades = {};
+      rec.speakingQuestionGrades[recKey] = qGrade;
+      if (parsed.transcript && r) {
+        r.transcript = parsed.transcript;
+        if (Array.isArray(rec.recordingKeys)) {
+          const rk = rec.recordingKeys.find(x => x.recKey === recKey);
+          if (rk) rk.transcript = parsed.transcript;
+        }
+      }
+      safeSet(STORAGE_KEYS.HISTORY, state.history);
+      refreshSpeakingResultSlotCard(recKey, rec);
+      showToast(`Đã chấm AI ${slot.partLabel} - Band ${qGrade.overall}`, 'success');
+    } catch (err) {
+      reportEl.innerHTML = `<div class="text-red-700 font-medium">Chưa chấm được câu này: ${escapeHtml(err.message || 'Lỗi kết nối')}.</div>`;
+    }
+  }
+
   async function gradeSpeakingWithAI() {
-    if (state.currentUser && state.currentUser.role !== 'manager') { showToast('Tính năng chấm AI chỉ dành cho tài khoản Manager.', 'info'); return; }
+    const rec = state.history.find(h => h.id === state.activeRecordId);
+    const tid = (rec && rec.testId) || (state.activeTest && state.activeTest.id) || 'unknown';
     const reportEl = document.getElementById('res-sp-ai-report');
     if (!reportEl) return;
+    const quota = getSpeakingAiQuotaStatus(tid, 'overall');
+    if (!quota.canGrade) {
+      const msg = `Bạn đã dùng hết ${quota.max} lượt chấm tổng thể Speaking trong tuần. Lượt mới mở lại từ ngày ${quota.nextResetDateStr}.`;
+      showToast(msg, 'info');
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (rec && rec.speakingAiGrade ? renderSpeakingCriteriaReportHtml(rec.speakingAiGrade, 'Band Speaking (lần chấm gần nhất)', false) : '');
+      return;
+    }
+    if (!state.settings.geminiKey) {
+      const msg = (state.currentUser && state.currentUser.role === 'student')
+        ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
+        : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
+      showToast(msg, 'info');
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
+      return;
+    }
     const recEntries = Object.entries(state.speakingRecordings);
     const notesAll = (state.activeTest?.parts || []).map(p => `${p.label}: ${(state.answers[p.id] || '').trim()}`).filter(s => !s.endsWith(': ')).join('\n');
     if (!recEntries.length && !notesAll) {
       showToast('Cần có ít nhất 1 bản ghi âm hoặc ghi chú câu trả lời để AI chấm.', 'info');
       return;
     }
-    reportEl.innerHTML = '<div class="text-blue-700 font-semibold">Đang gửi bản ghi âm tới Gemini AI (mức suy luận cao) để chấm theo IELTS Speaking Band Descriptors...</div>';
+    const partialTag = recEntries.length < getSpeakingSlotsForTest(state.activeTest, rec).length ? ` (đã nộp ${recEntries.length} câu, chỉ chấm các câu đã làm)` : '';
+    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang gửi bản ghi âm tới Gemini AI để chấm tổng thể${escapeHtml(partialTag)}...</div>`;
 
     const promptText = `Bạn là giám khảo IELTS Speaking chính thức. Hãy nghe kỹ các bản ghi âm (và đọc ghi chú nếu có) của thí sinh và chấm theo IELTS Speaking Public Band Descriptors.
 NGUYÊN TẮC:
@@ -14406,14 +14970,21 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
         upgrades: Array.isArray(parsed.upgrades) ? parsed.upgrades : []
       };
 
-      const rec = state.history.find(h => h.id === state.activeRecordId);
-      if (rec) {
-        rec.speakingAiGrade = finalGrade;
-        rec.band = finalGrade.overall;
+      recordSpeakingAiQuotaUse(tid, 'overall');
+      const recObj = state.history.find(h => h.id === state.activeRecordId);
+      if (recObj) {
+        recObj.speakingAiGrade = finalGrade;
+        recObj.band = finalGrade.overall;
         safeSet(STORAGE_KEYS.HISTORY, state.history);
       }
       const bandEl = document.getElementById('res-page-sp-band');
       if (bandEl) bandEl.textContent = finalGrade.overall;
+      const qPill = document.getElementById('res-sp-overall-quota');
+      if (qPill) {
+        const nq = getSpeakingAiQuotaStatus(tid, 'overall');
+        qPill.textContent = nq.remaining > 0 ? `Còn ${nq.remaining}/${nq.max} lượt/tuần` : 'Hết lượt tuần này';
+        if (nq.remaining === 0) qPill.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold';
+      }
       renderSpeakingAiReport(finalGrade);
       showToast(`Đã chấm xong Speaking - Band ${finalGrade.overall}`, 'success');
     } catch (err) {
@@ -14424,38 +14995,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
   function renderSpeakingAiReport(g) {
     const el = document.getElementById('res-sp-ai-report');
     if (!el || !g) return;
-    const c = g.criteria || {};
-    const labels = { FC: 'Fluency & Coherence', LR: 'Lexical Resource', GRA: 'Grammar', PR: 'Pronunciation' };
-    el.innerHTML = `
-      <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded p-2.5">
-        <div>
-          <div class="font-bold text-slate-900">Band Speaking (quy tròn xuống 0.5)</div>
-          ${g.modelUsed ? `<div class="text-[10px] text-slate-500">Model: ${escapeHtml(g.modelUsed)}</div>` : ''}
-        </div>
-        <span class="text-xl font-extrabold text-blue-700">${escapeHtml(String(g.overall))}</span>
-      </div>
-      ${g.examinerVerdict ? `<div class="bg-white border border-slate-200 rounded p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong>Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        ${Object.keys(labels).map(k => c[k] ? `
-          <div class="bg-white border border-slate-200 rounded p-2.5">
-            <div class="flex items-center justify-between font-bold text-slate-900"><span>${k} - ${labels[k]}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(String(c[k].band))}</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
-          </div>
-        ` : '').join('')}
-      </div>
-      ${Array.isArray(g.fixes) && g.fixes.length ? `
-        <div class="bg-white border border-slate-200 rounded p-2.5 space-y-1.5">
-          <div class="font-bold text-slate-800">Điểm cần sửa</div>
-          ${g.fixes.slice(0, 6).map(f => `<div class="text-[11px]"><span class="line-through text-red-600">${escapeHtml(f.original)}</span> &rarr; <strong class="text-emerald-700">${escapeHtml(f.better)}</strong> <span class="text-slate-500">(${escapeHtml(f.reason || '')})</span></div>`).join('')}
-        </div>
-      ` : ''}
-      ${Array.isArray(g.upgrades) && g.upgrades.length ? `
-        <div class="bg-white border border-slate-200 rounded p-2.5 space-y-1">
-          <div class="font-bold text-slate-800">Gợi ý diễn đạt tự nhiên Band 8.0+</div>
-          ${g.upgrades.map(u => `<div class="text-[11px] text-slate-700">- ${escapeHtml(u)}</div>`).join('')}
-        </div>
-      ` : ''}
-    `;
+    el.innerHTML = renderSpeakingCriteriaReportHtml(g, 'Band Speaking (quy tròn xuống 0.5)', false);
   }
 
   // =========================================================================
@@ -18017,8 +18557,10 @@ ${essay}`;
       if (autoSpStart) {
         const vTest = (state.autoSpeakingFullTests || []).find(t => t.id === autoSpStart.dataset.startAutoSp);
         if (vTest) {
-          state.speakingFlowMode = true;
-          startExam(vTest.id, null, false, vTest);
+          openSpeakingModePicker(vTest.title || 'Full Speaking', mode => {
+            state.speakingFlowMode = (mode === 'exam');
+            startExam(vTest.id, null, false, vTest);
+          });
         }
         return;
       }
@@ -18045,6 +18587,11 @@ ${essay}`;
         const target = state.tests.find(t => t.id === tid);
         if (target && target.module === 'listening' && !state.strictExamMode) {
           openListeningModePicker(target.title, () => startSinglePartExam(tid, pIdx), target, pIdx);
+        } else if (target && target.module === 'speaking') {
+          openSpeakingModePicker(target.title || target.source || 'Speaking', mode => {
+            state.speakingFlowMode = (mode === 'exam');
+            startSinglePartExam(tid, pIdx);
+          });
         } else {
           startSinglePartExam(tid, pIdx);
         }
@@ -18061,6 +18608,11 @@ ${essay}`;
         const target = state.tests.find(t => t.id === tid);
         if (target && target.module === 'listening' && !state.strictExamMode) {
           openListeningModePicker(target.title, () => startExam(tid), target, 0);
+        } else if (target && target.module === 'speaking') {
+          openSpeakingModePicker(target.title || target.source || 'Speaking', mode => {
+            state.speakingFlowMode = (mode === 'exam');
+            startExam(tid);
+          });
         } else {
           startExam(tid);
         }
@@ -18492,6 +19044,22 @@ ${essay}`;
       });
     });
 
+    document.getElementById('btn-close-sp-mode-modal')?.addEventListener('click', closeSpeakingModePicker);
+    document.getElementById('modal-speaking-mode')?.addEventListener('click', e => {
+      if (e.target.id === 'modal-speaking-mode') closeSpeakingModePicker();
+    });
+    document.getElementById('btn-pick-sp-practice')?.addEventListener('click', () => {
+      state.speakingMode = 'practice';
+      const cb = pendingSpModeCallback;
+      closeSpeakingModePicker();
+      if (cb) cb('practice');
+    });
+    document.getElementById('btn-pick-sp-exam')?.addEventListener('click', () => {
+      state.speakingMode = 'exam';
+      const cb = pendingSpModeCallback;
+      closeSpeakingModePicker();
+      if (cb) cb('exam');
+    });
     document.getElementById('btn-close-lis-mode-modal')?.addEventListener('click', closeListeningModePicker);
     document.getElementById('modal-listening-mode')?.addEventListener('click', e => {
       if (e.target.id === 'modal-listening-mode') closeListeningModePicker();
@@ -18536,6 +19104,10 @@ ${essay}`;
         if (typeof toggleTeachExamCheckAnswers === 'function') toggleTeachExamCheckAnswers();
         return;
       }
+      if (state.activeTest && state.activeTest.module === 'speaking' && !state.reviewMode) {
+        if (typeof confirmAndSubmitSpeakingMidway === 'function') confirmAndSubmitSpeakingMidway();
+        return;
+      }
       if (state.fullTestMode && state.secondsLeft > 0) {
         showToast('Chế độ Full Test không thể nộp bài trước khi hết giờ.', 'info');
         return;
@@ -18565,13 +19137,23 @@ ${essay}`;
     });
     document.getElementById('btn-results-retake')?.addEventListener('click', () => {
       if (!state.activeTest) return;
-      if (state.activeTest.isSinglePart) {
-        const base = state.tests.find(t => t.id === state.activeTest.id);
-        const idx = base ? base.parts.findIndex(p => p.id === state.activeTest.singlePartId) : 0;
-        startSinglePartExam(state.activeTest.id, Math.max(0, idx));
+      const runRetake = () => {
+        if (state.activeTest.isSinglePart) {
+          const base = state.tests.find(t => t.id === state.activeTest.id);
+          const idx = base ? base.parts.findIndex(p => p.id === state.activeTest.singlePartId) : 0;
+          startSinglePartExam(state.activeTest.id, Math.max(0, idx));
+        } else {
+          const exists = state.tests.some(t => t.id === state.activeTest.id);
+          startExam(state.activeTest.id, null, false, exists ? null : state.activeTest);
+        }
+      };
+      if (state.activeTest.module === 'speaking') {
+        openSpeakingModePicker(state.activeTest.title || state.activeTest.source || 'Speaking', mode => {
+          state.speakingFlowMode = (mode === 'exam');
+          runRetake();
+        });
       } else {
-        const exists = state.tests.some(t => t.id === state.activeTest.id);
-        startExam(state.activeTest.id, null, false, exists ? null : state.activeTest);
+        runRetake();
       }
     });
     document.getElementById('btn-results-home')?.addEventListener('click', () => exitToHub('library'));
@@ -19150,6 +19732,7 @@ ${essay}`;
     stopTimer();
     stopAudio();
     stopSpeakingPhaseAndRecorder(false);
+    if (typeof clearAllTeachExamAnnots === 'function') clearAllTeachExamAnnots();
     document.body.classList.remove('contrast-dark', 'contrast-yellow');
     document.getElementById('exam-contrast-select').value = 'light';
     document.getElementById('exam-settings-popover').classList.add('hidden');
@@ -26751,6 +27334,7 @@ service cloud.firestore {
   function showTeachSubView(sub, pushHist = true) {
     closeAllCornerPanels();
     if (!state.currentUser || state.currentUser.role !== 'manager') return;
+    clearAllTeachExamAnnots();
     state.teachExamMode = false;
     syncTeachExamOverlayVisibility();
     ['view-hub', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
@@ -26773,6 +27357,7 @@ service cloud.firestore {
   function openTeachDesk(pushHist = true) { showTeachSubView('desk', pushHist); }
 
   function exitTeachingModeToManage(pushHist = true) {
+    clearAllTeachExamAnnots();
     state.teachExamMode = false;
     syncTeachExamOverlayVisibility();
     try { stopAudio(); stopTimer(); } catch (e) {}
@@ -26783,11 +27368,19 @@ service cloud.firestore {
   }
 
   // ---- TEACHING EXAM MODE: STAY IN TEACHING + CHECK ĐÁP ÁN IN PLACE + OVERLAY TOOLS ----
-  function launchExamInTeachingMode(testId, isFullTest = false) {
-    state.teachExamMode = true;
-    _teachExamTool = 'select';
+  function clearAllTeachExamAnnots() {
     _teachExamAnnots = {};
     _teachExamUndoStack = [];
+    _teachExamTool = 'select';
+    document.querySelectorAll('.te-pane-annot-layer').forEach(el => el.remove());
+    const dot = document.getElementById('teach-laser-dot');
+    if (dot) dot.style.display = 'none';
+    if (typeof syncTeachExamToolbarUI === 'function') syncTeachExamToolbarUI();
+  }
+
+  function launchExamInTeachingMode(testId, isFullTest = false) {
+    state.teachExamMode = true;
+    clearAllTeachExamAnnots();
     document.getElementById('view-teach')?.classList.add('hidden');
     document.getElementById('td-playlist-drawer')?.classList.add('hidden');
     if (isFullTest) {
@@ -26801,6 +27394,7 @@ service cloud.firestore {
 
   function exitTeachExamToLibrary() {
     try { stopAudio(); stopTimer(); } catch (e) {}
+    clearAllTeachExamAnnots();
     state.teachExamMode = false;
     state.reviewMode = false;
     syncTeachExamOverlayVisibility();
@@ -27266,6 +27860,16 @@ service cloud.firestore {
               t,
               0,
               { hideExamRoom: true, fromTeachExams: true }
+            );
+            return;
+          }
+          if (t && t.module === 'speaking') {
+            openSpeakingModePicker(
+              t.title || t.source || 'Speaking',
+              mode => {
+                state.speakingFlowMode = (mode === 'exam');
+                launchExamInTeachingMode(tid, false);
+              }
             );
             return;
           }
@@ -28958,6 +29562,7 @@ service cloud.firestore {
       'Bạn có chắc muốn thoát phiên chữa đề hiện tại để quay về Trang chủ Giảng dạy?',
       () => {
         try { stopAudio(); stopTimer(); } catch (err) {}
+        clearAllTeachExamAnnots();
         state.teachExamMode = false;
         state.reviewMode = false;
         syncTeachExamOverlayVisibility();
