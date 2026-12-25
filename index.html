@@ -301,7 +301,9 @@
       color: #0f172a !important;
       font-weight: 700;
       border-radius: 4px;
-      padding: 0 3px;
+      padding: 0 2px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
       box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.45);
     }
     body.contrast-dark .rev-line-active {
@@ -1984,7 +1986,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
   html.dark-theme [id^="modal-"]:not(#modal-material-viewer):not(#modal-wr-review):not(#modal-sp-review) .border-slate-100 {
     border-color: var(--border-soft) !important;
   }
-  html.dark-theme #view-hub main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  html.dark-theme #view-hub main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#home-target-input),
   html.dark-theme #view-hub main select,
   html.dark-theme #view-hub main textarea,
   html.dark-theme [id^="modal-"]:not(#modal-material-viewer):not(#modal-wr-review):not(#modal-sp-review) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.lp-blank-ok):not(.lp-blank-err),
@@ -2355,7 +2357,9 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     color: #0f172a !important;
     font-weight: 700 !important;
     border-radius: 4px;
-    padding: 1px 4px;
+    padding: 0 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
     box-shadow: 0 0 0 1px rgba(202, 138, 4, 0.45);
   }
   html.dark-theme #modal-listening-practice,
@@ -2650,6 +2654,25 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     transform: translateY(-3px);
     border-color: rgba(139, 92, 246, 0.45);
     box-shadow: 0 14px 32px rgba(10, 15, 36, 0.14);
+  }
+  #home-target-input,
+  html.dark-theme #home-target-input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    caret-color: #f6d37b;
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  #home-target-input::placeholder,
+  html.dark-theme #home-target-input::placeholder {
+    color: rgba(199, 210, 254, 0.65) !important;
+  }
+  #home-target-input::-webkit-outer-spin-button,
+  #home-target-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
 </style>
 
@@ -6049,7 +6072,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
 
   function setCurrentUserTargetBand(rawVal) {
     if (!state || !state.currentUser) return null;
-    const n = parseFloat(rawVal);
+    const n = parseFloat(String(rawVal ?? '').trim().replace(',', '.'));
     if (isNaN(n)) return null;
     const clean = Math.min(9.0, Math.max(4.0, Math.round(n * 2) / 2));
     state.currentUser.targetBand = clean;
@@ -7937,6 +7960,15 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     document.getElementById('lp-vol-off')?.classList.toggle('hidden', clamped > 0);
   }
 
+  function stripSpeakerPrefix(line) {
+    let cleanText = String((line && line.text) || '').trim();
+    if (line && line.label) {
+      const dupRe = new RegExp('^' + escapeRegex(String(line.label).trim()) + '\\s*[:：]\\s*', 'i');
+      cleanText = cleanText.replace(dupRe, '').trim();
+    }
+    return cleanText;
+  }
+
   function lpHighlightLine(lineIdx, charStart = -1, charLen = 0) {
     lpState.activeLineIdx = lineIdx;
     const area = document.getElementById('lp-transcript-area');
@@ -7953,10 +7985,29 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
         if (textSpan) {
           const orig = textSpan.dataset.rawText || '';
           if (orig && charStart >= 0 && charLen > 0) {
-            const before = orig.slice(0, charStart);
-            const mid = orig.slice(charStart, charStart + charLen);
-            const after = orig.slice(charStart + charLen);
-            textSpan.innerHTML = `${escapeHtml(before)}<mark class="lp-word-focus">${escapeHtml(mid)}</mark>${escapeHtml(after)}`;
+            let pos = Math.max(0, Math.min(orig.length - 1, Math.floor(charStart)));
+            while (pos < orig.length && /[\s—–]/.test(orig[pos])) pos++;
+            if (pos >= orig.length) {
+              pos = Math.max(0, Math.min(orig.length - 1, Math.floor(charStart)));
+              while (pos > 0 && /[\s—–]/.test(orig[pos])) pos--;
+            }
+            let rawStart = pos;
+            while (rawStart > 0 && !/[\s—–]/.test(orig[rawStart - 1])) rawStart--;
+            let rawEnd = pos;
+            while (rawEnd < orig.length && !/[\s—–]/.test(orig[rawEnd])) rawEnd++;
+            let trimStart = rawStart;
+            let trimEnd = rawEnd;
+            while (trimStart < trimEnd && !/[A-Za-z0-9]/.test(orig[trimStart])) trimStart++;
+            while (trimEnd > trimStart && !/[A-Za-z0-9]/.test(orig[trimEnd - 1])) trimEnd--;
+            if (trimEnd <= trimStart) { trimStart = rawStart; trimEnd = rawEnd; }
+            const before = orig.slice(0, trimStart);
+            const mid = orig.slice(trimStart, trimEnd);
+            const after = orig.slice(trimEnd);
+            if (mid && !/\s/.test(mid)) {
+              textSpan.innerHTML = `${escapeHtml(before)}<mark class="lp-word-focus">${escapeHtml(mid)}</mark>${escapeHtml(after)}`;
+            } else {
+              textSpan.textContent = orig;
+            }
           } else if (orig) {
             textSpan.textContent = orig;
           }
@@ -8033,16 +8084,14 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       if (durEl) durEl.textContent = formatTime(totalSec);
       if (seekBar) seekBar.value = String((curSec / totalSec) * 100);
     }
-    const u = new SpeechSynthesisUtterance(line.text);
+    const cleanTtsText = stripSpeakerPrefix(line) || String(line.text || '');
+    const u = new SpeechSynthesisUtterance(cleanTtsText);
     u.lang = 'en-GB';
     u.rate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
     u.volume = state.audioVolume;
     u.onboundary = ev => {
       if (ev.name === 'word' && typeof ev.charIndex === 'number') {
-        const rest = line.text.slice(ev.charIndex);
-        const m = rest.match(/^[A-Za-z0-9''-]+/);
-        const len = m ? m[0].length : (ev.charLength || 1);
-        lpHighlightLine(lineIdx, ev.charIndex, len);
+        lpHighlightLine(lineIdx, ev.charIndex, 1);
       }
     };
     u.onend = () => {
@@ -8670,6 +8719,7 @@ ${numberedScript}`;
 
     document.getElementById('lp-modal-title').textContent = `Luyện lại: ${test.source || test.title}`;
     lpLoadAudioForCurrentPart();
+    if (typeof prefetchListeningTestAudio === 'function') prefetchListeningTestAudio(test, (lpState.partIdx || 0) + 1);
 
     lpApplyVolume(state.audioVolume);
     renderListeningPracticeContent();
@@ -9074,7 +9124,7 @@ ${numberedScript}`;
             </p>
             <div class="max-w-md pt-1">
               <div class="cosmic-glass rounded-full p-1.5 pl-4 flex items-center justify-between gap-2">
-                <input id="home-target-input" type="number" step="0.5" min="4.0" max="9.0" value="7.5" placeholder="Nhập target band (6.5, 7.5...)" class="bg-transparent text-white placeholder-indigo-200/60 text-sm focus:outline-none w-full min-w-0 font-semibold">
+                <input id="home-target-input" type="text" inputmode="decimal" autocomplete="off" maxlength="4" value="7.5" placeholder="Nhập target band (vd: 6.5, 7.5)" class="bg-transparent border-0 text-white placeholder-indigo-200/60 text-sm focus:outline-none focus:ring-0 w-full min-w-0 font-semibold">
                 <button type="button" id="btn-home-target-save" class="btn-cobalt text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shrink-0 tracking-wide cursor-pointer">START NOW</button>
               </div>
               <div class="flex flex-wrap items-center gap-2 mt-3 text-xs text-indigo-200/85">
@@ -9253,6 +9303,12 @@ ${numberedScript}`;
         showToast(`Đã lưu Target Band ${saved.toFixed(1)}! Bạn có thể đổi lại trong Kết quả & Tiến độ.`, 'success');
       } else {
         showToast('Vui lòng nhập Target Band hợp lệ từ 4.0 đến 9.0.', 'error');
+      }
+    });
+    document.getElementById('home-target-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('btn-home-target-save')?.click();
       }
     });
     wrap.querySelectorAll('[data-home-nav]').forEach(btn => {
@@ -10743,6 +10799,7 @@ ${numberedScript}`;
             : 'You will be listening to an audio clip in Practice Mode. You can pause, seek, and adjust playback speed while answering the questions.';
         }
         if (lisGate) lisGate.classList.remove('hidden');
+        if (typeof prefetchListeningTestAudio === 'function') prefetchListeningTestAudio(test, 0);
       } else {
         startTimer();
       }
@@ -10875,7 +10932,7 @@ ${numberedScript}`;
     stopTimer();
     updateTimerDisplay();
     state.timerInterval = setInterval(() => {
-      if (state.timerPaused || state.reviewMode) return;
+      if (state.timerPaused || state.audioLoadingHoldTimer || state.reviewMode) return;
       state.secondsLeft = Math.max(0, state.secondsLeft - 1);
       state.elapsedSeconds++;
       const pIdx = state.activePartIdx || 0;
@@ -10899,6 +10956,8 @@ ${numberedScript}`;
   function updateTimerDisplay() {
     const el = document.getElementById('exam-timer-display');
     el.textContent = formatTime(state.secondsLeft);
+    el.classList.toggle('opacity-60', Boolean(state.audioLoadingHoldTimer));
+    el.title = state.audioLoadingHoldTimer ? 'Đang tạm giữ đồng hồ chờ tải audio...' : 'Thời gian còn lại';
     el.classList.remove('text-amber-600', 'text-red-600', 'font-bold');
     if (state.secondsLeft <= 300) {
       el.classList.add('text-red-600', 'font-bold');
@@ -10951,9 +11010,14 @@ ${numberedScript}`;
     const lines = part.transcript || part.paragraphs || [];
     const isPlaying = !state.audioPaused && ((state.audioUsingFile && !document.getElementById('custom-audio-el')?.paused) || (!state.audioUsingFile && state.audioQueueActive));
     const curSpeed = String(state.audioPlaybackRate || 1);
-    const renderWordSpans = text => String(text || '').split(/(\s+)/).map((tok, idx) =>
-      /^\s+$/.test(tok) ? tok : `<span class="rev-w" data-widx="${idx}">${escapeHtml(tok)}</span>`
-    ).join('');
+    const renderWordSpans = text => String(text || '').split(/(\s+|[—–])/).map((tok, idx) => {
+      if (!tok || /^\s+$/.test(tok) || /^[—–]$/.test(tok)) return escapeHtml(tok);
+      const m = tok.match(/^([^A-Za-z0-9]*)([A-Za-z0-9](?:.*[A-Za-z0-9])?)([^A-Za-z0-9]*)$/);
+      if (m && m[2]) {
+        return `${escapeHtml(m[1])}<span class="rev-w" data-widx="${idx}">${escapeHtml(m[2])}</span>${escapeHtml(m[3])}`;
+      }
+      return `<span class="rev-w" data-widx="${idx}">${escapeHtml(tok)}</span>`;
+    }).join('');
     leftPane.innerHTML = `
       <div class="flex flex-col h-full -mx-5 sm:-mx-7 -my-4">
         <div class="flex-1 overflow-y-auto custom-scroll px-5 sm:px-7 py-5 space-y-4">
@@ -13610,6 +13674,8 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     }
     state.audioUsingFile = false;
     state.audioLoadPaused = false;
+    state.audioLoadingHoldTimer = false;
+    if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
     const test = state.activeTest;
     const queue = test ? buildListeningTtsQueue(test) : [];
     state.audioQueue = queue;
@@ -13672,6 +13738,8 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
       renderInsperaBottomNav();
     }
 
+    state.audioLoadingHoldTimer = Boolean(wantAutoPlay && !state.reviewMode);
+    if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
     if (statusEl) statusEl.textContent = `Đang tải audio${multiLabel}...`;
     resolveAudioSourceDetailed(track.url).then(info => {
       if (!state.audioUsingFile || state.audioPlaylist !== playlist || state.audioPlaylistIdx !== idx) return;
@@ -13698,9 +13766,31 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
       };
       audioEl.onplay = () => {
         state.audioPaused = false;
+        if (audioEl.readyState >= 2) {
+          state.audioLoadingHoldTimer = false;
+          if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
+        }
         if (statusEl) statusEl.textContent = `Audio đang phát${multiLabel}`;
         syncAudioPlayPauseIcon(true);
         syncAudioTimelineUI();
+      };
+      audioEl.onplaying = () => {
+        state.audioLoadingHoldTimer = false;
+        if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
+        state.audioPaused = false;
+        if (statusEl) statusEl.textContent = `Audio đang phát${multiLabel}`;
+        syncAudioPlayPauseIcon(true);
+        syncAudioTimelineUI();
+        if (typeof prefetchListeningTestAudio === 'function' && state.activeTest) {
+          prefetchListeningTestAudio(state.activeTest, idx + 1);
+        }
+      };
+      audioEl.onwaiting = () => {
+        if (!audioEl.paused && !state.reviewMode && state.audioUsingFile) {
+          state.audioLoadingHoldTimer = true;
+          if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
+          if (statusEl) statusEl.textContent = `Đang đệm audio (tạm giữ đồng hồ)${multiLabel}...`;
+        }
       };
       audioEl.onpause = () => {
         if (!audioEl.ended) {
@@ -13714,6 +13804,8 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
           state.audioLoadPaused = false;
           playListeningPlaylistAt(state.audioPlaylistIdx + 1);
         } else {
+          state.audioLoadingHoldTimer = false;
+          if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
           state.audioPaused = false;
           if (statusEl) statusEl.textContent = 'Hết audio - 2 phút kiểm tra bài';
           syncAudioPlayPauseIcon(false);
@@ -13729,6 +13821,8 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
         if (pPlay && typeof pPlay.catch === 'function') {
           pPlay.catch(err => {
             if (err && err.name === 'NotAllowedError') {
+              state.audioLoadingHoldTimer = false;
+              if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
               state.audioPaused = true;
               if (statusEl) statusEl.textContent = `Bấm nút Phát để nghe${multiLabel}`;
               syncAudioPlayPauseIcon(false);
@@ -13941,11 +14035,15 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     } else if (state.audioQueue && state.audioQueue.length) {
       const step = state.audioQueue[state.audioCurrentStepIdx];
       if (!step || step.partIdx !== state.activePartIdx) return;
-      const stepText = (step.text || '').trim().toLowerCase();
-      activeParaIdx = lines.findIndex(l => stepText.includes((l.text || '').trim().slice(0, 28).toLowerCase()));
+      if (typeof step.paraIdx === 'number' && lines[step.paraIdx]) {
+        activeParaIdx = step.paraIdx;
+      } else {
+        const stepText = (step.text || '').trim().toLowerCase();
+        activeParaIdx = lines.findIndex(l => stripSpeakerPrefix(l).toLowerCase().includes(stepText.slice(0, 28)));
+      }
       if (activeParaIdx >= 0) {
-        const len = Math.max(1, (step.text || '').length);
-        wordRatio = Math.min(0.99, Math.max(0, (state.ttsCharOffset || 0) / len));
+        const fullLen = Math.max(1, step.fullLen || (step.text || '').length);
+        wordRatio = Math.min(0.999, Math.max(0, ((step.chunkStart || 0) + (state.ttsCharOffset || 0)) / fullLen));
       }
     }
 
@@ -13953,9 +14051,17 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     const pEl = tr.querySelector(`p[data-para-idx="${activeParaIdx}"]`);
     if (!pEl) return;
     pEl.classList.add('rev-line-active');
-    const spans = pEl.querySelectorAll('.rev-w');
+    const spans = Array.from(pEl.querySelectorAll('.rev-w'));
     if (spans.length) {
-      const wIdx = Math.min(spans.length - 1, Math.floor(wordRatio * spans.length));
+      const weights = spans.map(sp => Math.max(1, (sp.textContent || '').length) + 1);
+      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+      const targetW = Math.min(totalW - 0.001, Math.max(0, wordRatio * totalW));
+      let accW = 0;
+      let wIdx = 0;
+      for (let i = 0; i < weights.length; i++) {
+        accW += weights[i];
+        if (targetW < accW) { wIdx = i; break; }
+      }
       spans[wIdx]?.classList.add('rev-word-active');
     }
   }
@@ -14214,14 +14320,23 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
   function buildListeningTtsQueue(test) {
     const queue = [];
     (test.parts || []).forEach((p, pIdx) => {
-      (p.transcript || []).forEach(line => {
-        const raw = (line.text || '').trim();
+      (p.transcript || []).forEach((line, lIdx) => {
+        const raw = stripSpeakerPrefix(line);
         if (!raw) return;
-        const chunks = raw.match(/[^.!?]+[.!?]*/g) || [raw];
-        chunks.forEach(ch => {
-          const clean = ch.trim();
-          if (clean) queue.push({ partIdx: pIdx, label: `Đang phát ${p.label}`, text: clean, pauseMs: 380 });
-        });
+        const re = /[^.!?]+[.!?]*/g;
+        let m;
+        let matched = false;
+        while ((m = re.exec(raw)) !== null) {
+          const seg = m[0];
+          const clean = seg.trim();
+          if (!clean) continue;
+          matched = true;
+          const leadWs = seg.length - seg.trimStart().length;
+          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: m.index + leadWs, fullLen: raw.length, label: `Đang phát ${p.label}`, text: clean, pauseMs: 380 });
+        }
+        if (!matched) {
+          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: 0, fullLen: raw.length, label: `Đang phát ${p.label}`, text: raw, pauseMs: 380 });
+        }
       });
     });
     return queue;
@@ -14295,6 +14410,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     state.audioPlaylistDurations = [];
     state.audioPaused = false;
     state.audioUsingFile = false;
+    state.audioLoadingHoldTimer = false;
     state.audioPlaylist = [];
     state.audioPlaylistIdx = 0;
     state.audioQueue = [];
@@ -14305,6 +14421,8 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     const audioEl = document.getElementById('custom-audio-el');
     if (audioEl) {
       audioEl.onplay = null;
+      audioEl.onplaying = null;
+      audioEl.onwaiting = null;
       audioEl.onpause = null;
       audioEl.onended = null;
       try { audioEl.pause(); } catch (e) {}
@@ -16745,11 +16863,11 @@ ${essay}`;
             }
           } else {
             const ratio = cur / dur;
-            const totalChars = lines.reduce((a, l) => a + l.text.length, 0) || 1;
+            const totalChars = lines.reduce((a, l) => a + Math.max(1, stripSpeakerPrefix(l).length), 0) || 1;
             let acc = 0;
             for (let i = 0; i < lines.length; i++) {
               const prevAcc = acc;
-              acc += lines[i].text.length;
+              acc += Math.max(1, stripSpeakerPrefix(lines[i]).length);
               if (acc / totalChars >= ratio) {
                 targetIdx = i;
                 lineStart = (prevAcc / totalChars) * dur;
@@ -16759,16 +16877,13 @@ ${essay}`;
             }
           }
           if (targetIdx >= 0 && lines[targetIdx]) {
-            const rawText = lines[targetIdx].text || '';
-            const span = Math.max(0.2, lineEnd - lineStart);
-            const prog = Math.min(0.999, Math.max(0, (cur - lineStart) / span));
-            const approxChar = Math.floor(prog * rawText.length);
-            // Snap to the full word containing approxChar
-            let wStart = approxChar;
-            while (wStart > 0 && !/\s/.test(rawText[wStart - 1])) wStart--;
-            let wEnd = approxChar;
-            while (wEnd < rawText.length && !/\s/.test(rawText[wEnd])) wEnd++;
-            lpHighlightLine(targetIdx, wStart, Math.max(1, wEnd - wStart));
+            const cleanText = stripSpeakerPrefix(lines[targetIdx]);
+            if (cleanText) {
+              const span = Math.max(0.2, lineEnd - lineStart);
+              const prog = Math.min(0.999, Math.max(0, (cur - lineStart) / span));
+              const approxChar = Math.floor(prog * cleanText.length);
+              lpHighlightLine(targetIdx, approxChar, 1);
+            }
           }
         }
       });
@@ -16844,6 +16959,9 @@ ${essay}`;
       document.getElementById('listening-start-gate')?.classList.add('hidden');
       state.listeningGateActive = false;
       if (state.activeTest && !state.reviewMode) {
+        const hasPl = typeof getTestListeningPlaylist === 'function' && getTestListeningPlaylist(state.activeTest).length > 0;
+        state.audioLoadingHoldTimer = Boolean(hasPl);
+        updateTimerDisplay();
         startTimer();
         startContinuousListeningAudio(state.activeTest);
       }
@@ -22291,31 +22409,43 @@ service cloud.firestore {
     return 'url';
   }
 
+  const _driveProxyInflight = new Map();
+  let _driveDirectBlocked = false;
+
   async function fetchGoogleDriveBlobViaScript(fileId) {
     const fid = String(fileId || '').trim();
     if (!fid || !isDriveUploadConfigured() || !navigator.onLine) return null;
-    const cfg = getCloudConfig();
-    const sep = cfg.driveUploadUrl.includes('?') ? '&' : '?';
-    const proxyUrl = `${cfg.driveUploadUrl}${sep}id=${encodeURIComponent(fid)}&token=${encodeURIComponent(cfg.driveUploadToken || '')}`;
-    const resp = await fetch(proxyUrl, { method: 'GET', cache: 'no-store' });
-    if (!resp.ok) throw new Error(`Drive Proxy HTTP ${resp.status}`);
-    const ct = resp.headers.get('content-type') || '';
-    if (!ct.includes('json')) {
-      throw new Error('Apps Script chưa cập nhật hàm doGet(e) (hãy dán Code.gs mới và Deploy phiên bản mới).');
-    }
-    const data = await resp.json();
-    if (!data || !data.ok || !data.base64) {
-      throw new Error((data && data.error) || 'Drive Proxy không trả về dữ liệu audio hợp lệ.');
-    }
-    const binStr = atob(data.base64);
-    const len = binStr.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
-    const blob = new Blob([bytes], { type: data.mimeType || 'audio/mpeg' });
+    if (_driveProxyInflight.has(fid)) return _driveProxyInflight.get(fid);
+    const task = (async () => {
+      const cfg = getCloudConfig();
+      const sep = cfg.driveUploadUrl.includes('?') ? '&' : '?';
+      const proxyUrl = `${cfg.driveUploadUrl}${sep}id=${encodeURIComponent(fid)}&token=${encodeURIComponent(cfg.driveUploadToken || '')}`;
+      const resp = await fetch(proxyUrl, { method: 'GET', cache: 'no-store' });
+      if (!resp.ok) throw new Error(`Drive Proxy HTTP ${resp.status}`);
+      const ct = resp.headers.get('content-type') || '';
+      if (!ct.includes('json')) {
+        throw new Error('Apps Script chưa cập nhật hàm doGet(e) (hãy dán Code.gs mới và Deploy phiên bản mới).');
+      }
+      const data = await resp.json();
+      if (!data || !data.ok || !data.base64) {
+        throw new Error((data && data.error) || 'Drive Proxy không trả về dữ liệu audio hợp lệ.');
+      }
+      const binStr = atob(data.base64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+      const blob = new Blob([bytes], { type: data.mimeType || 'audio/mpeg' });
+      try {
+        await saveAudioBlobToDB(`gdrive_${fid}`, blob, { folder: 'listening', filename: data.name || `${fid}.mp3`, skipAutoQueue: true });
+      } catch (e) {}
+      return blob;
+    })();
+    _driveProxyInflight.set(fid, task);
     try {
-      await saveAudioBlobToDB(`gdrive_${fid}`, blob, { folder: 'listening', filename: data.name || `${fid}.mp3`, skipAutoQueue: true });
-    } catch (e) {}
-    return blob;
+      return await task;
+    } finally {
+      _driveProxyInflight.delete(fid);
+    }
   }
 
   async function resolveAudioSourceDetailed(url) {
@@ -22376,12 +22506,36 @@ service cloud.firestore {
     let idx = 0;
     let proxyTried = false;
     const driveFid = list.map(extractGoogleDriveFileId).find(Boolean) || '';
+    const isLocalDirect = list[0].startsWith('blob:') || list[0].startsWith('data:');
+    const loadViaProxy = () => {
+      if (proxyTried || !driveFid || !isDriveUploadConfigured() || !navigator.onLine) return false;
+      proxyTried = true;
+      audioEl.onerror = null;
+      fetchGoogleDriveBlobViaScript(driveFid).then(blob => {
+        if (audioEl._loadToken !== token) return;
+        if (!blob) throw new Error('Empty Drive proxy blob');
+        _driveDirectBlocked = true;
+        const bUrl = URL.createObjectURL(blob);
+        audioEl.src = bUrl;
+        try { audioEl.load(); } catch (e) {}
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }).catch(err => {
+        if (audioEl._loadToken !== token) return;
+        console.warn('[IELvo Drive Proxy]', err);
+        if (typeof onAllFailed === 'function') onAllFailed(err || audioEl.error || new Error('Drive proxy failed'));
+      });
+      return true;
+    };
     const tryCurrent = () => {
       if (audioEl._loadToken !== token) return;
       const src = list[idx];
       audioEl.src = src;
       try { audioEl.load(); } catch (e) {}
     };
+    if (_driveDirectBlocked && driveFid && !isLocalDirect && isDriveUploadConfigured() && navigator.onLine) {
+      if (loadViaProxy()) return;
+    }
     audioEl.onerror = () => {
       if (audioEl._loadToken !== token) return;
       idx++;
@@ -22389,28 +22543,43 @@ service cloud.firestore {
         tryCurrent();
         return;
       }
-      if (!proxyTried && driveFid && isDriveUploadConfigured() && navigator.onLine) {
-        proxyTried = true;
-        audioEl.onerror = null;
-        fetchGoogleDriveBlobViaScript(driveFid).then(blob => {
-          if (audioEl._loadToken !== token) return;
-          if (!blob) throw new Error('Empty Drive proxy blob');
-          const bUrl = URL.createObjectURL(blob);
-          audioEl.src = bUrl;
-          try { audioEl.load(); } catch (e) {}
-          const p = audioEl.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }).catch(err => {
-          if (audioEl._loadToken !== token) return;
-          console.warn('[IELvo Drive Proxy]', err);
-          if (typeof onAllFailed === 'function') onAllFailed(err || audioEl.error || new Error('Drive proxy failed'));
-        });
-        return;
-      }
+      if (loadViaProxy()) return;
       audioEl.onerror = null;
       if (typeof onAllFailed === 'function') onAllFailed(audioEl.error || new Error('Audio load failed'));
     };
     tryCurrent();
+  }
+
+  async function prefetchListeningTestAudio(test, startIdx = 0) {
+    if (!test || test.module !== 'listening' || !isDriveUploadConfigured() || !navigator.onLine) return;
+    if (typeof getTestListeningPlaylist !== 'function') return;
+    const pl = getTestListeningPlaylist(test);
+    if (!pl || !pl.length) return;
+    for (let i = Math.max(0, startIdx); i < pl.length; i++) {
+      const rawUrl = String(pl[i]?.url || '').trim();
+      if (!rawUrl) continue;
+      let resolvedUrl = rawUrl;
+      if (rawUrl.startsWith('idb:')) {
+        const key = rawUrl.slice(4);
+        try {
+          const rec = await loadAudioBlobFromDB(key);
+          if (rec && rec.blob) continue;
+        } catch (e) {}
+        const map = safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {});
+        resolvedUrl = map && map[key] ? String(map[key]).trim() : '';
+      }
+      const fid = extractGoogleDriveFileId(resolvedUrl);
+      if (!fid) continue;
+      try {
+        const cached = await loadAudioBlobFromDB(`gdrive_${fid}`);
+        if (cached && cached.blob) continue;
+      } catch (e) {}
+      try {
+        await fetchGoogleDriveBlobViaScript(fid);
+      } catch (e) {
+        break;
+      }
+    }
   }
 
   function replaceIdbAudioUrlInTests(idbUrl, cloudUrl) {
