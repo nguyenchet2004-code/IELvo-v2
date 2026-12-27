@@ -1,4 +1,5 @@
-const CACHE_NAME = 'ielvo-v2-shell-v1';
+const CACHE_NAME = 'ielvo-v2-shell-v2';
+const CAM_DATA_CACHE = 'ielvo-v2-cam-data-v1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.svg'];
 
 const BYPASS_HOSTS = [
@@ -45,6 +46,43 @@ self.addEventListener('fetch', event => {
   }
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
   if (BYPASS_HOSTS.some(h => url.hostname === h || url.hostname.endsWith('.' + h))) return;
+
+  // Cambridge catalog manifest: Network-First so updates appear immediately, fallback to cache offline
+  if (url.pathname.endsWith('/cam-data/manifest.json')) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CAM_DATA_CACHE).then(c => c.put(req, copy).catch(() => {}));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Individual Cambridge sharded test JSONs: Cache-First / SWR for instant offline loading
+  if (url.pathname.includes('/cam-data/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(CAM_DATA_CACHE).then(cache =>
+        cache.match(req).then(cached => {
+          const net = fetch(req)
+            .then(res => {
+              if (res && res.ok) {
+                const copy = res.clone();
+                cache.put(req, copy).catch(() => {});
+              }
+              return res;
+            })
+            .catch(() => cached);
+          return cached || net;
+        })
+      )
+    );
+    return;
+  }
 
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html') || url.pathname.endsWith('/index.html');
   if (isNav) {

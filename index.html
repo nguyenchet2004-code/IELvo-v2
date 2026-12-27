@@ -9465,6 +9465,14 @@ ${numberedScript}`;
       showToast('Chế độ này chỉ dành cho đề Listening.', 'info');
       return;
     }
+    if (isTestStub(test) && typeof ensureFullTestLoaded === 'function') {
+      ensureFullTestLoaded(test).then(loaded => {
+        if (!loaded) return;
+        state.activeTest = loaded;
+        openListeningRepracticeModal(initialMode);
+      });
+      return;
+    }
     stopAudio();
     lpStopAudio();
     lpState.open = true;
@@ -9579,38 +9587,118 @@ ${numberedScript}`;
     return { autoFts, extraVirtualTests };
   }
 
+  function enrichListeningAudioFromRef(target, ref) {
+    if (!target || !ref || target.module !== 'listening') return target;
+    let cloned = null;
+    const ensureClone = () => {
+      if (!cloned) cloned = Object.assign({}, target, { parts: Array.isArray(target.parts) ? target.parts.map(p => Object.assign({}, p)) : target.parts });
+      return cloned;
+    };
+    if (!target.audioUrl && ref.audioUrl) ensureClone().audioUrl = ref.audioUrl;
+    const refPartUrls = Array.isArray(ref.partAudioUrls) ? ref.partAudioUrls : [];
+    const curPartUrls = Array.isArray(target.partAudioUrls) ? target.partAudioUrls : [];
+    if (refPartUrls.some(Boolean) && curPartUrls.filter(Boolean).length < refPartUrls.filter(Boolean).length) {
+      ensureClone().partAudioUrls = refPartUrls.slice();
+    }
+    if (Array.isArray(target.parts)) {
+      target.parts.forEach((pt, idx) => {
+        if (pt && !pt.audioUrl) {
+          const fallbackUrl = refPartUrls[idx] || (Array.isArray(ref.parts) && ref.parts[idx] && ref.parts[idx].audioUrl) || null;
+          if (fallbackUrl) ensureClone().parts[idx].audioUrl = fallbackUrl;
+        }
+      });
+    }
+    if (!target._driveFileId && ref._driveFileId) ensureClone()._driveFileId = ref._driveFileId;
+    if (!target._packUrl && ref._packUrl) ensureClone()._packUrl = ref._packUrl;
+    return cloned || target;
+  }
+
   function reloadStateTests() {
     const deleted = new Set(safeGet(STORAGE_KEYS.DELETED_BUILTINS, []));
+    const delIds = typeof getDeletedIdSet === 'function' ? getDeletedIdSet() : new Set();
+    const normKey = raw => (typeof normDriveTestId === 'function' ? normDriveTestId(raw) : String(raw || '').toLowerCase());
+    const isDeletedTest = (id, key) => deleted.has(id) || delIds.has(id) || (key && (deleted.has(key) || delIds.has(key)));
+    const filterDeletedParts = (t, key) => {
+      if (!t || !Array.isArray(t.parts)) return t;
+      const kept = t.parts.filter(p => p && !deleted.has(`${t.id}::${p.id}`) && !delIds.has(`${t.id}::${p.id}`) && (!key || (!deleted.has(`${key}::${p.id}`) && !delIds.has(`${key}::${p.id}`))));
+      if (!kept.length) return null;
+      return kept.length === t.parts.length ? t : Object.assign({}, t, { parts: kept });
+    };
+
     const activeBuiltins = BUILTIN_TESTS
       .filter(t => !deleted.has(t.id))
-      .map(t => {
-        if (!Array.isArray(t.parts)) return t;
-        const keptParts = t.parts.filter(p => !deleted.has(`${t.id}::${p.id}`));
-        if (!keptParts.length) return null;
-        return keptParts.length === t.parts.length ? t : Object.assign({}, t, { parts: keptParts });
-      })
+      .map(t => filterDeletedParts(t, ''))
       .filter(Boolean);
     const customTests = safeGet(STORAGE_KEYS.TESTS, []);
-    const delIds = typeof getDeletedIdSet === 'function' ? getDeletedIdSet() : new Set();
     const mergedMap = new Map();
-    const putTest = (t, preferReplace) => {
-      if (!t || !t.id || deleted.has(t.id) || delIds.has(t.id)) return;
-      const prev = mergedMap.get(t.id);
-      if (!prev) { mergedMap.set(t.id, t); return; }
-      const pTs = Number(prev.updatedAt || prev._driveUpdatedAt || 0) || 0;
-      const cTs = Number(t.updatedAt || t._driveUpdatedAt || 0) || 0;
-      if (cTs > pTs || (preferReplace && cTs === pTs)) mergedMap.set(t.id, t);
+    const manifestAudioRef = new Map();
+
+    const registerAudioRef = t => {
+      if (!t || !t.id) return;
+      const k = normKey(t.id);
+      if (k && (t.audioUrl || (Array.isArray(t.partAudioUrls) && t.partAudioUrls.some(Boolean)) || t._packUrl || t._driveFileId)) {
+        manifestAudioRef.set(k, t);
+      }
     };
+    (Array.isArray(_bundledCamManifestTests) ? _bundledCamManifestTests : []).forEach(registerAudioRef);
+    (Array.isArray(_cloudDriveManifestTests) ? _cloudDriveManifestTests : []).forEach(registerAudioRef);
+
+    const putTest = (rawT, preferReplace) => {
+      if (!rawT || !rawT.id) return;
+      const key = normKey(rawT.id) || rawT.id;
+      if (isDeletedTest(rawT.id, key)) return;
+      const t = filterDeletedParts(rawT, key);
+      if (!t) return;
+      const ref = manifestAudioRef.get(key);
+      const enriched = ref ? enrichListeningAudioFromRef(t, ref) : t;
+      const prev = mergedMap.get(key);
+      if (!prev) { mergedMap.set(key, enriched); return; }
+
+      const prevStub = isTestStub(prev);
+      const curStub = isTestStub(enriched);
+      const pTs = Number(prev._driveUpdatedAt || prev.updatedAt || 0) || 0;
+      const cTs = Number(enriched._driveUpdatedAt || enriched.updatedAt || 0) || 0;
+
+      // Always prefer full test over stub unless stub is strictly newer (> 5s)
+      if (!prevStub && curStub) {
+        if (cTs > pTs + 5000) mergedMap.set(key, enriched);
+        else mergedMap.set(key, enrichListeningAudioFromRef(prev, enriched));
+        return;
+      }
+      if (prevStub && !curStub) {
+        if (pTs > cTs + 5000) return;
+        mergedMap.set(key, enrichListeningAudioFromRef(enriched, prev));
+        return;
+      }
+      if (cTs > pTs || (preferReplace && cTs === pTs)) {
+        mergedMap.set(key, enrichListeningAudioFromRef(enriched, prev));
+      }
+    };
+
     activeBuiltins.forEach(t => putTest(t, false));
+    (Array.isArray(_bundledCamManifestTests) ? _bundledCamManifestTests : []).forEach(t => putTest(t, false));
+    (Array.isArray(_cloudDriveManifestTests) ? _cloudDriveManifestTests : []).forEach(t => putTest(t, true));
     (Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache : []).forEach(t => putTest(t, true));
     (Array.isArray(customTests) ? customTests : []).forEach(t => putTest(t, true));
-    const baseTests = Array.from(mergedMap.values());
+
+    const baseTests = Array.from(mergedMap.values()).sort((a, b) => {
+      const ba = extractBookSortNumSafe(`${a?.source || ''} ${a?.title || ''} ${a?.id || ''}`);
+      const bb = extractBookSortNumSafe(`${b?.source || ''} ${b?.title || ''} ${b?.id || ''}`);
+      if (ba !== bb) return bb - ba;
+      return compareTestsInBookAsc(a, b);
+    });
 
     const activeBuiltinFts = BUILTIN_FULLTESTS.filter(f => !deleted.has(f.id));
     const customFullTests = safeGet(STORAGE_KEYS.FULLTESTS, []);
     const savedFts = [...activeBuiltinFts, ...customFullTests];
 
     const { autoFts, extraVirtualTests } = buildAutoSetFullTests(baseTests, savedFts);
+    autoFts.sort((a, b) => {
+      const ba = extractBookSortNumSafe(a?.source || a?.title || '');
+      const bb = extractBookSortNumSafe(b?.source || b?.title || '');
+      if (ba !== bb) return bb - ba;
+      return compareTestsInBookAsc(a, b);
+    });
     state.tests = [...baseTests, ...extraVirtualTests];
     state.fullTests = [...autoFts, ...savedFts];
     if (!state.fullTests.some(f => f.id === state.activeFullTestId)) {
@@ -9799,9 +9887,17 @@ ${numberedScript}`;
     return list;
   }
 
+  function getPartQuestionCount(part, moduleType = '') {
+    if (!part) return 0;
+    const n = getPartQuestions(part, moduleType).length;
+    return n > 0 ? n : (Number(part._questionCount) || 0);
+  }
+
   function getTotalQuestions(test) {
-    if (test.module === 'writing' || test.module === 'speaking') return test.parts.length;
-    return getAllQuestions(test).length;
+    if (!test) return 0;
+    if (test.module === 'writing' || test.module === 'speaking') return (test.parts || []).length;
+    const n = getAllQuestions(test).length;
+    return n > 0 ? n : (Number(test._questionCount) || 0);
   }
 
   // =========================================================================
@@ -10176,6 +10272,9 @@ ${numberedScript}`;
       (p.blocks || []).forEach(b => found.add(getBlockIeltsType(b, test.module)));
       (p.groups || []).forEach(g => (g.questions || []).forEach(q => found.add(getLegacyQuestionIeltsType(q))));
     });
+    if (!found.size && Array.isArray(test._questionTypeTags) && test._questionTypeTags.length) {
+      return [...test._questionTypeTags];
+    }
     return [...found];
   }
 
@@ -10216,6 +10315,9 @@ ${numberedScript}`;
     const found = new Set();
     (part.blocks || []).forEach(b => found.add(getBlockIeltsType(b, moduleType)));
     (part.groups || []).forEach(g => (g.questions || []).forEach(q => found.add(getLegacyQuestionIeltsType(q))));
+    if (!found.size && Array.isArray(part?._questionTypeTags) && part._questionTypeTags.length) {
+      return [...part._questionTypeTags];
+    }
     return [...found];
   }
 
@@ -10408,7 +10510,7 @@ ${numberedScript}`;
     }
     const testsForMod = state.tests.filter(t => mod === 'all' || t.module === mod);
 
-    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').map(t => extractCollectionName(t.source)))];
+    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').map(t => extractCollectionName(t.source)))].sort(compareBookNamesDesc);
     const lrTypes = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').flatMap(t => getTestQuestionTypeTags(t)))];
     const wrTypes = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => (t.parts || []).map(p => detectWritingTaskType(p))))];
     const wrTopics = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => [t.topic, ...(t.parts || []).map(p => inferTopicFromText(p.instructions || ''))]).filter(Boolean))];
@@ -10592,7 +10694,7 @@ ${numberedScript}`;
             const pNum = idx + 1;
             const unitBadge = t.module === 'reading' ? `Passage ${pNum}` : `Part ${pNum}`;
             const headline = getSinglePartDisplayTitle(t, p, idx);
-            const qCount = getPartQuestions(p).length;
+            const qCount = getPartQuestionCount(p, t.module);
             if (state.libCollection !== 'all' && coll !== state.libCollection) return;
             if (state.libType !== 'all' && !pTags.includes(state.libType)) return;
             const hay = `${t.title} ${t.source || ''} ${coll} ${unitBadge} ${headline} ${pTags.join(' ')}`.toLowerCase();
@@ -10826,7 +10928,7 @@ ${numberedScript}`;
       const tags = getTestQuestionTypeTags(t);
       const isSingle = (t.parts || []).length === 1;
       const isDone = isTestDoneByCurrentUser(t, compIdx);
-      const totalQ = (t.module === 'reading' || t.module === 'listening') ? getAllQuestions(t).length : 0;
+      const totalQ = (t.module === 'reading' || t.module === 'listening') ? getTotalQuestions(t) : 0;
       const cardTitle = isSingle
         ? getSinglePartDisplayTitle(t, t.parts[0], 0)
         : (t.module === 'writing' ? getWritingDisplayTitle(t) : t.title);
@@ -10936,10 +11038,11 @@ ${numberedScript}`;
     }
 
     // Top-level Book/Collection Card Grid (matched to Full Test card style)
-    const bookEntries = [...grouped.entries()];
+    const bookEntries = [...grouped.entries()].sort((a, b) => compareBookNamesDesc(a[0], b[0]));
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         ${bookEntries.map(([grpName, list]) => {
+          list.sort(compareTestsInBookAsc);
           const doneInGrp = list.filter(t => isTestDoneByCurrentUser(t, compIdx)).length;
           const uniqueMods = [...new Set(list.map(t => t.module.toUpperCase()))];
           const modBadge = uniqueMods.length === 1 ? uniqueMods[0] : 'BỘ ĐỀ';
@@ -11445,7 +11548,7 @@ ${numberedScript}`;
       singleSummary = `Part ${pNum}${tp ? ': ' + tp : ''}`;
     }
     const partTitle = getSinglePartDisplayTitle(baseTest, part, partIdx);
-    const qCnt = (baseTest.module === 'reading' || baseTest.module === 'listening') ? getPartQuestions(part).length : 0;
+    const qCnt = (baseTest.module === 'reading' || baseTest.module === 'listening') ? getPartQuestionCount(part, baseTest.module) : 0;
     const singleTitle = (baseTest.module === 'reading' || baseTest.module === 'listening')
       ? `${partTitle} (${qCnt} câu)`
       : partTitle;
@@ -11467,6 +11570,16 @@ ${numberedScript}`;
     const baseTest = state.tests.find(t => t.id === testId);
     if (!baseTest || !baseTest.parts || !baseTest.parts[partIdx]) {
       showToast('Không tìm thấy phần đề này.', 'error');
+      return;
+    }
+    if (isTestStub(baseTest) && typeof ensureFullTestLoaded === 'function') {
+      ensureFullTestLoaded(baseTest).then(loaded => {
+        if (!loaded || !loaded.parts || !loaded.parts[partIdx]) {
+          showToast('Không tải được nội dung phần đề này.', 'error');
+          return;
+        }
+        startExam(loaded.id, null, false, buildSinglePartVirtualTest(loaded, partIdx));
+      });
       return;
     }
     startExam(testId, null, false, buildSinglePartVirtualTest(baseTest, partIdx));
@@ -11554,9 +11667,18 @@ ${numberedScript}`;
       showToast('Không tìm thấy đề thi.', 'error');
       return;
     }
-    if (test._driveFileId && (!Array.isArray(test.parts) || !test.parts.length) && typeof loadDriveTestOnDemand === 'function') {
-      loadDriveTestOnDemand(test).then(loaded => {
-        if (loaded) startExam(loaded.id, reviewAttempt, isFullTest, loaded);
+    if (isTestStub(test) && typeof ensureFullTestLoaded === 'function') {
+      const wantsSingle = Boolean(overrideTest && overrideTest.isSinglePart);
+      const wantedPartId = wantsSingle ? overrideTest.singlePartId : null;
+      const parentRef = wantsSingle ? (state.tests.find(t => t.id === testId) || test) : test;
+      ensureFullTestLoaded(parentRef).then(loaded => {
+        if (!loaded) return;
+        let nextOverride = loaded;
+        if (wantsSingle && Array.isArray(loaded.parts)) {
+          const pIdx = Math.max(0, loaded.parts.findIndex(p => p && p.id === wantedPartId));
+          nextOverride = buildSinglePartVirtualTest(loaded, pIdx);
+        }
+        startExam(loaded.id, reviewAttempt, isFullTest, nextOverride);
       });
       return;
     }
@@ -13559,6 +13681,46 @@ ${numberedScript}`;
 
   let _idbDriveTestsCache = [];
   let _driveCatalogCache = null;
+  let _bundledCamManifestTests = [];
+  let _cloudDriveManifestTests = [];
+  let _camPackVersion = '';
+  let _bundledCamManifestLoaded = false;
+  const _inflightTestLoads = new Map();
+
+  function isTestStub(test) {
+    if (!test) return false;
+    if (test._isStub) return true;
+    if (test._driveFileId && (!Array.isArray(test.parts) || !test.parts.length)) return true;
+    return false;
+  }
+
+  function extractBookSortNumSafe(str) {
+    const m = String(str || '').match(/(?:cambridge|cam|ielts|vol(?:ume)?)\s*[-.]?\s*0*(\d{1,3})/i) || String(str || '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : -1;
+  }
+
+  function extractTestNumSafe(str) {
+    const m = String(str || '').match(/test\s*0*(\d{1,3})/i);
+    return m ? parseInt(m[1], 10) : 999;
+  }
+
+  function compareBookNamesDesc(a, b) {
+    const na = extractBookSortNumSafe(a);
+    const nb = extractBookSortNumSafe(b);
+    if (na !== nb) return nb - na;
+    return String(a || '').localeCompare(String(b || ''), undefined, { numeric: true });
+  }
+
+  function compareTestsInBookAsc(a, b) {
+    const ta = extractTestNumSafe(`${a?.source || ''} ${a?.title || ''} ${a?.id || ''}`);
+    const tb = extractTestNumSafe(`${b?.source || ''} ${b?.title || ''} ${b?.id || ''}`);
+    if (ta !== tb) return ta - tb;
+    const modOrd = { listening: 0, reading: 1, writing: 2, speaking: 3 };
+    const ma = modOrd[a?.module] ?? 9;
+    const mb = modOrd[b?.module] ?? 9;
+    if (ma !== mb) return ma - mb;
+    return String(a?.id || '').localeCompare(String(b?.id || ''), undefined, { numeric: true });
+  }
 
   function openAudioDB() {
     return new Promise((resolve, reject) => {
@@ -13619,6 +13781,21 @@ ${numberedScript}`;
       return valid.length;
     } catch (e) {
       return 0;
+    }
+  }
+
+  async function loadTestFromOfflineIDB(id) {
+    if (!id) return null;
+    try {
+      const db = await openAudioDB();
+      return await new Promise(resolve => {
+        const tx = db.transaction('tests_pack', 'readonly');
+        const req = tx.objectStore('tests_pack').get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (e) {
+      return null;
     }
   }
 
@@ -18536,14 +18713,20 @@ ${essay}`;
             safeSet(STORAGE_KEYS.DELETED_BUILTINS, delBuiltins);
           } else {
             let custom = safeGet(STORAGE_KEYS.TESTS, []);
-            if ((target.parts || []).length <= 1) {
+            const inCustom = custom.some(t => t.id === tid);
+            if ((target.parts || []).length <= 1 || !part) {
+              if (typeof recordDeletedId === 'function') recordDeletedId(tid);
               custom = custom.filter(t => t.id !== tid);
+              if (typeof deleteTestFromOfflineIDB === 'function') deleteTestFromOfflineIDB(tid);
+            } else if (!inCustom) {
+              if (typeof recordDeletedId === 'function') recordDeletedId(`${tid}::${part.id}`);
             } else {
               custom = custom.map(t => {
                 if (t.id !== tid) return t;
                 const nextParts = (t.parts || []).filter((_, i) => i !== pIdx);
                 return nextParts.length ? Object.assign({}, t, { parts: nextParts }) : null;
               }).filter(Boolean);
+              if (typeof recordDeletedId === 'function') recordDeletedId(`${tid}::${part.id}`);
             }
             safeSet(STORAGE_KEYS.TESTS, custom);
           }
@@ -19082,8 +19265,8 @@ ${essay}`;
       closeListeningModePicker();
       if (tgt && tgt.test) {
         let targetTest = tgt.test;
-        if (targetTest._driveFileId && (!Array.isArray(targetTest.parts) || !targetTest.parts.length) && typeof loadDriveTestOnDemand === 'function') {
-          targetTest = await loadDriveTestOnDemand(targetTest);
+        if (isTestStub(targetTest) && typeof ensureFullTestLoaded === 'function') {
+          targetTest = await ensureFullTestLoaded(targetTest);
           if (!targetTest) return;
         }
         lpState.openedFromTeach = Boolean(opts.fromTeachExams);
@@ -21897,6 +22080,16 @@ ${essay}`;
     if (!sub) return;
     const isManager = state.currentUser && state.currentUser.role === 'manager';
     const testObj = state.tests.find(t => t.id === sub.testId);
+    if (testObj && isTestStub(testObj) && typeof ensureFullTestLoaded === 'function') {
+      ensureFullTestLoaded(testObj, { silent: true }).then(loaded => {
+        if (loaded && wrReviewCtx && wrReviewCtx.sub && wrReviewCtx.sub.id === sub.id && Array.isArray(loaded.parts) && loaded.parts.length) {
+          wrReviewCtx.parts = loaded.parts;
+          if (!loaded.parts.some(p => p.id === wrReviewCtx.activePartId)) wrReviewCtx.activePartId = loaded.parts[0].id;
+          if (typeof renderWrReviewTaskTabs === 'function') renderWrReviewTaskTabs();
+          if (typeof loadWrReviewActivePart === 'function') loadWrReviewActivePart();
+        }
+      });
+    }
     const parts = (testObj && Array.isArray(testObj.parts) && testObj.parts.length)
       ? testObj.parts
       : Object.keys(sub.answers || {}).map((k, idx) => ({ id: k, label: `Task ${idx + 1}`, instructions: '' }));
@@ -24516,7 +24709,9 @@ service cloud.firestore {
     state.notifications = safeGet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
     if (typeof applyRoleUI === 'function') applyRoleUI();
     if (typeof renderHomepage === 'function') renderHomepage();
-    if (typeof renderLibrary === 'function') renderLibrary(false);
+    if (typeof renderLibrary === 'function') renderLibrary(true);
+    if (typeof renderTeachExams === 'function' && !document.getElementById('teach-exams')?.classList.contains('hidden')) renderTeachExams();
+    if (typeof updateOfflineHeaderPill === 'function') updateOfflineHeaderPill();
     if (typeof renderClassroom === 'function' && state.hubTab === 'classroom') renderClassroom();
     if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
     if (typeof renderHistory === 'function' && state.hubTab === 'history') renderHistory();
@@ -24616,6 +24811,15 @@ service cloud.firestore {
         for (const chg of snap.docChanges()) {
           if (chg.type !== 'added' && chg.type !== 'modified') continue;
           if (chg.doc.id.includes('__chunk_')) continue;
+          if (chg.doc.id === 'drive_manifest') {
+            const decodedDm = await readCloudDoc(chg.doc.id, chg.doc.data(), allDocsMap);
+            if (decodedDm && Array.isArray(decodedDm.tests)) {
+              _cloudDriveManifestTests = decodedDm.tests;
+              if (typeof saveDriveMetaToIDB === 'function') saveDriveMetaToIDB('cloud_drive_manifest', decodedDm.tests);
+              changed = true;
+            }
+            continue;
+          }
           const sKey = reverseMap[chg.doc.id];
           if (!sKey || (Array.isArray(pendingKeys) && pendingKeys.includes(sKey))) continue;
           const decoded = await readCloudDoc(chg.doc.id, chg.doc.data(), allDocsMap);
@@ -24782,6 +24986,15 @@ service cloud.firestore {
       snap.forEach(d => allDocsMap.set(d.id, d.data()));
       for (const [docId, data] of allDocsMap.entries()) {
         if (docId.includes('__chunk_')) continue;
+        if (docId === 'drive_manifest') {
+          const decodedDm = await readCloudDoc(docId, data, allDocsMap);
+          if (decodedDm && Array.isArray(decodedDm.tests)) {
+            _cloudDriveManifestTests = decodedDm.tests;
+            if (typeof saveDriveMetaToIDB === 'function') saveDriveMetaToIDB('cloud_drive_manifest', decodedDm.tests);
+            updatedCount++;
+          }
+          continue;
+        }
         const sKey = reverseMap[docId];
         if (!sKey) continue;
         const decoded = await readCloudDoc(docId, data, allDocsMap);
@@ -27932,7 +28145,7 @@ service cloud.firestore {
     const renderTeCard = t => {
       const tags = getTestQuestionTypeTags(t);
       const isSingle = (t.parts || []).length === 1;
-      const totalQ = (t.module === 'reading' || t.module === 'listening') ? getAllQuestions(t).length : 0;
+      const totalQ = (t.module === 'reading' || t.module === 'listening') ? getTotalQuestions(t) : 0;
       const cardTitle = isSingle ? getSinglePartDisplayTitle(t, t.parts[0], 0) : (t.module === 'writing' ? getWritingDisplayTitle(t) : t.title);
       return `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3.5 hover:border-slate-400 hover:shadow-md transition">
@@ -28023,10 +28236,11 @@ service cloud.firestore {
       return;
     }
 
-    const bookEntries = [...grouped.entries()];
+    const bookEntries = [...grouped.entries()].sort((a, b) => compareBookNamesDesc(a[0], b[0]));
     container.innerHTML = `
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         ${bookEntries.map(([grpName, list]) => {
+          list.sort(compareTestsInBookAsc);
           const uniqueMods = [...new Set(list.map(t => t.module.toUpperCase()))];
           const modBadge = uniqueMods.length === 1 ? uniqueMods[0] : 'BỘ ĐỀ';
           const modBadgeCls = uniqueMods.length === 1 ? (badgeStyle[uniqueMods[0].toLowerCase()] || 'bg-slate-900 text-white') : 'bg-slate-900 text-white';
@@ -30409,21 +30623,212 @@ service cloud.firestore {
     return obj;
   }
 
-  async function loadDriveTestOnDemand(stubTest) {
-    if (!stubTest || !stubTest._driveFileId) return null;
-    showToast(`Đang tải đề "${stubTest.source || stubTest.title}" từ Google Drive...`, 'info');
-    try {
-      const files = await fetchDriveTestJsonBatch([stubTest._driveFileId]);
-      const hit = files.find(f => f && f.data && !f.error);
-      if (!hit) throw new Error('Không tải được dữ liệu đề.');
-      const merged = mergeDriveAudioIntoTest(hit.data, { fileId: hit.fileId, name: hit.name, updatedAt: hit.updatedAt, module: stubTest.module });
-      await saveTestToOfflineIDB(merged);
-      reloadStateTests();
-      return merged;
-    } catch (err) {
-      showToast('Lỗi tải đề từ Drive: ' + (err.message || err), 'error');
-      return null;
+  function buildLightStubFromTest(testObj) {
+    if (!testObj || !testObj.id) return null;
+    const mod = testObj.module || '';
+    if (mod === 'speaking') {
+      return Object.assign({}, testObj, { _isStub: false });
     }
+    const rawParts = Array.isArray(testObj.parts) ? testObj.parts : [];
+    if (mod === 'writing') {
+      const stub = {
+        id: testObj.id,
+        title: testObj.title || 'IELTS Academic Writing',
+        source: testObj.source || '',
+        module: 'writing',
+        durationMinutes: testObj.durationMinutes || 60,
+        isBuiltin: false,
+        _driveFileId: testObj._driveFileId || '',
+        _driveUpdatedAt: Number(testObj._driveUpdatedAt || testObj.updatedAt || Date.now()),
+        updatedAt: Number(testObj.updatedAt || Date.now()),
+        _packUrl: testObj._packUrl || '',
+        _isStub: true,
+        parts: rawParts.map(p => ({
+          id: p.id,
+          taskNum: p.taskNum,
+          label: p.label,
+          rangeLabel: p.rangeLabel,
+          title: p.title,
+          minWords: p.minWords,
+          instructions: p.instructions || '',
+          _hasChartImg: Boolean(p.chartImg || p.imageUrl || p.chartUrl || p.diagramImg || p._hasChartImg),
+          _hasChartSvg: Boolean(p.chartSvg || p.diagramSvg || p.visualSvg || p._hasChartSvg)
+        }))
+      };
+      if (testObj.promptTitle) stub.promptTitle = testObj.promptTitle;
+      if (testObj.topic) stub.topic = testObj.topic;
+      return stub;
+    }
+    let totalQ = 0;
+    const allTags = [];
+    const seen = new Set();
+    const lightParts = rawParts.map(p => {
+      const qCnt = getPartQuestionCount(p, mod);
+      const pTags = getPartQuestionTypeTags(p, mod);
+      totalQ += qCnt;
+      pTags.forEach(tg => { if (tg && !seen.has(tg)) { seen.add(tg); allTags.push(tg); } });
+      const lp = {
+        id: p.id,
+        label: p.label,
+        rangeLabel: p.rangeLabel,
+        title: p.title,
+        _questionCount: qCnt,
+        _questionTypeTags: pTags
+      };
+      if (p.passageTitle) lp.passageTitle = p.passageTitle;
+      if (p.audioUrl) lp.audioUrl = p.audioUrl;
+      return lp;
+    });
+    const stub = {
+      id: testObj.id,
+      title: testObj.title || (mod === 'listening' ? 'IELTS Listening' : 'IELTS Academic Reading'),
+      source: testObj.source || '',
+      module: mod,
+      durationMinutes: testObj.durationMinutes || (mod === 'listening' ? 32 : 60),
+      isBuiltin: false,
+      _driveFileId: testObj._driveFileId || '',
+      _driveUpdatedAt: Number(testObj._driveUpdatedAt || testObj.updatedAt || Date.now()),
+      updatedAt: Number(testObj.updatedAt || Date.now()),
+      _packUrl: testObj._packUrl || '',
+      _isStub: true,
+      _questionCount: totalQ || Number(testObj._questionCount || 0),
+      _questionTypeTags: allTags.length ? allTags : (Array.isArray(testObj._questionTypeTags) ? testObj._questionTypeTags : []),
+      parts: lightParts
+    };
+    if (testObj.audioUrl) stub.audioUrl = testObj.audioUrl;
+    if (Array.isArray(testObj.partAudioUrls) && testObj.partAudioUrls.some(Boolean)) stub.partAudioUrls = testObj.partAudioUrls;
+    return stub;
+  }
+
+  async function publishCloudDriveManifestStubs(newTests) {
+    const valid = (Array.isArray(newTests) ? newTests : []).map(buildLightStubFromTest).filter(Boolean);
+    if (!valid.length) return false;
+    const byId = new Map((Array.isArray(_cloudDriveManifestTests) ? _cloudDriveManifestTests : []).map(t => [normDriveTestId(t.id), t]));
+    valid.forEach(s => byId.set(normDriveTestId(s.id), s));
+    const merged = Array.from(byId.values());
+    _cloudDriveManifestTests = merged;
+    await saveDriveMetaToIDB('cloud_drive_manifest', merged);
+    if (_cloudDb && _cloudConnected && navigator.onLine) {
+      try {
+        await writeCloudDoc('drive_manifest', { version: 'dm-v1', updatedAt: Date.now(), tests: merged });
+        return true;
+      } catch (err) {
+        console.warn('[drive_manifest publish]', err);
+      }
+    }
+    return false;
+  }
+
+  async function loadBundledCamManifest() {
+    try {
+      let data = null;
+      if (navigator.onLine) {
+        try {
+          const resp = await fetch('./cam-data/manifest.json', { cache: 'no-cache' });
+          if (resp.ok) {
+            data = await resp.json();
+            if (data && Array.isArray(data.tests) && data.tests.length) {
+              await saveDriveMetaToIDB('bundled_cam_manifest', data);
+            }
+          }
+        } catch (fetchErr) {}
+      }
+      if (!data) {
+        data = await loadDriveMetaFromIDB('bundled_cam_manifest');
+      }
+      if (data && Array.isArray(data.tests) && data.tests.length) {
+        _bundledCamManifestTests = data.tests;
+        _camPackVersion = data.version || 'cam-pack-v1';
+        _bundledCamManifestLoaded = true;
+        return data.tests.length;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
+  async function ensureFullTestLoaded(testOrId, opts = {}) {
+    const raw = typeof testOrId === 'string' ? (state.tests || []).find(t => t.id === testOrId) : testOrId;
+    if (!raw || !raw.id) return null;
+    if (!isTestStub(raw)) return raw;
+
+    const tid = raw.id;
+    if (_inflightTestLoads.has(tid)) return _inflightTestLoads.get(tid);
+
+    const task = (async () => {
+      const label = raw.source || raw.title || tid;
+      if (!opts.silent) showToast(`Đang tải đề "${label}"...`, 'info');
+      try {
+        const stubTs = Number(raw._driveUpdatedAt || raw.updatedAt || 0);
+        // 1) Check IndexedDB cache first
+        const idbHit = _idbDriveTestsCache.find(t => t && t.id === tid && !isTestStub(t)) || await loadTestFromOfflineIDB(tid);
+        if (idbHit && !isTestStub(idbHit)) {
+          const hitTs = Number(idbHit._driveUpdatedAt || idbHit.updatedAt || 0);
+          if (!(stubTs > hitTs + 5000)) {
+            const enrichedHit = enrichListeningAudioFromRef(idbHit, raw);
+            if (!Array.isArray(_idbDriveTestsCache) || !_idbDriveTestsCache.some(t => t && t.id === tid)) {
+              _idbDriveTestsCache = [enrichedHit, ...(_idbDriveTestsCache || [])];
+            }
+            reloadStateTests();
+            return enrichedHit;
+          }
+        }
+
+        // 2) Fast CDN / local sharded JSON pack
+        if (raw._packUrl) {
+          try {
+            const resp = await fetch(raw._packUrl, { cache: 'default' });
+            if (resp.ok) {
+              const jsonData = await resp.json();
+              if (jsonData && Array.isArray(jsonData.parts) && jsonData.parts.length) {
+                const fullObj = enrichListeningAudioFromRef(Object.assign({}, jsonData, { _isStub: false }), raw);
+                if (!fullObj._packUrl) fullObj._packUrl = raw._packUrl;
+                if (!fullObj._driveFileId && raw._driveFileId) fullObj._driveFileId = raw._driveFileId;
+                await saveTestToOfflineIDB(fullObj);
+                reloadStateTests();
+                updateOfflineHeaderPill();
+                return fullObj;
+              }
+            }
+          } catch (packErr) {
+            console.warn('[cam-data pack fetch fallback]', tid, packErr);
+          }
+        }
+
+        // 3) Fallback to Google Drive Apps Script
+        if (raw._driveFileId && typeof fetchDriveTestJsonBatch === 'function') {
+          const files = await fetchDriveTestJsonBatch([raw._driveFileId]);
+          const hit = files.find(f => f && f.data && !f.error);
+          if (!hit) throw new Error('Không tải được dữ liệu đề từ Google Drive.');
+          const merged = mergeDriveAudioIntoTest(hit.data, {
+            fileId: hit.fileId,
+            name: hit.name,
+            updatedAt: hit.updatedAt,
+            module: raw.module,
+            canonKey: raw.id,
+            audio: raw.partAudioUrls ? { full: raw.audioUrl ? { streamUrl: raw.audioUrl } : null, parts: raw.partAudioUrls.map(u => u ? { streamUrl: u } : null) } : null
+          });
+          merged._isStub = false;
+          if (raw._packUrl) merged._packUrl = raw._packUrl;
+          await saveTestToOfflineIDB(merged);
+          reloadStateTests();
+          updateOfflineHeaderPill();
+          return merged;
+        }
+        throw new Error('Không có nguồn dữ liệu để tải đề.');
+      } catch (err) {
+        if (!opts.silent) showToast('Lỗi tải đề: ' + (err.message || err), 'error');
+        return null;
+      } finally {
+        _inflightTestLoads.delete(tid);
+      }
+    })();
+
+    _inflightTestLoads.set(tid, task);
+    return task;
+  }
+
+  async function loadDriveTestOnDemand(stubTest) {
+    return ensureFullTestLoaded(stubTest);
   }
 
   let _driveActiveSkill = 'all';
@@ -30717,6 +31122,9 @@ service cloud.firestore {
         if (toSave.length) {
           clearDeletedTombstonesForIds(undeleteIds);
           await saveTestsBatchToOfflineIDB(toSave);
+          if (typeof publishCloudDriveManifestStubs === 'function') {
+            publishCloudDriveManifestStubs(toSave).catch(() => {});
+          }
           imported += toSave.length;
         }
       } else {
@@ -30745,9 +31153,12 @@ service cloud.firestore {
   async function updateOfflineHeaderPill() {
     const badge = document.getElementById('offline-pack-count-badge');
     if (!badge) return;
-    const cnt = Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache.length : 0;
-    if (cnt > 0) {
-      badge.textContent = String(cnt);
+    const cachedCnt = Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache.filter(t => t && !isTestStub(t)).length : 0;
+    const totalAvail = Math.max((Array.isArray(_bundledCamManifestTests) ? _bundledCamManifestTests.length : 0), cachedCnt);
+    const displayCnt = totalAvail > 0 ? totalAvail : cachedCnt;
+    if (displayCnt > 0) {
+      badge.textContent = String(displayCnt);
+      badge.title = `Đã lưu offline ${cachedCnt}/${displayCnt} đề`;
       badge.classList.remove('hidden');
       badge.classList.add('inline-flex');
     } else {
@@ -30800,7 +31211,9 @@ service cloud.firestore {
     const allAudioIds = await listCachedAudioIdsFromIDB();
     const audioIdSet = new Set(allAudioIds);
     const cachedDriveAudioCnt = allAudioIds.filter(id => id.startsWith('gdrive_')).length;
-    if (statTests) statTests.textContent = String((_idbDriveTestsCache || []).length);
+    const _cachedFullCnt = (_idbDriveTestsCache || []).filter(t => t && !isTestStub(t)).length;
+    const _totalPackCnt = (state.tests || []).filter(t => t && !t.fromFullTest && !t.isBuiltin).length;
+    if (statTests) statTests.textContent = _totalPackCnt > _cachedFullCnt ? `${_cachedFullCnt}/${_totalPackCnt}` : String(_cachedFullCnt);
     if (statAudio) statAudio.textContent = String(cachedDriveAudioCnt);
     if (statQuota) {
       if (navigator.storage && navigator.storage.estimate) {
@@ -30904,9 +31317,10 @@ service cloud.firestore {
 
   async function initDriveOfflineStorage() {
     try {
-      const [savedTests, savedCat] = await Promise.all([
+      const [savedTests, savedCat, savedCloudDm] = await Promise.all([
         loadAllTestsFromOfflineIDB(),
-        loadDriveMetaFromIDB('catalog')
+        loadDriveMetaFromIDB('catalog'),
+        loadDriveMetaFromIDB('cloud_drive_manifest')
       ]);
       if (Array.isArray(savedTests) && savedTests.length) {
         _idbDriveTestsCache = savedTests;
@@ -30914,10 +31328,18 @@ service cloud.firestore {
       if (savedCat && Array.isArray(savedCat.items)) {
         _driveCatalogCache = savedCat;
       }
+      if (Array.isArray(savedCloudDm) && savedCloudDm.length) {
+        _cloudDriveManifestTests = savedCloudDm;
+      }
+      await loadBundledCamManifest();
       reloadStateTests();
       if (typeof renderLibrary === 'function') renderLibrary(true);
+      if (typeof renderHomepage === 'function' && state.hubTab === 'home') renderHomepage();
+      if (typeof renderTeachExams === 'function' && !document.getElementById('teach-exams')?.classList.contains('hidden')) renderTeachExams();
       updateOfflineHeaderPill();
-    } catch (e) {}
+    } catch (e) {
+      console.warn('[initDriveOfflineStorage]', e);
+    }
   }
 
   // Bind Streamlined Book-Card Drive Manager & History Search
@@ -30997,16 +31419,39 @@ service cloud.firestore {
     }
   });
   document.getElementById('btn-offline-sync-tests')?.addEventListener('click', async () => {
+    const wrap = document.getElementById('offline-pack-progress-wrap');
+    const txt = document.getElementById('offline-pack-progress-text');
+    const pctEl = document.getElementById('offline-pack-progress-pct');
+    const bar = document.getElementById('offline-pack-progress-bar');
     try {
-      const cat = await fetchDriveCatalog(true);
-      const pending = (cat.items || []).filter(it => getDriveItemSyncStatus(it) !== 'synced');
-      if (!pending.length) {
-        showToast('Bộ đề Offline trên máy đã là bản mới nhất!', 'success');
-        renderOfflinePackModal();
-        return;
+      const stubs = (state.tests || []).filter(t => t && !t.fromFullTest && isTestStub(t));
+      let savedCnt = 0;
+      if (stubs.length) {
+        wrap?.classList.remove('hidden');
+        const concurrency = 6;
+        for (let i = 0; i < stubs.length; i += concurrency) {
+          const slice = stubs.slice(i, i + concurrency);
+          if (txt) txt.textContent = `Đang tải đề Offline (${Math.min(i + slice.length, stubs.length)}/${stubs.length})...`;
+          await Promise.all(slice.map(async s => {
+            const loaded = await ensureFullTestLoaded(s, { silent: true });
+            if (loaded) savedCnt++;
+          }));
+          const pct = Math.round((Math.min(i + slice.length, stubs.length) / stubs.length) * 100);
+          if (pctEl) pctEl.textContent = `${pct}%`;
+          if (bar) bar.style.width = `${pct}%`;
+        }
+        if (txt) txt.textContent = `Đã lưu ${savedCnt}/${stubs.length} đề vào bộ nhớ Offline!`;
       }
-      const n = await importDriveCatalogItems(pending, 'offline-pack');
-      showToast(`Đã cập nhật thêm ${n} đề mới về máy!`, 'success');
+      if (isDriveUploadConfigured() && navigator.onLine) {
+        const cat = await fetchDriveCatalog(true);
+        const pending = (cat.items || []).filter(it => getDriveItemSyncStatus(it) !== 'synced');
+        if (pending.length) {
+          const n = await importDriveCatalogItems(pending, 'offline-pack');
+          savedCnt += n;
+        }
+      }
+      showToast(savedCnt > 0 ? `Đã đồng bộ ${savedCnt} đề vào bộ nhớ Offline!` : 'Bộ đề Offline trên máy đã là bản mới nhất!', 'success');
+      updateOfflineHeaderPill();
       renderOfflinePackModal();
     } catch (err) {
       showToast('Lỗi cập nhật gói Offline: ' + (err.message || err), 'error');
