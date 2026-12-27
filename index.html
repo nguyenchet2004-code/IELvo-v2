@@ -3245,6 +3245,76 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     color: #cbd5e1 !important;
     border-color: var(--border-soft) !important;
   }
+
+  /* ===== Part 12: Examiner AI v4.1 Report Styles ===== */
+  .v41-header-card { background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%); border: 1px solid #bfdbfe; }
+  .v41-crit-card { background: #ffffff; border: 1px solid #e2e8f0; }
+  .v41-evidence-box { background: #f8fafc; border-left: 3px solid #3b82f6; color: #334155; }
+  .v41-cap-strip { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+  .v41-vn-card { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+  .v41-na-banner { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; }
+  .v41-badge-engine { background: #1e293b; color: #f8fafc; }
+  .v41-badge-route { background: #e0e7ff; color: #3730a3; }
+  .v41-badge-tier0 { background: #dcfce7; color: #166534; }
+  .v41-badge-tier1 { background: #dbeafe; color: #1e40af; }
+  .v41-badge-tier2 { background: #fef3c7; color: #92400e; }
+  .v41-badge-tier3 { background: #fee2e2; color: #991b1b; }
+  .v41-badge-na { background: #e2e8f0; color: #475569; }
+
+  html.dark-theme .v41-header-card {
+    background: linear-gradient(135deg, rgba(37,99,235,0.22) 0%, rgba(124,58,237,0.22) 100%) !important;
+    border-color: rgba(96,165,250,0.45) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme .v41-crit-card {
+    background-color: var(--surface-card) !important;
+    border-color: var(--border-soft) !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme .v41-evidence-box {
+    background-color: rgba(15,23,42,0.65) !important;
+    border-left-color: #60a5fa !important;
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme .v41-cap-strip {
+    background-color: rgba(120,53,15,0.38) !important;
+    border-color: rgba(251,191,36,0.45) !important;
+    color: #fde68a !important;
+  }
+  html.dark-theme .v41-vn-card {
+    background-color: rgba(20,83,45,0.32) !important;
+    border-color: rgba(74,222,128,0.4) !important;
+    color: #dcfce7 !important;
+  }
+  html.dark-theme .v41-na-banner {
+    background-color: rgba(30,41,59,0.75) !important;
+    border-color: rgba(148,163,184,0.35) !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme .v41-badge-engine { background-color: #334155 !important; color: #f8fafc !important; }
+  html.dark-theme .v41-badge-route { background-color: rgba(67,56,202,0.45) !important; color: #e0e7ff !important; }
+  html.dark-theme .v41-badge-tier0 { background-color: rgba(22,101,52,0.48) !important; color: #bbf7d0 !important; }
+  html.dark-theme .v41-badge-tier1 { background-color: rgba(30,64,175,0.5) !important; color: #bfdbfe !important; }
+  html.dark-theme .v41-badge-tier2 { background-color: rgba(146,64,14,0.5) !important; color: #fde68a !important; }
+  html.dark-theme .v41-badge-tier3 { background-color: rgba(153,27,27,0.55) !important; color: #fecaca !important; }
+  html.dark-theme .v41-badge-na { background-color: #334155 !important; color: #cbd5e1 !important; }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .bg-amber-50\/70 {
+    background-color: rgba(120,53,15,0.38) !important;
+    border-color: rgba(251,191,36,0.45) !important;
+    color: #fef3c7 !important;
+  }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .text-amber-900 { color: #fde68a !important; }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .text-emerald-900,
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .text-emerald-800 { color: #a7f3d0 !important; }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .text-red-800 { color: #fecaca !important; }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .bg-red-50\/50 {
+    background-color: rgba(127,29,29,0.28) !important;
+    border-color: rgba(248,113,113,0.4) !important;
+  }
+  html.dark-theme :is(#writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .bg-emerald-50\/50 {
+    background-color: rgba(6,78,59,0.32) !important;
+    border-color: rgba(52,211,153,0.4) !important;
+  }
 </style>
 
 </head>
@@ -14764,26 +14834,50 @@ ${numberedScript}`;
     });
   }
 
-  function renderSpeakingCriteriaReportHtml(g, headingLabel = 'Band Speaking (quy tròn xuống 0.5)', showSampleAnswer = false) {
+  function renderSpeakingCriteriaReportHtml(g, headingLabel = 'Band Speaking (chuẩn IELTS 0.5)', showSampleAnswer = false) {
     const c = g.criteria || {};
     const labels = { FC: 'Fluency & Coherence', LR: 'Lexical Resource', GRA: 'Grammar', PR: 'Pronunciation' };
+    const jp = g.jaggedProfile || null;
+    const caps = Array.isArray(g.capsTriggered) ? g.capsTriggered : [];
+    const abList = Array.isArray(g.antiBiasApplied) ? g.antiBiasApplied : [];
+    const vnList = Array.isArray(g.vietnameseL1Insights) ? g.vietnameseL1Insights : [];
+    const isTxOnly = g.modality === 'TRANSCRIPT_ONLY';
+    const modBadge = isTxOnly
+      ? '<span class="v41-badge-na px-1.5 py-0.5 rounded text-[9.5px] font-bold">Transcript-Only (PR = N/A)</span>'
+      : (g.modality === 'AUDIO_ONLY' ? '<span class="v41-badge-route px-1.5 py-0.5 rounded text-[9.5px] font-bold">Audio-Only</span>' : '');
+    const effHeading = isTxOnly ? 'Band 3 tiêu chí (chưa gồm PR)' : (g.roundingRule === 'speaking_nearest_half_up' ? 'Band Speaking (chuẩn IELTS làm tròn 0.5)' : headingLabel);
     return `
-      <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-lg p-2.5">
-        <div>
-          <div class="font-bold text-slate-900">${escapeHtml(headingLabel)}</div>
+      <div class="v41-header-card flex flex-wrap items-center justify-between gap-2 rounded-lg p-2.5">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-slate-900">${escapeHtml(effHeading)}</span>
+            ${g.engineVersion ? `<span class="v41-badge-engine px-1.5 py-0.5 rounded text-[9.5px] font-bold">Examiner AI ${escapeHtml(g.engineVersion)}</span>` : ''}
+            ${modBadge}
+            ${jp ? `<span class="${escapeHtml(jp.badgeClass || 'v41-badge-tier0')} px-1.5 py-0.5 rounded text-[9.5px] font-bold">${escapeHtml(jp.label || '')}</span>` : ''}
+          </div>
           ${g.modelUsed ? `<div class="text-[10px] text-slate-500">Model: ${escapeHtml(g.modelUsed)}</div>` : ''}
         </div>
-        <span class="text-xl font-extrabold text-blue-700">${escapeHtml(String(g.overall))}</span>
+        <span class="text-xl font-extrabold text-blue-700 shrink-0">${escapeHtml(String(g.overall))}</span>
       </div>
-      ${g.examinerVerdict ? `<div class="bg-white border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong>Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
+      ${isTxOnly ? `<div class="v41-na-banner rounded-lg p-2 text-[10.5px]"><strong>Zero-PR-from-Transcripts (ANTI_BIAS_35):</strong> ${escapeHtml(g.prCompensatedRange || 'Không chấm Phát âm từ văn bản. Cần audio gốc để chốt điểm PR.')}</div>` : (g.modality === 'AUDIO_ONLY' ? `<div class="v41-na-banner rounded-lg p-2 text-[10.5px]"><strong>Lưu ý Audio-Only (ANTI_BIAS_10):</strong> Chấm qua file ghi âm thường khắt khe hơn thi trực diện khoảng 0.41 band (Nakatsuhara, 2017); cần đọc kỹ nhận xét biên độ quanh 6.5/7.0/7.5.</div>` : '')}
+      ${(caps.length || (jp && jp.guidance)) ? `
+        <div class="v41-cap-strip rounded-lg p-2.5 text-[11px] space-y-1">
+          ${jp && jp.guidance ? `<div><strong>Kiểm định biên độ (${escapeHtml(jp.flag || '')}):</strong> ${escapeHtml(jp.guidance)}</div>` : ''}
+          ${caps.map(ct => `<div><strong>${escapeHtml(ct.id)} (${escapeHtml(ct.criterion)} <= ${escapeHtml(String(ct.cap))}):</strong> ${escapeHtml(ct.reason || '')}</div>`).join('')}
+        </div>
+      ` : ''}
+      ${g.examinerVerdict ? `<div class="v41-crit-card rounded-lg p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong>Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         ${Object.keys(labels).map(k => c[k] ? `
-          <div class="bg-white border border-slate-200 rounded-lg p-2.5">
-            <div class="flex items-center justify-between font-bold text-slate-900"><span>${k} - ${labels[k]}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(String(c[k].band))}</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
+          <div class="v41-crit-card rounded-lg p-2.5 space-y-1">
+            <div class="flex items-center justify-between font-bold text-slate-900"><span>${k} - ${labels[k]}</span><span class="${c[k].na || c[k].band === null ? 'v41-badge-na' : 'px-1.5 py-0.5 rounded bg-blue-50 text-blue-700'} px-1.5 py-0.5 rounded">${c[k].na || c[k].band === null ? 'N/A' : escapeHtml(String(c[k].band))}</span></div>
+            <div class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
+            ${c[k].evidence ? `<div class="v41-evidence-box rounded px-2 py-1 text-[10.5px] italic">Dẫn chứng: "${escapeHtml(c[k].evidence)}"</div>` : ''}
           </div>
         ` : '').join('')}
       </div>
+      ${vnList.length ? `<div class="v41-vn-card rounded-lg p-2.5 text-[11px] space-y-1"><div class="font-bold">Hồ sơ phát âm / lỗi thí sinh Việt Nam</div>${vnList.map(v => `<div>- ${escapeHtml(v)}</div>`).join('')}</div>` : ''}
+      ${abList.length ? `<div class="text-[10.5px] text-slate-500 flex flex-wrap gap-1">${abList.slice(0, 6).map(a => `<span class="v41-badge-na px-1.5 py-0.5 rounded">${escapeHtml(a)}</span>`).join('')}</div>` : ''}
       ${Array.isArray(g.fixes) && g.fixes.length ? `
         <div class="bg-white border border-slate-200 rounded-lg p-2.5 space-y-1.5">
           <div class="font-bold text-slate-800">Điểm cần sửa</div>
@@ -14990,60 +15084,29 @@ ${numberedScript}`;
       return;
     }
 
-    reportEl.innerHTML = '<div class="text-blue-700 font-semibold">Đang chấm câu trả lời theo 4 tiêu chí IELTS Speaking...</div>';
-    const promptText = `Bạn là giám khảo IELTS Speaking chính thức. Hãy đánh giá RIÊNG câu trả lời sau đây theo IELTS Speaking Public Band Descriptors.
-Câu hỏi (${slot.partLabel}): ${slot.questionText}
-NGUYÊN TẮC:
-1. Chấm khách quan theo 4 tiêu chí (FC, LR, GRA, PR). MỖI tiêu chí BẮT BUỘC LÀ SỐ NGUYÊN TRÒN từ 1 đến 9.
-2. Overall là trung bình cộng 4 tiêu chí, quy tròn xuống theo nấc 0.5.
-3. Trả lời tiếng Việt ngắn gọn, CHỈ dùng dấu gạch nối chuẩn (-), TUYỆT ĐỐI không dùng dấu em-dash.
-4. TRẢ VỀ DUY NHẤT JSON HỢP LỆ:
-{
-  "transcript": "Nội dung thí sinh nói (nếu có audio)",
-  "examinerVerdict": "Nhận xét tổng quan 1-2 câu.",
-  "criteria": {
-    "FC": { "band": 7, "note": "Fluency & Coherence (1-2 câu)" },
-    "LR": { "band": 7, "note": "Lexical Resource (1-2 câu)" },
-    "GRA": { "band": 6, "note": "Grammatical Range & Accuracy (1-2 câu)" },
-    "PR": { "band": 7, "note": "Pronunciation (1-2 câu)" }
-  },
-  "fixes": [
-    { "original": "cụm cần sửa", "better": "cách nói tự nhiên hơn", "reason": "lý do ngắn" }
-  ],
-  "sampleAnswer": "Câu trả lời mẫu tự nhiên Band 8.0+ cho câu hỏi này."
-}
-${noteText ? '\nGhi chú / transcript hiện có:\n' + noteText : ''}`;
+    const hasAudio = Boolean(r && r.blob && r.blob.size < 6 * 1024 * 1024);
+    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? 'Audio-Only' : 'Transcript-Only, PR = N/A'})...</div>`;
+    const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
+      mode: 'single',
+      hasAudio,
+      questionLabel: slot.partLabel,
+      questionText: slot.questionText,
+      notesText: noteText
+    });
 
     try {
-      const contentParts = [{ text: promptText }];
-      if (r && r.blob && r.blob.size < 6 * 1024 * 1024) {
+      const contentParts = [{ text: userPrompt }];
+      if (hasAudio) {
         const b64 = await blobToBase64(r.blob);
         contentParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
       }
       const { text, model } = await callGeminiApi(contentParts, {
         responseMimeType: 'application/json',
-        temperature: 0.3,
+        temperature: 0.25,
         maxOutputTokens: 8192
-      }, { useThinking: true });
+      }, { useThinking: true, systemInstruction });
       const parsed = extractJsonBlock(text);
-      const rawC = parsed.criteria || {};
-      const clampInt = v => Math.min(9, Math.max(1, Math.round(Number(v) || 5)));
-      const normCriteria = {
-        FC: { band: clampInt(rawC.FC?.band), note: rawC.FC?.note || '' },
-        LR: { band: clampInt(rawC.LR?.band), note: rawC.LR?.note || '' },
-        GRA: { band: clampInt(rawC.GRA?.band), note: rawC.GRA?.note || '' },
-        PR: { band: clampInt(rawC.PR?.band), note: rawC.PR?.note || '' }
-      };
-      const overall = floorToHalfBand((normCriteria.FC.band + normCriteria.LR.band + normCriteria.GRA.band + normCriteria.PR.band) / 4);
-      const qGrade = {
-        overall: overall.toFixed(1),
-        modelUsed: model,
-        examinerVerdict: parsed.examinerVerdict || '',
-        criteria: normCriteria,
-        fixes: Array.isArray(parsed.fixes) ? parsed.fixes : [],
-        sampleAnswer: parsed.sampleAnswer || '',
-        gradedAt: Date.now()
-      };
+      const qGrade = finalizeSpeakingGradeV41(parsed, { mode: 'single', hasAudio, model });
       recordSpeakingAiQuotaUse(tid, recKey);
       if (!rec.speakingQuestionGrades || typeof rec.speakingQuestionGrades !== 'object') rec.speakingQuestionGrades = {};
       rec.speakingQuestionGrades[recKey] = qGrade;
@@ -15089,63 +15152,33 @@ ${noteText ? '\nGhi chú / transcript hiện có:\n' + noteText : ''}`;
       return;
     }
     const partialTag = recEntries.length < getSpeakingSlotsForTest(state.activeTest, rec).length ? ` (đã nộp ${recEntries.length} câu, chỉ chấm các câu đã làm)` : '';
-    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang gửi bản ghi âm tới Gemini AI để chấm tổng thể${escapeHtml(partialTag)}...</div>`;
-
-    const promptText = `Bạn là giám khảo IELTS Speaking chính thức. Hãy nghe kỹ các bản ghi âm (và đọc ghi chú nếu có) của thí sinh và chấm theo IELTS Speaking Public Band Descriptors.
-NGUYÊN TẮC:
-1. KHÔNG chấm kiểu perfectionist. Giám khảo thật đánh giá tính tự nhiên, độ trôi chảy, phát âm dễ hiểu và kiểm soát ngôn ngữ; kể cả Band 8-9 vẫn có thể có vài chỗ tự sửa hoặc ngập ngừng tự nhiên.
-2. 4 tiêu chí lẻ (FC, LR, GRA, PR) BẮT BUỘC LÀ SỐ NGUYÊN TRÒN từ 1 đến 9 (TUYỆT ĐỐI KHÔNG chấm .5 cho tiêu chí lẻ).
-3. Overall là trung bình cộng 4 tiêu chí lẻ, QUY TRÒN XUỐNG theo nấc 0.5.
-4. Trả về tiếng Việt ngắn gọn, chỉ dùng dấu gạch nối chuẩn (-), TUYỆT ĐỐI không dùng dấu gạch dài em-dash.
-5. TRẢ VỀ DUY NHẤT JSON HỢP LỆ:
-{
-  "examinerVerdict": "Luận giải tổng quan 2-3 câu theo góc nhìn giám khảo.",
-  "criteria": {
-    "FC": { "band": 7, "note": "Fluency & Coherence (2 câu)" },
-    "LR": { "band": 7, "note": "Lexical Resource (2 câu)" },
-    "GRA": { "band": 6, "note": "Grammatical Range & Accuracy (2 câu)" },
-    "PR": { "band": 7, "note": "Pronunciation (2 câu)" }
-  },
-  "fixes": [
-    { "original": "cụm nói sai/gượng hoặc phát âm cần sửa", "better": "cách diễn đạt tự nhiên hơn", "reason": "lý do ngắn gọn" }
-  ],
-  "upgrades": ["Gợi ý trả lời tự nhiên Band 8.0+ số 1", "Gợi ý trả lời tự nhiên Band 8.0+ số 2"]
-}
-${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
-
     try {
-      const contentParts = [{ text: promptText }];
-      for (const [, r] of recEntries.slice(0, 6)) {
-        if (r.blob && r.blob.size < 6 * 1024 * 1024) {
+      const audioParts = [];
+      let attachedAudioCount = 0;
+      for (const [, r] of recEntries.slice(0, 8)) {
+        if (r && r.blob && r.blob.size < 6 * 1024 * 1024) {
           const b64 = await blobToBase64(r.blob);
-          contentParts.push({ text: `[Audio - ${r.partLabel} - ${r.questionText}]` });
-          contentParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
+          audioParts.push({ text: `[Audio - ${r.partLabel} - ${r.questionText}]` });
+          audioParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
+          attachedAudioCount++;
         }
       }
+      const hasAudio = attachedAudioCount > 0;
+      reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? `${attachedAudioCount} file audio` : 'Transcript-Only, PR = N/A'})${escapeHtml(partialTag)}...</div>`;
+      const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
+        mode: 'overall',
+        hasAudio,
+        notesText: notesAll
+      });
+      const contentParts = [{ text: userPrompt }, ...audioParts];
 
       const { text, model } = await callGeminiApi(contentParts, {
         responseMimeType: 'application/json',
-        temperature: 0.3,
+        temperature: 0.25,
         maxOutputTokens: 16384
-      }, { useThinking: true });
+      }, { useThinking: true, systemInstruction });
       const parsed = extractJsonBlock(text);
-      const rawC = parsed.criteria || {};
-      const clampInt = v => Math.min(9, Math.max(1, Math.round(Number(v) || 5)));
-      const normCriteria = {
-        FC: { band: clampInt(rawC.FC?.band), note: rawC.FC?.note || '' },
-        LR: { band: clampInt(rawC.LR?.band), note: rawC.LR?.note || '' },
-        GRA: { band: clampInt(rawC.GRA?.band), note: rawC.GRA?.note || '' },
-        PR: { band: clampInt(rawC.PR?.band), note: rawC.PR?.note || '' }
-      };
-      const overall = floorToHalfBand((normCriteria.FC.band + normCriteria.LR.band + normCriteria.GRA.band + normCriteria.PR.band) / 4);
-      const finalGrade = {
-        overall: overall.toFixed(1),
-        modelUsed: model,
-        examinerVerdict: parsed.examinerVerdict || '',
-        criteria: normCriteria,
-        fixes: Array.isArray(parsed.fixes) ? parsed.fixes : [],
-        upgrades: Array.isArray(parsed.upgrades) ? parsed.upgrades : []
-      };
+      const finalGrade = finalizeSpeakingGradeV41(parsed, { mode: 'overall', hasAudio, model });
 
       recordSpeakingAiQuotaUse(tid, 'overall');
       const recObj = state.history.find(h => h.id === state.activeRecordId);
@@ -15172,7 +15205,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
   function renderSpeakingAiReport(g) {
     const el = document.getElementById('res-sp-ai-report');
     if (!el || !g) return;
-    el.innerHTML = renderSpeakingCriteriaReportHtml(g, 'Band Speaking (quy tròn xuống 0.5)', false);
+    el.innerHTML = renderSpeakingCriteriaReportHtml(g, 'Band Speaking (chuẩn IELTS 0.5)', false);
   }
 
   // =========================================================================
@@ -18030,7 +18063,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     }
   }
 
-  async function invokeSingleGeminiModel(model, key, promptText, genConfig, useThinking) {
+  async function invokeSingleGeminiModel(model, key, promptText, genConfig, useThinking, systemInstruction = '') {
     const cfg = Object.assign({}, genConfig);
     if (useThinking) {
       const lvl = state.settings.thinkingLevel || 'HIGH';
@@ -18040,13 +18073,17 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
         cfg.thinkingConfig = { thinkingBudget: lvl === 'HIGH' ? 8192 : 4096 };
       }
     }
+    const reqBody = {
+      contents: [{ parts: Array.isArray(promptText) ? promptText : [{ text: promptText }] }],
+      generationConfig: cfg
+    };
+    if (systemInstruction && String(systemInstruction).trim()) {
+      reqBody.systemInstruction = { parts: [{ text: String(systemInstruction).trim() }] };
+    }
     const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: Array.isArray(promptText) ? promptText : [{ text: promptText }] }],
-        generationConfig: cfg
-      })
+      body: JSON.stringify(reqBody)
     });
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok) {
@@ -18067,6 +18104,17 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     const key = (state.settings.geminiKey || '').trim();
     if (!key) throw new Error(state.currentUser && state.currentUser.role === 'student' ? 'Giáo viên chưa cấu hình khóa AI. Vui lòng liên hệ giáo viên.' : 'Chưa nhập Gemini API Key trong Cài đặt AI.');
     const useThinking = Boolean(opts.useThinking);
+    const sysInst = (opts && opts.systemInstruction) ? String(opts.systemInstruction) : '';
+    const prependSystemToParts = (raw, sys) => {
+      if (!sys) return raw;
+      const prefix = `[SYSTEM RUBRIC]\n${sys}\n\n[TASK]\n`;
+      if (Array.isArray(raw)) {
+        return raw.map((part, idx) => (idx === 0 && part && typeof part.text === 'string')
+          ? Object.assign({}, part, { text: prefix + part.text })
+          : part);
+      }
+      return prefix + String(raw || '');
+    };
     const tried = new Set();
     let lastErr = '';
 
@@ -18106,7 +18154,7 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
         }
         tried.add(model);
         try {
-          const ok = await invokeSingleGeminiModel(model, key, promptText, genConfig, useThinking);
+          const ok = await invokeSingleGeminiModel(model, key, promptText, genConfig, useThinking, sysInst);
           clearModelCooldown(model);
           return ok;
         } catch (e) {
@@ -18118,12 +18166,12 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
             markModelCooldown(model, e);
             continue;
           }
-          if (e.status === 400 && (useThinking || genConfig.responseMimeType)) {
+          if (e.status === 400 && (useThinking || genConfig.responseMimeType || sysInst)) {
             try {
               const fallbackCfg = Object.assign({}, genConfig);
               delete fallbackCfg.responseMimeType;
               delete fallbackCfg.thinkingConfig;
-              const ok2 = await invokeSingleGeminiModel(model, key, promptText, fallbackCfg, false);
+              const ok2 = await invokeSingleGeminiModel(model, key, prependSystemToParts(promptText, sysInst), fallbackCfg, false, '');
               clearModelCooldown(model);
               return ok2;
             } catch (e2) {
@@ -18161,6 +18209,437 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
     return Math.floor(val * 2 + 1e-9) / 2;
   }
 
+  function roundToHalfBandUp(val) {
+    // Official IELTS 4-criterion Speaking rounding: .25 -> .5, .75 -> next whole
+    return Math.floor(val * 2 + 0.5 + 1e-9) / 2;
+  }
+
+  function sanitizeExaminerText(raw) {
+    if (raw === null || raw === undefined) return '';
+    return String(raw)
+      .replace(/---+/g, '-')
+      .replace(/[—–]/g, '-')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+  }
+
+  function sanitizeExaminerList(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map(x => {
+      if (typeof x === 'string') return sanitizeExaminerText(x);
+      if (x && typeof x === 'object') {
+        const copy = {};
+        Object.keys(x).forEach(k => { copy[k] = typeof x[k] === 'string' ? sanitizeExaminerText(x[k]) : x[k]; });
+        return copy;
+      }
+      return x;
+    }).filter(Boolean);
+  }
+
+  function clampCriterionInt(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 5;
+    return Math.min(9, Math.max(0, Math.round(n)));
+  }
+
+  function evaluateJaggedProfileV41(scores) {
+    const vals = (Array.isArray(scores) ? scores : []).filter(v => typeof v === 'number' && Number.isFinite(v));
+    if (vals.length < 2) {
+      return { tier: 'TIER_0_NORMAL', flag: 'NORMAL', spread: 0, label: 'Hồ sơ đồng đều', badgeClass: 'v41-badge-tier0', guidance: '' };
+    }
+    const maxV = Math.max(...vals);
+    const minV = Math.min(...vals);
+    const spread = maxV - minV;
+    if (spread <= 1) {
+      return { tier: 'TIER_0_NORMAL', flag: 'NORMAL', spread, label: `Đồng đều (Δ=${spread})`, badgeClass: 'v41-badge-tier0', guidance: '' };
+    }
+    if (spread === 2) {
+      return { tier: 'TIER_1_REALISTIC_JAGGED', flag: 'JAGGED_VALID', spread, label: `Lệch hợp lệ (Δ=2)`, badgeClass: 'v41-badge-tier1', guidance: 'Hồ sơ lệch 2 band hợp lệ theo chuẩn giám khảo (VD: 9/9/9/7, 7/9/8/9). Không ép phẳng về trung bình.' };
+    }
+    if (spread === 3) {
+      return { tier: 'TIER_2_ANOMALY_WARNING', flag: 'AUDIT_REQUIRED', spread, label: `Cảnh báo lệch (Δ=3)`, badgeClass: 'v41-badge-tier2', guidance: 'Cần kiểm tra lỗi phạt kép liên tiêu chí (VD: nuốt âm /s/ vừa trừ PR vừa trừ GRA, hoặc chính tả trừ nhầm sang GRA).' };
+    }
+    return { tier: 'TIER_3_EXTREME_DISCREPANCY', flag: 'FULL_REEVAL_REQUIRED', spread, label: `Lệch mạnh (Δ=${spread})`, badgeClass: 'v41-badge-tier3', guidance: 'Biên độ lệch >= 4 band: khuyến nghị rà soát lại 4 điểm (lạc đề, học thuộc lòng, lỗi định dạng, hoặc thiên kiến AI quá gắt).' };
+  }
+
+  function analyzeWritingForExaminerV41(part, essay) {
+    const clean = String(essay || '').trim();
+    const wc = countWords(clean);
+    const isT2 = Boolean(part && (part.taskNum === 2 || part.id === 'wt2' || /\b2\b/.test(part.label || '') || (part.minWords && part.minWords >= 200)));
+    const taskNum = isT2 ? 2 : 1;
+    const minWords = (part && part.minWords) || (isT2 ? 250 : 150);
+    const paragraphs = clean.split(/\n\s*\n+|\n+/).map(p => p.trim()).filter(p => countWords(p) >= 3);
+    const paragraphCount = paragraphs.length || (wc > 0 ? 1 : 0);
+    const bulletLines = clean.split(/\n/).filter(l => /^\s*(?:[-*•+]|\d+[.)])\s+\S/.test(l)).length;
+    const hasBulletPoints = bulletLines >= 2;
+    const inst = String((part && part.instructions) || '').toLowerCase();
+
+    let routeType = 'GENERAL';
+    let routeLabel = isT2 ? 'Task 2 Essay' : 'Task 1 Academic';
+    if (!isT2) {
+      if (/\bmaps?\b|\bplan\b|\blayout\b|redevelop|renovat|town centre|site|island/.test(inst)) {
+        routeType = 'MAP';
+        routeLabel = 'Task 1: Map';
+      } else if (/process|diagram|cycle|stages|how .* (?:is|are) (?:made|produced|manufactured|recycled)/.test(inst)) {
+        routeType = 'PROCESS';
+        routeLabel = 'Task 1: Process';
+      } else if (/between \d{4} and \d{4}|from \d{4} to \d{4}|\b\d{4}\b.*\b\d{4}\b|over a \d+-year|changes|trend|projection|predicted/.test(inst)) {
+        routeType = 'DYNAMIC_CHART';
+        routeLabel = 'Task 1: Dynamic Chart';
+      } else {
+        routeType = 'STATIC_CHART';
+        routeLabel = 'Task 1: Static Chart';
+      }
+    } else {
+      if (/outweigh/.test(inst)) {
+        routeType = 'ADV_DISADV_OUTWEIGH';
+        routeLabel = 'Task 2: Outweigh';
+      } else if (/advantages.*disadvantages|benefits.*drawbacks/.test(inst)) {
+        routeType = 'ADV_DISADV_NEUTRAL';
+        routeLabel = 'Task 2: Adv/Disadv';
+      } else if (/discuss both/.test(inst)) {
+        routeType = 'DISCUSSION';
+        routeLabel = 'Task 2: Discussion';
+      } else if (/agree or disagree|to what extent|positive or negative/.test(inst)) {
+        routeType = 'OPINION';
+        routeLabel = 'Task 2: Opinion';
+      } else if ((inst.match(/\?/g) || []).length >= 2) {
+        routeType = 'TWO_PART';
+        routeLabel = 'Task 2: Two-Part';
+      } else if (/causes|reasons|problems|solutions|measures/.test(inst)) {
+        routeType = 'PROBLEM_SOLUTION';
+        routeLabel = 'Task 2: Problem/Solution';
+      }
+    }
+
+    const preCaps = [];
+    if (wc <= 20) {
+      preCaps.push({ id: 'CAP_02', criteria: ['ALL'], cap: 1, reason: 'Bài viết <= 20 từ nên tất cả tiêu chí khóa trần Band 1.' });
+    } else {
+      if (paragraphCount <= 1 && wc > 40) {
+        preCaps.push({ id: 'CAP_07', criteria: ['CC'], cap: 5, reason: 'Toàn bài viết liền 1 đoạn (không chia đoạn văn) nên CC khóa trần Band 5.' });
+      }
+      if (hasBulletPoints) {
+        const c1 = isT2 ? 'TR' : 'TA';
+        preCaps.push({ id: 'CAP_08', criteria: [c1, 'CC'], cap: 5, reason: 'Bài dùng gạch đầu dòng/note form thay vì văn xuôi liên kết nên TA/TR và CC khóa trần Band 5.' });
+      }
+    }
+    const underMinWordsPost2023 = wc > 20 && wc < minWords;
+    return {
+      taskNum,
+      isT2,
+      firstCritKey: isT2 ? 'TR' : 'TA',
+      firstCritName: isT2 ? 'Task Response' : 'Task Achievement',
+      wordCount: wc,
+      minWords,
+      paragraphCount,
+      hasBulletPoints,
+      routeType,
+      routeLabel,
+      preCaps,
+      underMinWordsPost2023,
+      noAutomaticWordCountPenalty: true
+    };
+  }
+
+  function buildWritingExaminerSkillV41(part, essay, pre, hasChartImage = false) {
+    const c1 = pre.firstCritKey;
+    const systemInstruction = [
+      'Ban la giam khao IELTS Writing chinh thuc huan luyen theo he thong IELvo Human-Examiner Scoring Engine v4.1 (Cambridge/BC/IDP May 2023 Band Descriptors, 35 Anti-AI-Bias rules, 18 Per-Criterion Ceilings, 4-Tier Jagged Profile Protocol, Vietnamese L1 Error Profile).',
+      'NGUYEN TAC BAT BIEN:',
+      '1. INTEGER-ONLY SCALE: 4 tieu chi le (' + c1 + ', CC, LR, GRA) CHI DUOC LA SO NGUYEN TU 0 DEN 9 (cam tuyet doi .5 nhu 6.5, 7.5).',
+      '2. BEST-FIT & BOLDED LIMITING FEATURES (May 2023): Thoa man du dac tinh tich cuc; vi pham 1 yeu to gioi han in dam o band thap chi khoa tran CHINH tieu chi do (KHONG keo tut tieu chi doc lap khac).',
+      '3. SINGLE-CRITERION OWNERSHIP (ANTI_BIAS_09 - CAM PHAT KEP):',
+      '   - LR doc quyen: spelling, word formation, collocation, word choice, register.',
+      '   - GRA doc quyen: tense/aspect, subject-verb agreement, articles (a/an/the), clause syntax, punctuation.',
+      '   - CC doc quyen: paragraphing, cohesive devices, referencing/substitution, thematic progression (uu tien global coherence 72% > linkers 28%).',
+      '   - ' + c1 + ' doc quyen: prompt coverage, overview/data selection (T1), position/idea development (T2).',
+      '4. ANTI-SMOOTHING & BAND 8 VS 7 RAZOR EDGE (ANTI_BIAS_16, 18, 22, 29):',
+      '   - KHONG ep phang ve 8/8/8/8 hay "Band 6 an toan". Cham doc lap tung tieu chi va chap nhan jagged profile hop le delta=2 (VD: LIVE-T1-9997 9/9/9/7; LIVE-T2-7989 7/9/8/9; LIVE-T2-8889 8/8/8/9).',
+      '   - Band 9 cho phep toi da 1 slip rat hiem trong dai cau phuc rong (2+ loi -> ha xuong 8).',
+      '   - GRA 2 cong: 0 menh de phu huu han + >=1 loi -> tran GRA <= 7 (CAP_10). Lap lai >=2 loi cung nhom (VD: 4 loi mao tu trong 280 tu) -> tran GRA <= 7.',
+      '   - Tu noi chuan muc (On the one hand, Firstly, Turning to, Regarding, Furthermore) van dat CC 9 neu mach logic tu nhien (ANTI_BIAS_19). Chi khoa CC <= 6 khi nhoi co hoc (CAP_12).',
+      '   - Khong phat co hoc bai ngan 21-149 (T1) / 21-249 (T2) (CAP_09, May 2023). Nhung kiem tra sau phat trien y neu qua ngan.',
+      '   - Khong cong diem ao cho tu vung C2 nhoi nhet/sai collocation (ANTI_BIAS_04, CAP_17).',
+      '5. VIETNAMESE L1 PROFILE (Hue Study n=200): Chu y 5 nhom loi he thong cua thi sinh Viet: (1) Misspellings [LR], (2) Verb forms/3SG -s [GRA], (3) Collocations/dich word-by-word [LR], (4) Noun plural -s [GRA], (5) Word mischoice [LR]. Tu da dang (NDW) quan trong hon nhoi tu hiem.',
+      '6. EVIDENCE-FIRST: Bat buoc trich dan nguyen van cum tu trong bai lam (evidence) truoc khi chot diem nguyen cho moi tieu chi.',
+      '7. NGON NGU: Tieng Viet sac gon, chi dung dau gach noi thuong (-), TUYET DOI KHONG dung em-dash (—) hoac en-dash (–).'
+    ].join('\n');
+
+    let routerGuide = '';
+    if (pre.routeType === 'MAP') {
+      routerGuide = 'ROUTER TASK 1 MAP (ANTI_BIAS_30, CAP_16): Kiem tra overview bien doi khong gian (thieu -> TA <= 5), do chinh xac huong la ban (dao nguoc muc chinh -> TA <= 6), va thi da moc thoi gian (sai he thong -> GRA <= 6).';
+    } else if (pre.routeType === 'PROCESS') {
+      routerGuide = 'ROUTER TASK 1 PROCESS (ANTI_BIAS_30, CAP_16): Kiem tra overview dau-cuoi/tuan hoan (thieu -> TA <= 5) va the bi dong quy trinh nhan tao (sai he thong -> GRA <= 6). CAM phat TA 5 chi vi khong ghi so dem buoc.';
+    } else if (pre.routeType === 'DYNAMIC_CHART') {
+      routerGuide = 'ROUTER TASK 1 DYNAMIC CHART: Kiem tra overview xu huong chinh (thieu -> TA <= 5, CAP_04), chon loc va nhom so lieu co so sanh, khong liet ke co hoc.';
+    } else if (pre.routeType === 'STATIC_CHART') {
+      routerGuide = 'ROUTER TASK 1 STATIC CHART: Kiem tra overview so sanh noi bat (thieu -> TA <= 5, CAP_04). Canh bao neu dung tu ngu xu huong tang/giam cho bieu do tinh.';
+    } else if (pre.routeType === 'ADV_DISADV_OUTWEIGH') {
+      routerGuide = 'ROUTER TASK 2 OUTWEIGH (ANTI_BIAS_31, CAP_15): Phai co phan quyet ro ben nao vuot troi hon (weight not count). Thieu phan quyet -> TR <= 5. Giau lap truong den ket bai -> TR <= 6.';
+    } else if (pre.routeType === 'ADV_DISADV_NEUTRAL') {
+      routerGuide = 'ROUTER TASK 2 ADV/DISADV KHONG HOI OUTWEIGH (ANTI_BIAS_31): CAM phat TR neu bai trinh bay trung lap 2 mat ma khong chon ben.';
+    } else if (pre.routeType === 'TWO_PART') {
+      routerGuide = 'ROUTER TASK 2 TWO-PART (ANTI_BIAS_31, CAP_15): Kiem tra do can bang Q1 vs Q2. Q2 chi co 1 y ngan mo rong toi thieu -> TR <= 6; cau 2 tro khong giai thich -> TR <= 5.';
+    } else if (pre.routeType === 'OPINION') {
+      routerGuide = 'ROUTER TASK 2 OPINION (ANTI_BIAS_17, 31, CAP_11, 15): Giau lap truong den ket bai -> TR <= 6; ne menh de chinh sach/tu gioi han (VD: "detailed", "should therefore") -> TR <= 7; mau thuan lap truong -> TR <= 5.';
+    } else if (pre.routeType === 'DISCUSSION') {
+      routerGuide = 'ROUTER TASK 2 DISCUSSION (CAP_05, 11): Bat buoc ban luan ca 2 quan diem va the hien ro quan diem ca nhan neu de yeu cau. Bo sot 1 ve -> TR <= 5.';
+    } else {
+      routerGuide = 'ROUTER TASK 2 PROBLEM/SOLUTION (ANTI_BIAS_31): Kiem tra giai phap co khop truc tiep voi nguyen nhan/van de da neu khong; bo sot 1 ve -> TR <= 5.';
+    }
+
+    const preCapNote = pre.preCaps.length
+      ? '\nPRE-CAPS HE THONG DA PHAT HIEN:\n' + pre.preCaps.map(c => `- ${c.id}: ${c.criteria.join('/')} <= ${c.cap} (${c.reason})`).join('\n')
+      : '';
+    const imgNote = hasChartImage
+      ? '\nDA DINH KEM HINH ANH BIEU DO/MAP/PROCESS TASK 1: Hay doi chieu so lieu, huong la ban hoac buoc quy trinh truc tiep tren hinh.'
+      : '';
+
+    const userPrompt = `HAY CHAM BAI IELTS WRITING ${pre.taskNum === 2 ? 'TASK 2' : 'TASK 1'} (${pre.routeLabel}).
+- So tu: ${pre.wordCount} tu (moc goi y ${pre.minWords} tu${pre.underMinWordsPost2023 ? ', LUU Y May 2023 KHONG tru diem phat co hoc' : ''})
+- So doan van: ${pre.paragraphCount}
+- ${routerGuide}${preCapNote}${imgNote}
+
+ANCHOR CALIBRATION:
+- W1 T1 B5.0 (khong so lieu/overview -> TA 5) | LIVE-T1-9997 (209w, TA 9 / CC 9 / LR 9 / GRA 7 do 0 menh de phu huu han + 1 loi)
+- LIVE-T2-8889 (TR 8 / CC 8 / LR 8 / GRA 9 -> 8.0) | LIVE-T2-7989 (TR 7 vi sot tu gioi han / CC 9 / LR 8 / GRA 9)
+
+TRA VE DUY NHAT JSON HOP LE:
+{
+  "examinerVerdict": "Nhan dinh tong quan 2-3 cau: vi tri band va diem nghen cot loi.",
+  "criteria": {
+    "${c1}": { "band": 7, "evidence": "Trich dan ngan nguyen van trong bai", "note": "Luan giai theo Band Descriptors 2-3 cau" },
+    "CC": { "band": 7, "evidence": "Trich dan ngan ve doan/lien ket", "note": "Luan giai global coherence & referencing 2-3 cau" },
+    "LR": { "band": 7, "evidence": "Trich dan collocation/tu vung", "note": "Danh gia do tu nhien, phan biet slip vs loi he thong 2-3 cau" },
+    "GRA": { "band": 6, "evidence": "Trich dan cau truc/loi ngu phap", "note": "Danh gia Range (menh de phu huu han) + Accuracy 2-3 cau" }
+  },
+  "capsTriggered": [{ "id": "CAP_04", "criterion": "${c1}", "cap": 5, "reason": "Ly do ngan (tra [] neu khong co)" }],
+  "antiBiasApplied": ["ANTI_BIAS_09: Ghi ngan quy tac quan trong da ap dung"],
+  "logicReview": "Phan tich lap luan (T2: premise -> mechanism -> consequence) hoac xu ly du lieu/overview (T1) 2-3 cau.",
+  "vietnameseL1Insights": ["Nhan dien loi dien hinh nguoi Viet (neu co) va 1 buoc go ket uu tien"],
+  "fixes": [{ "original": "cum sai he thong", "better": "cach sua tu nhien", "reason": "tieu chi so huu [LR/GRA/CC/" + c1 + "] + ly do ngan" }],
+  "upgrades": ["Cau nang cap tu nhien Band 8.0+ so 1", "Cau nang cap tu nhien Band 8.0+ so 2"],
+  "upgradedEssay": "Viet lai tron ven bai lam len Band 8.0-8.5, giu mach y chinh va nang cap tu nhien."
+}
+
+DE BAI:
+${(part && part.instructions) || ''}
+
+BAI LAM THI SINH (${pre.wordCount} tu):
+${essay}`;
+
+    return { systemInstruction, userPrompt };
+  }
+
+  function finalizeWritingGradeV41(parsed, part, essay, pre, model) {
+    const c1 = pre.firstCritKey;
+    const rawC = (parsed && parsed.criteria) || {};
+    const cFirst = rawC[c1] || rawC.TR || rawC.TA || { band: 5, note: '' };
+    const norm = {
+      [c1]: { band: clampCriterionInt(cFirst.band), evidence: sanitizeExaminerText(cFirst.evidence || ''), note: sanitizeExaminerText(cFirst.note || '') },
+      CC: { band: clampCriterionInt(rawC.CC?.band), evidence: sanitizeExaminerText(rawC.CC?.evidence || ''), note: sanitizeExaminerText(rawC.CC?.note || '') },
+      LR: { band: clampCriterionInt(rawC.LR?.band), evidence: sanitizeExaminerText(rawC.LR?.evidence || ''), note: sanitizeExaminerText(rawC.LR?.note || '') },
+      GRA: { band: clampCriterionInt(rawC.GRA?.band), evidence: sanitizeExaminerText(rawC.GRA?.evidence || ''), note: sanitizeExaminerText(rawC.GRA?.note || '') }
+    };
+
+    const capsMap = new Map();
+    const applyCap = (id, criterion, capVal, reason) => {
+      const capNum = clampCriterionInt(capVal);
+      const targets = criterion === 'ALL' ? [c1, 'CC', 'LR', 'GRA'] : [criterion];
+      targets.forEach(k => {
+        if (norm[k] && norm[k].band > capNum) norm[k].band = capNum;
+      });
+      if (!capsMap.has(`${id}_${criterion}`)) {
+        capsMap.set(`${id}_${criterion}`, { id: sanitizeExaminerText(id), criterion: sanitizeExaminerText(criterion), cap: capNum, reason: sanitizeExaminerText(reason) });
+      }
+    };
+
+    // Enforce deterministic pre-caps
+    pre.preCaps.forEach(pc => {
+      pc.criteria.forEach(cr => applyCap(pc.id, cr, pc.cap, pc.reason));
+    });
+    // Record AI-reported caps (and clamp if AI returned valid cap)
+    if (Array.isArray(parsed && parsed.capsTriggered)) {
+      parsed.capsTriggered.forEach(ct => {
+        if (!ct || !ct.id) return;
+        const cr = String(ct.criterion || '').toUpperCase();
+        const capVal = Number(ct.cap);
+        if (Number.isFinite(capVal) && (cr === 'ALL' || norm[cr])) {
+          applyCap(ct.id, cr, capVal, ct.reason || '');
+        }
+      });
+    }
+
+    const scoreArr = [norm[c1].band, norm.CC.band, norm.LR.band, norm.GRA.band];
+    const avg4 = scoreArr.reduce((a, b) => a + b, 0) / 4;
+    const taskOverall = floorToHalfBand(avg4);
+    const jaggedProfile = evaluateJaggedProfileV41(scoreArr);
+
+    return {
+      engineVersion: 'v4.1',
+      overall: taskOverall.toFixed(1),
+      roundingRule: 'writing_floor_half',
+      taskNum: pre.taskNum,
+      routeType: pre.routeType,
+      routeLabel: pre.routeLabel,
+      wordCount: pre.wordCount,
+      paragraphCount: pre.paragraphCount,
+      underMinWordsPost2023: pre.underMinWordsPost2023,
+      firstCritKey: c1,
+      firstCritName: pre.firstCritName,
+      modelUsed: model,
+      examinerVerdict: sanitizeExaminerText(parsed?.examinerVerdict || ''),
+      logicReview: sanitizeExaminerText(parsed?.logicReview || ''),
+      criteria: norm,
+      capsTriggered: Array.from(capsMap.values()),
+      antiBiasApplied: sanitizeExaminerList(parsed?.antiBiasApplied),
+      vietnameseL1Insights: sanitizeExaminerList(parsed?.vietnameseL1Insights),
+      jaggedProfile,
+      fixes: sanitizeExaminerList(parsed?.fixes),
+      upgrades: sanitizeExaminerList(parsed?.upgrades),
+      originalEssay: essay,
+      upgradedEssay: sanitizeExaminerText(parsed?.upgradedEssay || '')
+    };
+  }
+
+  function buildSpeakingExaminerSkillV41({ mode = 'overall', hasAudio = false, questionLabel = '', questionText = '', notesText = '' } = {}) {
+    const scopeLine = mode === 'single'
+      ? `Danh gia RIENG cau tra loi cho cau hoi (${questionLabel || 'Speaking'}): ${questionText || ''}`
+      : 'Danh gia TONG THE bai thi IELTS Speaking tu cac ban ghi am / ghi chu ben duoi.';
+    const prRule = hasAudio
+      ? 'CO AUDIO GOC (MODALITY: AUDIO_ONLY): Cham day du 4 tieu chi FC, LR, GRA, PR la so nguyen 0-9. Luu y Nakatsuhara (2017): cham audio-only thuong khat khe hon truc dien -0.41 band nen danh gia cong bang quanh bien 6.5/7.0/7.5. PR cham dua tren do de hieu (85.2%), trong am tu & nhip stress-timed (B5->B7), ngu dieu dien ngon (B7->B9), connected speech; KHONG phat Vietnamese accent neu de hieu.'
+      : 'KHONG CO AUDIO GOC (MODALITY: TRANSCRIPT_ONLY - ZERO-PR-FROM-TRANSCRIPTS): CAM TUYET DOI suy doan hay bia diem PR tu van ban! Bat buoc xuat "PR": { "band": null, "na": true, "evidence": "Khong co audio", "note": "PR = N/A (Audio Required) - Khong cham phat am tu transcript." }. CHI cham so nguyen 0-9 cho 3 tieu chi FC, LR, GRA.';
+
+    const systemInstruction = [
+      'Ban la giam khao IELTS Speaking chinh thuc huan luyen theo IELvo Human-Examiner Scoring Engine v4.1 (British Council May 2023 Speaking Descriptors PDF, ANTI_BIAS_28).',
+      'NGUYEN TAC BAT BIEN:',
+      '1. INTEGER-ONLY SCALE: Cac tieu chi duoc cham CHI nhan so nguyen 0-9 (CAM .5 cho tieu chi le).',
+      '2. ' + prRule,
+      '3. SINGLE-CRITERION OWNERSHIP (ANTI_BIAS_09):',
+      '   - Vietnamese final /s/ and /z/ deletion (Hanoi study: 28.4%) CHI duoc tinh o PR (tru khi co bang chung ngu phap hinh thai he thong). CAM phat kep o GRA.',
+      '   - FC doc quyen: pause location, speech rate, turn length, self-correction, coherence.',
+      '   - LR doc quyen: collocation, natural precision, idiomatic flexibility.',
+      '   - GRA doc quyen: clause syntax, tense, agreement, articles.',
+      '4. FLUENCY & FILLERS (ANTI_BIAS_02, 25, 33):',
+      '   - Vi tri ngat nghi quan trong hon so lan ngat: ngat tai ranh gioi menh de la lap ke hoach y (tuong thich Band 8-9). Chi tru FC khi ngat im lang giua menh de (>=250ms) day dac hoac cau gio sieu ngon ngu ("how to say?").',
+      '   - KHONG phat co hoc "um/uh/well/you know/sort of" (nhu anchor Suhee Kang B9.0).',
+      '5. SPOKEN GRAMMAR & SLIP TOLERANCE (ANTI_BIAS_05, 26, 29):',
+      '   - Cong nhan ellipsis, cau khong dong tu, contractions, informal idioms la hop le.',
+      '   - Band 9 toi da 1 loi rat hiem; Band 8 cho phep vai slip co ban khong he thong.',
+      '6. PART 3 & MEMORISED GUARDRAILS (ANTI_BIAS_21, 32, CAP_17, 18):',
+      '   - Loai tru tu vung giam khao vua noi trong cau hoi Part 3 khoi diem cong LR.',
+      '   - Neu phat hien "vach ngan" giua tu C2/template hoc thuoc va nen ngu phap tu phat vo (nhu Puria B5.5), loai bo phan hoc thuoc va khoa trần LR/CC/FC <= 5-6 (CAP_17).',
+      '   - Neu tut >=1.5 band o Part 3 truu tuong du Part 1-2 tron tru -> khoa FC/LR/GRA <= 6 (CAP_18).',
+      '7. ASR GUARDRAIL (ANTI_BIAS_23, 24, 35): Giong Viet de bi ASR nhan sai (MER cao gap ~20 lan) hoac nuot am yeu khi noi nhanh -> canh bao neu nghi ngo loi ASR thay vi tu dong tru diem GRA.',
+      '8. EVIDENCE-FIRST & ANTI-SMOOTHING (ANTI_BIAS_14, 16): Trich dan cau noi nguyen van truoc khi chot diem nguyen; chap nhan jagged profile hop le delta=2 (VD: Magda 7/7/7/9, Diane 8/9/7/9).',
+      '9. NGON NGU: Tieng Viet ngan gon, chi dung dau gach noi thuong (-), TUYET DOI KHONG dung em-dash (—) hoac en-dash (–).'
+    ].join('\n');
+
+    const userPrompt = `${scopeLine}
+TRA VE DUY NHAT JSON HOP LE:
+{
+  ${mode === 'single' ? '"transcript": "Noi dung thi sinh noi (neu co audio)",' : ''}
+  "examinerVerdict": "Nhan xet tong quan 2-3 cau theo goc nhin giam khao.",
+  "criteria": {
+    "FC": { "band": 7, "evidence": "Trich dan cum noi/vi tri ngat", "note": "Luan giai 1-2 cau" },
+    "LR": { "band": 7, "evidence": "Trich dan tu vung/collocation", "note": "Luan giai 1-2 cau" },
+    "GRA": { "band": 6, "evidence": "Trich dan cau truc/loi L2", "note": "Luan giai 1-2 cau" },
+    "PR": ${hasAudio
+      ? '{ "band": 7, "evidence": "Ghi nhan stress/intonation/final sounds", "note": "Do de hieu & prosody 1-2 cau" }'
+      : '{ "band": null, "na": true, "evidence": "Khong co audio", "note": "PR = N/A (Audio Required)" }'}
+  },
+  "capsTriggered": [{ "id": "CAP_13", "criterion": "FC", "cap": 6, "reason": "Ly do ngan (tra [] neu khong co)" }],
+  "antiBiasApplied": ["ANTI_BIAS_25: Ghi ngan quy tac quan trong da ap dung"],
+  "vietnameseL1Insights": ["Luu y am cuoi /s/-/z/, nhip dieu hoac loi dien hinh nguoi Viet"],
+  "fixes": [{ "original": "cum can sua", "better": "cach noi tu nhien hon", "reason": "tieu chi so huu + ly do ngan" }],
+  ${mode === 'single' ? '"sampleAnswer": "Cau tra loi mau tu nhien Band 8.0+ cho cau hoi nay."' : '"upgrades": ["Goi y tra loi tu nhien Band 8.0+ so 1", "Goi y tra loi tu nhien Band 8.0+ so 2"]'}
+}
+${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
+
+    return { systemInstruction, userPrompt };
+  }
+
+  function finalizeSpeakingGradeV41(parsed, { mode = 'overall', hasAudio = false, model = '' } = {}) {
+    const rawC = (parsed && parsed.criteria) || {};
+    const norm = {
+      FC: { band: clampCriterionInt(rawC.FC?.band), evidence: sanitizeExaminerText(rawC.FC?.evidence || ''), note: sanitizeExaminerText(rawC.FC?.note || '') },
+      LR: { band: clampCriterionInt(rawC.LR?.band), evidence: sanitizeExaminerText(rawC.LR?.evidence || ''), note: sanitizeExaminerText(rawC.LR?.note || '') },
+      GRA: { band: clampCriterionInt(rawC.GRA?.band), evidence: sanitizeExaminerText(rawC.GRA?.evidence || ''), note: sanitizeExaminerText(rawC.GRA?.note || '') },
+      PR: hasAudio
+        ? { band: clampCriterionInt(rawC.PR?.band), na: false, evidence: sanitizeExaminerText(rawC.PR?.evidence || ''), note: sanitizeExaminerText(rawC.PR?.note || '') }
+        : { band: null, na: true, evidence: 'Không có audio gốc', note: 'PR = N/A (Audio Required) - Cấm chấm Phát âm từ transcript.' }
+    };
+
+    const capsMap = new Map();
+    if (Array.isArray(parsed && parsed.capsTriggered)) {
+      parsed.capsTriggered.forEach(ct => {
+        if (!ct || !ct.id) return;
+        const cr = String(ct.criterion || '').toUpperCase();
+        const capNum = clampCriterionInt(ct.cap);
+        if (cr === 'PR' && !hasAudio) return;
+        if (norm[cr] && typeof norm[cr].band === 'number' && norm[cr].band > capNum) {
+          norm[cr].band = capNum;
+        }
+        capsMap.set(`${ct.id}_${cr}`, { id: sanitizeExaminerText(ct.id), criterion: sanitizeExaminerText(cr), cap: capNum, reason: sanitizeExaminerText(ct.reason || '') });
+      });
+    }
+
+    const activeScores = hasAudio
+      ? [norm.FC.band, norm.LR.band, norm.GRA.band, norm.PR.band]
+      : [norm.FC.band, norm.LR.band, norm.GRA.band];
+    const jaggedProfile = evaluateJaggedProfileV41(activeScores);
+
+    let overallNum = 0;
+    let overallLabel = '';
+    let prCompensatedRange = '';
+    if (hasAudio) {
+      // Official IELTS 4-criterion Speaking rounding (.25 -> .5, .75 -> next whole)
+      overallNum = roundToHalfBandUp(activeScores.reduce((a, b) => a + b, 0) / 4);
+      overallLabel = overallNum.toFixed(1);
+    } else {
+      // ANTI_BIAS_35: Text-only 3-criterion score + PR-compensated range note
+      overallNum = floorToHalfBand(activeScores.reduce((a, b) => a + b, 0) / 3);
+      const upperComp = Math.min(9.0, overallNum + 0.5);
+      overallLabel = `${overallNum.toFixed(1)}*`;
+      prCompensatedRange = `${overallNum.toFixed(1)} - ${upperComp.toFixed(1)} (ước tính nếu PR ngang tiêu chí mạnh; cần audio gốc để chốt PR)`;
+    }
+
+    return {
+      engineVersion: 'v4.1',
+      mode,
+      hasAudio,
+      modality: hasAudio ? 'AUDIO_ONLY' : 'TRANSCRIPT_ONLY',
+      roundingRule: hasAudio ? 'speaking_nearest_half_up' : 'transcript_3crit_no_pr',
+      overall: overallLabel,
+      overallNumeric: overallNum,
+      prCompensatedRange,
+      modelUsed: model,
+      transcript: mode === 'single' ? sanitizeExaminerText(parsed?.transcript || '') : '',
+      examinerVerdict: sanitizeExaminerText(parsed?.examinerVerdict || ''),
+      criteria: norm,
+      capsTriggered: Array.from(capsMap.values()),
+      antiBiasApplied: sanitizeExaminerList(parsed?.antiBiasApplied),
+      vietnameseL1Insights: sanitizeExaminerList(parsed?.vietnameseL1Insights),
+      jaggedProfile,
+      fixes: sanitizeExaminerList(parsed?.fixes),
+      upgrades: sanitizeExaminerList(parsed?.upgrades),
+      sampleAnswer: mode === 'single' ? sanitizeExaminerText(parsed?.sampleAnswer || '') : '',
+      gradedAt: Date.now()
+    };
+  }
+
+  window.IELVO_EXAMINER_ENGINE_V41 = Object.freeze({
+    version: 'v4.1',
+    floorToHalfBand,
+    roundToHalfBandUp,
+    sanitizeExaminerText,
+    evaluateJaggedProfileV41,
+    analyzeWritingForExaminerV41,
+    finalizeWritingGradeV41,
+    finalizeSpeakingGradeV41
+  });
+
   function extractJsonBlock(raw) {
     const cleaned = (raw || '').replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
     try { return JSON.parse(cleaned); } catch (e) {}
@@ -18193,76 +18672,29 @@ ${notesAll ? '\nGhi chú của thí sinh:\n' + notesAll : ''}`;
       if (reportEl) reportEl.innerHTML = `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${msg}</div>`;
       return;
     }
-    const isT2 = part.taskNum === 2 || part.id === 'wt2' || /\b2\b/.test(part.label || '') || (part.minWords && part.minWords >= 200);
-    const firstCritKey = isT2 ? 'TR' : 'TA';
-    const firstCritName = isT2 ? 'Task Response' : 'Task Achievement';
-    reportEl.innerHTML = '<div class="text-blue-700 font-semibold">Đang chấm theo IELTS Band Descriptors (tư duy giám khảo thực tế)...</div>';
+    const pre = analyzeWritingForExaminerV41(part, essay);
+    const isT2 = pre.isT2;
+    const rawChartImg = !isT2 ? (part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg || '') : '';
+    const imgMatch = String(rawChartImg).match(/^data:(image\/(?:png|jpe?g|webp));base64,(.+)$/i);
+    const hasChartImage = Boolean(imgMatch);
+    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${escapeHtml(pre.routeLabel)}${hasChartImage ? ' + ảnh biểu đồ' : ''})...</div>`;
 
-    const prompt = `Bạn là giám khảo IELTS Writing dày dạn kinh nghiệm, chấm và luận giải theo chuẩn IELTS Writing Public Band Descriptors kết hợp phương pháp phân tích tư duy lập luận thực chiến kiểu Huy Forum (The Forum Center).
-
-NGUYÊN TẮC CHẤM BẮT BUỘC:
-1. KHÔNG chấm theo kiểu perfectionist / bắt bẻ vặt. Chấm đúng theo suy nghĩ thực tế của giám khảo IELTS: kể cả bài Band 9 đôi khi vẫn không flawless (vẫn có thể có 1-2 lỗi nhỏ dạng "rare slips" không ảnh hưởng độ rõ ràng và tự nhiên); Band 8 cho phép lỗi không hệ thống ("occasional unsystematic inaccuracies/inappropriacies"); Band 7 cho phép một số lỗi miễn ý rõ và kiểm soát cấu trúc phức thường xuyên. Không hạ điểm oan vì lỗi vặt, nhưng đánh giá thẳng thắn các vấn đề cốt lõi (lạc đề, lập luận nhảy cóc/hiển nhiên, thiếu cơ chế giải thích, thiếu overview ở Task 1, dùng từ xu hướng cho biểu đồ tĩnh, hoặc lỗi dịch word-by-word kiểu Việt).
-2. 4 TIÊU CHÍ LẺ (${firstCritKey}, CC, LR, GRA) BẮT BUỘC LÀ SỐ NGUYÊN TRÒN từ 1 đến 9 (ví dụ: 6, 7, 8, 9 - TUYỆT ĐỐI KHÔNG dùng 6.5 hay 7.5 cho tiêu chí lẻ).
-3. Overall của bài viết này là trung bình cộng 4 tiêu chí lẻ, QUY TRÒN XUỐNG theo nấc 0.5 (ví dụ: 6.75 -> 6.5; 6.25 -> 6.0; 7.5 -> 7.5).
-4. Ngôn ngữ phản hồi: Tiếng Việt sắc gọn, trực diện, chỉ dùng dấu gạch nối chuẩn (-), TUYỆT ĐỐI không dùng dấu gạch dài em-dash.
-5. TRẢ VỀ DUY NHẤT JSON HỢP LỆ theo đúng schema sau:
-{
-  "examinerVerdict": "Luận giải tổng quan 2-3 câu theo góc nhìn giám khảo: bài đang đứng ở đâu và điểm nghẽn lớn nhất để lên band là gì.",
-  "criteria": {
-    "${firstCritKey}": { "band": 7, "note": "Luận giải theo Band Descriptors: đạt mốc nào của Band này và thiếu yếu tố cốt lõi nào để lên Band kế tiếp (2-3 câu)." },
-    "CC": { "band": 7, "note": "Luận giải mạch logic, tiến trình ý, liên kết tự nhiên hay gượng ép (2-3 câu)." },
-    "LR": { "band": 7, "note": "Đánh giá độ chính xác, collocation tự nhiên, phân biệt lỗi vặt vs lỗi hệ thống/dịch kiểu Việt (2-3 câu)." },
-    "GRA": { "band": 6, "note": "Đánh giá độ đa dạng cấu trúc, tỷ lệ câu không lỗi và mức độ ảnh hưởng tới người đọc (2-3 câu)." }
-  },
-  "logicReview": "Phân tích tư duy lập luận (Task 2: tiền đề -> cơ chế -> hệ quả, phạm vi ý) hoặc xử lý dữ liệu (Task 1: overview, chọn lọc & nhóm số liệu) trong 2-3 câu.",
-  "fixes": [
-    { "original": "cụm/câu mắc lỗi hệ thống hoặc diễn đạt gượng", "better": "cách sửa tự nhiên hơn", "reason": "giải thích ngắn gọn bản chất lỗi" }
-  ],
-  "upgrades": ["Câu nâng cấp tự nhiên chuẩn Band 8.0-9.0 số 1", "Câu nâng cấp tự nhiên chuẩn Band 8.0-9.0 số 2"],
-  "upgradedEssay": "Viết lại trọn vẹn bài làm của thí sinh lên mức Band 8.0-8.5, giữ nguyên mạch ý chính nhưng sửa toàn bộ lỗi ngữ pháp và nâng cấp collocation tự nhiên."
-}
-
-Đề bài (IELTS Writing ${isT2 ? 'Task 2' : 'Task 1'} - tối thiểu ${part.minWords || (isT2 ? 250 : 150)} từ):
-${part.instructions}
-
-Bài làm thí sinh (${wc} từ):
-${essay}`;
+    const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, hasChartImage);
+    const contentParts = [{ text: userPrompt }];
+    if (hasChartImage) {
+      contentParts.push({ inlineData: { mimeType: imgMatch[1], data: imgMatch[2] } });
+    }
 
     try {
-      const { text, model } = await callGeminiApi(prompt, {
+      const { text, model } = await callGeminiApi(contentParts, {
         responseMimeType: 'application/json',
-        temperature: 0.3,
+        temperature: 0.25,
         maxOutputTokens: 16384
-      }, { useThinking: true });
+      }, { useThinking: true, systemInstruction });
       const parsed = extractJsonBlock(text);
       wrLimitMap[wrScope] = Date.now();
       safeSet(wrLimitKey, wrLimitMap);
-      const rawC = parsed.criteria || {};
-      const clampInt = v => Math.min(9, Math.max(1, Math.round(Number(v) || 5)));
-      const cFirst = rawC[firstCritKey] || rawC.TR || rawC.TA || { band: 6, note: '' };
-      const normCriteria = {
-        [firstCritKey]: { band: clampInt(cFirst.band), note: cFirst.note || '' },
-        CC: { band: clampInt(rawC.CC?.band), note: rawC.CC?.note || '' },
-        LR: { band: clampInt(rawC.LR?.band), note: rawC.LR?.note || '' },
-        GRA: { band: clampInt(rawC.GRA?.band), note: rawC.GRA?.note || '' }
-      };
-      const avg4 = (normCriteria[firstCritKey].band + normCriteria.CC.band + normCriteria.LR.band + normCriteria.GRA.band) / 4;
-      const taskOverall = floorToHalfBand(avg4);
-
-      const finalGrade = {
-        overall: taskOverall.toFixed(1),
-        taskNum: isT2 ? 2 : 1,
-        firstCritKey,
-        firstCritName,
-        modelUsed: model,
-        examinerVerdict: parsed.examinerVerdict || '',
-        logicReview: parsed.logicReview || '',
-        criteria: normCriteria,
-        fixes: Array.isArray(parsed.fixes) ? parsed.fixes : [],
-        upgrades: Array.isArray(parsed.upgrades) ? parsed.upgrades : [],
-        originalEssay: essay,
-        upgradedEssay: String(parsed.upgradedEssay || '').trim()
-      };
+      const finalGrade = finalizeWritingGradeV41(parsed, part, essay, pre, model);
 
       const rec = state.history.find(h => h.id === state.activeRecordId);
       if (rec) {
@@ -18302,24 +18734,42 @@ ${essay}`;
       LR: 'Lexical Resource',
       GRA: 'Grammatical Range & Accuracy'
     };
+    const jp = g.jaggedProfile || null;
+    const caps = Array.isArray(g.capsTriggered) ? g.capsTriggered : [];
+    const abList = Array.isArray(g.antiBiasApplied) ? g.antiBiasApplied : [];
+    const vnList = Array.isArray(g.vietnameseL1Insights) ? g.vietnameseL1Insights : [];
     el.innerHTML = `
-      <div class="flex items-center justify-between bg-white border border-blue-200 rounded p-2.5">
-        <div>
-          <div class="font-bold text-slate-900">Band bài viết (quy tròn xuống 0.5)</div>
-          ${g.modelUsed ? `<div class="text-[10px] text-slate-500">Model: ${escapeHtml(g.modelUsed)}</div>` : ''}
+      <div class="v41-header-card flex flex-wrap items-center justify-between gap-2 rounded-lg p-2.5">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-bold text-slate-900">Band bài viết (quy tròn xuống 0.5)</span>
+            ${g.engineVersion ? `<span class="v41-badge-engine px-1.5 py-0.5 rounded text-[9.5px] font-bold">Examiner AI ${escapeHtml(g.engineVersion)}</span>` : ''}
+            ${g.routeLabel ? `<span class="v41-badge-route px-1.5 py-0.5 rounded text-[9.5px] font-bold">${escapeHtml(g.routeLabel)}</span>` : ''}
+            ${jp ? `<span class="${escapeHtml(jp.badgeClass || 'v41-badge-tier0')} px-1.5 py-0.5 rounded text-[9.5px] font-bold">${escapeHtml(jp.label || '')}</span>` : ''}
+          </div>
+          ${g.modelUsed ? `<div class="text-[10px] text-slate-500">Model: ${escapeHtml(g.modelUsed)}${g.wordCount ? ` | ${g.wordCount} từ` : ''}${g.underMinWordsPost2023 ? ' | Không phạt độ dài cơ học (May 2023)' : ''}</div>` : ''}
         </div>
-        <span class="text-xl font-extrabold text-blue-700">${escapeHtml(String(g.overall))}</span>
+        <span class="text-xl font-extrabold text-blue-700 shrink-0">${escapeHtml(String(g.overall))}</span>
       </div>
-      ${g.examinerVerdict ? `<div class="bg-white border border-slate-200 rounded p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong class="text-slate-900">Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
+      ${(caps.length || (jp && jp.guidance)) ? `
+        <div class="v41-cap-strip rounded-lg p-2.5 text-[11px] space-y-1">
+          ${jp && jp.guidance ? `<div><strong>Kiểm định biên độ (${escapeHtml(jp.flag || '')}):</strong> ${escapeHtml(jp.guidance)}</div>` : ''}
+          ${caps.map(ct => `<div><strong>${escapeHtml(ct.id)} (${escapeHtml(ct.criterion)} <= ${escapeHtml(String(ct.cap))}):</strong> ${escapeHtml(ct.reason || '')}</div>`).join('')}
+        </div>
+      ` : ''}
+      ${g.examinerVerdict ? `<div class="v41-crit-card rounded-lg p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong class="text-slate-900">Góc nhìn giám khảo:</strong> ${escapeHtml(g.examinerVerdict)}</div>` : ''}
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         ${Object.keys(critLabels).map(k => c[k] ? `
-          <div class="bg-white border border-slate-200 rounded p-2.5">
+          <div class="v41-crit-card rounded-lg p-2.5 space-y-1">
             <div class="flex items-center justify-between font-bold text-slate-900"><span>${k} - ${critLabels[k]}</span><span class="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">${escapeHtml(String(c[k].band))}</span></div>
-            <div class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
+            <div class="text-[11px] text-slate-600 leading-relaxed">${escapeHtml(c[k].note || '')}</div>
+            ${c[k].evidence ? `<div class="v41-evidence-box rounded px-2 py-1 text-[10.5px] italic">Dẫn chứng: "${escapeHtml(c[k].evidence)}"</div>` : ''}
           </div>
         ` : '').join('')}
       </div>
-      ${g.logicReview ? `<div class="bg-amber-50/70 border border-amber-200 rounded p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong class="text-amber-900">Phân tích tư duy lập luận / dữ liệu:</strong> ${escapeHtml(g.logicReview)}</div>` : ''}
+      ${g.logicReview ? `<div class="bg-amber-50/70 border border-amber-200 rounded-lg p-2.5 text-[11px] text-slate-800 leading-relaxed"><strong class="text-amber-900">Phân tích tư duy lập luận / dữ liệu:</strong> ${escapeHtml(g.logicReview)}</div>` : ''}
+      ${vnList.length ? `<div class="v41-vn-card rounded-lg p-2.5 text-[11px] space-y-1"><div class="font-bold">Hồ sơ lỗi thí sinh Việt Nam &amp; Lộ trình gỡ kẹt</div>${vnList.map(v => `<div>- ${escapeHtml(v)}</div>`).join('')}</div>` : ''}
+      ${abList.length ? `<div class="text-[10.5px] text-slate-500 flex flex-wrap gap-1">${abList.slice(0, 6).map(a => `<span class="v41-badge-na px-1.5 py-0.5 rounded">${escapeHtml(a)}</span>`).join('')}</div>` : ''}
       ${Array.isArray(g.fixes) && g.fixes.length ? `
         <div class="bg-white border border-slate-200 rounded p-2.5 space-y-1.5">
           <div class="font-bold text-slate-800">Sửa lỗi cốt lõi</div>
