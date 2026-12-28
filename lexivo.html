@@ -3445,6 +3445,629 @@
     html.dark-theme [style*="color: #64748b"] {
       color: #cbd5e1 !important;
     }
+
+    /* ===== PART 17: FULL DARK MODE FIX (GAMES + CORPUS + DECKS + STUDY) ===== */
+    /* Fast GPU-only animations (zero backdrop-filter blur on tiles for locked 60fps) */
+    #gameStage.is-fullscreen .match-card,
+    #gameStage.is-fullscreen .match-tile,
+    #gameStage.is-fullscreen .quiz-option,
+    #gameStage.is-fullscreen .quiz-opt-btn,
+    #gameStage.is-fullscreen .option-btn,
+    #gameStage.is-fullscreen .game-prompt-card,
+    #gameStage.is-fullscreen .quiz-prompt-box,
+    #gameStage.is-fullscreen .game-result-box,
+    #gameStage.is-fullscreen .cloze-box,
+    #gameStage.is-fullscreen .reflex-card,
+    #gameStage.is-fullscreen .spell-card {
+      backdrop-filter: none !important;
+      transition: transform 130ms ease, opacity 130ms ease, border-color 130ms ease, background-color 130ms ease !important;
+    }
+
+    /* Distinct Game Card Tag Badges (5 games) */
+    .game-tag-badge.gravity { background: #fce7f3; color: #be185d; }
+    html.dark-theme .game-tag-badge.gravity { background: rgba(236, 72, 153, 0.22) !important; color: #f9a8d4 !important; }
+
+    /* Distinct Arena Accent Backgrounds per Game */
+    #gameStage.is-fullscreen.arena-match {
+      background: linear-gradient(145deg, #eff6ff 0%, #f8fafc 48%, #fefce8 100%) !important;
+    }
+    #gameStage.is-fullscreen.arena-reflex {
+      background: linear-gradient(145deg, #eef2ff 0%, #fdf2f8 50%, #fffbeb 100%) !important;
+    }
+    #gameStage.is-fullscreen.arena-cloze {
+      background: linear-gradient(145deg, #ecfdf5 0%, #f8fafc 52%, #eff6ff 100%) !important;
+    }
+    #gameStage.is-fullscreen.arena-spelling {
+      background: linear-gradient(145deg, #f5f3ff 0%, #f8fafc 50%, #ecfeff 100%) !important;
+    }
+    #gameStage.is-fullscreen.arena-gravity {
+      background: radial-gradient(circle at 50% 10%, #1e1b4b 0%, #0b1026 55%, #040712 100%) !important;
+      color: #f8fafc !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen.arena-match {
+      background: radial-gradient(circle at 18% 18%, #1e3a8a 0%, #0a122e 55%, #060918 100%) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen.arena-reflex {
+      background: radial-gradient(circle at 82% 16%, #581c87 0%, #131135 55%, #070718 100%) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen.arena-cloze {
+      background: radial-gradient(circle at 20% 80%, #064e3b 0%, #0a192f 55%, #050c1a 100%) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen.arena-spelling {
+      background: radial-gradient(circle at 50% 15%, #3730a3 0%, #0f172a 55%, #060a17 100%) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen.arena-gravity {
+      background: radial-gradient(circle at 50% 10%, #311042 0%, #090c22 55%, #03050d 100%) !important;
+    }
+
+    /* Full Dark Mode Fix: Games Prompts, Options, Feedback, Spelling & Timer */
+    html.dark-theme .quiz-prompt-box {
+      background: #101833 !important;
+      border: 1.5px solid rgba(96, 165, 250, 0.36) !important;
+      color: #f8fafc !important;
+    }
+    html.dark-theme .quiz-kicker {
+      color: #93c5fd !important;
+    }
+    html.dark-theme .quiz-sentence {
+      color: #f8fafc !important;
+    }
+    html.dark-theme .quiz-hint-vi {
+      color: #cbd5e1 !important;
+    }
+    html.dark-theme .quiz-blank {
+      color: #fde68a !important;
+      border-bottom-color: #60a5fa !important;
+    }
+    html.dark-theme .quiz-opt-btn {
+      background: #141f42 !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
+    }
+    html.dark-theme .quiz-opt-btn:hover:not(:disabled) {
+      background: #1e2d5a !important;
+      border-color: #60a5fa !important;
+    }
+    html.dark-theme .quiz-opt-btn .opt-key {
+      background: #233362 !important;
+      color: #dbeafe !important;
+    }
+    html.dark-theme .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.24) !important;
+      border-color: #34d399 !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark-theme .quiz-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.24) !important;
+      border-color: #f87171 !important;
+      color: #fecaca !important;
+    }
+    html.dark-theme .spelling-mask {
+      background: #172347 !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+      color: #f8fafc !important;
+    }
+    html.dark-theme .timer-bar-track {
+      background: rgba(30, 45, 90, 0.92) !important;
+    }
+    html.dark-theme .quiz-feedback.ok {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: rgba(52, 211, 153, 0.48) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark-theme .quiz-feedback.no {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: rgba(248, 113, 113, 0.48) !important;
+      color: #fecaca !important;
+    }
+    html.dark-theme .diff-char.ok {
+      background: rgba(16, 185, 129, 0.28) !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark-theme .diff-char.bad {
+      background: rgba(239, 68, 68, 0.28) !important;
+      color: #fecaca !important;
+    }
+    html.dark-theme .match-tile.selected {
+      background: rgba(59, 130, 246, 0.3) !important;
+      border-color: #60a5fa !important;
+      color: #ffffff !important;
+    }
+    html.dark-theme .match-tile.matched {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: #34d399 !important;
+      color: #6ee7b7 !important;
+    }
+    html.dark-theme .match-tile.wrong {
+      background: rgba(239, 68, 68, 0.26) !important;
+      border-color: #f87171 !important;
+      color: #fecaca !important;
+    }
+
+    /* Full Dark Mode Fix: Corpus View */
+    html.dark-theme .corpus-az-bar {
+      background: #101833 !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+    }
+    html.dark-theme .az-chip {
+      background: #172347 !important;
+      color: #e2e8f0 !important;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+    }
+    html.dark-theme .az-chip:hover {
+      background: #2563eb !important;
+      border-color: #60a5fa !important;
+      color: #ffffff !important;
+    }
+    html.dark-theme .corpus-letter-group {
+      background: #101833 !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    html.dark-theme .corpus-letter-header {
+      background: #152042 !important;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+    }
+    html.dark-theme .corpus-letter-count,
+    html.dark-theme .corpus-status,
+    html.dark-theme .corpus-status span {
+      color: #cbd5e1 !important;
+    }
+    html.dark-theme .compact-word-row {
+      background: #101833 !important;
+      border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+    }
+    html.dark-theme .compact-word-row:hover {
+      background: #152042 !important;
+    }
+    html.dark-theme .deck-tag-mini {
+      background: rgba(59, 130, 246, 0.22) !important;
+      color: #bfdbfe !important;
+      border: 1px solid rgba(96, 165, 250, 0.35) !important;
+    }
+    html.dark-theme .srs-badge.new { background: rgba(59, 130, 246, 0.22) !important; color: #93c5fd !important; border-color: rgba(96, 165, 250, 0.4) !important; }
+    html.dark-theme .srs-badge.learning { background: rgba(245, 158, 11, 0.22) !important; color: #fde68a !important; border-color: rgba(251, 191, 36, 0.4) !important; }
+    html.dark-theme .srs-badge.review { background: rgba(168, 85, 247, 0.22) !important; color: #e9d5ff !important; border-color: rgba(192, 132, 252, 0.4) !important; }
+    html.dark-theme .srs-badge.mastered { background: rgba(16, 185, 129, 0.22) !important; color: #6ee7b7 !important; border-color: rgba(52, 211, 153, 0.4) !important; }
+
+    /* ----- Game 1: Scattered Match Grid (EN / VI badges) ----- */
+    .lv-match-scatter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    @media (max-width: 780px) {
+      .lv-match-scatter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .lv-scatter-tile {
+      min-height: 112px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: transform 140ms ease, border-color 140ms ease, opacity 200ms ease, background-color 140ms ease;
+    }
+    .lv-scatter-tile.lang-en { border-color: #93c5fd; background: #eff6ff; color: #1e3a8a; }
+    .lv-scatter-tile.lang-vi { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
+    .lv-scatter-tile:hover:not(:disabled) { transform: translateY(-2px) scale(1.015); }
+    .lv-scatter-tile.selected { border-color: #2563eb !important; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); transform: scale(1.04); }
+    .lv-scatter-tile.matched { opacity: 0; pointer-events: none; transform: scale(0.7); }
+    .lv-scatter-tile.wrong { border-color: #ef4444 !important; background: #fef2f2 !important; color: #b91c1c !important; animation: lvShake 280ms ease; }
+    .lv-lang-tag {
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .lv-scatter-tile.lang-en .lv-lang-tag { background: #2563eb; color: #ffffff; }
+    .lv-scatter-tile.lang-vi .lv-lang-tag { background: #d97706; color: #ffffff; }
+    html.dark-theme .lv-scatter-tile.lang-en { background: #13224a !important; border-color: rgba(96, 165, 250, 0.55) !important; color: #e0f2fe !important; }
+    html.dark-theme .lv-scatter-tile.lang-vi { background: #2a2112 !important; border-color: rgba(251, 191, 36, 0.55) !important; color: #fef3c7 !important; }
+    html.dark-theme .lv-scatter-tile.wrong { background: rgba(220, 38, 38, 0.3) !important; border-color: #f87171 !important; color: #fecaca !important; }
+
+    /* ----- Game 2: Kahoot 4-Color Reflex Arena ----- */
+    .lv-kahoot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .lv-hearts {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .lv-heart {
+      width: 22px;
+      height: 22px;
+      transition: transform 200ms ease, opacity 200ms ease;
+    }
+    .lv-heart.lost { opacity: 0.22; transform: scale(0.8); }
+    .lv-powerups {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .lv-powerup-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lv-powerup-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    html.dark-theme .lv-powerup-btn { background: #1a2754 !important; border-color: rgba(96, 165, 250, 0.5) !important; color: #bfdbfe !important; }
+    .lv-kahoot-ring-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .lv-kahoot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) { .lv-kahoot-grid { grid-template-columns: 1fr; } }
+    .lv-kahoot-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 20px 18px;
+      min-height: 78px;
+      color: #ffffff !important;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+      transition: transform 120ms ease, opacity 180ms ease, filter 120ms ease;
+    }
+    .lv-kahoot-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+    .lv-kahoot-btn:active:not(:disabled) { transform: translateY(2px); }
+    .lv-kahoot-btn.c0, html.dark-theme .lv-kahoot-btn.c0, html[data-ui-theme="dark"] .lv-kahoot-btn.c0 { background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; border: 1px solid rgba(147, 197, 253, 0.55) !important; color: #ffffff !important; }
+    .lv-kahoot-btn.c1, html.dark-theme .lv-kahoot-btn.c1, html[data-ui-theme="dark"] .lv-kahoot-btn.c1 { background: linear-gradient(135deg, #059669, #047857) !important; border: 1px solid rgba(110, 231, 183, 0.55) !important; color: #ffffff !important; }
+    .lv-kahoot-btn.c2, html.dark-theme .lv-kahoot-btn.c2, html[data-ui-theme="dark"] .lv-kahoot-btn.c2 { background: linear-gradient(135deg, #b45309, #92400e) !important; border: 1px solid rgba(252, 211, 77, 0.55) !important; color: #ffffff !important; }
+    .lv-kahoot-btn.c3, html.dark-theme .lv-kahoot-btn.c3, html[data-ui-theme="dark"] .lv-kahoot-btn.c3 { background: linear-gradient(135deg, #be123c, #9f1239) !important; border: 1px solid rgba(253, 164, 175, 0.55) !important; color: #ffffff !important; }
+    .lv-kahoot-btn .opt-key { background: rgba(255, 255, 255, 0.22) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.35) !important; }
+    html.dark-theme .icon-btn-sm, html[data-ui-theme="dark"] .icon-btn-sm {
+      background: #172347 !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      color: #e2e8f0 !important;
+    }
+    html.dark-theme .icon-btn-sm:hover, html[data-ui-theme="dark"] .icon-btn-sm:hover {
+      background: #1e3a8a !important;
+      border-color: rgba(96, 165, 250, 0.55) !important;
+    }
+    .lv-kahoot-btn.eliminated { opacity: 0.16; pointer-events: none; }
+    .lv-kahoot-btn.correct { outline: 4px solid #6ee7b7; transform: scale(1.03); }
+    .lv-kahoot-btn.wrong { opacity: 0.35; animation: lvShake 260ms ease; }
+    .lv-k-shape {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ----- Game 3: Cloze Duolingo Sentence Builder ----- */
+    .lv-cloze-card {
+      background: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 24px 22px;
+      text-align: left;
+    }
+    html.dark-theme .lv-cloze-card {
+      background: #0f1c38 !important;
+      border-color: rgba(52, 211, 153, 0.48) !important;
+      color: #f8fafc !important;
+    }
+    .lv-cloze-slot {
+      display: inline-block;
+      min-width: 118px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      border: 2px dashed #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 800;
+      text-align: center;
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+    .lv-cloze-slot.filled { border-style: solid; background: #10b981; color: #ffffff; }
+    .lv-cloze-slot.bad { border-style: solid; border-color: #ef4444; background: #ef4444; color: #ffffff; }
+    html.dark-theme .lv-cloze-slot { background: rgba(16, 185, 129, 0.16) !important; border-color: #34d399 !important; color: #6ee7b7 !important; }
+    html.dark-theme .lv-cloze-slot.filled { background: #059669 !important; color: #ffffff !important; }
+    .lv-word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .lv-bank-chip {
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+    .lv-bank-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: #10b981; }
+    .lv-bank-chip.correct { border-color: #10b981 !important; background: #10b981 !important; color: #ffffff !important; }
+    .lv-bank-chip.wrong { border-color: #ef4444 !important; background: #ef4444 !important; color: #ffffff !important; }
+    html.dark-theme .lv-bank-chip { background: #162447 !important; border-color: rgba(148, 163, 184, 0.36) !important; color: #f8fafc !important; }
+
+    /* ----- Game 4: Spelling Anagram Letter Tiles ----- */
+    .lv-anagram-slots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 14px 0 8px;
+    }
+    .lv-letter-slot {
+      width: 38px;
+      height: 46px;
+      border-radius: 10px;
+      border: 2px solid #c4b5fd;
+      background: #f5f3ff;
+      color: #4c1d95;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+    }
+    .lv-letter-slot.space { width: 16px; border: none; background: transparent; }
+    html.dark-theme .lv-letter-slot { background: #1b224a !important; border-color: rgba(167, 139, 250, 0.55) !important; color: #ede9fe !important; }
+    .lv-tile-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .lv-char-tile {
+      width: 40px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid #93c5fd;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .lv-char-tile.used { opacity: 0.25; pointer-events: none; }
+    html.dark-theme .lv-char-tile { background: #1a2a54 !important; border-color: rgba(125, 211, 252, 0.45) !important; color: #f8fafc !important; }
+
+    /* ----- Game 5: Gravity Meteor Arcade ----- */
+    .lv-gravity-arena {
+      position: relative;
+      height: 360px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 27, 75, 0.9) 100%);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .lv-meteor-card {
+      position: absolute;
+      transform: translateX(-50%);
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      border: 2px solid #f6d37b;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55);
+      white-space: nowrap;
+      will-change: transform, top;
+    }
+    .lv-shield-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.35), rgba(16, 185, 129, 0.25));
+      border-top: 2px solid #34d399;
+      color: #d1fae5;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .lv-gravity-laser {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .lv-turret-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .lv-turret-grid { grid-template-columns: 1fr; } }
+    .lv-turret-btn {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(129, 140, 248, 0.55);
+      background: #141e42;
+      color: #f8fafc !important;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 110ms ease, border-color 110ms ease;
+    }
+    .lv-turret-btn:hover:not(:disabled) { border-color: #f6d37b; transform: translateY(-1px); }
+
+    /* ----- Flashcard Deck Hub -> Full-Page Study Arena ----- */
+    .lv-deck-hub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .lv-deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .lv-deck-card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .lv-deck-card:hover { transform: translateY(-2px); border-color: #60a5fa; }
+    .lv-deck-card-title { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+    .lv-deck-stats { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; font-weight: 700; }
+    html.dark-theme .lv-deck-card {
+      background: #101833 !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+      color: #f8fafc !important;
+    }
+    html.dark-theme .lv-deck-card-title { color: #f8fafc !important; }
+    #studyArena.is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 940 !important;
+      overflow-y: auto !important;
+      padding: 18px 20px 88px !important;
+      background: var(--bg) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      animation: lvViewIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #studyArena.is-fullscreen > * {
+      width: 100%;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .lv-study-arena-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    html.dark-theme .lv-study-arena-top {
+      background: #101833 !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+    }
+    body.lv-study-fullscreen { overflow: hidden !important; }
+
+    /* ----- Exit Confirmation Modal ----- */
+    #lvConfirmExitGameModal {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.68);
+    }
+    #lvConfirmExitGameModal.hidden { display: none !important; }
+    .lv-confirm-box {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 18px;
+      padding: 22px 24px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+      box-shadow: 0 24px 50px -12px rgba(2, 6, 23, 0.55);
+      text-align: center;
+    }
+    html.dark-theme .lv-confirm-box {
+      background: #101833 !important;
+      border-color: rgba(96, 165, 250, 0.36) !important;
+      color: #f8fafc !important;
+    }
+    .lv-confirm-box h3 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 800; }
+    .lv-confirm-box p { margin: 0 0 18px; font-size: 0.88rem; color: var(--muted); }
+    .lv-confirm-actions { display: flex; gap: 10px; justify-content: center; }
+
+    /* ----- Student Progress Summary Card on Lexivo Home ----- */
+    #studentProgressCard {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    #studentProgressCard.hidden { display: none !important; }
+    html.dark-theme #studentProgressCard {
+      background: #101833 !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -3545,9 +4168,17 @@
         <button type="button" class="btn-mini neutral" id="switchClassFromBannerBtn">Đổi mã lớp</button>
       </div>
 
+      <section id="studentProgressCard" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.95rem;">Tiến độ từ vựng cá nhân</strong>
+          <span class="assign-badge done" id="stuProgAssignBadge">0/0 bài hoàn thành</span>
+        </div>
+        <div class="mgr-stat-pills" id="stuProgStatPills"></div>
+      </section>
+
       <section class="assignments-card hidden" id="homeAssignmentsCard">
         <div class="assignments-head">
-          <h3>📋 Bài tập được giao</h3>
+          <h3>Bài tập được giao</h3>
           <span class="assign-badge pending" id="assignmentsSummaryBadge">0 bài</span>
         </div>
         <div class="assign-list" id="homeAssignmentsList"></div>
@@ -3632,8 +4263,28 @@
       </div>
     </section>
 
-    <!-- CHẾ ĐỘ 1: LUYỆN FLASHCARD (100% SPACED REPETITION) -->
-    <div id="studyView" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+    <!-- CHẾ ĐỘ 1: LUYỆN FLASHCARD (DANH SÁCH BỘ THẺ -> FULL-PAGE STUDY) -->
+    <div id="studyView" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
+      <section id="studyDeckHub">
+        <div class="lv-deck-hub-header">
+          <div>
+            <h2 style="margin:0; font-size:1.18rem; font-weight:900;">Chọn bộ thẻ để luyện</h2>
+            <p style="margin:3px 0 0; font-size:0.82rem; color:var(--muted);">Nhấn "Luyện bộ thẻ" để mở không gian ôn tập toàn màn hình theo thuật toán SRS.</p>
+          </div>
+          <div class="deck-action-group manager-only" id="studyDeckHubActions">
+            <button type="button" class="btn-mini neutral" id="hubNewDeckBtn">+ Bộ mới</button>
+            <button type="button" class="btn-mini" id="hubAddWordBtn">+ Thêm từ</button>
+            <button type="button" class="btn-mini neutral" id="hubCsvBtn">CSV</button>
+          </div>
+        </div>
+        <div class="lv-deck-grid" id="studyDeckGrid"></div>
+      </section>
+      <div id="studyArena" class="hidden">
+        <div class="lv-study-arena-top">
+          <button type="button" class="btn-ghost" id="btnExitStudyArena">Chọn bộ thẻ khác</button>
+          <strong id="studyArenaDeckTitle" style="font-size:0.95rem;">Tất cả bộ thẻ</strong>
+          <span class="assign-badge pending" id="studyArenaDueBadge">0 thẻ cần ôn</span>
+        </div>
       <div class="deck-menu-bar">
         <div class="deck-select-group">
           <label class="deck-select-label" for="deckSelect">Bộ thẻ:</label>
@@ -3681,7 +4332,7 @@
       </div>
 
       <div class="empty-state hidden" id="srsDoneState">
-        <strong>🎉 Hoàn thành phiên ôn SRS hôm nay!</strong>
+        <strong>Hoàn thành phiên ôn SRS hôm nay!</strong>
         <p style="font-size: 0.86rem; max-width: 420px;">
           Tất cả thẻ trong bộ này đã được lên lịch nhắc lại đúng thời điểm quên. Bạn có thể chuyển sang tab Trò chơi để củng cố thêm!
         </p>
@@ -3803,6 +4454,7 @@
         </div>
 
       </div>
+      </div>
 
     </div>
 
@@ -3820,29 +4472,36 @@
         <button type="button" class="game-card-pick" id="startMatchGameBtn">
           <span class="game-tag-badge match">Tốc độ 60s</span>
           <h3>Ghép Cặp Tốc Độ</h3>
-          <p>Nối nhanh Từ vựng với Nghĩa Việt trong 60 giây để nhân điểm Combo.</p>
+          <p>Bảng 8 thẻ trộn EN/VI kiểu Quizlet Match: nối siêu tốc để nhân Combo và thưởng thêm +3 giây.</p>
           <span class="game-best" id="bestMatchBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startClozeGameBtn">
           <span class="game-tag-badge cloze">Ngữ cảnh</span>
           <h3>Điền Từ Ngữ Cảnh</h3>
-          <p>Đọc câu ví dụ IELTS bị che từ chính và chọn đúng từ điền vào chỗ trống.</p>
+          <p>Thợ săn ngữ cảnh kiểu Duolingo: điền từ vào ô trống từ Word Bank kèm phát âm và collocation.</p>
           <span class="game-best" id="bestClozeBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startReflexGameBtn">
           <span class="game-tag-badge reflex">Phản xạ 10s</span>
           <h3>Phản Xạ IELTS</h3>
-          <p>Đố nhanh 10s/câu: Nghĩa Việt, chọn từ đúng ngữ cảnh/sắc thái, Collocation & Synonym.</p>
+          <p>Đấu trường 4 màu kiểu Kahoot với 3 mạng, vòng đếm ngược 10 giây, trợ giúp 50/50 và Đóng băng.</p>
           <span class="game-best" id="bestReflexBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startSpellingGameBtn">
           <span class="game-tag-badge spelling">Chính tả</span>
-          <h3>Luyện Chính Tả (Spelling)</h3>
-          <p>Xem nghĩa Anh-Việt & gợi ý chữ cái rồi tự gõ chuẩn từng ký tự để nhớ sâu mặt chữ.</p>
+          <h3>Xếp Chữ Anagram</h3>
+          <p>Chạm các ô chữ cái xáo trộn hoặc gõ bàn phím để ghép đúng chính tả từng từ học thuật.</p>
           <span class="game-best" id="bestSpellingBadge">Kỷ lục: 0</span>
+        </button>
+
+        <button type="button" class="game-card-pick" id="startGravityGameBtn">
+          <span class="game-tag-badge gravity">Arcade Thiên Thạch</span>
+          <h3>Mưa Thiên Thạch Từ Vựng</h3>
+          <p>Chọn nhanh nghĩa đúng để bắn tia laser phá hủy thiên thạch từ vựng trước khi chạm lá chắn.</p>
+          <span class="game-best" id="bestGravityBadge">Kỷ lục: 0</span>
         </button>
       </div>
 
@@ -4009,7 +4668,8 @@
                 <option value="match">Game: Ghép cặp</option>
                 <option value="cloze">Game: Điền từ</option>
                 <option value="reflex">Game: Phản xạ</option>
-                <option value="spelling">Game: Chính tả</option>
+                <option value="spelling">Game: Xếp chữ Anagram</option>
+                <option value="gravity">Game: Mưa Thiên Thạch</option>
               </select>
             </div>
             <div class="form-row hidden" style="margin:0;" id="mgrAssignTimeWrap">
@@ -4773,10 +5433,11 @@
           match: Number(parsed.match) || 0,
           cloze: Number(parsed.cloze) || 0,
           reflex: Number(parsed.reflex) || 0,
-          spelling: Number(parsed.spelling) || 0
+          spelling: Number(parsed.spelling) || 0,
+          gravity: Number(parsed.gravity) || 0
         };
       } catch (e) {
-        return { match: 0, cloze: 0, reflex: 0, spelling: 0 };
+        return { match: 0, cloze: 0, reflex: 0, spelling: 0, gravity: 0 };
       }
     }
 
@@ -5914,21 +6575,21 @@
           speakBtn.type = "button";
           speakBtn.className = "icon-btn-sm";
           speakBtn.title = "Nghe phát âm";
-          speakBtn.textContent = "🔊";
+          speakBtn.textContent = "Nghe";
           speakBtn.addEventListener("click", () => speakWord(item.word, "uk"));
 
           const editBtn = document.createElement("button");
           editBtn.type = "button";
           editBtn.className = "icon-btn-sm manager-only";
           editBtn.title = "Sửa từ";
-          editBtn.textContent = "✏️";
+          editBtn.textContent = "Sửa";
           editBtn.addEventListener("click", () => openWordEditorModal(item.id));
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "icon-btn-sm del manager-only";
           delBtn.title = "Xóa từ";
-          delBtn.textContent = "🗑️";
+          delBtn.textContent = "Xóa";
           delBtn.addEventListener("click", () => openDeleteWordModal(item.id));
 
           actions.appendChild(speakBtn);
@@ -6177,10 +6838,12 @@
     // 10. BỘ MÁY 4 TRÒ CHƠI LUYỆN TỪ
     // =========================================
     function updateHighScoreBadges() {
-      bestMatchBadge.textContent = `Kỷ lục: ${highScores.match}`;
-      bestClozeBadge.textContent = `Kỷ lục: ${highScores.cloze}`;
-      bestReflexBadge.textContent = `Kỷ lục: ${highScores.reflex}`;
-      bestSpellingBadge.textContent = `Kỷ lục: ${highScores.spelling}`;
+      bestMatchBadge.textContent = `Kỷ lục: ${highScores.match || 0}`;
+      bestClozeBadge.textContent = `Kỷ lục: ${highScores.cloze || 0}`;
+      bestReflexBadge.textContent = `Kỷ lục: ${highScores.reflex || 0}`;
+      bestSpellingBadge.textContent = `Kỷ lục: ${highScores.spelling || 0}`;
+      const bg = document.getElementById("bestGravityBadge");
+      if (bg) bg.textContent = `Kỷ lục: ${highScores.gravity || 0}`;
     }
 
     function stopGameTimer() {
@@ -6190,11 +6853,638 @@
       }
     }
 
-    function exitToGameMenu() {
+
+    // =====================================================================
+    // PART 17: 5 DISTINCT FULL-PAGE GAMES + EXIT CONFIRMATION + DECK HUB
+    // =====================================================================
+    let _lvGravityRaf = null;
+    let _lvGamePaused = false;
+    let _lvGravityState = null;
+
+    function pauseActiveGame() {
+      _lvGamePaused = true;
       stopGameTimer();
+      if (_lvGravityRaf) { cancelAnimationFrame(_lvGravityRaf); _lvGravityRaf = null; }
+    }
+
+    function resumeActiveGame() {
+      if (!activeGameType || !_lvGamePaused) return;
+      _lvGamePaused = false;
+      if (activeGameType === "match" && gameState && gameState.timeLeft > 0) {
+        gameTimerId = setInterval(() => {
+          if (_lvGamePaused) return;
+          gameState.timeLeft = Math.max(0, Number((gameState.timeLeft - 0.1).toFixed(1)));
+          const pct = (gameState.timeLeft / gameState.maxTime) * 100;
+          updateHud(`${Math.ceil(gameState.timeLeft)}s`, pct, gameState.timeLeft <= 12);
+          if (gameState.timeLeft <= 0) showGameSummary("Hết giờ Ghép Thẻ!", `Bạn đã ghép đúng ${gameCorrectCount} cặp từ.`);
+        }, 100);
+      } else if (activeGameType === "reflex" && gameState && !gameState.answered && gameState.qTimeLeft > 0) {
+        const total = gameState.questions.length;
+        gameTimerId = setInterval(() => {
+          if (_lvGamePaused || gameState.frozen) return;
+          gameState.qTimeLeft = Math.max(0, Number((gameState.qTimeLeft - 0.1).toFixed(1)));
+          updateHud(`${Math.ceil(gameState.qTimeLeft)}s | Câu ${gameState.index + 1}/${total}`, (gameState.qTimeLeft / 10) * 100, gameState.qTimeLeft <= 3);
+          const ring = document.getElementById("lvKahootRingProg");
+          if (ring) ring.style.strokeDashoffset = String(157 * (1 - gameState.qTimeLeft / 10));
+          if (gameState.qTimeLeft <= 0) {
+            const grid = document.getElementById("lvKahootGrid");
+            if (grid) handleReflexKahootAnswer(null, grid);
+          }
+        }, 100);
+      } else if (activeGameType === "gravity" && _lvGravityState && _lvGravityState.running) {
+        _lvGravityState.lastTs = performance.now();
+        _lvGravityRaf = requestAnimationFrame(stepGravityLoop);
+      }
+    }
+
+    function requestExitGame() {
+      const isResult = Boolean(gameBodyEl.querySelector(".game-result-box"));
+      if (!activeGameType || isResult) {
+        exitToGameMenu();
+        return;
+      }
+      pauseActiveGame();
+      document.getElementById("lvConfirmExitGameModal")?.classList.remove("hidden");
+    }
+
+    window.__lvRequestExitGame = requestExitGame;
+    window.__lvResumeGame = resumeActiveGame;
+
+    function setArenaTheme(type) {
+      ["arena-match", "arena-reflex", "arena-cloze", "arena-spelling", "arena-gravity"].forEach(c => gameStageEl.classList.remove(c));
+      if (type) gameStageEl.classList.add(`arena-${type}`);
+    }
+
+    // --- GAME 1: SCATTERED 8-CARD MATCH GRID (Quizlet Match) ---
+    function lvRenderMatchScattered() {
+      if (!gameState || !gameState.waveItems) return;
+      if (!gameState.scatterCards) {
+        const cards = [];
+        gameState.waveItems.forEach(item => {
+          cards.push({ id: item.id, side: "en", label: getCleanHeadword(item.word), key: `${item.id}_en` });
+          cards.push({ id: item.id, side: "vi", label: item.viDef || item.enDef || item.word, key: `${item.id}_vi` });
+        });
+        gameState.scatterCards = shuffledCopy(cards);
+      }
+      gameBodyEl.innerHTML = "";
+      const head = document.createElement("p");
+      head.style.cssText = "font-size:0.86rem; font-weight:700; color:var(--muted); text-align:center; margin-bottom:10px;";
+      head.textContent = `Vòng ${gameState.waveIndex + 1}/2 | Ghép cặp EN với nghĩa VI tương ứng (Combo x3 thưởng +3 giây)`;
+      gameBodyEl.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "lv-match-scatter";
+      gameState.scatterCards.forEach(card => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `match-tile lv-scatter-tile lang-${card.side}`;
+        const isMatched = gameState.matchedIds.has(card.id);
+        const isSel = gameState.selectedKey === card.key;
+        if (isMatched) { btn.classList.add("matched"); btn.disabled = true; }
+        else if (isSel) btn.classList.add("selected");
+        btn.innerHTML = `<span class="lv-lang-tag">${card.side === "en" ? "EN" : "VI"}</span><span>${card.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (isMatched || _lvGamePaused) return;
+          if (!gameState.selectedKey) {
+            gameState.selectedKey = card.key;
+            gameState.selectedCard = card;
+            lvRenderMatchScattered();
+            return;
+          }
+          if (gameState.selectedKey === card.key) {
+            gameState.selectedKey = null;
+            gameState.selectedCard = null;
+            lvRenderMatchScattered();
+            return;
+          }
+          const first = gameState.selectedCard;
+          gameTotalAttempts++;
+          if (first.id === card.id && first.side !== card.side) {
+            gameCorrectCount++;
+            gameCombo++;
+            gameMaxCombo = Math.max(gameMaxCombo, gameCombo);
+            gameScore += 15 * Math.min(5, gameCombo);
+            if (gameCombo % 3 === 0) gameState.timeLeft = Math.min(gameState.maxTime, gameState.timeLeft + 3);
+            gameState.matchedIds.add(card.id);
+            gameState.selectedKey = null;
+            gameState.selectedCard = null;
+            playTone("correct");
+            updateHud(`${Math.ceil(gameState.timeLeft)}s`, (gameState.timeLeft / gameState.maxTime) * 100, gameState.timeLeft <= 12);
+            if (gameState.matchedIds.size === gameState.waveItems.length) {
+              gameScore += 30;
+              gameState.waveIndex++;
+              gameState.scatterCards = null;
+              if (gameState.waveIndex >= 2) {
+                const bonus = Math.round(gameState.timeLeft * 2);
+                gameScore += bonus;
+                showGameSummary("Hoàn thành Đấu Trường Ghép Thẻ!", `Thưởng tốc độ +${bonus} điểm.`);
+                return;
+              }
+              dealMatchWave();
+              return;
+            }
+            lvRenderMatchScattered();
+          } else {
+            gameCombo = 0;
+            playTone("wrong");
+            btn.classList.add("wrong");
+            setTimeout(() => {
+              gameState.selectedKey = null;
+              gameState.selectedCard = null;
+              if (activeGameType === "match") lvRenderMatchScattered();
+            }, 260);
+          }
+        });
+        grid.appendChild(btn);
+      });
+      gameBodyEl.appendChild(grid);
+    }
+
+    // --- GAME 2: KAHOOT 4-COLOR REFLEX ARENA (Hearts + 50/50 + Freeze) ---
+    function renderKahootReflexQuestion() {
+      stopGameTimer();
+      const total = gameState.questions.length;
+      if (gameState.index >= total || (gameState.lives !== undefined && gameState.lives <= 0)) {
+        const msg = gameState.lives <= 0 ? "Hết 3 mạng!" : `Đúng ${gameCorrectCount}/${total} câu tốc độ.`;
+        showGameSummary("Kết thúc Đấu Trường 4 Màu!", msg);
+        return;
+      }
+      if (gameState.lives === undefined) {
+        gameState.lives = 3;
+        gameState.used5050 = false;
+        gameState.usedFreeze = false;
+      }
+      const q = gameState.questions[gameState.index];
+      gameState.answered = false;
+      gameState.frozen = false;
+      gameState.qTimeLeft = 10;
+      const kickerClean = String(q.kicker || "Chọn từ chuẩn").replace(/[\u{1F0A0}-\u{1FAFF}\u2600-\u27BF]/gu, "").trim();
+      const promptClean = String(q.prompt || "").replace("Trong , ", "Trong ngữ cảnh học thuật IELTS, ");
+      updateHud(`10s | Câu ${gameState.index + 1}/${total}`, 100, false);
+
+      gameBodyEl.innerHTML = "";
+      const topBar = document.createElement("div");
+      topBar.className = "lv-kahoot-top";
+      const heartsHtml = [0, 1, 2].map(i => `<svg class="lv-heart ${i >= gameState.lives ? "lost" : ""}" viewBox="0 0 24 24" fill="#fb7185"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`).join("");
+      topBar.innerHTML = `
+        <div class="lv-hearts" aria-label="Mạng còn lại">${heartsHtml}<span style="font-size:0.78rem; font-weight:800; color:var(--muted); margin-left:4px;">${gameState.lives}/3 mạng</span></div>
+        <div class="lv-powerups">
+          <button type="button" class="lv-powerup-btn" id="lvBtn5050" ${gameState.used5050 ? "disabled" : ""}>50/50</button>
+          <button type="button" class="lv-powerup-btn" id="lvBtnFreeze" ${gameState.usedFreeze ? "disabled" : ""}>Đóng băng 5s</button>
+        </div>
+      `;
+      gameBodyEl.appendChild(topBar);
+
+      const ringWrap = document.createElement("div");
+      ringWrap.className = "lv-kahoot-ring-wrap";
+      ringWrap.innerHTML = `<svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="5"/><circle id="lvKahootRingProg" cx="30" cy="30" r="25" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="0" transform="rotate(-90 30 30)"/><text id="lvKahootRingTxt" x="30" y="35" text-anchor="middle" font-size="16" font-weight="900" fill="currentColor">10</text></svg>`;
+      gameBodyEl.appendChild(ringWrap);
+
+      const promptBox = document.createElement("div");
+      promptBox.className = "quiz-prompt-box";
+      promptBox.style.textAlign = "center";
+      promptBox.innerHTML = `
+        <span class="quiz-kicker">${kickerClean}</span>
+        <p class="quiz-sentence" style="font-size:1.18rem; font-weight:800;">${promptClean}</p>
+        <p class="quiz-hint-vi">${q.hint || ""}</p>
+      `;
+      gameBodyEl.appendChild(promptBox);
+
+      const shapes = ["A", "B", "C", "D"];
+      const optGrid = document.createElement("div");
+      optGrid.className = "lv-kahoot-grid";
+      optGrid.id = "lvKahootGrid";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `lv-kahoot-btn quiz-opt-btn c${idx % 4}`;
+        btn.dataset.id = opt.id;
+        btn.innerHTML = `<span class="lv-k-shape">${shapes[idx]}</span><span>${opt.word}</span>`;
+        btn.addEventListener("click", () => handleReflexKahootAnswer(opt, optGrid));
+        optGrid.appendChild(btn);
+      });
+      gameBodyEl.appendChild(optGrid);
+
+      const fbWrap = document.createElement("div");
+      fbWrap.id = "reflexFeedbackSlot";
+      gameBodyEl.appendChild(fbWrap);
+
+      document.getElementById("lvBtn5050")?.addEventListener("click", (ev) => {
+        if (gameState.used5050 || gameState.answered) return;
+        gameState.used5050 = true;
+        ev.currentTarget.disabled = true;
+        const wrongs = Array.from(optGrid.querySelectorAll("button")).filter(b => b.dataset.id !== q.item.id);
+        shuffledCopy(wrongs).slice(0, 2).forEach(b => { b.classList.add("eliminated"); b.disabled = true; });
+      });
+      document.getElementById("lvBtnFreeze")?.addEventListener("click", (ev) => {
+        if (gameState.usedFreeze || gameState.answered) return;
+        gameState.usedFreeze = true;
+        gameState.frozen = true;
+        ev.currentTarget.disabled = true;
+        const rTxt = document.getElementById("lvKahootRingTxt");
+        if (rTxt) rTxt.textContent = "5s";
+        setTimeout(() => { if (gameState) gameState.frozen = false; }, 5000);
+      });
+
+      gameTimerId = setInterval(() => {
+        if (_lvGamePaused || gameState.frozen) return;
+        gameState.qTimeLeft = Math.max(0, Number((gameState.qTimeLeft - 0.1).toFixed(1)));
+        const pct = (gameState.qTimeLeft / 10) * 100;
+        updateHud(`${Math.ceil(gameState.qTimeLeft)}s | Câu ${gameState.index + 1}/${total}`, pct, gameState.qTimeLeft <= 3);
+        const ring = document.getElementById("lvKahootRingProg");
+        const rTxt = document.getElementById("lvKahootRingTxt");
+        if (ring) {
+          ring.style.strokeDashoffset = String(157 * (1 - gameState.qTimeLeft / 10));
+          ring.style.stroke = gameState.qTimeLeft <= 3 ? "#ef4444" : "#3b82f6";
+        }
+        if (rTxt) rTxt.textContent = String(Math.ceil(gameState.qTimeLeft));
+        if (gameState.qTimeLeft <= 0) handleReflexKahootAnswer(null, optGrid);
+      }, 100);
+    }
+
+    function handleReflexKahootAnswer(chosen, optGrid) {
+      if (gameState.answered) return;
+      stopGameTimer();
+      gameState.answered = true;
+      gameTotalAttempts++;
+      const q = gameState.questions[gameState.index];
+      const isOk = chosen && chosen.id === q.item.id;
+      Array.from(optGrid.querySelectorAll("button")).forEach(b => {
+        b.disabled = true;
+        if (b.dataset.id === q.item.id) b.classList.add("correct");
+        else if (chosen && b.dataset.id === chosen.id && !isOk) b.classList.add("wrong");
+        else b.style.opacity = "0.4";
+      });
+      if (isOk) {
+        gameCorrectCount++;
+        gameCombo++;
+        gameMaxCombo = Math.max(gameMaxCombo, gameCombo);
+        gameScore += 20 + Math.round(gameState.qTimeLeft * 3) + gameCombo * 5;
+        playTone("correct");
+      } else {
+        gameCombo = 0;
+        gameState.lives = Math.max(0, (gameState.lives || 3) - 1);
+        playTone("wrong");
+      }
+      updateHud(`Câu ${gameState.index + 1}/${gameState.questions.length}`, 100, false);
+      const slot = document.getElementById("reflexFeedbackSlot");
+      if (slot) {
+        slot.innerHTML = `<div class="quiz-feedback ${isOk ? "ok" : "no"}" style="margin-top:12px;"><span>${isOk ? "Chính xác!" : "Đáp án đúng: " + q.item.word} | ${q.item.viDef || ""}</span><button type="button" class="btn btn-primary" id="lvReflexNextBtn" style="padding:7px 14px;">Câu tiếp</button></div>`;
+        document.getElementById("lvReflexNextBtn")?.addEventListener("click", () => {
+          gameState.index++;
+          renderKahootReflexQuestion();
+        });
+      }
+    }
+
+    // --- GAME 3: DUOLINGO SENTENCE BUILDER CLOZE ---
+    function renderDuolingoClozeQuestion() {
+      const total = gameState.questions.length;
+      if (gameState.index >= total) {
+        showGameSummary("Hoàn thành Thợ Săn Ngữ Cảnh!", `Đúng ${gameCorrectCount}/${total} câu ví dụ IELTS.`);
+        return;
+      }
+      const item = gameState.questions[gameState.index];
+      gameState.answered = false;
+      updateHud(`Câu ${gameState.index + 1}/${total}`, (gameState.index / total) * 100, false);
+      const distractors = shuffledCopy(gameState.pool.filter(w => w.id !== item.id)).slice(0, 3);
+      const options = shuffledCopy([item, ...distractors]);
+      const blankParts = createBlankedSentence(item);
+
+      gameBodyEl.innerHTML = "";
+      const card = document.createElement("div");
+      card.className = "lv-cloze-card";
+      const header = document.createElement("div");
+      header.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;";
+      header.innerHTML = `<span class="quiz-kicker" style="color:#059669;">Thợ săn ngữ cảnh | ${item.cefr || "IELTS"}</span>`;
+      const audBtn = document.createElement("button");
+      audBtn.type = "button";
+      audBtn.className = "btn-mini neutral";
+      audBtn.textContent = "Nghe từ mẫu";
+      audBtn.addEventListener("click", () => speakWord(item.word, "uk"));
+      header.appendChild(audBtn);
+      card.appendChild(header);
+
+      const sentenceP = document.createElement("p");
+      sentenceP.className = "quiz-sentence";
+      sentenceP.style.cssText = "font-size:1.15rem; line-height:1.7; font-weight:600; margin:0 0 10px;";
+      sentenceP.appendChild(document.createTextNode(blankParts.before));
+      const blank = document.createElement("span");
+      blank.className = "lv-cloze-slot";
+      blank.id = "clozeBlankSpan";
+      blank.textContent = "chọn từ...";
+      sentenceP.appendChild(blank);
+      sentenceP.appendChild(document.createTextNode(blankParts.after));
+      card.appendChild(sentenceP);
+
+      const hint = document.createElement("p");
+      hint.className = "quiz-hint-vi";
+      hint.style.cssText = "margin:0; font-size:0.88rem;";
+      hint.textContent = `Gợi ý nghĩa: ${item.viDef || item.enDef}`;
+      card.appendChild(hint);
+      gameBodyEl.appendChild(card);
+
+      const bank = document.createElement("div");
+      bank.className = "lv-word-bank";
+      options.forEach((opt, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "lv-bank-chip quiz-opt-btn";
+        chip.dataset.id = opt.id;
+        chip.innerHTML = `<span class="lv-kbd-hint">${idx + 1}</span>${getCleanHeadword(opt.word)}`;
+        chip.addEventListener("click", () => {
+          if (gameState.answered) return;
+          gameState.answered = true;
+          gameTotalAttempts++;
+          const ok = opt.id === item.id;
+          blank.textContent = blankParts.matched;
+          blank.classList.add(ok ? "filled" : "bad");
+          Array.from(bank.querySelectorAll("button")).forEach(b => {
+            b.disabled = true;
+            if (b.dataset.id === item.id) b.classList.add("correct");
+            else if (b.dataset.id === opt.id && !ok) b.classList.add("wrong");
+          });
+          if (ok) {
+            gameCorrectCount++; gameCombo++; gameMaxCombo = Math.max(gameMaxCombo, gameCombo);
+            gameScore += 20 + gameCombo * 5;
+            playTone("correct");
+          } else {
+            gameCombo = 0; playTone("wrong");
+          }
+          const colloc = Array.isArray(item.collocations) && item.collocations.length ? ` | Collocation: ${item.collocations[0]}` : "";
+          const fb = document.createElement("div");
+          fb.className = `quiz-feedback ${ok ? "ok" : "no"}`;
+          fb.style.marginTop = "14px";
+          fb.innerHTML = `<span>${ok ? "Chuẩn xác!" : "Đáp án đúng: " + getCleanHeadword(item.word)} (${item.viDef || ""})${colloc}</span><button type="button" class="btn btn-primary" id="lvClozeNextBtn" style="padding:7px 14px;">Câu tiếp</button>`;
+          gameBodyEl.appendChild(fb);
+          document.getElementById("lvClozeNextBtn")?.addEventListener("click", () => { gameState.index++; renderDuolingoClozeQuestion(); });
+        });
+        bank.appendChild(chip);
+      });
+      gameBodyEl.appendChild(bank);
+    }
+
+    // --- GAME 4: ANAGRAM LETTER TILES SPELLING ---
+    function renderAnagramSpellingQuestion() {
+      const total = gameState.questions.length;
+      if (gameState.index >= total) {
+        showGameSummary("Hoàn thành Xếp Chữ Anagram!", `Gõ đúng ${gameCorrectCount}/${total} từ.`);
+        return;
+      }
+      const item = gameState.questions[gameState.index];
+      const target = getCleanHeadword(item.word).trim();
+      const targetNoSpace = target.replace(/\s+/g, "").toLowerCase();
+      gameState.target = target;
+      gameState.answered = false;
+      gameState.typedChars = [];
+      gameState.tileUsed = new Set();
+      gameState.hintIdx = 0;
+
+      // Build scrambled letter pool
+      const letters = targetNoSpace.split("");
+      const poolChars = shuffledCopy(letters.map((ch, idx) => ({ ch, id: idx })));
+
+      updateHud(`Từ ${gameState.index + 1}/${total}`, (gameState.index / total) * 100, false);
+      gameBodyEl.innerHTML = "";
+
+      const promptBox = document.createElement("div");
+      promptBox.className = "quiz-prompt-box";
+      promptBox.style.textAlign = "center";
+      promptBox.innerHTML = `
+        <span class="quiz-kicker">Xếp chữ Anagram | ${targetNoSpace.length} ký tự | ${item.cefr || "IELTS"}</span>
+        <p class="quiz-sentence" style="font-size:1.15rem; font-weight:800; margin:6px 0;">${item.viDef || item.enDef}</p>
+        <p class="quiz-hint-vi" style="margin:0;">${item.enDef || ""}</p>
+      `;
+      const slotsWrap = document.createElement("div");
+      slotsWrap.className = "lv-anagram-slots";
+      slotsWrap.id = "lvAnagramSlots";
+      promptBox.appendChild(slotsWrap);
+      gameBodyEl.appendChild(promptBox);
+
+      const tilePool = document.createElement("div");
+      tilePool.className = "lv-tile-pool";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "spelling-input";
+      input.id = "spellingInputEl";
+      input.placeholder = "Gõ bàn phím hoặc chạm các ô chữ phía trên...";
+      input.autocomplete = "off"; input.spellcheck = false;
+
+      const syncSlots = () => {
+        const val = input.value.replace(/\s+/g, "");
+        slotsWrap.innerHTML = "";
+        let ci = 0;
+        for (const rawCh of target) {
+          const s = document.createElement("span");
+          if (rawCh === " ") { s.className = "lv-letter-slot space"; }
+          else {
+            s.className = "lv-letter-slot";
+            s.textContent = val[ci] || "";
+            ci++;
+          }
+          slotsWrap.appendChild(s);
+        }
+      };
+      syncSlots();
+
+      poolChars.forEach(p => {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.className = "lv-char-tile";
+        tb.textContent = p.ch;
+        tb.addEventListener("click", () => {
+          if (gameState.answered || gameState.tileUsed.has(p.id)) return;
+          gameState.tileUsed.add(p.id);
+          tb.classList.add("used");
+          input.value += p.ch;
+          syncSlots();
+        });
+        tilePool.appendChild(tb);
+      });
+      gameBodyEl.appendChild(tilePool);
+
+      const form = document.createElement("div");
+      form.className = "spelling-form";
+      form.style.marginTop = "14px";
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button"; clearBtn.className = "btn"; clearBtn.textContent = "Xóa lại";
+      clearBtn.addEventListener("click", () => {
+        if (gameState.answered) return;
+        input.value = "";
+        gameState.tileUsed.clear();
+        tilePool.querySelectorAll(".lv-char-tile").forEach(b => b.classList.remove("used"));
+        syncSlots();
+        input.focus();
+      });
+      const hintBtn = document.createElement("button");
+      hintBtn.type = "button"; hintBtn.className = "btn"; hintBtn.textContent = "Gợi ý chữ";
+      hintBtn.addEventListener("click", () => {
+        if (gameState.answered) return;
+        const cur = input.value.replace(/\s+/g, "").length;
+        if (cur < targetNoSpace.length) {
+          input.value = targetNoSpace.slice(0, cur + 1);
+          syncSlots();
+        }
+        input.focus();
+      });
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button"; checkBtn.className = "btn btn-primary"; checkBtn.textContent = "Kiểm tra";
+      const submitSpell = () => {
+        if (gameState.answered) return;
+        gameState.answered = true;
+        gameTotalAttempts++;
+        const userNorm = input.value.replace(/\s+/g, "").toLowerCase();
+        const ok = userNorm === targetNoSpace;
+        if (ok) { gameCorrectCount++; gameCombo++; gameMaxCombo = Math.max(gameMaxCombo, gameCombo); gameScore += 25 + gameCombo * 5; playTone("correct"); }
+        else { gameCombo = 0; playTone("wrong"); }
+        input.disabled = true; checkBtn.disabled = true;
+        const fb = document.createElement("div");
+        fb.className = `quiz-feedback ${ok ? "ok" : "no"}`;
+        fb.style.marginTop = "12px";
+        fb.innerHTML = `<span>${ok ? "Chính xác!" : "Đáp án đúng: " + target}</span><button type="button" class="btn btn-primary" id="lvSpellNextBtn" style="padding:7px 14px;">Từ tiếp</button>`;
+        gameBodyEl.appendChild(fb);
+        document.getElementById("lvSpellNextBtn")?.addEventListener("click", () => { gameState.index++; renderAnagramSpellingQuestion(); });
+      };
+      checkBtn.addEventListener("click", submitSpell);
+      input.addEventListener("input", syncSlots);
+      input.addEventListener("keydown", e => { if (e.key === "Enter") submitSpell(); });
+      form.appendChild(input); form.appendChild(clearBtn); form.appendChild(hintBtn); form.appendChild(checkBtn);
+      gameBodyEl.appendChild(form);
+    }
+
+    // --- GAME 5: GRAVITY METEOR ARCADE (NEW!) ---
+    function initGravityGame(pool) {
+      if (_lvGravityRaf) { cancelAnimationFrame(_lvGravityRaf); _lvGravityRaf = null; }
+      _lvGravityState = {
+        running: true,
+        pool: shuffledCopy(pool),
+        spawnIdx: 0,
+        shield: 3,
+        wave: 1,
+        active: null,
+        lastTs: performance.now(),
+        speed: 34,
+        options: []
+      };
+      updateHud("Lá chắn: 3/3 | Wave 1", 100, false);
+      gameBodyEl.innerHTML = `
+        <div class="lv-gravity-arena" id="lvGravityArena">
+          <svg class="lv-gravity-laser" id="lvGravityLaser"></svg>
+          <div id="lvMeteorLayer"></div>
+          <div class="lv-shield-line">
+            <span id="lvGravityShieldLbl">Lá chắn hành tinh: 3/3</span>
+            <span id="lvGravityWaveLbl">Wave 1</span>
+          </div>
+        </div>
+        <div class="lv-turret-grid" id="lvTurretGrid"></div>
+      `;
+      spawnNextMeteor();
+      _lvGravityRaf = requestAnimationFrame(stepGravityLoop);
+    }
+
+    function spawnNextMeteor() {
+      const gs = _lvGravityState;
+      if (!gs || !gs.running) return;
+      const item = gs.pool[gs.spawnIdx % gs.pool.length];
+      gs.spawnIdx++;
+      gs.wave = 1 + Math.floor(gs.spawnIdx / 4);
+      gs.speed = Math.min(72, 34 + gs.wave * 5);
+      const xPct = 24 + Math.random() * 52;
+      gs.active = { item, y: 12, xPct };
+      const layer = document.getElementById("lvMeteorLayer");
+      if (layer) {
+        layer.innerHTML = `<div class="lv-meteor-card" id="lvActiveMeteor" style="left:${xPct}%; top:12px;">${getCleanHeadword(item.word)}</div>`;
+      }
+      const distractors = shuffledCopy(gs.pool.filter(w => w.id !== item.id)).slice(0, 3);
+      gs.options = shuffledCopy([item, ...distractors]);
+      const tGrid = document.getElementById("lvTurretGrid");
+      if (tGrid) {
+        tGrid.innerHTML = "";
+        gs.options.forEach((opt, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "lv-turret-btn quiz-opt-btn";
+          b.innerHTML = `<span class="lv-kbd-hint">${idx + 1}</span><span>${opt.viDef || opt.enDef || opt.word}</span>`;
+          b.addEventListener("click", () => fireGravityLaser(opt));
+          tGrid.appendChild(b);
+        });
+      }
+      updateHud(`Lá chắn: ${gs.shield}/3 | Wave ${gs.wave}`, (gs.shield / 3) * 100, gs.shield <= 1);
+      const wl = document.getElementById("lvGravityWaveLbl");
+      if (wl) wl.textContent = `Wave ${gs.wave}`;
+      const sl = document.getElementById("lvGravityShieldLbl");
+      if (sl) sl.textContent = `Lá chắn hành tinh: ${gs.shield}/3`;
+    }
+
+    function fireGravityLaser(opt) {
+      const gs = _lvGravityState;
+      if (!gs || !gs.running || !gs.active || _lvGamePaused) return;
+      gameTotalAttempts++;
+      const ok = opt.id === gs.active.item.id;
+      const arena = document.getElementById("lvGravityArena");
+      const svg = document.getElementById("lvGravityLaser");
+      const mEl = document.getElementById("lvActiveMeteor");
+      if (ok) {
+        gameCorrectCount++;
+        gameCombo++;
+        gameMaxCombo = Math.max(gameMaxCombo, gameCombo);
+        gameScore += 20 + gs.wave * 5 + gameCombo * 4;
+        playTone("correct");
+        if (arena && svg && mEl) {
+          const ar = arena.getBoundingClientRect();
+          const mr = mEl.getBoundingClientRect();
+          const tx = mr.left - ar.left + mr.width / 2;
+          const ty = mr.top - ar.top + mr.height / 2;
+          svg.innerHTML = `<line x1="${ar.width / 2}" y1="${ar.height - 20}" x2="${tx}" y2="${ty}" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>`;
+          setTimeout(() => { if (svg) svg.innerHTML = ""; }, 180);
+        }
+        if (gs.spawnIdx >= 10) {
+          gs.running = false;
+          showGameSummary("Bảo vệ hành tinh thành công!", `Đã bắn hạ ${gameCorrectCount} thiên thạch từ vựng!`);
+          return;
+        }
+        spawnNextMeteor();
+      } else {
+        gameCombo = 0;
+        playTone("wrong");
+        gs.active.y += 28;
+      }
+    }
+
+    function stepGravityLoop(ts) {
+      const gs = _lvGravityState;
+      if (!gs || !gs.running || _lvGamePaused || activeGameType !== "gravity") { _lvGravityRaf = null; return; }
+      const dt = Math.min(0.05, (ts - gs.lastTs) / 1000);
+      gs.lastTs = ts;
+      if (gs.active) {
+        gs.active.y += gs.speed * dt;
+        const mEl = document.getElementById("lvActiveMeteor");
+        if (mEl) mEl.style.top = `${gs.active.y}px`;
+        if (gs.active.y >= 286) {
+          gs.shield--;
+          gameCombo = 0;
+          playTone("wrong");
+          if (gs.shield <= 0) {
+            gs.running = false;
+            showGameSummary("Lá chắn đã vỡ!", `Bạn đã bắn hạ ${gameCorrectCount} thiên thạch từ vựng.`);
+            return;
+          }
+          spawnNextMeteor();
+        }
+      }
+      _lvGravityRaf = requestAnimationFrame(stepGravityLoop);
+    }
+
+    function exitToGameMenu() {
+      _lvGamePaused = false;
+      stopGameTimer();
+      if (_lvGravityRaf) { cancelAnimationFrame(_lvGravityRaf); _lvGravityRaf = null; }
+      if (_lvGravityState) _lvGravityState.running = false;
+      document.getElementById("lvConfirmExitGameModal")?.classList.add("hidden");
       activeGameType = null;
       gameStageEl.classList.add("hidden");
       gameStageEl.classList.remove("is-fullscreen");
+      setArenaTheme("");
       document.body.classList.remove("lv-game-fullscreen");
       if (typeof window.__lvStopBackdrop === "function") window.__lvStopBackdrop();
       gameMenuGrid.classList.remove("hidden");
@@ -6298,10 +7588,13 @@
       gameTimerBarWrap.classList.remove("hidden");
       if (typeof window.__lvStartBackdrop === "function") window.__lvStartBackdrop();
 
+      _lvGamePaused = false;
+      setArenaTheme(type);
       if (type === "match") initMatchGame(pool);
       else if (type === "cloze") initClozeGame(pool);
       else if (type === "reflex") initReflexGame(pool);
       else if (type === "spelling") initSpellingGame(pool);
+      else if (type === "gravity") initGravityGame(pool);
     }
 
     // --- GAME 1: GHÉP CẶP TỐC ĐỘ ---
@@ -6345,6 +7638,9 @@
     }
 
     function renderMatchBoard() {
+      lvRenderMatchScattered();
+    }
+    function _legacyRenderMatchBoard() {
       gameBodyEl.innerHTML = "";
       const info = document.createElement("p");
       info.style.fontSize = "0.82rem";
@@ -6494,6 +7790,9 @@
     }
 
     function renderClozeQuestion() {
+      renderDuolingoClozeQuestion();
+    }
+    function _legacyRenderClozeQuestion() {
       const total = gameState.questions.length;
       if (gameState.index >= total) {
         showGameSummary("Hoàn thành Điền Từ Ngữ Cảnh!", `Đúng ${gameCorrectCount}/${total} câu ví dụ IELTS.`);
@@ -6513,7 +7812,7 @@
 
       const promptBox = document.createElement("div");
       promptBox.className = "quiz-prompt-box";
-      promptBox.innerHTML = `<span class="quiz-kicker">🧩 Điền từ vào câu ví dụ IELTS ${item.cefr ? `· ${item.cefr}` : ""}</span>`;
+      promptBox.innerHTML = `<span class="quiz-kicker">Điền từ vào câu ví dụ IELTS ${item.cefr ? `· ${item.cefr}` : ""}</span>`;
 
       const sentenceP = document.createElement("p");
       sentenceP.className = "quiz-sentence";
@@ -6634,8 +7933,8 @@
             : "";
         const contextPhrase = [registerText, attitudeText].filter(Boolean).join(" và ");
         return {
-          kicker: "🎯 Chọn từ chuẩn ngữ cảnh & sắc thái",
-          prompt: `Trong ${contextPhrase}, khi muốn diễn đạt ý "${item.viDef}", từ nào phù hợp nhất?`,
+          kicker: "Chọn từ chuẩn ngữ cảnh & sắc thái",
+          prompt: `Trong ${contextPhrase || "ngữ cảnh học thuật IELTS"}, khi muốn diễn đạt ý "${item.viDef}", từ nào phù hợp nhất?`,
           hint: `Gợi ý tiếng Anh: ${item.enDef}`,
           item,
           options
@@ -6644,7 +7943,7 @@
 
       if (preferredMode === "vi_meaning" || preferredMode === "vi_context") {
         return {
-          kicker: "🎯 Nghĩa Tiếng Việt → Từ IELTS",
+          kicker: "Nghĩa Tiếng Việt → Từ IELTS",
           prompt: `Từ vựng IELTS nào mang nghĩa: "${item.viDef || item.enDef}"?`,
           hint: item.cefr ? `Cấp độ Cambridge: ${item.cefr}${item.register ? ` · ${item.register}` : ""}` : "Chọn từ chuẩn nghĩa nhất",
           item,
@@ -6657,7 +7956,7 @@
         const masked = col.replace(new RegExp(escapeRegex(headword), "i"), "_______");
         if (masked !== col) {
           return {
-            kicker: "🎯 Săn Collocation IELTS",
+            kicker: "Săn Collocation IELTS",
             prompt: `Từ nào ghép tự nhiên nhất vào cụm: "${masked}"?`,
             hint: `Nghĩa: ${item.viDef}`,
             item,
@@ -6668,7 +7967,7 @@
 
       if (preferredMode === "synonym" && item.synonyms && item.synonyms.length > 0) {
         return {
-          kicker: "🎯 Đồng nghĩa Paraphrase (IELTS)",
+          kicker: "Đồng nghĩa Paraphrase (IELTS)",
           prompt: `Trong bài thi IELTS, từ nào thay thế tốt nhất cho: "${item.synonyms.slice(0, 2).join(" / ")}"?`,
           hint: `Nghĩa tiếng Việt: ${item.viDef}`,
           item,
@@ -6677,7 +7976,7 @@
       }
 
       return {
-        kicker: "🎯 Phản xạ Định nghĩa Cambridge",
+        kicker: "Phản xạ Định nghĩa Cambridge",
         prompt: item.enDef || item.viDef,
         hint: `Nghĩa tương đương: ${item.viDef}`,
         item,
@@ -6686,6 +7985,9 @@
     }
 
     function renderReflexQuestion() {
+      renderKahootReflexQuestion();
+    }
+    function _legacyRenderReflexQuestion() {
       stopGameTimer();
       const total = gameState.questions.length;
       if (gameState.index >= total) {
@@ -6814,6 +8116,9 @@
     }
 
     function renderSpellingQuestion() {
+      renderAnagramSpellingQuestion();
+    }
+    function _legacyRenderSpellingQuestion() {
       const total = gameState.questions.length;
       if (gameState.index >= total) {
         showGameSummary("Hoàn thành Luyện Chính Tả!", `Bạn viết chuẩn ${gameCorrectCount}/${total} từ IELTS.`);
@@ -6839,7 +8144,7 @@
       topRow.style.alignItems = "center";
       topRow.style.flexWrap = "wrap";
       topRow.style.gap = "8px";
-      topRow.innerHTML = `<span class="quiz-kicker">⌨️ Luyện Chính Tả · ${target.replace(/\s+/g, "").length} ký tự ${item.cefr ? `· ${item.cefr}` : ""}</span>`;
+      topRow.innerHTML = `<span class="quiz-kicker">Luyện Chính Tả · ${target.replace(/\s+/g, "").length} ký tự ${item.cefr ? `· ${item.cefr}` : ""}</span>`;
 
       const labels = buildCambridgeLabelPills(item);
       if (labels.length > 0) {
@@ -6890,7 +8195,7 @@
       hintBtn.type = "button";
       hintBtn.className = "btn";
       hintBtn.style.padding = "11px 13px";
-      hintBtn.textContent = "💡 Gợi ý";
+      hintBtn.textContent = "Gợi ý";
       hintBtn.addEventListener("click", () => {
         if (gameState.answered) return;
         gameState.revealedCount++;
@@ -8240,7 +9545,7 @@
       const dueCount = allItems.filter((w) => isCardDue(w.id)).length;
       homeSrsHeadline.textContent = dueCount > 0
         ? `Bạn có ${dueCount} thẻ cần ôn SRS hôm nay`
-        : "🎉 Bạn đã hoàn thành toàn bộ thẻ ôn hôm nay!";
+        : "Bạn đã hoàn thành toàn bộ thẻ ôn hôm nay!";
       homeSrsSub.textContent = `Kho từ cá nhân: ${allItems.length} từ · ${decks.length} bộ thẻ`;
       homeStartStudyBtn.textContent = dueCount > 0 ? "Bắt đầu ôn ngay →" : "Xem bộ thẻ →";
     }
@@ -8419,7 +9724,55 @@
       getActiveMode: () => activeMode,
       isGameFullscreen: () => Boolean(gameStageEl && gameStageEl.classList.contains("is-fullscreen")),
       rateCurrentCard: (r) => rateCurrentCard(r),
-      getStudyQueueLen: () => Array.isArray(studyQueue) ? studyQueue.length : 0
+      getStudyQueueLen: () => Array.isArray(studyQueue) ? studyQueue.length : 0,
+      getSrsMap: () => ({ ...(srsMap || {}) }),
+      getDueCount: (deckName) => getDeckItems(deckName || "ALL").filter(w => isCardDue(w.id)).length,
+      openStudyDeck: (deckName) => {
+        activeDeck = deckName || "ALL";
+        if (typeof renderDeckBar === "function") renderDeckBar();
+        if (typeof buildStudyQueue === "function") buildStudyQueue();
+        if (typeof renderCard === "function") renderCard();
+        document.getElementById("studyDeckHub")?.classList.add("hidden");
+        const ar = document.getElementById("studyArena");
+        if (ar) { ar.classList.remove("hidden"); ar.classList.add("is-fullscreen"); }
+        document.body.classList.add("lv-study-fullscreen");
+        const lbl = document.getElementById("studyArenaDeckTitle");
+        if (lbl) lbl.textContent = activeDeck === "ALL" ? "Tất cả bộ thẻ" : activeDeck;
+        const db = document.getElementById("studyArenaDueBadge");
+        if (db) db.textContent = `${getDeckItems(activeDeck).filter(w => isCardDue(w.id)).length} cần ôn`;
+      },
+      closeStudyArena: () => {
+        const ar = document.getElementById("studyArena");
+        if (ar) { ar.classList.remove("is-fullscreen"); ar.classList.add("hidden"); }
+        document.body.classList.remove("lv-study-fullscreen");
+        document.getElementById("studyDeckHub")?.classList.remove("hidden");
+        if (typeof window.__lvRenderDeckHub === "function") window.__lvRenderDeckHub();
+      },
+      reloadFromStorage: (hydratedProg) => {
+        try {
+          const freshCorpus = loadCorpus();
+          if (Array.isArray(freshCorpus) && freshCorpus.length) vocabCorpus = freshCorpus;
+          const freshDecks = loadDecks();
+          if (Array.isArray(freshDecks) && freshDecks.length) decks = freshDecks;
+          if (hydratedProg && typeof hydratedProg === "object") {
+            if (hydratedProg.srsMap && typeof hydratedProg.srsMap === "object") {
+              srsMap = { ...srsMap, ...hydratedProg.srsMap };
+              try { localStorage.setItem("ielts_vocab_srs_v1", JSON.stringify(srsMap)); } catch (e) {}
+            }
+            if (hydratedProg.highScores && typeof hydratedProg.highScores === "object") {
+              Object.keys(hydratedProg.highScores).forEach(k => {
+                highScores[k] = Math.max(highScores[k] || 0, Number(hydratedProg.highScores[k]) || 0);
+              });
+              try { localStorage.setItem("ielts_vocab_highscores_v1", JSON.stringify(highScores)); } catch (e) {}
+            }
+          }
+          if (typeof renderDeckBar === "function") renderDeckBar();
+          if (typeof renderCompactDeckList === "function") renderCompactDeckList();
+          if (typeof updateHighScoreBadges === "function") updateHighScoreBadges();
+          if (typeof updateHomeSummary === "function") updateHomeSummary();
+          if (typeof window.__lvRenderDeckHub === "function") window.__lvRenderDeckHub();
+        } catch (e) {}
+      }
     };
 
     // 12. CHUYỂN TAB & MODAL
@@ -8449,6 +9802,9 @@
         }
       }
 
+      if (mode === "study") {
+        window.__lexivoApi?.closeStudyArena();
+      }
       if (mode === "home") {
         updateHomeSummary();
         if (IS_IELVO_EMBEDDED && typeof window.__ielvoRenderHomeAssigns === "function") {
@@ -8855,7 +10211,21 @@
     startClozeGameBtn.addEventListener("click", () => startGame("cloze"));
     startReflexGameBtn.addEventListener("click", () => startGame("reflex"));
     startSpellingGameBtn.addEventListener("click", () => startGame("spelling"));
-    exitGameBtn.addEventListener("click", exitToGameMenu);
+    exitGameBtn.addEventListener("click", requestExitGame);
+    document.getElementById("startGravityGameBtn")?.addEventListener("click", () => startGame("gravity"));
+    document.addEventListener("click", (ev) => {
+      const target = ev.target;
+      if (!target || !target.closest) return;
+      if (target.closest("#lvConfirmExitNoBtn")) {
+        document.getElementById("lvConfirmExitGameModal")?.classList.add("hidden");
+        resumeActiveGame();
+      } else if (target.closest("#lvConfirmExitYesBtn")) {
+        exitToGameMenu();
+      } else if (target.id === "lvConfirmExitGameModal") {
+        target.classList.add("hidden");
+        resumeActiveGame();
+      }
+    });
 
     // Sự kiện Tra từ điển trực tuyến
     dictLookupBtn.addEventListener("click", () => lookupDictionaryWord());
@@ -9337,7 +10707,7 @@
             await cred.user.updateProfile({ displayName: initName });
             updateSyncUiForAuthState(cred.user);
           }
-          showToast("🎉 Đã tạo tài khoản và kết nối Cloud!");
+          showToast("Đã tạo tài khoản và kết nối Cloud!");
         } else {
           await fbAuth.signInWithEmailAndPassword(email, password);
           showToast("☁️ Đăng nhập thành công! Đang đồng bộ...");
@@ -9501,7 +10871,7 @@
 
     const MODE_LABELS = {
       srs: "Luyện thẻ SRS",
-      match: "🧩 Ghép cặp",
+      match: "Ghép cặp",
       cloze: "✍️ Điền từ",
       reflex: "⚡ Phản xạ",
       spelling: "🔤 Chính tả",
@@ -10613,7 +11983,7 @@
         pills.className = "mgr-stats-grid";
         pills.innerHTML = `
           <span class="mgr-stat-pill">⏳ Cần ôn: ${stats.dueWords || 0}</span>
-          <span class="mgr-stat-pill">🧩 ${hs.match || 0}</span>
+          <span class="mgr-stat-pill">${hs.match || 0}</span>
           <span class="mgr-stat-pill">✍️ ${hs.cloze || 0}</span>
           <span class="mgr-stat-pill">⚡ ${hs.reflex || 0}</span>
           <span class="mgr-stat-pill">🔤 ${hs.spelling || 0}</span>
@@ -11167,7 +12537,7 @@ service cloud.firestore {
             }
           }
           if (cred.user) updateSyncUiForAuthState(cred.user);
-          showToast("🎉 Tạo tài khoản thành công!");
+          showToast("Tạo tài khoản thành công!");
         } else {
           await fbAuth.signInWithEmailAndPassword(email, password);
           showToast("Đăng nhập thành công!");
@@ -11241,6 +12611,16 @@ service cloud.firestore {
     rebuildQueue();
     renderHome();
   </script>
+  <div id="lvConfirmExitGameModal" class="hidden" role="dialog" aria-modal="true">
+    <div class="lv-confirm-box">
+      <h3>Thoát trò chơi hiện tại?</h3>
+      <p>Tiến độ lượt chơi này sẽ không được lưu nếu bạn thoát ngay bây giờ.</p>
+      <div class="lv-confirm-actions">
+        <button type="button" class="btn" id="lvConfirmExitNoBtn">Tiếp tục chơi</button>
+        <button type="button" class="btn btn-primary" id="lvConfirmExitYesBtn" style="background:#dc2626 !important; border-color:#ef4444 !important;">Thoát game</button>
+      </div>
+    </div>
+  </div>
   <canvas id="gameConfettiCanvas" aria-hidden="true"></canvas>
   <script id="lexivo-ielvo-bridge">
   (function() {
@@ -11264,7 +12644,8 @@ service cloud.firestore {
       match: "Game Ghép cặp",
       cloze: "Game Điền từ",
       reflex: "Game Phản xạ",
-      spelling: "Game Chính tả"
+      spelling: "Game Xếp chữ",
+      gravity: "Game Thiên thạch"
     };
 
     function safeJsonGet(key, fallback) {
@@ -11386,8 +12767,8 @@ service cloud.firestore {
       activeVocabAssignId = a.id;
       const deckName = a.deck || "ALL";
       if (a.mode === "srs") {
-        window.__lexivoApi.setDeck(deckName);
         window.__lexivoApi.switchMode("study");
+        window.__lexivoApi.openStudyDeck(deckName);
         updateStudyAssignBanner();
       } else {
         window.__lexivoApi.setGameDeckAndStart(deckName, a.mode);
@@ -11405,6 +12786,8 @@ service cloud.firestore {
       row.cardsReviewed = (row.cardsReviewed || 0) + 1;
       if (window.__lexivoApi) {
         row.masteredCount = Math.max(row.masteredCount || 0, window.__lexivoApi.getMasteredCount());
+        row.srsMap = window.__lexivoApi.getSrsMap();
+        row.highScores = window.__lexivoApi.getHighScores();
         const st = window.__lexivoApi.getStreak();
         row.streak = Math.max(row.streak || 0, st.streakCount || 0);
         row.weeklyScore = Math.max(row.weeklyScore || 0, st.weeklyScore || 0);
@@ -11489,7 +12872,7 @@ service cloud.firestore {
       }
       const myAssigns = getVocabAssigns()
         .filter(a => !a.classId || a.classId === "ALL" || a.classId === u.classId)
-        .sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+        .sort((a, b) => String(a.deadline || "9999").localeCompare(String(b.deadline || "9999")));
       if (!myAssigns.length) {
         card.classList.add("hidden");
         return;
@@ -11862,7 +13245,67 @@ service cloud.firestore {
       });
     }
 
-    function refreshVocabHub() {
+    function renderDeckHub() {
+      const grid = document.getElementById("studyDeckGrid");
+      if (!grid || !window.__lexivoApi) return;
+      const corpus = window.__lexivoApi.getCorpus();
+      const dks = window.__lexivoApi.getDecks();
+      const srs = window.__lexivoApi.getSrsMap();
+      const cards = ["ALL", ...dks];
+      grid.innerHTML = cards.map(dk => {
+        const items = dk === "ALL" ? corpus : corpus.filter(w => w.deck === dk);
+        const total = items.length;
+        const due = window.__lexivoApi.getDueCount(dk);
+        const mastered = items.filter(w => srs[w.id] && (srs[w.id].reps >= 2 || srs[w.id].interval >= 3)).length;
+        const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+        const label = dk === "ALL" ? "Tất cả bộ thẻ" : dk;
+        return `
+          <div class="lv-deck-card">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="lv-deck-card-title">${esc(label)}</div>
+              <div class="lv-deck-stats">
+                <span class="mgr-stat-pill blue">${total} từ</span>
+                <span class="mgr-stat-pill amber">${due} cần ôn</span>
+                <span class="mgr-stat-pill good">${mastered} đã thuộc</span>
+              </div>
+              <div class="lv-assign-prog-track"><div class="lv-assign-prog-fill ${pct === 100 && total > 0 ? "done" : ""}" style="width:${pct}%;"></div></div>
+            </div>
+            <button type="button" class="btn btn-primary" data-open-study-deck="${esc(dk)}" style="width:100%; padding:10px 14px; font-size:0.86rem;">Luyện bộ thẻ</button>
+          </div>
+        `;
+      }).join("");
+      grid.querySelectorAll("[data-open-study-deck]").forEach(btn => {
+        btn.addEventListener("click", () => window.__lexivoApi.openStudyDeck(btn.dataset.openStudyDeck));
+      });
+    }
+    window.__lvRenderDeckHub = renderDeckHub;
+
+    function renderStudentProgressCard(u) {
+      const card = document.getElementById("studentProgressCard");
+      const pills = document.getElementById("stuProgStatPills");
+      const badge = document.getElementById("stuProgAssignBadge");
+      if (!card || !pills) return;
+      if (!u || u.role !== "student") { card.classList.add("hidden"); return; }
+      const pr = getVocabProgressList().find(x => x.studentId === u.id) || { cardsReviewed: 0, masteredCount: 0, gamesPlayed: 0, bestScores: {}, streak: 0, assignProgress: {} };
+      const myAssigns = getVocabAssigns().filter(a => !a.classId || a.classId === "ALL" || a.classId === u.classId);
+      const done = myAssigns.filter(a => pr.assignProgress && pr.assignProgress[a.id] && pr.assignProgress[a.id].completed).length;
+      const bs = pr.bestScores || {};
+      const bestMax = Math.max(bs.match || 0, bs.cloze || 0, bs.reflex || 0, bs.spelling || 0, bs.gravity || 0);
+      card.classList.remove("hidden");
+      if (badge) {
+        badge.textContent = `${done}/${myAssigns.length} bài hoàn thành`;
+        badge.className = `assign-badge ${myAssigns.length && done === myAssigns.length ? "done" : "pending"}`;
+      }
+      pills.innerHTML = `
+        <span class="mgr-stat-pill blue">Thẻ đã ôn: ${pr.cardsReviewed || 0}</span>
+        <span class="mgr-stat-pill good">Từ đã thuộc: ${pr.masteredCount || 0}</span>
+        <span class="mgr-stat-pill">Game đã chơi: ${pr.gamesPlayed || 0}</span>
+        <span class="mgr-stat-pill amber">Kỷ lục game: ${bestMax}</span>
+        <span class="mgr-stat-pill">Chuỗi: ${pr.streak || 0} ngày</span>
+      `;
+    }
+
+    function refreshVocabHub(reloadCorpus) {
       if (!isEmb) return;
       const u = getIelvoUser();
       const isMgr = Boolean(u && u.role === "manager");
@@ -11871,11 +13314,18 @@ service cloud.firestore {
       const stuBanner = document.getElementById("studentBanner");
       if (tabMgr) tabMgr.classList.toggle("hidden", !isMgr);
       if (homeMgrBtn) homeMgrBtn.classList.toggle("hidden", !isMgr);
+      document.querySelectorAll(".manager-only").forEach(el => el.classList.toggle("hidden", !isMgr));
       if (stuBanner) stuBanner.classList.toggle("hidden", isMgr || !u);
       if (!isMgr && u && document.getElementById("studentBannerTitle")) {
         const cls = getIelvoClasses().find(c => c.id === u.classId);
         document.getElementById("studentBannerTitle").textContent = `Học viên: ${u.name || u.username}${cls ? " | " + cls.name : ""}`;
       }
+      if (reloadCorpus && window.__lexivoApi) {
+        const pr = u ? getVocabProgressList().find(x => x.studentId === u.id) : null;
+        window.__lexivoApi.reloadFromStorage(pr);
+      }
+      renderStudentProgressCard(u);
+      renderDeckHub();
       renderHomeAssignments();
       if (isMgr && window.__lexivoApi && window.__lexivoApi.getActiveMode() === "manager") {
         renderEmbeddedManager();
@@ -11889,8 +13339,12 @@ service cloud.firestore {
       const shell = document.getElementById("mainAppShell");
       if (gate) gate.classList.add("hidden");
       if (shell) shell.classList.remove("hidden");
+      document.getElementById("btnExitStudyArena")?.addEventListener("click", () => window.__lexivoApi?.closeStudyArena());
+      document.getElementById("hubNewDeckBtn")?.addEventListener("click", () => document.getElementById("openNewDeckBtn")?.click());
+      document.getElementById("hubAddWordBtn")?.addEventListener("click", () => document.getElementById("openAddWordBtn")?.click());
+      document.getElementById("hubCsvBtn")?.addEventListener("click", () => document.getElementById("openCsvBtn")?.click());
       bindEmbeddedManagerActions();
-      setTimeout(refreshVocabHub, 80);
+      setTimeout(() => refreshVocabHub(true), 80);
     }
 
     // ---------------------------------------------------------------
@@ -11914,43 +13368,35 @@ service cloud.firestore {
       }));
     }
 
+    function ensureCanvasSize(cv) {
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      return { w, h };
+    }
+
     function stepBackdrop() {
       const cv = document.getElementById("gameBackdropCanvas");
       if (!cv || !document.body.classList.contains("lv-game-fullscreen")) {
         bgRaf = null;
         return;
       }
-      const w = cv.width = window.innerWidth || 1280;
-      const h = cv.height = window.innerHeight || 720;
+      const { w, h } = ensureCanvasSize(cv);
       const ctx = cv.getContext("2d");
       const isDark = document.documentElement.classList.contains("dark-theme");
       ctx.clearRect(0, 0, w, h);
-
-      // Soft drifting nebula orbs
-      const t = performance.now() * 0.0004;
-      const orb1 = ctx.createRadialGradient(w * (0.25 + 0.06 * Math.sin(t)), h * 0.28, 20, w * 0.25, h * 0.28, Math.max(w, h) * 0.42);
-      orb1.addColorStop(0, isDark ? "rgba(79, 70, 229, 0.22)" : "rgba(59, 130, 246, 0.14)");
-      orb1.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = orb1;
-      ctx.fillRect(0, 0, w, h);
-
-      const orb2 = ctx.createRadialGradient(w * (0.78 + 0.05 * Math.cos(t * 1.2)), h * 0.72, 20, w * 0.78, h * 0.72, Math.max(w, h) * 0.38);
-      orb2.addColorStop(0, isDark ? "rgba(246, 211, 123, 0.14)" : "rgba(139, 92, 246, 0.1)");
-      orb2.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = orb2;
-      ctx.fillRect(0, 0, w, h);
-
-      bgParticles.forEach(p => {
+      ctx.fillStyle = isDark ? "rgba(226, 232, 240, 0.62)" : "rgba(59, 130, 246, 0.28)";
+      for (let i = 0; i < bgParticles.length; i++) {
+        const p = bgParticles[i];
         p.x += p.vx;
         p.y += p.vy;
-        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
-        if (p.x < -8) p.x = w + 8;
-        if (p.x > w + 8) p.x = -8;
+        if (p.y < -6) { p.y = h + 6; p.x = Math.random() * w; }
+        if (p.x < -6) p.x = w + 6;
+        if (p.x > w + 6) p.x = -6;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = isDark ? `rgba(226, 232, 240, ${p.a})` : `rgba(59, 130, 246, ${p.a * 0.42})`;
         ctx.fill();
-      });
+      }
       bgRaf = requestAnimationFrame(stepBackdrop);
     }
 
@@ -11992,8 +13438,7 @@ service cloud.firestore {
         confRaf = null;
         return;
       }
-      cv.width = window.innerWidth || 1280;
-      cv.height = window.innerHeight || 720;
+      ensureCanvasSize(cv);
       const ctx = cv.getContext("2d");
       ctx.clearRect(0, 0, cv.width, cv.height);
       confParticles = confParticles.filter(p => p.life > 0.02);
@@ -12063,10 +13508,21 @@ service cloud.firestore {
 
     // Keyboard shortcuts in Full-Page Games (1-4 pick option, Escape exits)
     document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.body.classList.contains("lv-study-fullscreen")) {
+        e.preventDefault();
+        window.__lexivoApi?.closeStudyArena();
+        return;
+      }
       if (!document.body.classList.contains("lv-game-fullscreen")) return;
       if (e.key === "Escape") {
         e.preventDefault();
-        window.__lexivoApi?.exitToGameMenu();
+        const modal = document.getElementById("lvConfirmExitGameModal");
+        if (modal && !modal.classList.contains("hidden")) {
+          modal.classList.add("hidden");
+          window.__lvResumeGame?.();
+        } else if (typeof window.__lvRequestExitGame === "function") {
+          window.__lvRequestExitGame();
+        }
         return;
       }
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
@@ -12118,7 +13574,7 @@ service cloud.firestore {
       if (data.type === "ielvo-theme" && (data.theme === "dark" || data.theme === "light")) {
         applyLexivoTheme(data.theme, false);
       } else if (data.type === "ielvo-vocab-refresh") {
-        refreshVocabHub();
+        refreshVocabHub(Boolean(data.reloadCorpus));
       } else if (data.type === "ielvo-launch-vocab-assign" && data.assignId) {
         launchVocabAssign(data.assignId);
       } else if (data.type === "ielvo-open-vocab-manager") {

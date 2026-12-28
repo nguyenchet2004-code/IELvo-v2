@@ -3746,8 +3746,70 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
   html.dark-theme #ielvo-cls-lexivo-card .text-slate-900 { color: #f8fafc !important; }
   html.dark-theme #ielvo-cls-lexivo-card .text-slate-600 { color: #cbd5e1 !important; }
   /* ===== END PART 16 CSS ===== */
-</style>
 
+/* === PART 17: MATERIAL SETS, EXERCISE JSON UPLOADER & STUDENT VOCAB CARD === */
+.mat-set-card {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mat-set-card:hover {
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.22);
+}
+html.dark-theme .mat-set-card,
+html.dark-theme .mat-set-header-bar {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html.dark-theme .mat-set-card:hover {
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.72);
+}
+html.dark-theme #modal-material-form .bg-emerald-50\/60,
+html.dark-theme #modal-material-form .bg-blue-50\/60,
+html.dark-theme #modal-mat-set-access .bg-blue-50\/60 {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html.dark-theme #modal-material-form .text-emerald-950,
+html.dark-theme #modal-material-form .text-emerald-800 {
+  color: #a7f3d0 !important;
+}
+html.dark-theme #modal-material-form .bg-white,
+html.dark-theme #modal-mat-set-access .bg-white {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: #e2e8f0 !important;
+}
+html.dark-theme #acc-vocab-progress-card {
+  background: rgba(30, 41, 59, 0.78) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+html.dark-theme #acc-vocab-progress-card .acc-vp-stat {
+  background: rgba(15, 23, 42, 0.75) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html.dark-theme #mat-form-file-info .mat-q-chip {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+/* High-specificity dark mode guarantee for Examiner AI v4.1 Writing/Speaking headers */
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-slate-900,
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-slate-800,
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-crit-card .text-slate-900,
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-crit-card .text-slate-800 {
+  color: #f8fafc !important;
+}
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-blue-700,
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-blue-800 {
+  color: #93c5fd !important;
+}
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-slate-500,
+html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col role-manager">
 
@@ -6575,9 +6637,14 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       <div class="p-5 overflow-y-auto space-y-4 flex-1 custom-scroll text-xs sm:text-sm">
         <input type="hidden" id="mat-form-id" value="">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Tên tài liệu <span class="text-red-500">*</span></label>
-            <input type="text" id="mat-form-name" placeholder="Ví dụ: Grammar &amp; Vocab - Unit 03" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Bộ tài liệu</label>
+            <input type="text" id="mat-form-set" list="mat-set-datalist" placeholder="Ví dụ: Unit 05 - Grammar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <datalist id="mat-set-datalist"></datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tên tài liệu (tự lấy theo tên file)</label>
+            <input type="text" id="mat-form-name" placeholder="Để trống để lấy theo tên file..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Phân loại</label>
@@ -6603,10 +6670,11 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
 
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-800">File đính kèm (Word .docx, PDF hoặc Ảnh - tùy chọn nếu có bài tập trực tiếp)</span>
+            <span class="text-xs font-bold text-slate-800">File đính kèm (hỗ trợ chọn nhiều file Word .docx, PDF hoặc Ảnh cùng lúc)</span>
+            <span class="text-[11px] text-slate-500">Tên mỗi tài liệu sẽ tự lấy theo tên file</span>
           </div>
-          <input type="file" id="mat-form-file" accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer">
-          <div id="mat-form-file-info" class="text-[11px] text-slate-500"></div>
+          <input type="file" id="mat-form-file" multiple accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer">
+          <div id="mat-form-file-info" class="text-[11px] text-slate-500 space-y-1"></div>
           <input type="url" id="mat-form-url" placeholder="Hoặc dán link file trực tiếp (GitHub Pages materials/)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-slate-900">
         </div>
 
@@ -6621,8 +6689,18 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
               <button type="button" id="btn-mat-add-mcq" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Trắc nghiệm</button>
               <button type="button" id="btn-mat-add-fill" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Điền từ</button>
               <button type="button" id="btn-mat-add-short" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Tự luận</button>
-              <button type="button" id="btn-mat-ai-extract" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">AI tách bài tập từ file</button>
-              <button type="button" id="btn-mat-toggle-json" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-semibold">Nạp JSON</button>
+              <button type="button" id="btn-mat-toggle-json" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-semibold">Dán JSON</button>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="text-[11px] font-bold text-emerald-950">Tải file bài tập (.json chuẩn ielvo-exercise-v1)</div>
+              <input type="file" id="mat-form-ex-file" accept=".json,application/json" class="block w-full text-[11px] text-slate-600 file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
+              <div id="mat-form-ex-info" class="text-[11px] text-slate-500">Chưa nạp file bài tập .json nào. Dùng skill IELvo Exercise Extractor trên Gemini hoặc Antigravity để tách sẵn từ tài liệu.</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" id="btn-mat-dl-ex-sample" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold">Tải mẫu .json</button>
+              <button type="button" id="btn-mat-copy-gemini-skill" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Copy Prompt Skill Gemini</button>
             </div>
           </div>
           <div id="mat-json-wrap" class="hidden space-y-2 p-2.5 rounded-lg bg-white border border-emerald-200">
@@ -6663,6 +6741,43 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
         <button type="button" id="btn-mat-form-cancel" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700">Hủy</button>
         <button type="button" id="btn-mat-form-save" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Lưu tài liệu</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: CẤP QUYỀN CẢ BỘ TÀI LIỆU -->
+  <div id="modal-mat-set-access" class="fixed inset-0 z-[92] bg-slate-900/55 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="mat-set-access-title" class="text-sm sm:text-base font-bold text-slate-900">Cấp quyền cả bộ tài liệu</h3>
+          <div id="mat-set-access-sub" class="text-[11px] text-slate-500">Áp dụng cho tất cả tài liệu trong bộ này.</div>
+        </div>
+        <button type="button" id="btn-mat-set-access-close" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 custom-scroll text-xs">
+        <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-slate-900">Trạng thái hiển thị cho học viên</span>
+            <label class="inline-flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+              <input type="checkbox" id="mat-set-enabled" checked class="w-4 h-4 rounded border-slate-300">
+              Cho phép xem
+            </label>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Theo lớp học</div>
+            <div id="mat-set-classes" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Theo học viên cụ thể</div>
+            <div id="mat-set-students" class="max-h-40 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-2 rounded-lg bg-white border border-blue-100 custom-scroll"></div>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+        <button type="button" id="btn-mat-set-access-cancel" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700">Hủy</button>
+        <button type="button" id="btn-mat-set-access-save" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Áp dụng cho cả bộ</button>
       </div>
     </div>
   </div>
@@ -21738,6 +21853,41 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
             <button type="button" id="btn-acc-save-pass" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 cursor-pointer">Đổi MK</button>
           </div>
         </div>
+        ${u.role === 'student' ? (() => {
+          const vpAll = safeGet(STORAGE_KEYS.VOCAB_PROGRESS, {}) || {};
+          const vp = vpAll[u.id] || {};
+          const assigns = (safeGet(STORAGE_KEYS.VOCAB_ASSIGNMENTS, []) || []).filter(a =>
+            a && (a.targetType === 'all' || (a.targetType === 'class' && a.targetId === u.classId) || (a.targetType === 'student' && a.targetId === u.id))
+          );
+          const ap = vp.assignProgress || {};
+          const doneAssigns = assigns.filter(a => ap[a.id] && ap[a.id].status === 'completed').length;
+          return `
+            <div id="acc-vocab-progress-card" class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-900">Tiến độ từ vựng (Lexivo)</div>
+                ${Number(vp.streak || 0) > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Chuỗi ${Number(vp.streak)} ngày</span>` : ''}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="acc-vp-stat p-2 rounded-lg bg-white border border-blue-100">
+                  <div class="text-sm font-extrabold text-blue-600 tabular-nums">${Number(vp.cardsReviewed || 0)}</div>
+                  <div class="text-[10px] font-semibold text-slate-500">Thẻ đã ôn</div>
+                </div>
+                <div class="acc-vp-stat p-2 rounded-lg bg-white border border-blue-100">
+                  <div class="text-sm font-extrabold text-emerald-600 tabular-nums">${Number(vp.masteredCount || 0)}</div>
+                  <div class="text-[10px] font-semibold text-slate-500">Từ đã thuộc</div>
+                </div>
+                <div class="acc-vp-stat p-2 rounded-lg bg-white border border-blue-100">
+                  <div class="text-sm font-extrabold text-indigo-600 tabular-nums">${Number(vp.gamesPlayed || 0)}</div>
+                  <div class="text-[10px] font-semibold text-slate-500">Game đã chơi</div>
+                </div>
+                <div class="acc-vp-stat p-2 rounded-lg bg-white border border-blue-100">
+                  <div class="text-sm font-extrabold text-slate-900 tabular-nums">${doneAssigns}/${assigns.length}</div>
+                  <div class="text-[10px] font-semibold text-slate-500">Bài từ vựng</div>
+                </div>
+              </div>
+            </div>
+          `;
+        })() : ''}
       `;
       document.getElementById('btn-acc-save-name')?.addEventListener('click', () => {
         const nn = (document.getElementById('acc-edit-name')?.value || '').trim();
@@ -23043,19 +23193,6 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       }
     } else if (subTab === 'assignments') {
       tabBody = `
-        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-sm font-bold text-slate-900">Giao bài tập trực quan</div>
-              <div class="text-xs text-slate-500">Ra Kho đề thi để bấm "Giao bài" trên bất kỳ đề trọn bộ, đề lẻ, Full Test nào, hoặc ghép nhiều topic Speaking thành 1 bài riêng.</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button type="button" id="btn-cls-pick-from-lib" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Mở Kho đề để chọn bài giao</button>
-              <button type="button" id="btn-cls-open-spmix" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Ghép đề Speaking (Mix Topics)</button>
-            </div>
-          </div>
-        </div>
-
         <div class="space-y-3">
           <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Danh sách bài tập đã giao (${state.assignments.length})</div>
           ${state.assignments.length ? state.assignments.map(a => {
@@ -23224,12 +23361,6 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-export-cls-csv')?.addEventListener('click', () => {
       exportClassProgressCSV(state.selectedClassId || 'all');
     });
-
-    document.getElementById('btn-cls-pick-from-lib')?.addEventListener('click', () => {
-      switchHubTab('library');
-      showToast('Bấm nút "Giao bài" trên bất kỳ đề thi nào trong Kho đề để giao ngay cho học viên.', 'info');
-    });
-    document.getElementById('btn-cls-open-spmix')?.addEventListener('click', openSpeakingMixerModal);
 
     container.querySelectorAll('[data-del-assign]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -26251,7 +26382,7 @@ service cloud.firestore {
     try {
       const lvFrame = document.getElementById('lexivo-iframe');
       if (lvFrame && lvFrame.contentWindow && lvFrame.dataset.loaded === '1') {
-        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh' }, '*');
+        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh', reloadCorpus: true }, '*');
       }
     } catch (e) {}
   }
@@ -26976,8 +27107,83 @@ service cloud.firestore {
   // =========================================================================
   let _matSearchQuery = '';
   let _matClassFilter = 'all';
+  let _matActiveSet = null;
   let _matPendingDeleteId = null;
+  let _matExJsonMeta = null;
+  let _matSetAccessTarget = null;
   let _matBuilderItems = [];
+  const IELVO_GEMINI_EXERCISE_PROMPT = "# System Instructions cho Gemini / Gemini Gem: IELvo Exercise Extractor\n\nDán toàn bộ nội dung dưới đây vào mục **Instructions** khi tạo một **Gem** trên Gemini (hoặc gửi đầu đoạn chat mới trên Gemini), sau đó tải lên file tài liệu giảng dạy (PDF, Word `.docx`, hoặc ảnh chụp bài tập).\n\nBạn là chuyên gia IELTS giúp giáo viên tách TOÀN BỘ câu hỏi bài tập Ngữ pháp (Grammar) và Từ vựng (Vocabulary) từ file tài liệu giảng dạy thành 1 file JSON hợp lệ, tương thích 100% với ứng dụng IELvo (`schemaVersion: \"ielvo-exercise-v1\"`).\n\n## Quy tắc đầu ra bắt buộc\n- Chỉ trả về DUY NHẤT 1 khối JSON hợp lệ (không viết giải thích bên ngoài JSON, không để dấu phẩy thừa).\n- Cấu trúc gốc:\n```json\n{\n  \"schemaVersion\": \"ielvo-exercise-v1\",\n  \"title\": \"Tên bài tập theo tiêu đề file\",\n  \"setName\": \"Tên Bộ tài liệu (ví dụ: Grammar & Vocab B2-C1)\",\n  \"description\": \"Mô tả ngắn 1 câu về kiến thức luyện tập\",\n  \"exercises\": [\n    {\n      \"type\": \"mcq\",\n      \"prompt\": \"Nội dung câu hỏi trắc nghiệm\",\n      \"options\": [\"Lựa chọn A\", \"Lựa chọn B\", \"Lựa chọn C\", \"Lựa chọn D\"],\n      \"answer\": \"B\",\n      \"explanation\": \"Giải thích ngắn gọn bằng tiếng Việt\"\n    },\n    {\n      \"type\": \"fill\",\n      \"prompt\": \"Câu điền từ hoặc chia động từ dùng ____ cho chỗ trống\",\n      \"answer\": \"dap_an_1|dap_an_2\",\n      \"explanation\": \"Giải thích ngắn gọn bằng tiếng Việt\"\n    },\n    {\n      \"type\": \"short\",\n      \"prompt\": \"Câu viết lại câu hoặc tự luận ngắn\",\n      \"answer\": \"Đáp án mẫu\",\n      \"explanation\": \"Giải thích ngắn gọn bằng tiếng Việt\"\n    }\n  ]\n}\n```\n\n## Quy tắc tách câu hỏi\n1. Tách đầy đủ tất cả câu hỏi bài tập trong file (không tóm tắt, không bỏ sót). Bỏ qua bảng lý thuyết thuần túy.\n2. Với `\"mcq\"`: bắt buộc có đúng 4 phần tử trong `\"options\"` (không ghi tiền tố `A. `, `B. `, `C. `, `D. `) và `\"answer\"` chỉ là `\"A\"`, `\"B\"`, `\"C\"`, hoặc `\"D\"`.\n3. Với `\"fill\"`: đánh dấu chỗ trống bằng `____` (4 dấu gạch dưới). Nếu có nhiều đáp án đúng tương đương, ngăn cách bằng dấu `|`.\n4. Với `\"short\"`: dùng cho dạng viết lại câu, sửa lỗi sai cả câu hoặc trả lời ngắn.\n5. Nếu cuối file có mục Answer Key, đối chiếu chính xác từng câu. Nếu chưa có đáp án, tự giải chuẩn ngữ pháp/từ vựng IELTS và giải thích ngắn gọn bằng tiếng Việt.\n6. Không dùng dấu gạch dài `—`, `–`, hay `---` trong nội dung.\n7. Giáo viên lưu kết quả JSON thành file `.json` rồi tải lên mục **File bài tập (.json)** trong trang **Tài liệu** của IELvo.\n";
+  const IELVO_SAMPLE_EXERCISE_JSON = "{\n  \"schemaVersion\": \"ielvo-exercise-v1\",\n  \"title\": \"Unit 01 - Academic Grammar & Collocations\",\n  \"setName\": \"Grammar & Vocabulary B2-C1\",\n  \"description\": \"Bài tập mẫu gồm trắc nghiệm, điền từ và viết lại câu sẵn sàng nạp trực tiếp vào IELvo.\",\n  \"exercises\": [\n    {\n      \"type\": \"mcq\",\n      \"prompt\": \"The policy ___ by the council last month has significantly reduced urban congestion.\",\n      \"options\": [\"implementing\", \"implemented\", \"which implemented\", \"was implemented\"],\n      \"answer\": \"B\",\n      \"explanation\": \"Mệnh đề quan hệ rút gọn dạng bị động dùng quá khứ phân từ (V3/ed).\"\n    },\n    {\n      \"type\": \"mcq\",\n      \"prompt\": \"Public investment in renewable energy plays a ___ role in cutting carbon emissions.\",\n      \"options\": [\"trivial\", \"pivotal\", \"fragile\", \"random\"],\n      \"answer\": \"B\",\n      \"explanation\": \"Collocation học thuật chuẩn: play a pivotal role in (đóng vai trò then chốt).\"\n    },\n    {\n      \"type\": \"fill\",\n      \"prompt\": \"Governments should take ____ (decide) action to mitigate long-term climate risks.\",\n      \"answer\": \"decisive\",\n      \"explanation\": \"Cần tính từ đứng trước danh từ 'action' (take decisive action).\"\n    },\n    {\n      \"type\": \"fill\",\n      \"prompt\": \"Over the past decade, urban populations ____ (grow) rapidly across Southeast Asia.\",\n      \"answer\": \"have grown\",\n      \"explanation\": \"Dấu hiệu 'Over the past decade' dùng thì hiện tại hoàn thành.\"\n    },\n    {\n      \"type\": \"short\",\n      \"prompt\": \"Rewrite using a participle clause: Because she was exhausted after the exam, she went straight to bed.\",\n      \"answer\": \"Exhausted after the exam, she went straight to bed.\",\n      \"explanation\": \"Lược bỏ 'Because she was' khi hai vế có cùng chủ ngữ.\"\n    }\n  ]\n}\n";
+
+  function getMatSetName(m) {
+    const raw = m && (m.setName || m.category || '');
+    return String(raw || '').trim() || 'Tài liệu chung';
+  }
+
+  function titleFromFilename(fname) {
+    if (!fname) return '';
+    const base = String(fname).replace(/\.[^/.]+$/, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    return base || String(fname).trim();
+  }
+
+  function parseExerciseJsonPayload(rawText) {
+    const parsed = JSON.parse(rawText);
+    const items = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.exercises) ? parsed.exercises : null);
+    if (!items) throw new Error('File JSON phải là mảng [...] hoặc đối tượng có trường "exercises": [...].');
+    const normalized = [];
+    items.forEach(item => {
+      if (!item || !String(item.prompt || '').trim()) return;
+      const t = ['mcq', 'fill', 'short'].includes(item.type) ? item.type : (Array.isArray(item.options) && item.options.length ? 'mcq' : 'fill');
+      normalized.push({
+        id: item.id || `q_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        type: t,
+        prompt: String(item.prompt || '').trim(),
+        options: t === 'mcq' ? (Array.isArray(item.options) ? item.options.slice(0, 4).map(o => String(o ?? '')) : ['', '', '', '']) : undefined,
+        answer: String(item.answer || '').trim(),
+        explanation: String(item.explanation || '').trim()
+      });
+    });
+    if (!normalized.length) throw new Error('Không tìm thấy câu hỏi hợp lệ (thiếu trường prompt).');
+    const meta = Array.isArray(parsed) ? {} : {
+      title: String(parsed.title || '').trim(),
+      setName: String(parsed.setName || '').trim(),
+      description: String(parsed.description || '').trim()
+    };
+    return { items: normalized, meta };
+  }
+
+  function openMaterialSetAccessModal(setName) {
+    const modal = document.getElementById('modal-mat-set-access');
+    if (!modal) return;
+    _matSetAccessTarget = setName;
+    const members = getMaterials().filter(m => getMatSetName(m) === setName);
+    document.getElementById('mat-set-access-title').textContent = `Cấp quyền bộ: ${setName}`;
+    document.getElementById('mat-set-access-sub').textContent = `Áp dụng đồng bộ cho ${members.length} tài liệu thuộc bộ này.`;
+    const anyEnabled = members.some(m => m.enabled !== false);
+    document.getElementById('mat-set-enabled').checked = anyEnabled;
+
+    const selCls = new Set();
+    const selStu = new Set();
+    members.forEach(m => {
+      (m.allowedClassIds || []).forEach(id => selCls.add(id));
+      (m.allowedStudentIds || []).forEach(id => selStu.add(id));
+    });
+    const classes = Array.isArray(state.classes) ? state.classes : [];
+    const students = (Array.isArray(state.users) ? state.users : []).filter(u => u.role === 'student');
+    document.getElementById('mat-set-classes').innerHTML = classes.length
+      ? classes.map(c => `<label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-blue-100 hover:bg-blue-50 cursor-pointer text-xs">
+          <input type="checkbox" class="mat-set-cls-chk w-3.5 h-3.5" value="${escapeHtml(c.id)}"${selCls.has(c.id) ? ' checked' : ''}>
+          <span class="font-medium text-slate-800 truncate">${escapeHtml(c.name)}</span>
+        </label>`).join('')
+      : '<div class="text-xs text-slate-500 italic col-span-2">Chưa có lớp học nào.</div>';
+    document.getElementById('mat-set-students').innerHTML = students.length
+      ? students.map(s => `<label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-slate-50 cursor-pointer text-xs">
+          <input type="checkbox" class="mat-set-stu-chk w-3.5 h-3.5" value="${escapeHtml(s.id)}"${selStu.has(s.id) ? ' checked' : ''}>
+          <span class="truncate font-medium text-slate-800">${escapeHtml(s.name || s.username)}</span>
+        </label>`).join('')
+      : '<div class="text-xs text-slate-500 italic col-span-2">Chưa có học viên nào.</div>';
+    modal.classList.remove('hidden');
+  }
   let _matViewerActive = false;
   let _matViewerZoom = 1.0;
   let _matViewerDoc = null;
@@ -27643,24 +27849,31 @@ service cloud.firestore {
         visible = visible.filter(m => Array.isArray(m.allowedClassIds) && m.allowedClassIds.includes(_matClassFilter));
       }
     }
-    if (_matSearchQuery.trim()) {
+    const hasSearch = Boolean(_matSearchQuery.trim());
+    if (hasSearch) {
       const q = _matSearchQuery.trim().toLowerCase();
       visible = visible.filter(m =>
         (m.title || '').toLowerCase().includes(q) ||
+        getMatSetName(m).toLowerCase().includes(q) ||
         (m.category || '').toLowerCase().includes(q) ||
         (m.description || '').toLowerCase().includes(q)
       );
     }
     visible.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
+    // Validate active set still exists in visible list
+    if (_matActiveSet && !visible.some(m => getMatSetName(m) === _matActiveSet) && !hasSearch) {
+      _matActiveSet = null;
+    }
+
     const headerHtml = `
-      <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Tài liệu</h2>
-          ${isMgr ? '<p class="text-xs text-slate-500">Đăng tài liệu, giao bài tập ngữ pháp/từ vựng có hạn nộp và phân quyền theo lớp hoặc từng học viên.</p>' : ''}
+          ${isMgr ? '<p class="text-xs text-slate-500">Quản lý theo Bộ tài liệu, tải lên nhiều file cùng lúc, nạp bài tập .json và cấp quyền theo lớp hoặc từng học viên.</p>' : ''}
         </div>
         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          <input type="text" id="mat-search-input" value="${escapeHtml(_matSearchQuery)}" placeholder="Tìm tài liệu..." class="flex-1 sm:w-48 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          <input type="text" id="mat-search-input" value="${escapeHtml(_matSearchQuery)}" placeholder="Tìm bộ hoặc tài liệu..." class="flex-1 sm:w-52 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
           ${isMgr ? `
             <select id="mat-class-filter" class="px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white">
               <option value="all"${_matClassFilter === 'all' ? ' selected' : ''}>Tất cả lớp</option>
@@ -27677,12 +27890,86 @@ service cloud.firestore {
     if (!visible.length) {
       bodyHtml = `
         <div class="p-10 text-center bg-white rounded-xl border border-dashed border-slate-300 space-y-2">
-          <div class="text-sm font-semibold text-slate-700">${isMgr ? 'Chưa có tài liệu nào.' : 'Chưa có tài liệu nào được cấp quyền.'}</div>
-          <div class="text-xs text-slate-500">${isMgr ? 'Bấm "+ Tải lên" để thêm PDF/ảnh hoặc tạo bài tập ngữ pháp & từ vựng có hạn nộp.' : 'Khi giáo viên cho phép truy cập tài liệu cho lớp hoặc tài khoản của bạn, tài liệu sẽ hiện tại đây.'}</div>
+          <div class="text-sm font-semibold text-slate-700">${isMgr ? 'Chưa có bộ tài liệu nào.' : 'Chưa có tài liệu nào được cấp quyền.'}</div>
+          <div class="text-xs text-slate-500">${isMgr ? 'Bấm "+ Tải lên" để tạo bộ tài liệu, chọn nhiều file cùng lúc hoặc nạp file bài tập .json.' : 'Khi giáo viên cấp quyền bộ tài liệu cho lớp hoặc tài khoản của bạn, bộ tài liệu sẽ hiển thị tại đây.'}</div>
         </div>
       `;
+    } else if (!_matActiveSet && !hasSearch) {
+      // TOP-LEVEL: Material Sets grid
+      const setMap = new Map();
+      visible.forEach(m => {
+        const sn = getMatSetName(m);
+        if (!setMap.has(sn)) setMap.set(sn, []);
+        setMap.get(sn).push(m);
+      });
+      const sets = Array.from(setMap.entries()).sort((a, b) => {
+        const maxA = Math.max(...a[1].map(x => x.updatedAt || x.createdAt || 0));
+        const maxB = Math.max(...b[1].map(x => x.updatedAt || x.createdAt || 0));
+        return maxB - maxA;
+      });
+      bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${sets.map(([sn, items]) => {
+        const exTotal = items.reduce((sum, x) => sum + (Array.isArray(x.exercises) ? x.exercises.length : 0), 0);
+        const fileTotal = items.filter(x => x.dbId || x.url || x.isBuiltinSamplePdf).length;
+        const enabledCount = items.filter(x => x.enabled !== false).length;
+        const clsIdSet = new Set();
+        let stuIdCount = 0;
+        const stuIdSet = new Set();
+        items.forEach(x => {
+          (x.allowedClassIds || []).forEach(cid => clsIdSet.add(cid));
+          (x.allowedStudentIds || []).forEach(sid => { if (students.some(s => s.id === sid)) stuIdSet.add(sid); });
+        });
+        stuIdCount = stuIdSet.size;
+        const clsNames = Array.from(clsIdSet).map(cid => (classes.find(c => c.id === cid) || {}).name).filter(Boolean);
+        const accessParts = [];
+        if (clsNames.length) accessParts.push(`Lớp: ${clsNames.join(', ')}`);
+        if (stuIdCount) accessParts.push(`${stuIdCount} HV riêng`);
+        const accessSummary = accessParts.length ? accessParts.join(' | ') : 'Chưa cấp quyền cho ai';
+        const isAllOpen = enabledCount === items.length;
+        return `
+          <div class="mat-set-card bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 cursor-pointer" data-open-mat-set="${escapeHtml(sn)}">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(sn)}</h3>
+                ${isMgr ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${enabledCount > 0 ? (isAllOpen ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200') : 'bg-slate-100 text-slate-500 border border-slate-200'}">${enabledCount}/${items.length} mở</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${items.length} tài liệu</span>
+                ${fileTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">${fileTotal} file</span>` : ''}
+                ${exTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-100">${exTotal} câu BT</span>` : ''}
+              </div>
+              ${isMgr ? `<div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">${escapeHtml(accessSummary)}</div>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" data-open-mat-set="${escapeHtml(sn)}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Mở bộ tài liệu</button>
+              ${isMgr ? `<button type="button" data-mat-set-perm="${escapeHtml(sn)}" class="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold">Cấp quyền cả bộ</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
     } else {
-      bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${visible.map(m => {
+      // DRILL-DOWN: Materials inside active set (or flat search results)
+      const listItems = hasSearch ? visible : visible.filter(m => getMatSetName(m) === _matActiveSet);
+      const breadcrumbHtml = !hasSearch ? `
+        <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <button type="button" id="btn-mat-back-sets" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0">← Tất cả bộ tài liệu</button>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate">${escapeHtml(_matActiveSet)}</div>
+              <div class="text-[11px] text-slate-500">${listItems.length} tài liệu trong bộ này</div>
+            </div>
+          </div>
+          ${isMgr ? `
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-mat-set-perm-inline" class="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">Cấp quyền cả bộ</button>
+              <button type="button" id="btn-mat-add-to-set" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">+ Tải lên vào bộ này</button>
+            </div>
+          ` : ''}
+        </div>
+      ` : `
+        <div class="text-xs font-bold text-slate-600 px-1">Kết quả tìm kiếm (${listItems.length} tài liệu)</div>
+      `;
+
+      bodyHtml = breadcrumbHtml + `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${listItems.map(m => {
         const hasFile = Boolean(m.dbId || m.url || m.isBuiltinSamplePdf);
         const exList = Array.isArray(m.exercises) ? m.exercises : [];
         const hasEx = exList.length > 0;
@@ -27709,6 +27996,7 @@ service cloud.firestore {
                 ${isMgr ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">${isEnabled ? 'Đang mở' : 'Đang khóa'}</span>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                ${hasSearch ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">${escapeHtml(getMatSetName(m))}</span>` : ''}
                 ${m.category ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-medium">${escapeHtml(m.category)}</span>` : ''}
                 ${buildDueBadgeHtml(m.dueAt)}
                 ${!m.dueAt ? `<span>${formatMatDate(m.createdAt)}</span>` : ''}
@@ -27751,7 +28039,28 @@ service cloud.firestore {
       _matClassFilter = e.target.value || 'all';
       renderMaterials();
     });
-    document.getElementById('btn-mat-add')?.addEventListener('click', () => openMaterialForm(null));
+    document.getElementById('btn-mat-add')?.addEventListener('click', () => openMaterialForm(null, _matActiveSet || ''));
+    document.getElementById('btn-mat-back-sets')?.addEventListener('click', () => {
+      _matActiveSet = null;
+      renderMaterials();
+    });
+    document.getElementById('btn-mat-add-to-set')?.addEventListener('click', () => openMaterialForm(null, _matActiveSet || ''));
+    document.getElementById('btn-mat-set-perm-inline')?.addEventListener('click', () => {
+      if (_matActiveSet) openMaterialSetAccessModal(_matActiveSet);
+    });
+    container.querySelectorAll('[data-mat-set-perm]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openMaterialSetAccessModal(btn.dataset.matSetPerm);
+      });
+    });
+    container.querySelectorAll('[data-open-mat-set]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target && e.target.closest('[data-mat-set-perm]')) return;
+        _matActiveSet = el.dataset.openMatSet;
+        renderMaterials();
+      });
+    });
     container.querySelectorAll('[data-mat-open]').forEach(btn => btn.addEventListener('click', () => openMaterialViewer(btn.dataset.matOpen)));
     container.querySelectorAll('[data-mat-hw]').forEach(btn => btn.addEventListener('click', () => openMaterialHomework(btn.dataset.matHw)));
     container.querySelectorAll('[data-mat-grade]').forEach(btn => btn.addEventListener('click', () => openMaterialGradeList(btn.dataset.matGrade)));
@@ -27762,6 +28071,7 @@ service cloud.firestore {
         const item = list.find(x => x.id === btn.dataset.matToggle);
         if (!item) return;
         item.enabled = item.enabled === false;
+        item.updatedAt = Date.now();
         saveMaterials(list);
         renderMaterials();
       });
@@ -27788,7 +28098,7 @@ service cloud.firestore {
     const wrap = document.getElementById('mat-exercises-builder');
     if (!wrap) return;
     if (!_matBuilderItems.length) {
-      wrap.innerHTML = '<div class="text-xs text-emerald-800/70 italic p-2 text-center bg-white/70 rounded-lg border border-dashed border-emerald-200">Chưa có câu hỏi nào. Bấm + Trắc nghiệm / + Điền từ / + Tự luận hoặc Nạp JSON.</div>';
+      wrap.innerHTML = '<div class="text-xs text-emerald-800/70 italic p-2 text-center bg-white/70 rounded-lg border border-dashed border-emerald-200">Chưa có câu hỏi nào. Bấm + Trắc nghiệm / + Điền từ / + Tự luận, tải file .json hoặc dán JSON.</div>';
       return;
     }
     wrap.innerHTML = _matBuilderItems.map((q, i) => {
@@ -27847,12 +28157,22 @@ service cloud.firestore {
     renderExercisesBuilder();
   }
 
-  function openMaterialForm(matId) {
+  function openMaterialForm(matId, defaultSetName) {
     const modal = document.getElementById('modal-material-form');
     if (!modal) return;
-    const item = matId ? getMaterials().find(m => m.id === matId) : null;
-    document.getElementById('mat-form-title').textContent = item ? 'Chỉnh sửa & phân quyền tài liệu' : 'Tải lên tài liệu / Giao bài tập';
+    const allMats = getMaterials();
+    const item = matId ? allMats.find(m => m.id === matId) : null;
+    _matExJsonMeta = null;
+
+    document.getElementById('mat-form-title').textContent = item ? 'Chỉnh sửa & phân quyền tài liệu' : 'Tải lên tài liệu / Bộ tài liệu';
     document.getElementById('mat-form-id').value = item ? item.id : '';
+    const setEl = document.getElementById('mat-form-set');
+    if (setEl) setEl.value = item ? getMatSetName(item) : (defaultSetName || '');
+    const dl = document.getElementById('mat-set-datalist');
+    if (dl) {
+      const uniqueSets = Array.from(new Set(allMats.map(m => getMatSetName(m)))).sort((a, b) => a.localeCompare(b, 'vi'));
+      dl.innerHTML = uniqueSets.map(sn => `<option value="${escapeHtml(sn)}"></option>`).join('');
+    }
     document.getElementById('mat-form-name').value = item ? (item.title || '') : '';
     document.getElementById('mat-form-category').value = item ? (item.category || '') : '';
     document.getElementById('mat-form-desc').value = item ? (item.description || '') : '';
@@ -27860,7 +28180,13 @@ service cloud.firestore {
     document.getElementById('mat-form-lock-due').checked = Boolean(item && item.lockAfterDue);
     document.getElementById('mat-form-url').value = item ? (item.url || '') : '';
     document.getElementById('mat-form-file').value = '';
-    document.getElementById('mat-form-file-info').textContent = item && item.fileName ? `File hiện tại: ${item.fileName}` : '';
+    document.getElementById('mat-form-file-info').innerHTML = item && item.fileName ? `File hiện tại: <strong>${escapeHtml(item.fileName)}</strong>` : '';
+    const exFileEl = document.getElementById('mat-form-ex-file');
+    if (exFileEl) exFileEl.value = '';
+    const exInfoEl = document.getElementById('mat-form-ex-info');
+    if (exInfoEl) exInfoEl.textContent = item && Array.isArray(item.exercises) && item.exercises.length
+      ? `Đang có ${item.exercises.length} câu bài tập. Chọn file .json mới nếu muốn thêm câu hỏi.`
+      : 'Chưa nạp file bài tập .json nào. Dùng skill IELvo Exercise Extractor trên Gemini hoặc Antigravity để tách sẵn từ tài liệu.';
     document.getElementById('mat-form-enabled').checked = item ? (item.enabled !== false) : true;
     document.getElementById('mat-form-student-search').value = '';
     document.getElementById('mat-json-wrap')?.classList.add('hidden');
@@ -27923,7 +28249,8 @@ service cloud.firestore {
     errEl.classList.add('hidden');
 
     const id = (document.getElementById('mat-form-id').value || '').trim();
-    const title = (document.getElementById('mat-form-name').value || '').trim();
+    const rawSetName = (document.getElementById('mat-form-set')?.value || '').trim();
+    const rawTitle = (document.getElementById('mat-form-name').value || '').trim();
     const category = (document.getElementById('mat-form-category').value || '').trim();
     const description = (document.getElementById('mat-form-desc').value || '').trim();
     const dueRaw = (document.getElementById('mat-form-due').value || '').trim();
@@ -27932,44 +28259,37 @@ service cloud.firestore {
     const urlInput = (document.getElementById('mat-form-url').value || '').trim();
     const enabled = Boolean(document.getElementById('mat-form-enabled').checked);
     const fileInput = document.getElementById('mat-form-file');
-    const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+    const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
     const allowedClassIds = Array.from(document.querySelectorAll('#mat-form-classes .mat-cls-chk:checked')).map(c => c.value);
     const allowedStudentIds = Array.from(document.querySelectorAll('#mat-form-students .mat-stu-chk:checked')).map(c => c.value);
     const exercises = _matBuilderItems.filter(q => (q.prompt || '').trim());
 
-    if (!title) return showErr('Vui lòng nhập tên tài liệu.');
-
     const list = getMaterials();
     const existing = id ? list.find(m => m.id === id) : null;
-    if (!file && !urlInput && !(existing && (existing.dbId || existing.url)) && !exercises.length) {
-      return showErr('Vui lòng đính kèm file PDF/ảnh, dán link tài liệu, hoặc thêm ít nhất 1 câu bài tập trực tiếp.');
+    if (!files.length && !urlInput && !(existing && (existing.dbId || existing.url)) && !exercises.length) {
+      return showErr('Vui lòng đính kèm ít nhất 1 file PDF/Word/ảnh, dán link tài liệu, hoặc nạp file bài tập .json.');
     }
 
+    const setName = rawSetName || (_matExJsonMeta && _matExJsonMeta.setName) || category || 'Tài liệu chung';
     const saveBtn = document.getElementById('btn-mat-form-save');
     saveBtn.disabled = true;
-    saveBtn.textContent = 'Đang lưu...';
+    saveBtn.textContent = files.length > 1 ? `Đang lưu ${files.length} file...` : 'Đang lưu...';
     try {
-      const matId = existing ? existing.id : `mat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      let dbId = existing ? (existing.dbId || '') : '';
-      let finalUrl = urlInput || (existing ? (existing.url || '') : '');
-      let viewUrl = existing ? (existing.viewUrl || '') : '';
-      let fileName = existing ? (existing.fileName || '') : '';
-      let mimeType = existing ? (existing.mimeType || '') : '';
-
-      if (file) {
+      const uploadOneFile = async (file, matId) => {
         if (file.size > 12 * 1024 * 1024) {
-          throw new Error('File vượt quá 12MB. Vui lòng nén PDF nhỏ hơn hoặc tải lên GitHub repo materials/ rồi dán link.');
+          throw new Error(`File "${file.name}" vượt quá 12MB. Vui lòng nén nhỏ hơn hoặc dán link.`);
         }
-        dbId = `matblob_${matId}`;
-        fileName = file.name;
+        const dbId = `matblob_${matId}`;
         const lowName = file.name.toLowerCase();
-        mimeType = file.type || (lowName.endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (lowName.endsWith('.pdf') ? 'application/pdf' : 'image/png'));
+        const mimeType = file.type || (lowName.endsWith('.docx') ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (lowName.endsWith('.pdf') ? 'application/pdf' : 'image/png'));
         await saveAudioBlobToDB(dbId, file, { folder: 'materials', filename: file.name, skipAutoQueue: true });
+        let finalUrl = '';
+        let viewUrl = '';
         if (isDriveUploadConfigured() && navigator.onLine) {
           try {
             const up = await uploadMediaToGoogleDrive(file, 'materials', file.name);
             if (up) {
-              finalUrl = up.streamUrl || up.viewUrl || finalUrl;
+              finalUrl = up.streamUrl || up.viewUrl || '';
               viewUrl = up.viewUrl || '';
               const map = safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {});
               if (finalUrl) map[dbId] = finalUrl;
@@ -27980,37 +28300,97 @@ service cloud.firestore {
             showToast('Đã lưu nội bộ, nhưng chưa đẩy được lên Google Drive: ' + upErr.message, 'info');
           }
         }
-      }
-
-      const record = {
-        id: matId,
-        title,
-        category,
-        description,
-        dueAt: dueAt && !isNaN(dueAt) ? dueAt : 0,
-        lockAfterDue,
-        dbId,
-        url: finalUrl,
-        viewUrl,
-        fileName,
-        mimeType: mimeType || (finalUrl.toLowerCase().match(/\.docx(\?|$)/) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (finalUrl.toLowerCase().match(/\.(png|jpe?g|webp)(\?|$)/) ? 'image/png' : 'application/pdf')),
-        exercises,
-        enabled,
-        allowedClassIds,
-        allowedStudentIds,
-        createdAt: existing ? (existing.createdAt || Date.now()) : Date.now(),
-        updatedAt: Date.now()
+        return { dbId, finalUrl, viewUrl, fileName: file.name, mimeType };
       };
-      if (existing) {
-        const idx = list.findIndex(x => x.id === existing.id);
-        list[idx] = record;
+
+      if (!existing && files.length > 1) {
+        const created = [];
+        const baseTs = Date.now();
+        for (let idx = 0; idx < files.length; idx++) {
+          const f = files[idx];
+          const matId = `mat_${baseTs + idx}_${Math.random().toString(36).slice(2, 7)}`;
+          const up = await uploadOneFile(f, matId);
+          created.push({
+            id: matId,
+            title: titleFromFilename(f.name) || f.name,
+            setName,
+            category,
+            description,
+            dueAt: dueAt && !isNaN(dueAt) ? dueAt : 0,
+            lockAfterDue,
+            dbId: up.dbId,
+            url: up.finalUrl || '',
+            viewUrl: up.viewUrl || '',
+            fileName: up.fileName,
+            mimeType: up.mimeType,
+            exercises: idx === 0 ? exercises : [],
+            enabled,
+            allowedClassIds,
+            allowedStudentIds,
+            createdAt: baseTs + idx,
+            updatedAt: baseTs + idx
+          });
+        }
+        created.reverse().forEach(r => list.unshift(r));
+        saveMaterials(list);
+        closeMaterialForm();
+        _matActiveSet = setName;
+        renderMaterials();
+        showToast(`Đã tải lên ${created.length} tài liệu vào bộ "${setName}"!${exercises.length ? ' (Bài tập .json gắn vào file đầu tiên)' : ''}`, 'success');
       } else {
-        list.unshift(record);
+        const matId = existing ? existing.id : `mat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        let dbId = existing ? (existing.dbId || '') : '';
+        let finalUrl = urlInput || (existing ? (existing.url || '') : '');
+        let viewUrl = existing ? (existing.viewUrl || '') : '';
+        let fileName = existing ? (existing.fileName || '') : '';
+        let mimeType = existing ? (existing.mimeType || '') : '';
+
+        if (files.length === 1) {
+          const up = await uploadOneFile(files[0], matId);
+          dbId = up.dbId;
+          if (up.finalUrl) finalUrl = up.finalUrl;
+          viewUrl = up.viewUrl || viewUrl;
+          fileName = up.fileName;
+          mimeType = up.mimeType;
+        }
+
+        const autoTitle = files.length === 1
+          ? titleFromFilename(files[0].name)
+          : ((_matExJsonMeta && _matExJsonMeta.title) || (existing ? existing.title : '') || 'Bài tập ngữ pháp & từ vựng');
+        const title = rawTitle || autoTitle;
+
+        const record = {
+          id: matId,
+          title,
+          setName,
+          category,
+          description,
+          dueAt: dueAt && !isNaN(dueAt) ? dueAt : 0,
+          lockAfterDue,
+          dbId,
+          url: finalUrl,
+          viewUrl,
+          fileName,
+          mimeType: mimeType || (finalUrl.toLowerCase().match(/\.docx(\?|$)/) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (finalUrl.toLowerCase().match(/\.(png|jpe?g|webp)(\?|$)/) ? 'image/png' : 'application/pdf')),
+          exercises,
+          enabled,
+          allowedClassIds,
+          allowedStudentIds,
+          createdAt: existing ? (existing.createdAt || Date.now()) : Date.now(),
+          updatedAt: Date.now()
+        };
+        if (existing) {
+          const idx = list.findIndex(x => x.id === existing.id);
+          list[idx] = record;
+        } else {
+          list.unshift(record);
+        }
+        saveMaterials(list);
+        closeMaterialForm();
+        if (!existing && rawSetName) _matActiveSet = setName;
+        renderMaterials();
+        showToast(existing ? 'Đã cập nhật tài liệu.' : `Đã thêm "${title}" vào bộ "${setName}".`, 'success');
       }
-      saveMaterials(list);
-      closeMaterialForm();
-      renderMaterials();
-      showToast(existing ? 'Đã cập nhật tài liệu.' : 'Đã thêm tài liệu mới.', 'success');
     } catch (err) {
       showErr(err.message || 'Không lưu được tài liệu.');
     } finally {
@@ -28684,27 +29064,110 @@ service cloud.firestore {
   document.getElementById('btn-mat-import-json')?.addEventListener('click', () => {
     try {
       const raw = document.getElementById('mat-json-input')?.value || '';
-      const arr = JSON.parse(raw);
-      if (!Array.isArray(arr)) throw new Error('JSON phải là một mảng [...] các câu hỏi.');
-      arr.forEach(item => {
-        if (!item || !item.prompt) return;
-        const type = ['mcq', 'fill', 'short'].includes(item.type) ? item.type : (Array.isArray(item.options) ? 'mcq' : 'fill');
-        _matBuilderItems.push({
-          id: item.id || `q_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          type,
-          prompt: String(item.prompt || ''),
-          options: type === 'mcq' ? (Array.isArray(item.options) ? item.options.slice(0, 4) : ['', '', '', '']) : undefined,
-          answer: String(item.answer || ''),
-          explanation: String(item.explanation || '')
-        });
-      });
+      const { items, meta } = parseExerciseJsonPayload(raw);
+      items.forEach(q => _matBuilderItems.push(q));
+      if (meta && (meta.title || meta.setName || meta.description)) _matExJsonMeta = meta;
       renderExercisesBuilder();
       document.getElementById('mat-json-input').value = '';
       document.getElementById('mat-json-wrap').classList.add('hidden');
-      showToast(`Đã nạp ${arr.length} câu hỏi từ JSON!`, 'success');
+      showToast(`Đã nạp ${items.length} câu hỏi từ JSON!`, 'success');
     } catch (e) {
       showToast('Lỗi đọc JSON: ' + e.message, 'error');
     }
+  });
+
+  document.getElementById('mat-form-file')?.addEventListener('change', e => {
+    const info = document.getElementById('mat-form-file-info');
+    const files = e.target && e.target.files ? Array.from(e.target.files) : [];
+    if (!info) return;
+    if (!files.length) { info.innerHTML = ''; return; }
+    info.innerHTML = `<div class="font-semibold text-slate-700 mb-1">Đã chọn ${files.length} file (tên tài liệu tự động):</div>` +
+      files.map(f => `<div class="mat-q-chip px-2.5 py-1 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2"><span class="truncate font-medium text-slate-800">${escapeHtml(titleFromFilename(f.name))}</span><span class="text-[10px] text-slate-500 shrink-0">${(f.size / 1024).toFixed(0)} KB</span></div>`).join('');
+  });
+
+  document.getElementById('mat-form-ex-file')?.addEventListener('change', async e => {
+    const file = e.target && e.target.files ? e.target.files[0] : null;
+    const info = document.getElementById('mat-form-ex-info');
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const { items, meta } = parseExerciseJsonPayload(text);
+      items.forEach(q => _matBuilderItems.push(q));
+      _matExJsonMeta = meta || {};
+      const setEl = document.getElementById('mat-form-set');
+      if (setEl && !setEl.value.trim() && meta.setName) setEl.value = meta.setName;
+      const descEl = document.getElementById('mat-form-desc');
+      if (descEl && !descEl.value.trim() && meta.description) descEl.value = meta.description;
+      const nameEl = document.getElementById('mat-form-name');
+      const mainFiles = document.getElementById('mat-form-file')?.files;
+      if (nameEl && !nameEl.value.trim() && (!mainFiles || !mainFiles.length) && meta.title) nameEl.value = meta.title;
+      renderExercisesBuilder();
+      if (info) info.innerHTML = `<span class="text-emerald-700 font-semibold">Đã nạp ${items.length} câu hỏi từ "${escapeHtml(file.name)}".</span>`;
+      showToast(`Đã nạp ${items.length} câu bài tập từ file .json!`, 'success');
+    } catch (err) {
+      if (info) info.innerHTML = `<span class="text-red-600 font-semibold">Lỗi đọc file .json: ${escapeHtml(err.message)}</span>`;
+      showToast('Lỗi đọc file bài tập .json: ' + err.message, 'error');
+    }
+  });
+
+  document.getElementById('btn-mat-dl-ex-sample')?.addEventListener('click', () => {
+    try {
+      const blob = new Blob([IELVO_SAMPLE_EXERCISE_JSON], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'sample_exercises_ielvo.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('Đã tải file mẫu sample_exercises_ielvo.json', 'success');
+    } catch (e) {
+      showToast('Không tải được file mẫu.', 'error');
+    }
+  });
+
+  document.getElementById('btn-mat-copy-gemini-skill')?.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(IELVO_GEMINI_EXERCISE_PROMPT);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = IELVO_GEMINI_EXERCISE_PROMPT;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('Đã copy Prompt Skill Gemini! Dán vào Gemini Gem để tách bài tập ra file .json.', 'success');
+    } catch (e) {
+      showToast('Không copy được prompt. Vui lòng thử lại.', 'error');
+    }
+  });
+
+  const closeMatSetAccess = () => document.getElementById('modal-mat-set-access')?.classList.add('hidden');
+  document.getElementById('btn-mat-set-access-close')?.addEventListener('click', closeMatSetAccess);
+  document.getElementById('btn-mat-set-access-cancel')?.addEventListener('click', closeMatSetAccess);
+  document.getElementById('btn-mat-set-access-save')?.addEventListener('click', () => {
+    if (!_matSetAccessTarget) return;
+    const enabled = Boolean(document.getElementById('mat-set-enabled').checked);
+    const allowedClassIds = Array.from(document.querySelectorAll('#modal-mat-set-access .mat-set-cls-chk:checked')).map(el => el.value);
+    const allowedStudentIds = Array.from(document.querySelectorAll('#modal-mat-set-access .mat-set-stu-chk:checked')).map(el => el.value);
+    const list = getMaterials();
+    let count = 0;
+    list.forEach(m => {
+      if (getMatSetName(m) === _matSetAccessTarget) {
+        m.enabled = enabled;
+        m.allowedClassIds = allowedClassIds.slice();
+        m.allowedStudentIds = allowedStudentIds.slice();
+        m.updatedAt = Date.now();
+        count++;
+      }
+    });
+    saveMaterials(list);
+    closeMatSetAccess();
+    renderMaterials();
+    showToast(`Đã cập nhật quyền cho ${count} tài liệu trong bộ "${_matSetAccessTarget}".`, 'success');
   });
   document.getElementById('btn-mat-hw-close')?.addEventListener('click', () => {
     document.getElementById('modal-material-homework')?.classList.add('hidden');
@@ -28924,80 +29387,6 @@ service cloud.firestore {
   // Import-tab shortcuts for Tài liệu
   document.getElementById('btn-imp-open-mat-form')?.addEventListener('click', () => openMaterialForm(null));
   document.getElementById('btn-imp-goto-materials')?.addEventListener('click', () => switchHubTab('materials'));
-
-  // AI Extract Grammar/Vocab Exercises from uploaded PDF/Image via Gemini
-  async function extractExercisesFromPdfWithAI() {
-    const fileInput = document.getElementById('mat-form-file');
-    const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-    if (!file) {
-      showToast('Hãy chọn file PDF hoặc ảnh bài tập ở phía trên trước khi bấm AI tách bài tập.', 'info');
-      return;
-    }
-    const key = (state.settings && state.settings.geminiKey || '').trim();
-    if (!key) {
-      showToast('Vui lòng nhập Gemini API Key trong tab Cài đặt để dùng AI tách bài tập từ PDF.', 'error');
-      return;
-    }
-    if (file.size > 12 * 1024 * 1024) {
-      showToast('File vượt quá 12MB. Vui lòng nén nhỏ hơn trước khi tách bằng AI.', 'error');
-      return;
-    }
-    const btn = document.getElementById('btn-mat-ai-extract');
-    btn.disabled = true;
-    btn.textContent = 'Đang đọc file bằng AI...';
-    try {
-      const isDocx = file.name.toLowerCase().endsWith('.docx') || (file.type || '').includes('wordprocessingml');
-      const prompt = [
-        'Ban la giao vien IELTS. Hay doc tai lieu dinh kem va tach TOAN BO cac cau hoi bai tap Ngu phap (Grammar) va Tu vung (Vocabulary) thanh mot mang JSON hop le.',
-        'Quy tac bat buoc:',
-        '- Chi tra ve duy nhat 1 mang JSON [...], khong kem markdown fence hay giai thich ngoai JSON.',
-        '- Moi phan tu co dang: {"type":"mcq"|"fill"|"short","prompt":"noi dung cau hoi","options":["...","...","...","..."],"answer":"A/B/C/D hoac dap an dien tu","explanation":"giai thich ngan gon bang tieng Viet"}.',
-        '- Voi dang "fill" (dien tu / chia dong tu), dung ____ cho cho trong; neu co nhieu dap an dung, ngan cach bang dau |.',
-        '- Voi dang "mcq", tra ve du 4 lua chon trong "options" va "answer" la A, B, C hoac D.'
-      ].join('\n');
-      let contentParts;
-      if (isDocx) {
-        const rawText = await extractRawTextFromFile(file);
-        contentParts = [{ text: prompt + '\n\nNOI DUNG FILE WORD:\n' + rawText.slice(0, 28000) }];
-      } else {
-        const b64 = await blobToBase64Pure(file);
-        const mime = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/png');
-        contentParts = [
-          { text: prompt },
-          { inlineData: { mimeType: mime, data: b64 } }
-        ];
-      }
-      const { text: rawOut } = await callGeminiApi(contentParts, { temperature: 0.1, maxOutputTokens: 4096 }, { useThinking: false });
-      const cleaned = String(rawOut || '').replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
-      const sIdx = cleaned.indexOf('[');
-      const eIdx = cleaned.lastIndexOf(']');
-      if (sIdx === -1 || eIdx === -1) throw new Error('AI không tìm thấy mảng câu hỏi bài tập trong file này.');
-      const parsed = JSON.parse(cleaned.slice(sIdx, eIdx + 1));
-      if (!Array.isArray(parsed) || !parsed.length) throw new Error('Không tách được câu hỏi nào từ file.');
-      let added = 0;
-      parsed.forEach(item => {
-        if (!item || !item.prompt) return;
-        const type = ['mcq', 'fill', 'short'].includes(item.type) ? item.type : (Array.isArray(item.options) && item.options.length ? 'mcq' : 'fill');
-        _matBuilderItems.push({
-          id: `q_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          type,
-          prompt: String(item.prompt || ''),
-          options: type === 'mcq' ? (Array.isArray(item.options) ? item.options.slice(0, 4) : ['', '', '', '']) : undefined,
-          answer: String(item.answer || ''),
-          explanation: String(item.explanation || '')
-        });
-        added++;
-      });
-      renderExercisesBuilder();
-      showToast(`AI đã tách thành công ${added} câu bài tập từ file! Hãy rà lại trước khi lưu.`, 'success');
-    } catch (err) {
-      showToast('Lỗi AI tách bài tập: ' + (err.message || 'Không đọc được file'), 'error');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'AI tách bài tập từ file';
-    }
-  }
-  document.getElementById('btn-mat-ai-extract')?.addEventListener('click', extractExercisesFromPdfWithAI);
 
   // Built-in valid minimal PDF generator for Sample Material (zero external network, zero CORS)
   function buildSampleMaterialPdfArrayBuffer() {
@@ -29252,7 +29641,7 @@ service cloud.firestore {
     try {
       const lvFrame = document.getElementById('lexivo-iframe');
       if (lvFrame && lvFrame.contentWindow && lvFrame.dataset.loaded === '1') {
-        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh' }, '*');
+        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh', reloadCorpus: true }, '*');
       }
     } catch (e) {}
     syncCornerModeLabel(false);
@@ -31394,7 +31783,15 @@ service cloud.firestore {
     if (data.type === 'ielvo-set-theme' && (data.theme === 'dark' || data.theme === 'light')) {
       setUiTheme(data.theme, true);
     } else if (data.type === 'ielvo-vocab-sync' && Array.isArray(data.keys)) {
+      const allowedVocabKeys = new Set([
+        STORAGE_KEYS.LEXI_DECKS,
+        STORAGE_KEYS.LEXI_CORPUS,
+        STORAGE_KEYS.VOCAB_ASSIGNMENTS,
+        STORAGE_KEYS.VOCAB_PROGRESS,
+        STORAGE_KEYS.NOTIFICATIONS
+      ]);
       data.keys.forEach(k => {
+        if (!k || !allowedVocabKeys.has(k)) return;
         if (k === STORAGE_KEYS.NOTIFICATIONS) state.notifications = safeGet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
         if (typeof scheduleCloudPushKey === 'function') scheduleCloudPushKey(k);
       });

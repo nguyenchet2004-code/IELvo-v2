@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ielvo-v2-shell-v5';
+const CACHE_NAME = 'ielvo-v2-shell-v6';
 const CAM_DATA_CACHE = 'ielvo-v2-cam-data-v2';
 const APP_SHELL = ['./', './index.html', './lexivo.html', './manifest.webmanifest', './icon-192.svg'];
 

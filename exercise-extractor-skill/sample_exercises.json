@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ielvo-exercise-v1",
+  "title": "Unit 01 - Academic Grammar & Collocations",
+  "setName": "Grammar & Vocabulary B2-C1",
+  "description": "Bài tập mẫu gồm trắc nghiệm, điền từ và viết lại câu sẵn sàng nạp trực tiếp vào IELvo.",
+  "exercises": [
+    {
+      "type": "mcq",
+      "prompt": "The policy ___ by the council last month has significantly reduced urban congestion.",
+      "options": ["implementing", "implemented", "which implemented", "was implemented"],
+      "answer": "B",
+      "explanation": "Mệnh đề quan hệ rút gọn dạng bị động dùng quá khứ phân từ (V3/ed)."
+    },
+    {
+      "type": "mcq",
+      "prompt": "Public investment in renewable energy plays a ___ role in cutting carbon emissions.",
+      "options": ["trivial", "pivotal", "fragile", "random"],
+      "answer": "B",
+      "explanation": "Collocation học thuật chuẩn: play a pivotal role in (đóng vai trò then chốt)."
+    },
+    {
+      "type": "fill",
+      "prompt": "Governments should take ____ (decide) action to mitigate long-term climate risks.",
+      "answer": "decisive",
+      "explanation": "Cần tính từ đứng trước danh từ 'action' (take decisive action)."
+    },
+    {
+      "type": "fill",
+      "prompt": "Over the past decade, urban populations ____ (grow) rapidly across Southeast Asia.",
+      "answer": "have grown",
+      "explanation": "Dấu hiệu 'Over the past decade' dùng thì hiện tại hoàn thành."
+    },
+    {
+      "type": "short",
+      "prompt": "Rewrite using a participle clause: Because she was exhausted after the exam, she went straight to bed.",
+      "answer": "Exhausted after the exam, she went straight to bed.",
+      "explanation": "Lược bỏ 'Because she was' khi hai vế có cùng chủ ngữ."
+    }
+  ]
+}
