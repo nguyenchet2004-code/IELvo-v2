@@ -9055,7 +9055,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     if (Array.isArray(raw) && raw.length) {
       return raw.map((item, idx) => {
         if (typeof item === 'string') return { label: '', text: item.trim(), idx };
-        return { label: item.label || item.speaker || '', text: String(item.text || item.content || '').trim(), time: item.time, startSec: typeof item.startSec === 'number' ? item.startSec : (typeof item.start === 'number' ? item.start : undefined), endSec: typeof item.endSec === 'number' ? item.endSec : (typeof item.end === 'number' ? item.end : undefined), idx };
+        return { label: item.label || item.speaker || '', text: String(item.text || item.content || '').trim(), time: item.time, startSec: typeof item.startSec === 'number' ? item.startSec : (typeof item.start === 'number' ? item.start : undefined), endSec: typeof item.endSec === 'number' ? item.endSec : (typeof item.end === 'number' ? item.end : undefined), wt: Array.isArray(item.wt) ? item.wt : undefined, idx };
       }).filter(x => x.text);
     }
     if (typeof part.script === 'string' && part.script.trim()) {
@@ -9138,6 +9138,25 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     });
   }
 
+  function lpFindWordIdxFromWt(wt, curSec) {
+    if (!Array.isArray(wt) || !wt.length || !Number.isFinite(curSec)) return -1;
+    if (curSec < wt[0] - 0.15) return -1;
+    let lo = 0;
+    let hi = wt.length - 1;
+    let ans = 0;
+    const target = curSec + 0.08;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (wt[mid] <= target) {
+        ans = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return ans;
+  }
+
   function lpComputeLineRange(lines, lineIdx, duration) {
     const totalChars = lines.reduce((a, l) => a + Math.max(1, (l.text || '').length), 0) || 1;
     const charsBefore = lines.slice(0, lineIdx).reduce((a, l) => a + Math.max(1, (l.text || '').length), 0);
@@ -9178,9 +9197,10 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
         const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
         if (!dur) return;
         const rng = lpComputeLineRange(lines, lineIdx, dur);
-        lpState.fileLoopRange = loop ? { lineIdx, startSec: rng.startSec, endSec: rng.endSec } : null;
+        const seekStart = typeof lines[lineIdx]?.startSec === 'number' ? Math.max(0, rng.startSec - 0.05) : rng.startSec;
+        lpState.fileLoopRange = loop ? { lineIdx, startSec: seekStart, endSec: rng.endSec } : null;
         lpState.loopLineIdx = loop ? lineIdx : -1;
-        audioEl.currentTime = rng.startSec;
+        audioEl.currentTime = seekStart;
         lpHighlightLine(lineIdx);
         lpStartOriginalPlay(audioEl, lineIdx, loop);
       };
@@ -16043,14 +16063,28 @@ ${numberedScript}`;
     pEl.classList.add('rev-line-active');
     const spans = Array.from(pEl.querySelectorAll('.rev-w'));
     if (spans.length) {
-      const weights = spans.map(sp => Math.max(1, (sp.textContent || '').length) + 1);
-      const totalW = weights.reduce((a, b) => a + b, 0) || 1;
-      const targetW = Math.min(totalW - 0.001, Math.max(0, wordRatio * totalW));
-      let accW = 0;
-      let wIdx = 0;
-      for (let i = 0; i < weights.length; i++) {
-        accW += weights[i];
-        if (targetW < accW) { wIdx = i; break; }
+      const activeLineObj = lines[activeParaIdx];
+      let wIdx = -1;
+      if (state.audioUsingFile && activeLineObj && Array.isArray(activeLineObj.wt) && activeLineObj.wt.length) {
+        const audioEl = document.getElementById('custom-audio-el');
+        const isMulti = state.audioPlaylist && state.audioPlaylist.length > 1;
+        let revLocalT = audioEl ? (audioEl.currentTime || 0) : 0;
+        if (!isMulti && (state.activeTest?.parts || []).length > 1 && typeof part.partStartSec === 'number') {
+          revLocalT = Math.max(0, revLocalT - part.partStartSec);
+        }
+        const wi = lpFindWordIdxFromWt(activeLineObj.wt, revLocalT);
+        if (wi >= 0) wIdx = Math.min(spans.length - 1, wi);
+      }
+      if (wIdx < 0) {
+        const weights = spans.map(sp => Math.max(1, (sp.textContent || '').length) + 1);
+        const totalW = weights.reduce((a, b) => a + b, 0) || 1;
+        const targetW = Math.min(totalW - 0.001, Math.max(0, wordRatio * totalW));
+        let accW = 0;
+        wIdx = 0;
+        for (let i = 0; i < weights.length; i++) {
+          accW += weights[i];
+          if (targetW < accW) { wIdx = i; break; }
+        }
       }
       spans[wIdx]?.classList.add('rev-word-active');
     }
@@ -19303,16 +19337,21 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           let lineStart = 0;
           let lineEnd = dur;
           if (hasTimestamps) {
-            for (let i = 0; i < lines.length; i++) {
-              const s = typeof lines[i].startSec === 'number' ? lines[i].startSec : 0;
-              const e = typeof lines[i].endSec === 'number'
-                ? lines[i].endSec
-                : (i + 1 < lines.length && typeof lines[i + 1].startSec === 'number' ? lines[i + 1].startSec : dur);
-              if (cur >= s && cur <= e) {
-                targetIdx = i;
-                lineStart = s;
-                lineEnd = Math.max(s + 0.2, e);
-                break;
+            const firstStart = typeof lines[0].startSec === 'number' ? lines[0].startSec : 0;
+            if (cur < firstStart - 0.2) {
+              if (lpState.activeLineIdx !== -1) lpHighlightLine(-1);
+            } else {
+              for (let i = 0; i < lines.length; i++) {
+                const s = typeof lines[i].startSec === 'number' ? lines[i].startSec : 0;
+                const e = typeof lines[i].endSec === 'number'
+                  ? lines[i].endSec
+                  : (i + 1 < lines.length && typeof lines[i + 1].startSec === 'number' ? lines[i + 1].startSec : dur);
+                if (cur >= s - 0.08 && cur <= e + 0.15) {
+                  targetIdx = i;
+                  lineStart = s;
+                  lineEnd = Math.max(s + 0.2, e);
+                  break;
+                }
               }
             }
           } else {
@@ -19333,10 +19372,22 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           if (targetIdx >= 0 && lines[targetIdx]) {
             const cleanText = stripSpeakerPrefix(lines[targetIdx]);
             if (cleanText) {
-              const span = Math.max(0.2, lineEnd - lineStart);
-              const prog = Math.min(0.999, Math.max(0, (cur - lineStart) / span));
-              const approxChar = Math.floor(prog * cleanText.length);
-              lpHighlightLine(targetIdx, approxChar, 1);
+              const wt = lines[targetIdx].wt;
+              if (Array.isArray(wt) && wt.length) {
+                const tokMatches = Array.from(cleanText.matchAll(/\S+/g));
+                const rawWi = lpFindWordIdxFromWt(wt, cur);
+                if (rawWi >= 0 && tokMatches.length) {
+                  const wi = Math.min(tokMatches.length - 1, rawWi);
+                  lpHighlightLine(targetIdx, tokMatches[wi].index, tokMatches[wi][0].length);
+                } else {
+                  lpHighlightLine(targetIdx);
+                }
+              } else {
+                const span = Math.max(0.2, lineEnd - lineStart);
+                const prog = Math.min(0.999, Math.max(0, (cur - lineStart) / span));
+                const approxChar = Math.floor(prog * cleanText.length);
+                lpHighlightLine(targetIdx, approxChar, 1);
+              }
             }
           }
         }
