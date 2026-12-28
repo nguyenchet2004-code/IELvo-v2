@@ -3690,6 +3690,62 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
   .te-pane-text-layer .td-text-box.is-selected .td-text-bar {
     display: flex;
   }
+  /* ===== PART 16: SMOOTH MOTION, MICRO-INTERACTIONS & LEXIVO VOCAB HUB ===== */
+  @keyframes ielvoPanelReveal {
+    from { opacity: 0; transform: translateY(10px) scale(0.994); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes ielvoPopSpring {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes ielvoLexivoIn {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [id^="hub-tab-"], #view-teach, #view-lexivo, #corner-mode-popover, #td-playlist-drawer, .td-corner-popover, [id^="modal-"] > div {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  [id^="hub-tab-"]:not(.hidden),
+  #teach-home:not(.hidden),
+  #teach-exams:not(.hidden),
+  #teach-desk:not(.hidden) {
+    animation: ielvoPanelReveal 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #view-lexivo:not(.hidden) {
+    animation: ielvoLexivoIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #corner-mode-popover:not(.hidden),
+  #td-playlist-drawer:not(.hidden),
+  .td-corner-popover:not(.hidden),
+  [id^="modal-"]:not(.hidden) > div {
+    animation: ielvoPopSpring 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .td-corner-pill,
+  #student-lexivo-dock .td-corner-pill,
+  #test-list-grid > div,
+  #te-list-grid > div {
+    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 170ms ease, border-color 170ms ease, background-color 170ms ease;
+  }
+  .td-corner-pill:hover,
+  #student-lexivo-dock .td-corner-pill:hover {
+    transform: translateY(-1.5px);
+  }
+  .td-corner-pill:active,
+  #student-lexivo-dock .td-corner-pill:active {
+    transform: scale(0.97);
+  }
+  html.dark-theme #ielvo-cls-lexivo-card {
+    background: linear-gradient(135deg, rgba(16, 25, 56, 0.96) 0%, rgba(23, 37, 84, 0.92) 100%) !important;
+    border-color: rgba(96, 165, 250, 0.38) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #ielvo-cls-lexivo-card .text-slate-900 { color: #f8fafc !important; }
+  html.dark-theme #ielvo-cls-lexivo-card .text-slate-600 { color: #cbd5e1 !important; }
+  /* ===== END PART 16 CSS ===== */
 </style>
 
 </head>
@@ -6955,7 +7011,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             <div class="flex items-center gap-1.5 shrink-0">
               <span id="td-page-a" class="hidden font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">1/1</span>
               <button type="button" data-td-zoom-out="a" class="td-btn td-outline w-6 h-6 font-bold" title="Thu nhỏ">-</button>
-              <input type="range" id="td-zoom-range-a" data-td-zoom-range="a" min="50" max="250" step="5" value="100" class="hidden sm:block w-16 accent-slate-900" title="Kéo chỉnh thu phóng">
+              <input type="range" id="td-zoom-range-a" data-td-zoom-range="a" min="40" max="350" step="1" value="100" class="hidden sm:block w-16 accent-slate-900" title="Kéo chỉnh thu phóng">
               <input type="text" id="td-zoom-a" data-td-zoom-input="a" value="100%" class="td-zoom-input" title="Nhập % thu phóng rồi Enter">
               <button type="button" data-td-zoom-in="a" class="td-btn td-outline w-6 h-6 font-bold" title="Phóng to">+</button>
               <button type="button" data-td-zoom-fit="a" class="td-btn td-outline px-1.5 h-6 text-[10px] font-semibold" title="Vừa chiều rộng (Ctrl+0)">100%</button>
@@ -6985,7 +7041,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             <div class="flex items-center gap-1.5 shrink-0">
               <span id="td-page-b" class="hidden font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">1/1</span>
               <button type="button" data-td-zoom-out="b" class="td-btn td-outline w-6 h-6 font-bold" title="Thu nhỏ">-</button>
-              <input type="range" id="td-zoom-range-b" data-td-zoom-range="b" min="50" max="250" step="5" value="100" class="hidden sm:block w-16 accent-slate-900" title="Kéo chỉnh thu phóng">
+              <input type="range" id="td-zoom-range-b" data-td-zoom-range="b" min="40" max="350" step="1" value="100" class="hidden sm:block w-16 accent-slate-900" title="Kéo chỉnh thu phóng">
               <input type="text" id="td-zoom-b" data-td-zoom-input="b" value="100%" class="td-zoom-input" title="Nhập % thu phóng rồi Enter">
               <button type="button" data-td-zoom-in="b" class="td-btn td-outline w-6 h-6 font-bold" title="Phóng to">+</button>
               <button type="button" data-td-zoom-fit="b" class="td-btn td-outline px-1.5 h-6 text-[10px] font-semibold" title="Vừa chiều rộng (Ctrl+0)">100%</button>
@@ -7244,7 +7300,9 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     MATERIAL_SUBS: 'lexi_mock_material_subs_v1',
     DELETED_IDS: 'lexi_mock_deleted_ids_v1',
     UI_THEME: 'lexi_mock_ui_theme_v1',
-    EXAM_DRAFTS: 'lexi_mock_exam_drafts_v1'
+    EXAM_DRAFTS: 'lexi_mock_exam_drafts_v1',
+    VOCAB_ASSIGNMENTS: 'lexi_mock_vocab_assigns_v1',
+    VOCAB_PROGRESS: 'lexi_mock_vocab_progress_v1'
   };
 
   const CLOUD_COLLECTION = (() => {
@@ -7279,7 +7337,9 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     'lexi_mock_mat_hw_drafts_v1': 'mat_hw_drafts',
     'lexi_mock_teach_playlists_v1': 'teach_playlists',
     'lexi_mock_teach_annots_v1': 'teach_annots',
-    'lexi_mock_teach_docx_edits_v1': 'teach_docx_edits'
+    'lexi_mock_teach_docx_edits_v1': 'teach_docx_edits',
+    [STORAGE_KEYS.VOCAB_ASSIGNMENTS]: 'vocab_assignments',
+    [STORAGE_KEYS.VOCAB_PROGRESS]: 'vocab_progress'
   };
 
   function getDeletedIdSet() {
@@ -21763,52 +21823,103 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     }
     const uid = state.currentUser.id;
     const myAssigns = getStudentAssignments(uid);
-    if (!myAssigns.length) {
+    const vAssignsAll = safeGet(STORAGE_KEYS.VOCAB_ASSIGNMENTS, []);
+    const vAssigns = Array.isArray(vAssignsAll)
+      ? vAssignsAll.filter(a => a && (!a.classId || a.classId === 'ALL' || a.classId === state.currentUser.classId))
+      : [];
+    const vProgAll = safeGet(STORAGE_KEYS.VOCAB_PROGRESS, []);
+    const myVProg = Array.isArray(vProgAll) ? (vProgAll.find(p => p && p.studentId === uid) || {}) : {};
+    const totalCount = myAssigns.length + vAssigns.length;
+    if (!totalCount) {
       wrap.classList.add('hidden');
       wrap.innerHTML = '';
       return;
     }
     const stats = computeStudentStats(uid);
+    const modeLabelMap = { srs: 'Từ vựng SRS', match: 'Game Ghép cặp', cloze: 'Game Điền từ', reflex: 'Game Phản xạ', spelling: 'Game Chính tả' };
     wrap.classList.remove('hidden');
+    const examCardsHtml = myAssigns.slice(0, 6).map(a => {
+      const sub = state.submissions.find(s => s.assignmentId === a.id && s.studentId === uid);
+      const dlMs = a.deadline ? new Date(a.deadline).getTime() : null;
+      const isOverdue = dlMs && !sub && Date.now() > dlMs;
+      const statusTxt = sub
+        ? (sub.status === 'graded' ? `Đã chấm - Band ${sub.teacherReview?.overall || sub.band}` : (sub.status === 'auto_graded' ? `Hoàn thành - Band ${sub.band}` : 'Đã nộp'))
+        : (isOverdue ? 'Quá hạn' : 'Chưa làm');
+      const statusCls = sub ? 'bg-emerald-100 text-emerald-800' : (isOverdue ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800');
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">${escapeHtml(a.mode === 'minitest' ? 'Mini Test' : (a.module || 'Test'))}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusCls}">${escapeHtml(statusTxt)}</span>
+            </div>
+            <div class="font-bold text-xs text-slate-900 line-clamp-1">${escapeHtml(a.title)}</div>
+            <div class="text-[11px] text-slate-500">Hạn: ${dlMs ? new Date(dlMs).toLocaleString('vi-VN') : 'Không giới hạn'}</div>
+          </div>
+          <button type="button" data-home-launch-assign="${a.id}" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">${sub ? 'Làm lại' : 'Làm ngay'}</button>
+        </div>
+      `;
+    }).join('');
+    const vocabCardsHtml = vAssigns.slice(0, 6).map(a => {
+      const ap = (myVProg.assignProgress && myVProg.assignProgress[a.id]) || {};
+      const done = Boolean(ap.completed);
+      const target = Math.max(1, Number(a.mode === 'srs' ? a.targetCount : a.targetScore) || 1);
+      const cur = Number(a.mode === 'srs' ? ap.current : ap.bestScore) || 0;
+      const dlMs = a.deadline ? new Date(a.deadline + 'T23:59:59').getTime() : null;
+      const isOverdue = dlMs && !done && Date.now() > dlMs;
+      const statusTxt = done ? 'Hoàn thành' : (isOverdue ? 'Quá hạn' : 'Chưa xong');
+      const statusCls = done ? 'bg-emerald-100 text-emerald-800' : (isOverdue ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-800');
+      const goalTxt = a.mode === 'srs' ? `${cur}/${target} thẻ` : ((a.targetScore || 0) > 0 ? `${cur}/${target} điểm` : (done ? 'Đã hoàn thành' : '1 lượt chơi'));
+      return `
+        <div class="bg-white rounded-xl border border-indigo-200 p-3 flex flex-col justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold uppercase">${escapeHtml(modeLabelMap[a.mode] || 'Từ vựng')}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusCls}">${escapeHtml(statusTxt)}</span>
+            </div>
+            <div class="font-bold text-xs text-slate-900 line-clamp-1">${escapeHtml(a.title)}</div>
+            <div class="text-[11px] text-slate-500">Mục tiêu: ${escapeHtml(goalTxt)} | Hạn: ${dlMs ? new Date(dlMs).toLocaleDateString('vi-VN') : 'Không giới hạn'}</div>
+          </div>
+          <button type="button" data-home-launch-vocab-assign="${escapeHtml(a.id)}" class="w-full py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">${done ? 'Luyện lại' : 'Làm ngay'}</button>
+        </div>
+      `;
+    }).join('');
     wrap.innerHTML = `
       <div class="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-emerald-50 p-4 shadow-xs space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Bài tập được giao (${myAssigns.length})</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Bài tập được giao (${totalCount})</span>
             <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">Chuỗi: ${stats.streak} ngày</span>
             <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-semibold">Điểm tuần: ${stats.weeklyPoints} đ</span>
           </div>
           <button type="button" id="btn-home-goto-classroom" class="text-xs font-semibold text-blue-700 hover:underline">Xem lớp & Bảng xếp hạng</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          ${myAssigns.slice(0, 6).map(a => {
-            const sub = state.submissions.find(s => s.assignmentId === a.id && s.studentId === uid);
-            const dlMs = a.deadline ? new Date(a.deadline).getTime() : null;
-            const isOverdue = dlMs && !sub && Date.now() > dlMs;
-            const statusTxt = sub
-              ? (sub.status === 'graded' ? `Đã chấm - Band ${sub.teacherReview?.overall || sub.band}` : (sub.status === 'auto_graded' ? `Hoàn thành - Band ${sub.band}` : 'Đã nộp'))
-              : (isOverdue ? 'Quá hạn' : 'Chưa làm');
-            const statusCls = sub ? 'bg-emerald-100 text-emerald-800' : (isOverdue ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800');
-            return `
-              <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col justify-between gap-2">
-                <div class="space-y-1">
-                  <div class="flex items-center justify-between gap-1.5">
-                    <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">${escapeHtml(a.mode === 'minitest' ? 'Mini Test' : (a.module || 'Test'))}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${statusCls}">${escapeHtml(statusTxt)}</span>
-                  </div>
-                  <div class="font-bold text-xs text-slate-900 line-clamp-1">${escapeHtml(a.title)}</div>
-                  <div class="text-[11px] text-slate-500">Hạn: ${dlMs ? new Date(dlMs).toLocaleString('vi-VN') : 'Không giới hạn'}</div>
-                </div>
-                <button type="button" data-home-launch-assign="${a.id}" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">${sub ? 'Làm lại' : 'Làm ngay'}</button>
-              </div>
-            `;
-          }).join('')}
+          ${vocabCardsHtml}${examCardsHtml}
         </div>
       </div>
     `;
     document.getElementById('btn-home-goto-classroom')?.addEventListener('click', () => switchHubTab('classroom'));
     wrap.querySelectorAll('[data-home-launch-assign]').forEach(btn => {
       btn.addEventListener('click', () => launchAssignment(btn.dataset.homeLaunchAssign));
+    });
+    wrap.querySelectorAll('[data-home-launch-vocab-assign]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const aid = btn.dataset.homeLaunchVocabAssign;
+        if (typeof openLexivoWorkspace === 'function') openLexivoWorkspace(true);
+        const send = () => {
+          const f = document.getElementById('lexivo-iframe');
+          if (f && f.contentWindow) {
+            try { f.contentWindow.postMessage({ type: 'ielvo-launch-vocab-assign', assignId: aid }, '*'); } catch (e) {}
+          }
+        };
+        const fr = document.getElementById('lexivo-iframe');
+        if (fr && fr.dataset.loaded === '1') setTimeout(send, 120);
+        else {
+          fr?.addEventListener('load', () => setTimeout(send, 180), { once: true });
+          setTimeout(send, 700);
+        }
+      });
     });
   }
 
@@ -23052,8 +23163,42 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           <button type="button" data-cls-sub="grading" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold ${subTab === 'grading' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Chấm bài W/S ${pendingCount ? `(${pendingCount})` : ''}</button>
         </div>
       </div>
+      <div id="ielvo-cls-lexivo-card" class="rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-blue-50 p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <div class="text-sm font-bold text-slate-900">Giao bài &amp; Theo dõi từ vựng (Lexivo)</div>
+          <div class="text-xs text-slate-600 mt-0.5">${(() => {
+            const va = safeGet(STORAGE_KEYS.VOCAB_ASSIGNMENTS, []);
+            const vp = safeGet(STORAGE_KEYS.VOCAB_PROGRESS, []);
+            const ac = Array.isArray(va) ? va.length : 0;
+            const pc = Array.isArray(vp) ? vp.length : 0;
+            return `${ac} bài từ vựng đang giao | ${pc} học viên có dữ liệu theo dõi`;
+          })()}</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" id="btn-cls-open-lexivo-assign" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer">Giao bài từ vựng</button>
+          <button type="button" id="btn-cls-open-lexivo-track" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition cursor-pointer">Xem tiến độ từ vựng</button>
+        </div>
+      </div>
       ${tabBody}
     `;
+
+    const openLexivoMgrTab = (tab) => {
+      if (typeof openLexivoWorkspace === 'function') openLexivoWorkspace(true);
+      const send = () => {
+        const f = document.getElementById('lexivo-iframe');
+        if (f && f.contentWindow) {
+          try { f.contentWindow.postMessage({ type: 'ielvo-open-vocab-manager', tab }, '*'); } catch (e) {}
+        }
+      };
+      const fr = document.getElementById('lexivo-iframe');
+      if (fr && fr.dataset.loaded === '1') setTimeout(send, 120);
+      else {
+        fr?.addEventListener('load', () => setTimeout(send, 180), { once: true });
+        setTimeout(send, 700);
+      }
+    };
+    document.getElementById('btn-cls-open-lexivo-assign')?.addEventListener('click', () => openLexivoMgrTab('assignments'));
+    document.getElementById('btn-cls-open-lexivo-track')?.addEventListener('click', () => openLexivoMgrTab('students'));
 
     container.querySelectorAll('[data-cls-sub]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -26103,6 +26248,12 @@ service cloud.firestore {
     if (typeof renderStudentHomeAssignments === 'function') renderStudentHomeAssignments();
     if (typeof renderNotifications === 'function') renderNotifications();
     if (typeof updateVocabBookBadge === 'function') updateVocabBookBadge();
+    try {
+      const lvFrame = document.getElementById('lexivo-iframe');
+      if (lvFrame && lvFrame.contentWindow && lvFrame.dataset.loaded === '1') {
+        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh' }, '*');
+      }
+    } catch (e) {}
   }
 
   async function flushPendingR2Uploads() {
@@ -27006,11 +27157,13 @@ service cloud.firestore {
       if (!Array.isArray(st.pts) || st.pts.length < 2) return;
       const isPencil = st.kind === 'pencil';
       ctx.save();
-      ctx.globalAlpha = isPencil ? 0.92 : 0.42;
+      const cssW = hlCanvas.clientWidth || (hlCanvas.getBoundingClientRect && hlCanvas.getBoundingClientRect().width) || w;
+      const dprScale = w / Math.max(1, cssW);
+      ctx.globalAlpha = isPencil ? 0.94 : 0.42;
       ctx.strokeStyle = st.color || (isPencil ? '#ef4444' : '#facc15');
       ctx.lineWidth = isPencil
-        ? Math.max(2, Math.round(w * (st.widthRatio || 0.0038)))
-        : Math.min(18, Math.max(11, Math.round(w * (st.widthRatio || 0.015))));
+        ? ((st.lineWidth || 2.6) * dprScale)
+        : ((st.lineWidth || 15) * dprScale);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -27386,6 +27539,7 @@ service cloud.firestore {
       curStroke = {
         kind: isPencil ? 'pencil' : 'highlight',
         color: _matHlColor,
+        lineWidth: isPencil ? 2.6 : 15,
         widthRatio: isPencil ? 0.0038 : 0.015,
         pts: [pt, pt]
       };
@@ -28350,6 +28504,7 @@ service cloud.firestore {
     const wmText = buildWatermarkLabel();
     const containerW = Math.max(320, Math.min(920, (document.getElementById('mat-viewer-scroll')?.clientWidth || 800) - 32));
     const dpr = Math.min(2, window.devicePixelRatio || 1);
+    _matRenderedZoom = _matViewerZoom;
 
     for (let p = 1; p <= total; p++) {
       const page = await _matViewerDoc.getPage(p);
@@ -28626,33 +28781,145 @@ service cloud.firestore {
   });
   document.getElementById('btn-mat-grade-close')?.addEventListener('click', () => document.getElementById('modal-material-grade')?.classList.add('hidden'));
   document.getElementById('btn-mat-viewer-close')?.addEventListener('click', closeMaterialViewer);
-  function applyMatViewerZoom() {
+  let _matRenderedZoom = 1.0;
+  let _matRerenderTimer = null;
+  let _matRerenderSeq = 0;
+
+  async function rerenderMatPdfInPlace() {
+    if (!_matViewerDoc || !_matViewerActive) return;
+    const mySeq = ++_matRerenderSeq;
+    const targetZoom = _matViewerZoom;
+    const scrollEl = document.getElementById('mat-viewer-scroll');
+    const containerW = Math.max(320, Math.min(920, (scrollEl?.clientWidth || 800) - 32));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const wmText = buildWatermarkLabel();
+    const wraps = Array.from(document.querySelectorAll('#mat-viewer-pages .mat-page-wrap'));
+    for (let idx = 0; idx < wraps.length; idx++) {
+      if (mySeq !== _matRerenderSeq || !_matViewerDoc) return;
+      const wrap = wraps[idx];
+      const pageCanvas = wrap.querySelector('canvas.mat-page-canvas');
+      if (!pageCanvas) continue;
+      const page = await _matViewerDoc.getPage(idx + 1);
+      if (mySeq !== _matRerenderSeq) return;
+      const baseVp = page.getViewport({ scale: 1 });
+      const fitScale = (containerW / baseVp.width) * targetZoom;
+      const vp = page.getViewport({ scale: fitScale });
+      const cssW = Math.floor(vp.width), cssH = Math.floor(vp.height);
+      pageCanvas.width = Math.max(1, Math.floor(vp.width * dpr));
+      pageCanvas.height = Math.max(1, Math.floor(vp.height * dpr));
+      pageCanvas.style.width = `${cssW}px`;
+      pageCanvas.style.height = `${cssH}px`;
+      wrap.style.width = `${cssW}px`;
+      const ctx = pageCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      paintDiagonalWatermark(pageCanvas, wmText);
+      const hl = wrap.querySelector('canvas.mat-hl-layer');
+      if (hl) {
+        hl.width = pageCanvas.width;
+        hl.height = pageCanvas.height;
+        hl.style.width = `${cssW}px`;
+        hl.style.height = `${cssH}px`;
+        const pk = hl.dataset.hlPage || `p_${idx + 1}`;
+        redrawHighlightCanvas(hl, (getMatHighlights(_matViewerItemId)[pk]) || []);
+      }
+    }
+    _matRenderedZoom = targetZoom;
+  }
+
+  function applySmoothMatViewerZoom(nextZoom, clientX = null, clientY = null) {
+    const scrollEl = document.getElementById('mat-viewer-scroll');
+    const prevZoom = Math.max(0.1, _matViewerZoom || 1.0);
+    const clamped = Math.max(0.4, Math.min(3.5, Math.round(nextZoom * 1000) / 1000));
+    if (Math.abs(clamped - prevZoom) < 0.0005) return;
+    const ratio = clamped / prevZoom;
+    const rect = scrollEl ? scrollEl.getBoundingClientRect() : null;
+    const anchorX = (rect && clientX != null) ? (clientX - rect.left) : ((scrollEl?.clientWidth || 800) / 2);
+    const anchorY = (rect && clientY != null) ? (clientY - rect.top) : ((scrollEl?.clientHeight || 600) / 2);
+    const docX = scrollEl ? (scrollEl.scrollLeft + anchorX) : 0;
+    const docY = scrollEl ? (scrollEl.scrollTop + anchorY) : 0;
+
+    _matViewerZoom = clamped;
     const zEl = document.getElementById('mat-viewer-zoom');
-    if (zEl) zEl.textContent = `${Math.round(_matViewerZoom * 100)}%`;
-    if (_matViewerDoc) {
-      renderAllPdfPages();
-      return;
+    if (zEl) zEl.textContent = `${Math.round(clamped * 100)}%`;
+
+    document.querySelectorAll('#mat-viewer-pages .mat-page-wrap').forEach(wrap => {
+      const pc = wrap.querySelector('canvas.mat-page-canvas');
+      if (pc) {
+        const curW = parseFloat(pc.style.width) || pc.getBoundingClientRect().width || 800;
+        const curH = parseFloat(pc.style.height) || pc.getBoundingClientRect().height || 1000;
+        const nw = curW * ratio, nh = curH * ratio;
+        pc.style.width = `${nw}px`;
+        pc.style.height = `${nh}px`;
+        wrap.style.width = `${nw}px`;
+        const hl = wrap.querySelector('canvas.mat-hl-layer');
+        if (hl) {
+          hl.style.width = `${nw}px`;
+          hl.style.height = `${nh}px`;
+        }
+      }
+      const docxPage = wrap.querySelector('.mat-docx-page');
+      if (docxPage) {
+        const scaledW = Math.round(820 * clamped);
+        docxPage.style.maxWidth = 'none';
+        docxPage.style.width = `${scaledW}px`;
+        docxPage.style.fontSize = `${Math.round(14.5 * clamped * 10) / 10}px`;
+        wrap.style.width = `${scaledW}px`;
+      }
+    });
+
+    if (scrollEl) {
+      scrollEl.scrollLeft = Math.max(0, docX * ratio - anchorX);
+      scrollEl.scrollTop = Math.max(0, docY * ratio - anchorY);
     }
-    const docxPage = document.querySelector('#mat-viewer-pages .mat-docx-page');
-    if (docxPage) {
-      const wrap = docxPage.closest('.mat-page-wrap');
-      const scaledW = Math.round(820 * _matViewerZoom);
-      docxPage.style.maxWidth = 'none';
-      docxPage.style.width = `${scaledW}px`;
-      docxPage.style.fontSize = `${Math.round(14.5 * _matViewerZoom * 10) / 10}px`;
-      if (wrap) wrap.style.width = `${scaledW}px`;
+
+    if (_matViewerDoc && Math.abs(clamped - _matRenderedZoom) / Math.max(0.1, _matRenderedZoom) > 0.12) {
+      clearTimeout(_matRerenderTimer);
+      _matRerenderTimer = setTimeout(rerenderMatPdfInPlace, 240);
     }
+  }
+
+  function applyMatViewerZoom() {
+    applySmoothMatViewerZoom(_matViewerZoom);
   }
   document.getElementById('btn-mat-zoom-in')?.addEventListener('click', () => {
     if (!_matViewerActive) return;
-    _matViewerZoom = Math.min(2.5, Math.round((_matViewerZoom + 0.15) * 100) / 100);
-    applyMatViewerZoom();
+    applySmoothMatViewerZoom(_matViewerZoom * 1.15);
   });
   document.getElementById('btn-mat-zoom-out')?.addEventListener('click', () => {
     if (!_matViewerActive) return;
-    _matViewerZoom = Math.max(0.6, Math.round((_matViewerZoom - 0.15) * 100) / 100);
-    applyMatViewerZoom();
+    applySmoothMatViewerZoom(_matViewerZoom / 1.15);
   });
+  (() => {
+    const sc = document.getElementById('mat-viewer-scroll');
+    if (!sc) return;
+    sc.addEventListener('wheel', e => {
+      if (!_matViewerActive || (!e.ctrlKey && !e.metaKey)) return;
+      e.preventDefault();
+      const rawDy = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
+      const clampedDy = Math.max(-120, Math.min(120, rawDy));
+      const factor = Math.exp(-clampedDy * 0.0022);
+      applySmoothMatViewerZoom((_matViewerZoom || 1) * factor, e.clientX, e.clientY);
+    }, { passive: false });
+    let pinchDist = 0;
+    sc.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    sc.addEventListener('touchmove', e => {
+      if (!_matViewerActive || e.touches.length !== 2) return;
+      e.preventDefault();
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinchDist > 10 && dist > 10) {
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        applySmoothMatViewerZoom((_matViewerZoom || 1) * (dist / pinchDist), cx, cy);
+      }
+      pinchDist = dist;
+    }, { passive: false });
+  })();
 
   // Import-tab shortcuts for Tài liệu
   document.getElementById('btn-imp-open-mat-form')?.addEventListener('click', () => openMaterialForm(null));
@@ -28901,8 +29168,8 @@ service cloud.firestore {
     bookTestFilter: 'all'
   };
   const _teachPanes = {
-    a: { type: 'empty', title: '', docKey: '', zoom: 1.0, pdfDoc: null, pdfBytes: null, docxHtml: '', docxOrigHtml: '', imgUrl: '', videoUrl: '', webUrl: '', ytId: '', ytHostIdx: 0, boardPages: 1 },
-    b: { type: 'empty', title: '', docKey: '', zoom: 1.0, pdfDoc: null, pdfBytes: null, docxHtml: '', docxOrigHtml: '', imgUrl: '', videoUrl: '', webUrl: '', ytId: '', ytHostIdx: 0, boardPages: 1 }
+    a: { type: 'empty', title: '', docKey: '', zoom: 1.0, renderedZoom: 1.0, pdfDoc: null, pdfBytes: null, docxHtml: '', docxOrigHtml: '', imgUrl: '', videoUrl: '', webUrl: '', ytId: '', ytHostIdx: 0, boardPages: 1 },
+    b: { type: 'empty', title: '', docKey: '', zoom: 1.0, renderedZoom: 1.0, pdfDoc: null, pdfBytes: null, docxHtml: '', docxOrigHtml: '', imgUrl: '', videoUrl: '', webUrl: '', ytId: '', ytHostIdx: 0, boardPages: 1 }
   };
   const _teachRenderSeq = { a: 0, b: 0 };
   let _teachVideoPickMode = 'pane';
@@ -28982,6 +29249,12 @@ service cloud.firestore {
     ['view-hub', 'view-teach', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
     document.getElementById('view-lexivo')?.classList.remove('hidden');
     ensureLexivoIframeLoaded();
+    try {
+      const lvFrame = document.getElementById('lexivo-iframe');
+      if (lvFrame && lvFrame.contentWindow && lvFrame.dataset.loaded === '1') {
+        lvFrame.contentWindow.postMessage({ type: 'ielvo-vocab-refresh' }, '*');
+      }
+    } catch (e) {}
     syncCornerModeLabel(false);
     if (pushHist && typeof pushNavSnapshot === 'function') pushNavSnapshot();
   }
@@ -29889,12 +30162,14 @@ service cloud.firestore {
       ctx.strokeStyle = it.color || '#ef4444';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      const cssW = canvas.clientWidth || (canvas.getBoundingClientRect && canvas.getBoundingClientRect().width) || w;
+      const dprScale = w / Math.max(1, cssW);
       if (it.kind === 'highlight') {
         ctx.globalAlpha = 0.42;
-        ctx.lineWidth = Math.min(18, Math.max(11, Math.round(w * (it.sizeRatio || 0.015))));
+        ctx.lineWidth = (it.lineWidth || 15) * dprScale;
       } else {
         ctx.globalAlpha = 0.94;
-        ctx.lineWidth = Math.max(2, Math.round(w * (it.sizeRatio || 0.004)));
+        ctx.lineWidth = (it.lineWidth || 2.6) * dprScale;
       }
       if (it.kind === 'line' && it.pts && it.pts.length >= 2) {
         ctx.beginPath(); ctx.moveTo(it.pts[0][0] * w, it.pts[0][1] * h); ctx.lineTo(it.pts[1][0] * w, it.pts[1][1] * h); ctx.stroke();
@@ -30116,8 +30391,10 @@ service cloud.firestore {
       cv.setPointerCapture?.(e.pointerId);
       drawing = true;
       if (_teachTool === 'eraser') { eraseAt(pt); return; }
-      const sizeRatio = _teachTool === 'highlight' ? (0.011 + _teachSize * 0.0012) : (0.0016 + _teachSize * 0.00075);
-      curItem = { kind: _teachTool, color: _teachColor, sizeRatio, pts: [pt, pt] };
+      const isHl = _teachTool === 'highlight';
+      const lineWidth = isHl ? Math.max(13, Math.min(22, 13 + (_teachSize - 1) * 2)) : Math.max(2, 1.8 + _teachSize * 0.8);
+      const sizeRatio = isHl ? 0.015 : 0.004;
+      curItem = { kind: _teachTool, color: _teachColor, lineWidth, sizeRatio, pts: [pt, pt] };
     });
     cv.addEventListener('pointermove', e => {
       if (_teachTool === 'laser') {
@@ -30489,6 +30766,7 @@ service cloud.firestore {
     }
 
     if (p.type === 'pdf' && p.pdfDoc) {
+      p.renderedZoom = p.zoom || 1.0;
       scrollEl.innerHTML = '<div class="space-y-5 w-max min-w-full mx-auto"></div>';
       const holder = scrollEl.firstElementChild;
       const containerW = Math.max(320, Math.min(920, (scrollEl.clientWidth || 800) - 32));
@@ -31112,8 +31390,18 @@ service cloud.firestore {
   });
   window.addEventListener('message', ev => {
     const data = ev && ev.data;
-    if (data && data.type === 'ielvo-set-theme' && (data.theme === 'dark' || data.theme === 'light')) {
+    if (!data) return;
+    if (data.type === 'ielvo-set-theme' && (data.theme === 'dark' || data.theme === 'light')) {
       setUiTheme(data.theme, true);
+    } else if (data.type === 'ielvo-vocab-sync' && Array.isArray(data.keys)) {
+      data.keys.forEach(k => {
+        if (k === STORAGE_KEYS.NOTIFICATIONS) state.notifications = safeGet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
+        if (typeof scheduleCloudPushKey === 'function') scheduleCloudPushKey(k);
+      });
+      if (typeof renderStudentHomeAssignments === 'function') renderStudentHomeAssignments();
+      if (typeof renderClassroom === 'function' && state.hubTab === 'classroom') renderClassroom();
+      if (typeof renderNotifications === 'function') renderNotifications();
+      if (typeof updateVocabBookBadge === 'function') updateVocabBookBadge();
     }
   });
 
@@ -31641,21 +31929,116 @@ service cloud.firestore {
   }));
 
   let _zoomDebounce = { a: null, b: null };
-  function setPaneZoom(pid, nextZoom, immediate = true) {
-    _teachPanes[pid].zoom = Math.max(0.5, Math.min(2.5, Math.round(nextZoom * 100) / 100));
-    syncPaneZoomUI(pid);
-    clearTimeout(_zoomDebounce[pid]);
-    if (immediate) renderTeachPane(pid);
-    else _zoomDebounce[pid] = setTimeout(() => renderTeachPane(pid), 90);
+  let _tdRerenderSeq = { a: 0, b: 0 };
+
+  async function rerenderTeachPdfInPlace(pid) {
+    const p = _teachPanes[pid];
+    const scrollEl = document.getElementById(`td-scroll-${pid}`);
+    if (!p || p.type !== 'pdf' || !p.pdfDoc || !scrollEl) return;
+    const mySeq = ++_tdRerenderSeq[pid];
+    const targetZoom = p.zoom;
+    const containerW = Math.max(320, Math.min(920, (scrollEl.clientWidth || 800) - 32));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const wraps = Array.from(scrollEl.querySelectorAll('.td-page-wrap'));
+    for (let i = 0; i < wraps.length; i++) {
+      if (mySeq !== _tdRerenderSeq[pid] || p.type !== 'pdf' || !p.pdfDoc) return;
+      const wrap = wraps[i];
+      const pc = wrap.querySelector('canvas.td-page-canvas');
+      if (!pc) continue;
+      const page = await p.pdfDoc.getPage(i + 1);
+      if (mySeq !== _tdRerenderSeq[pid]) return;
+      const baseVp = page.getViewport({ scale: 1 });
+      const fitScale = (containerW / baseVp.width) * targetZoom;
+      const vp = page.getViewport({ scale: fitScale });
+      const cssW = Math.floor(vp.width), cssH = Math.floor(vp.height);
+      pc.width = Math.max(1, Math.floor(vp.width * dpr));
+      pc.height = Math.max(1, Math.floor(vp.height * dpr));
+      pc.style.width = `${cssW}px`;
+      pc.style.height = `${cssH}px`;
+      wrap.style.width = `${cssW}px`;
+      const ctx = pc.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const ac = wrap.querySelector('canvas.td-annot-layer');
+      if (ac) {
+        ac.width = pc.width;
+        ac.height = pc.height;
+        ac.style.width = `${cssW}px`;
+        ac.style.height = `${cssH}px`;
+        const pk = ac.dataset.tdPage || `p_${i + 1}`;
+        drawTeachCanvasItems(ac, getTeachPageItems(p.docKey, pk));
+      }
+    }
+    p.renderedZoom = targetZoom;
   }
-  document.querySelectorAll('[data-td-zoom-in]').forEach(b => b.addEventListener('click', () => setPaneZoom(b.dataset.tdZoomIn, (_teachPanes[b.dataset.tdZoomIn].zoom || 1) + 0.15, true)));
-  document.querySelectorAll('[data-td-zoom-out]').forEach(b => b.addEventListener('click', () => setPaneZoom(b.dataset.tdZoomOut, (_teachPanes[b.dataset.tdZoomOut].zoom || 1) - 0.15, true)));
+
+  function applySmoothTeachPaneZoom(pid, nextZoom, clientX = null, clientY = null) {
+    const p = _teachPanes[pid];
+    const scrollEl = document.getElementById(`td-scroll-${pid}`);
+    if (!p) return;
+    const prevZoom = Math.max(0.1, p.zoom || 1.0);
+    const clamped = Math.max(0.4, Math.min(3.5, Math.round(nextZoom * 1000) / 1000));
+    if (Math.abs(clamped - prevZoom) < 0.0005) return;
+    const ratio = clamped / prevZoom;
+
+    const rect = scrollEl ? scrollEl.getBoundingClientRect() : null;
+    const anchorX = (rect && clientX != null) ? (clientX - rect.left) : ((scrollEl?.clientWidth || 800) / 2);
+    const anchorY = (rect && clientY != null) ? (clientY - rect.top) : ((scrollEl?.clientHeight || 600) / 2);
+    const docX = scrollEl ? (scrollEl.scrollLeft + anchorX) : 0;
+    const docY = scrollEl ? (scrollEl.scrollTop + anchorY) : 0;
+
+    p.zoom = clamped;
+    syncPaneZoomUI(pid);
+
+    if (scrollEl) {
+      scrollEl.querySelectorAll('.td-page-wrap').forEach(wrap => {
+        const pc = wrap.querySelector('canvas.td-page-canvas');
+        if (pc) {
+          const curW = parseFloat(pc.style.width) || pc.getBoundingClientRect().width || 800;
+          const curH = parseFloat(pc.style.height) || pc.getBoundingClientRect().height || 600;
+          const nw = curW * ratio, nh = curH * ratio;
+          pc.style.width = `${nw}px`;
+          pc.style.height = `${nh}px`;
+          wrap.style.width = `${nw}px`;
+          const ac = wrap.querySelector('canvas.td-annot-layer');
+          if (ac) {
+            ac.style.width = `${nw}px`;
+            ac.style.height = `${nh}px`;
+          }
+        }
+        const docEl = wrap.querySelector('.td-docx-page');
+        if (docEl) {
+          const scaledW = Math.round(820 * clamped);
+          docEl.style.width = `${scaledW}px`;
+          docEl.style.fontSize = `${Math.round(14.5 * clamped * 10) / 10}px`;
+          wrap.style.width = `${scaledW}px`;
+        }
+      });
+      scrollEl.scrollLeft = Math.max(0, docX * ratio - anchorX);
+      scrollEl.scrollTop = Math.max(0, docY * ratio - anchorY);
+    }
+
+    clearTimeout(_zoomDebounce[pid]);
+    if (p.type === 'pdf' && p.pdfDoc && Math.abs(clamped - (p.renderedZoom || 1)) / Math.max(0.1, p.renderedZoom || 1) > 0.12) {
+      _zoomDebounce[pid] = setTimeout(() => rerenderTeachPdfInPlace(pid), 240);
+    }
+  }
+
+  function setPaneZoom(pid, nextZoom, immediate = true) {
+    applySmoothTeachPaneZoom(pid, nextZoom, null, null);
+    if (immediate && _teachPanes[pid]?.type === 'pdf') {
+      clearTimeout(_zoomDebounce[pid]);
+      rerenderTeachPdfInPlace(pid);
+    }
+  }
+  document.querySelectorAll('[data-td-zoom-in]').forEach(b => b.addEventListener('click', () => setPaneZoom(b.dataset.tdZoomIn, (_teachPanes[b.dataset.tdZoomIn].zoom || 1) * 1.15, true)));
+  document.querySelectorAll('[data-td-zoom-out]').forEach(b => b.addEventListener('click', () => setPaneZoom(b.dataset.tdZoomOut, (_teachPanes[b.dataset.tdZoomOut].zoom || 1) / 1.15, true)));
   document.querySelectorAll('[data-td-zoom-fit]').forEach(b => b.addEventListener('click', () => setPaneZoom(b.dataset.tdZoomFit, 1.0, true)));
-  document.querySelectorAll('[data-td-zoom-range]').forEach(rng => rng.addEventListener('input', e => setPaneZoom(rng.dataset.tdZoomRange, (Number(e.target.value) || 100) / 100, false)));
+  document.querySelectorAll('[data-td-zoom-range]').forEach(rng => rng.addEventListener('input', e => applySmoothTeachPaneZoom(rng.dataset.tdZoomRange, (Number(e.target.value) || 100) / 100, null, null)));
   document.querySelectorAll('[data-td-zoom-input]').forEach(inp => {
     const commit = () => {
       const pid = inp.dataset.tdZoomInput, num = parseInt(String(inp.value || '').replace(/[^\d]/g, ''), 10);
-      if (isFinite(num) && num >= 50 && num <= 250) setPaneZoom(pid, num / 100, true);
+      if (isFinite(num) && num >= 40 && num <= 350) setPaneZoom(pid, num / 100, true);
       else syncPaneZoomUI(pid);
     };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); commit(); inp.blur(); } });
@@ -31678,7 +32061,28 @@ service cloud.firestore {
       if (!e.ctrlKey && !e.metaKey) return;
       if (!['pdf', 'docx', 'image', 'whiteboard'].includes(_teachPanes[pid].type)) return;
       e.preventDefault();
-      setPaneZoom(pid, (_teachPanes[pid].zoom || 1) + (e.deltaY < 0 ? 0.1 : -0.1), false);
+      const rawDy = e.deltaMode === 1 ? e.deltaY * 18 : e.deltaY;
+      const clampedDy = Math.max(-120, Math.min(120, rawDy));
+      const factor = Math.exp(-clampedDy * 0.0022);
+      applySmoothTeachPaneZoom(pid, (_teachPanes[pid].zoom || 1) * factor, e.clientX, e.clientY);
+    }, { passive: false });
+    let tdPinchDist = 0;
+    scrollEl?.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        tdPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      }
+    }, { passive: true });
+    scrollEl?.addEventListener('touchmove', e => {
+      if (e.touches.length !== 2) return;
+      if (!['pdf', 'docx', 'image', 'whiteboard'].includes(_teachPanes[pid].type)) return;
+      e.preventDefault();
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (tdPinchDist > 10 && dist > 10) {
+        const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+        const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+        applySmoothTeachPaneZoom(pid, (_teachPanes[pid].zoom || 1) * (dist / tdPinchDist), cx, cy);
+      }
+      tdPinchDist = dist;
     }, { passive: false });
     scrollEl?.addEventListener('scroll', () => updatePanePageBadge(pid), { passive: true });
     scrollEl?.addEventListener('pointerdown', e => {

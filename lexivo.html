@@ -549,7 +549,7 @@
     .icon-btn-sm:hover { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
     .icon-btn-sm.del:hover { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
 
-    /* Mục Corpus sắp xếp A–Z */
+    /* Mục Corpus sắp xếp A-Z */
     .corpus-az-bar {
       display: flex;
       flex-wrap: wrap;
@@ -2631,130 +2631,466 @@
     .example-pos-badge.adv { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
     .example-pos-badge.idm { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
   </style>
-  <style id="lexivo-ielvo-cosmic-theme">
-    :root {
-      --lv-cobalt-grad: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-      --lv-cosmic-grad: linear-gradient(135deg, #0b122b 0%, #15224d 55%, #1e2e66 100%);
-      --lv-gold: #f6d37b;
-    }
 
-    /* ===== LIGHT STUDY THEME (Matches IELvo default) ===== */
-    html.light-theme,
-    html:not(.dark-theme) {
-      --bg: #f6f8fc;
+  <style id="lexivo-ielvo-theme">
+    :root {
+      --bg: #f4f6fb;
       --surface: #ffffff;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
       --cambridge-navy: #0f172a;
       --text: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --accent: #3b82f6;
+      --accent-soft: #dbeafe;
+      --shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.14);
+      --lv-cosmic-grad: linear-gradient(135deg, #0b122b 0%, #15214a 55%, #1d2d66 100%);
+      --lv-cobalt-grad: linear-gradient(135deg, #2563eb 0%, #4f8bff 100%);
+      --lv-gold: #f6d37b;
+      --radius: 16px;
     }
+
+    @keyframes lvViewIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes lvFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      18% { opacity: 1; transform: translate(-50%, -8px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(0.96); }
+    }
+    @keyframes lvPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes lvShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      44% { transform: translateX(7px); }
+      66% { transform: translateX(-4px); }
+      88% { transform: translateX(4px); }
+    }
+    @keyframes lvStarIn {
+      0% { opacity: 0; transform: scale(0.25) rotate(-25deg); }
+      65% { opacity: 1; transform: scale(1.18) rotate(6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     body {
       background: var(--bg) !important;
       color: var(--text) !important;
-      transition: background-color 180ms ease, color 180ms ease;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+      transition: background-color 200ms ease, color 200ms ease;
     }
     body.ielvo-embedded {
-      padding-bottom: 92px !important;
+      padding-bottom: 88px !important;
+    }
+    body.lv-game-fullscreen {
+      overflow: hidden !important;
+      padding: 0 !important;
     }
     .app {
-      max-width: 960px !important;
+      max-width: 1080px !important;
+      padding: 18px 18px 40px !important;
+    }
+    #homeView:not(.hidden),
+    #studyView:not(.hidden),
+    #gamesView:not(.hidden),
+    #corpusView:not(.hidden),
+    #dictView:not(.hidden),
+    #managerView:not(.hidden) {
+      animation: lvViewIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Cosmic Midnight-Indigo Header in both Light & Dark modes (matches IELvo hub header) */
+    /* Hide standalone account controls when embedded inside IELvo */
+    body.ielvo-embedded #openSyncFromHomeBtn,
+    body.ielvo-embedded #openSyncFromCorpusBtn,
+    body.ielvo-embedded #homeQuickLogoutBtn,
+    body.ielvo-embedded #openJoinClassBtn,
+    body.ielvo-embedded #switchClassFromBannerBtn,
+    body.ielvo-embedded #mgrOpenAccountBtn,
+    body.ielvo-embedded #mgrQuickLogoutBtn,
+    body.ielvo-embedded #mgrTabRules,
+    body.ielvo-embedded .mgr-tab-btn[data-mgr-tab="rules"] {
+      display: none !important;
+    }
+
+    /* Redesigned Cosmic Top Header */
     .header {
       background: var(--lv-cosmic-grad) !important;
-      border: 1px solid rgba(148, 163, 184, 0.22) !important;
-      box-shadow: 0 12px 30px -12px rgba(11, 18, 43, 0.45) !important;
-      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-radius: 18px !important;
+      padding: 11px 16px !important;
+      box-shadow: 0 12px 32px -12px rgba(11, 18, 43, 0.52) !important;
+      gap: 12px !important;
+      align-items: center !important;
     }
-    .brand-badge {
-      background: linear-gradient(135deg, #f6d37b 0%, #eab308 100%) !important;
-      color: #0b122b !important;
-      box-shadow: 0 0 14px rgba(246, 211, 123, 0.35);
+    .brand {
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
     }
     .brand h1 {
       color: #ffffff !important;
+      letter-spacing: -0.02em;
+      font-weight: 800 !important;
+      font-size: 1.06rem !important;
+    }
+    .brand-logo {
+      background: linear-gradient(135deg, #fff3c4 0%, #f6d37b 58%, #d99b26 100%) !important;
+      color: #0b122b !important;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 14px rgba(246, 211, 123, 0.34);
+    }
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .mode-tab {
+      background: transparent !important;
       color: #cbd5e1 !important;
+      border: 1px solid transparent !important;
+      border-radius: 9px !important;
+      padding: 7px 13px !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.01em;
+      transition: all 160ms ease !important;
     }
-    .mode-tab:hover:not(.active) {
-      background: rgba(255, 255, 255, 0.12) !important;
+    .mode-tab:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
       color: #ffffff !important;
     }
     .mode-tab.active {
       background: var(--lv-cobalt-grad) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.42);
+      border-color: rgba(147, 197, 253, 0.45) !important;
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.72) !important;
     }
     .tab-count {
-      background: rgba(255, 255, 255, 0.16) !important;
-      color: #e2e8f0 !important;
-    }
-    .mode-tab.active .tab-count {
-      background: rgba(255, 255, 255, 0.24) !important;
+      background: rgba(255, 255, 255, 0.2) !important;
       color: #ffffff !important;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
     }
     #lexivoThemeToggleBtn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: #e0e7ff;
-      font-size: 0.74rem;
-      font-weight: 700;
+      justify-content: center;
+      min-width: 68px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 123, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fef3c7;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: background 140ms ease, border-color 140ms ease;
+      letter-spacing: 0.02em;
+      transition: all 160ms ease;
     }
     #lexivoThemeToggleBtn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(246, 211, 123, 0.65);
+      background: rgba(246, 211, 123, 0.2);
+      border-color: rgba(246, 211, 123, 0.72);
     }
 
-    /* Primary cobalt buttons (unified with IELvo btn-cobalt) */
+    /* Refined Light Study Cards & Buttons */
+    .home-srs-strip,
+    .wotd-card,
+    .assignments-card,
+    .student-banner,
+    .mgr-page-header,
+    .mgr-card,
+    .mgr-class-tile,
+    .game-card-pick,
+    .card,
+    .panel,
+    .modal-box {
+      border-radius: 18px !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow) !important;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .home-quick-tile {
+      border-radius: 16px !important;
+      border: 1px solid var(--border) !important;
+      padding: 16px 18px !important;
+      text-align: left !important;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+    }
+    .home-quick-tile:hover,
+    .game-card-pick:hover,
+    .mgr-class-tile:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd !important;
+      box-shadow: 0 14px 30px -14px rgba(37, 99, 235, 0.28) !important;
+    }
     .home-cta-btn,
     .btn-primary,
-    .btn-check,
     .action-btn.primary,
     .mgr-tab-btn.active {
       background: var(--lv-cobalt-grad) !important;
       color: #ffffff !important;
       border-color: rgba(96, 165, 250, 0.5) !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55) !important;
+      font-weight: 800 !important;
     }
     .home-cta-btn:hover,
     .btn-primary:hover {
       filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .home-cta-btn:active,
+    .btn-primary:active,
+    .mode-tab:active {
+      transform: scale(0.98);
     }
 
-    /* ===== DARK MODE (Matches IELvo Cosmic Dark Theme) ===== */
+    /* Clean text-only Game Selector Cards */
+    .game-selector-grid {
+      gap: 14px !important;
+    }
+    .game-card-pick {
+      padding: 20px !important;
+      text-align: left !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .game-tag-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .game-tag-badge.match { background: #dbeafe; color: #1d4ed8; }
+    .game-tag-badge.cloze { background: #dcfce7; color: #15803d; }
+    .game-tag-badge.reflex { background: #fef3c7; color: #b45309; }
+    .game-tag-badge.spelling { background: #ede9fe; color: #6d28d9; }
+
+    /* Assignment Progress Bar */
+    .lv-assign-prog-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .lv-assign-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--lv-cobalt-grad);
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lv-assign-prog-fill.done {
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    }
+    .lv-study-assign-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .mgr-student-card {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mgr-stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mgr-stat-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .mgr-stat-pill.good {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+    .mgr-stat-pill.blue {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #bfdbfe;
+    }
+    .mgr-stat-pill.amber {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Full-Page Interactive Cosmic Game Arena */
+    #gameStage.is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 950 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow-y: auto !important;
+      padding: 20px 22px 92px !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: linear-gradient(145deg, #eef4ff 0%, #f8fafc 45%, #eef2ff 100%) !important;
+      animation: lvViewIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #gameBackdropCanvas,
+    #gameConfettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+    }
+    #gameBackdropCanvas {
+      z-index: 0;
+      display: none;
+    }
+    #gameConfettiCanvas {
+      z-index: 960;
+      display: none;
+    }
+    #gameStage.is-fullscreen #gameBackdropCanvas,
+    body.lv-game-fullscreen #gameConfettiCanvas {
+      display: block;
+    }
+    #gameStage.is-fullscreen > *:not(#gameBackdropCanvas) {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #gameStage.is-fullscreen .game-hud {
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid #dbeafe !important;
+      border-radius: 16px !important;
+      padding: 12px 16px !important;
+      box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.16);
+      margin-bottom: 14px;
+    }
+    #gameStage.is-fullscreen .timer-bar-track {
+      height: 9px !important;
+      border-radius: 999px !important;
+      margin-bottom: 18px !important;
+    }
+    #gameStage.is-fullscreen #gameBody {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #gameStage.is-fullscreen .match-card,
+    #gameStage.is-fullscreen .match-tile,
+    #gameStage.is-fullscreen .quiz-option,
+    #gameStage.is-fullscreen .option-btn,
+    #gameStage.is-fullscreen .game-prompt-card,
+    #gameStage.is-fullscreen .game-result-box,
+    #gameStage.is-fullscreen .cloze-box,
+    #gameStage.is-fullscreen .reflex-card,
+    #gameStage.is-fullscreen .spell-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-radius: 16px !important;
+      box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.16);
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease !important;
+    }
+    .lv-fx-correct { animation: lvPop 260ms ease !important; }
+    .lv-fx-wrong { animation: lvShake 300ms ease !important; }
+    .lv-float-score {
+      position: fixed;
+      z-index: 980;
+      font-weight: 900;
+      font-size: 1.08rem;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      animation: lvFloatUp 860ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .lv-star-row {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lv-star-svg {
+      width: 44px;
+      height: 44px;
+      animation: lvStarIn 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .lv-kbd-hint {
+      display: inline-block;
+      padding: 1px 6px;
+      margin-right: 6px;
+      border-radius: 5px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    /* =================================================================
+       COSMIC DARK MODE (Matches IELvo Dark Theme, 0 contrast defects)
+       ================================================================= */
     html.dark-theme {
-      --bg: #090e22;
+      --bg: #080d1e;
       --surface: #101833;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --cambridge-navy: #0b122b;
+      --primary-soft: rgba(59, 130, 246, 0.2);
+      --cambridge-navy: #f8fafc;
       --text: #f1f5f9;
       --muted: #cbd5e1;
       --border: rgba(148, 163, 184, 0.24);
       --accent: #60a5fa;
-      --accent-soft: rgba(37, 99, 235, 0.2);
-      --shadow: 0 8px 24px -10px rgba(2, 6, 23, 0.65);
+      --accent-soft: rgba(37, 99, 235, 0.22);
+      --shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.72);
       color-scheme: dark;
     }
     html.dark-theme body {
-      background: #090e22 !important;
+      background: #080d1e !important;
       color: #f1f5f9 !important;
     }
     html.dark-theme .header {
@@ -2763,20 +3099,27 @@
     }
     html.dark-theme .home-srs-strip,
     html.dark-theme .wotd-card,
+    html.dark-theme .assignments-card,
     html.dark-theme .card-face,
     html.dark-theme .card-front,
     html.dark-theme .card-back,
     html.dark-theme .panel,
     html.dark-theme .card,
     html.dark-theme .deck-card,
-    html.dark-theme .game-card,
+    html.dark-theme .deck-menu-bar,
+    html.dark-theme .srs-toolbar,
+    html.dark-theme .game-card-pick,
+    html.dark-theme .game-top-bar,
     html.dark-theme .quiz-card,
     html.dark-theme .dict-card,
+    html.dark-theme .search-box,
+    html.dark-theme .corpus-panel,
     html.dark-theme .corpus-card,
     html.dark-theme .corpus-letter-group,
     html.dark-theme .compact-word-row,
     html.dark-theme .home-assignments-card,
     html.dark-theme .home-leaderboard-card,
+    html.dark-theme .home-quick-tile,
     html.dark-theme .student-banner,
     html.dark-theme .modal-card,
     html.dark-theme .modal-box,
@@ -2786,10 +3129,49 @@
     html.dark-theme .study-controls,
     html.dark-theme .toolbar,
     html.dark-theme .mgr-panel,
-    html.dark-theme .mgr-card {
+    html.dark-theme .mgr-card,
+    html.dark-theme #mgrClassDetailPanel,
+    html.dark-theme #mgrTabAssignments .mgr-card,
+    html.dark-theme #mgrTabRules .mgr-card,
+    html.dark-theme .mgr-class-tile,
+    html.dark-theme .mgr-student-card,
+    html.dark-theme .mgr-kpi-card,
+    html.dark-theme .mt-card {
       background: #101833 !important;
       color: #f1f5f9 !important;
-      border-color: rgba(148, 163, 184, 0.24) !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
+    }
+    html.dark-theme .mgr-page-header {
+      background: linear-gradient(135deg, #101938 0%, #172554 100%) !important;
+      color: #f8fafc !important;
+      border-color: rgba(96, 165, 250, 0.34) !important;
+    }
+    html.dark-theme .mgr-tabs {
+      border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+    }
+    html.dark-theme .mgr-tab-btn {
+      background: #152042 !important;
+      color: #cbd5e1 !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    }
+    html.dark-theme .mgr-tab-btn:hover {
+      background: #1e2d5a !important;
+      color: #ffffff !important;
+      border-color: rgba(96, 165, 250, 0.5) !important;
+    }
+    html.dark-theme .mgr-tab-btn.active {
+      background: var(--lv-cobalt-grad) !important;
+      color: #ffffff !important;
+      border-color: rgba(96, 165, 250, 0.55) !important;
+    }
+    html.dark-theme .mgr-class-tile.active {
+      background: rgba(37, 99, 235, 0.24) !important;
+      border-color: rgba(96, 165, 250, 0.65) !important;
+    }
+    html.dark-theme .mgr-code-pill {
+      background: rgba(59, 130, 246, 0.22) !important;
+      color: #bfdbfe !important;
+      border: 1px solid rgba(96, 165, 250, 0.4) !important;
     }
     html.dark-theme .wotd-examples,
     html.dark-theme .wotd-example-item,
@@ -2802,10 +3184,12 @@
     html.dark-theme .news-item,
     html.dark-theme .lb-row,
     html.dark-theme .assign-row,
+    html.dark-theme .assign-card,
     html.dark-theme .corpus-letter-header,
     html.dark-theme .stat-box,
     html.dark-theme .summary-box,
     html.dark-theme .match-item,
+    html.dark-theme .match-tile,
     html.dark-theme .quiz-option,
     html.dark-theme .option-btn,
     html.dark-theme .srs-box,
@@ -2814,10 +3198,39 @@
     html.dark-theme .back-section,
     html.dark-theme .sub-card,
     html.dark-theme .progress-track,
-    html.dark-theme .progress-bar {
+    html.dark-theme .progress-bar,
+    html.dark-theme .game-stage {
       background: #152042 !important;
       color: #f1f5f9 !important;
-      border-color: rgba(148, 163, 184, 0.22) !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    html.dark-theme .lv-assign-prog-track {
+      background: #1e2d5a !important;
+    }
+    html.dark-theme .lv-study-assign-pill {
+      background: rgba(37, 99, 235, 0.22) !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+      color: #dbeafe !important;
+    }
+    html.dark-theme .mgr-stat-pill {
+      background: #172347 !important;
+      color: #e2e8f0 !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+    }
+    html.dark-theme .mgr-stat-pill.good {
+      background: rgba(16, 185, 129, 0.2) !important;
+      color: #6ee7b7 !important;
+      border-color: rgba(52, 211, 153, 0.4) !important;
+    }
+    html.dark-theme .mgr-stat-pill.blue {
+      background: rgba(59, 130, 246, 0.22) !important;
+      color: #bfdbfe !important;
+      border-color: rgba(96, 165, 250, 0.42) !important;
+    }
+    html.dark-theme .mgr-stat-pill.amber {
+      background: rgba(245, 158, 11, 0.2) !important;
+      color: #fde68a !important;
+      border-color: rgba(251, 191, 36, 0.42) !important;
     }
     html.dark-theme h1,
     html.dark-theme h2,
@@ -2831,8 +3244,14 @@
     html.dark-theme .compact-word-title,
     html.dark-theme .student-banner-title,
     html.dark-theme .modal-title,
+    html.dark-theme .dict-headword,
+    html.dark-theme .dict-pos-title,
+    html.dark-theme .field-value,
     html.dark-theme strong {
       color: #f8fafc !important;
+    }
+    html.dark-theme .field-value.vi {
+      color: #93c5fd !important;
     }
     html.dark-theme p,
     html.dark-theme .home-srs-sub,
@@ -2843,20 +3262,11 @@
     html.dark-theme .wotd-ipa,
     html.dark-theme .front-ipa,
     html.dark-theme .counter,
+    html.dark-theme .field-label,
+    html.dark-theme .dict-phonetic-line,
+    html.dark-theme .home-quick-tile span,
     html.dark-theme label {
       color: #cbd5e1 !important;
-    }
-    html.dark-theme .dict-headword,
-    html.dark-theme .dict-pos-title,
-    html.dark-theme .field-value {
-      color: #f8fafc !important;
-    }
-    html.dark-theme .field-value.vi {
-      color: #93c5fd !important;
-    }
-    html.dark-theme .field-label,
-    html.dark-theme .dict-phonetic-line {
-      color: #94a3b8 !important;
     }
     html.dark-theme .wotd-story-box {
       background: #152042 !important;
@@ -2869,20 +3279,37 @@
     html.dark-theme .wotd-story-text {
       color: #e2e8f0 !important;
     }
-    html.dark-theme .speak-btn {
+    html.dark-theme .speak-btn,
+    html.dark-theme .sound-toggle,
+    html.dark-theme .reverse-toggle,
+    html.dark-theme .btn-ghost,
+    html.dark-theme .btn-mini,
+    html.dark-theme .btn-mini.neutral,
+    html.dark-theme .btn-secondary,
+    html.dark-theme .chip,
+    html.dark-theme .deck-chip,
+    html.dark-theme .az-btn,
+    html.dark-theme .filter-btn,
+    html.dark-theme .quick-word-chip,
+    html.dark-theme .btn:not(.btn-primary) {
       background: #172347 !important;
       color: #f1f5f9 !important;
-      border-color: rgba(148, 163, 184, 0.34) !important;
+      border-color: rgba(148, 163, 184, 0.32) !important;
     }
-    html.dark-theme .speak-btn.uk:hover {
-      background: rgba(59, 130, 246, 0.28) !important;
-      border-color: rgba(96, 165, 250, 0.6) !important;
+    html.dark-theme .speak-btn:hover,
+    html.dark-theme .btn-mini:hover,
+    html.dark-theme .btn-ghost:hover,
+    html.dark-theme .btn-secondary:hover,
+    html.dark-theme .chip:hover,
+    html.dark-theme .quick-word-chip:hover {
+      background: #233362 !important;
+      border-color: rgba(96, 165, 250, 0.56) !important;
       color: #ffffff !important;
     }
-    html.dark-theme .speak-btn.us:hover {
-      background: rgba(244, 63, 94, 0.26) !important;
-      border-color: rgba(251, 113, 133, 0.6) !important;
-      color: #ffffff !important;
+    html.dark-theme .btn-mini.danger {
+      background: rgba(153, 27, 27, 0.38) !important;
+      color: #fecaca !important;
+      border-color: rgba(248, 113, 113, 0.5) !important;
     }
     html.dark-theme .example-box .ex-highlight {
       background: rgba(59, 130, 246, 0.32) !important;
@@ -2898,15 +3325,49 @@
     }
     html.dark-theme .tag-list span,
     html.dark-theme .tag-chip {
-      background: rgba(14, 165, 233, 0.14) !important;
+      background: rgba(14, 165, 233, 0.16) !important;
       color: #7dd3fc !important;
       border-color: rgba(56, 189, 248, 0.42) !important;
+    }
+    html.dark-theme .game-tag-badge.match { background: rgba(59, 130, 246, 0.24) !important; color: #93c5fd !important; }
+    html.dark-theme .game-tag-badge.cloze { background: rgba(16, 185, 129, 0.22) !important; color: #6ee7b7 !important; }
+    html.dark-theme .game-tag-badge.reflex { background: rgba(245, 158, 11, 0.22) !important; color: #fde68a !important; }
+    html.dark-theme .game-tag-badge.spelling { background: rgba(139, 92, 246, 0.24) !important; color: #ddd6fe !important; }
+    html.dark-theme .game-best {
+      background: rgba(246, 211, 123, 0.16) !important;
+      color: #fde68a !important;
+      border: 1px solid rgba(246, 211, 123, 0.36) !important;
+    }
+    html.dark-theme .home-date-tag,
+    html.dark-theme .tag-blue,
+    html.dark-theme .badge-blue,
+    html.dark-theme .corpus-letter-badge,
+    html.dark-theme #openManagerFromHomeBtn {
+      background: rgba(59, 130, 246, 0.24) !important;
+      color: #bfdbfe !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+    }
+    html.dark-theme .assign-badge.pending {
+      background: rgba(245, 158, 11, 0.24) !important;
+      color: #fde68a !important;
+      border: 1px solid rgba(251, 191, 36, 0.42) !important;
+    }
+    html.dark-theme .assign-badge.done {
+      background: rgba(16, 185, 129, 0.24) !important;
+      color: #6ee7b7 !important;
+      border: 1px solid rgba(52, 211, 153, 0.42) !important;
+    }
+    html.dark-theme .assign-badge.overdue {
+      background: rgba(239, 68, 68, 0.24) !important;
+      color: #fecaca !important;
+      border: 1px solid rgba(248, 113, 113, 0.42) !important;
     }
     html.dark-theme input,
     html.dark-theme select,
     html.dark-theme textarea,
     html.dark-theme .modal-input,
-    html.dark-theme .search-input {
+    html.dark-theme .search-input,
+    html.dark-theme .filter-select {
       background: #0d1530 !important;
       color: #f8fafc !important;
       border-color: rgba(148, 163, 184, 0.34) !important;
@@ -2919,58 +3380,39 @@
       background: #0f172f !important;
       color: #f8fafc !important;
     }
-    html.dark-theme .btn-mini,
-    html.dark-theme .btn-mini.neutral,
-    html.dark-theme .btn-secondary,
-    html.dark-theme .chip,
-    html.dark-theme .deck-chip,
-    html.dark-theme .az-btn,
-    html.dark-theme .filter-btn {
+    html.dark-theme .hud-pill {
       background: #172347 !important;
-      color: #e2e8f0 !important;
-      border-color: rgba(148, 163, 184, 0.28) !important;
-    }
-    html.dark-theme .btn-mini:hover,
-    html.dark-theme .btn-secondary:hover,
-    html.dark-theme .chip:hover,
-    html.dark-theme .az-btn:hover,
-    html.dark-theme .filter-btn:hover {
-      background: #233362 !important;
-      border-color: rgba(96, 165, 250, 0.5) !important;
-    }
-    html.dark-theme .btn-mini.danger {
-      background: rgba(153, 27, 27, 0.36) !important;
-      color: #fecaca !important;
-      border-color: rgba(248, 113, 113, 0.48) !important;
-    }
-    html.dark-theme .home-date-tag,
-    html.dark-theme .tag-blue,
-    html.dark-theme .badge-blue,
-    html.dark-theme .corpus-letter-badge,
-    html.dark-theme #openManagerFromHomeBtn {
-      background: rgba(59, 130, 246, 0.24) !important;
-      color: #bfdbfe !important;
-      border-color: rgba(96, 165, 250, 0.45) !important;
-    }
-    html.dark-theme .chip.active,
-    html.dark-theme .deck-chip.active,
-    html.dark-theme .filter-btn.active,
-    html.dark-theme .az-btn.active {
-      background: var(--lv-cobalt-grad) !important;
-      color: #ffffff !important;
-      border-color: rgba(96, 165, 250, 0.55) !important;
-    }
-    html.dark-theme table,
-    html.dark-theme th,
-    html.dark-theme td {
-      border-color: rgba(148, 163, 184, 0.22) !important;
-      color: #e2e8f0 !important;
-    }
-    html.dark-theme th {
-      background: #152042 !important;
       color: #f8fafc !important;
+      border: 1px solid rgba(148, 163, 184, 0.32) !important;
     }
-    /* Catch inline light backgrounds hardcoded inside lexivo HTML */
+    html.dark-theme .hud-pill.score { color: #93c5fd !important; }
+    html.dark-theme .hud-pill.combo { color: #fde68a !important; }
+    html.dark-theme .hud-pill.timer { color: #fca5a5 !important; }
+    html.dark-theme #gameStage.is-fullscreen {
+      background: radial-gradient(circle at 18% 20%, #1a275c 0%, #090f26 52%, #050814 100%) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen .game-hud {
+      background: rgba(16, 24, 51, 0.86) !important;
+      border-color: rgba(96, 165, 250, 0.34) !important;
+    }
+    html.dark-theme #gameStage.is-fullscreen .match-card,
+    html.dark-theme #gameStage.is-fullscreen .match-tile,
+    html.dark-theme #gameStage.is-fullscreen .quiz-option,
+    html.dark-theme #gameStage.is-fullscreen .option-btn,
+    html.dark-theme #gameStage.is-fullscreen .game-prompt-card,
+    html.dark-theme #gameStage.is-fullscreen .game-result-box,
+    html.dark-theme #gameStage.is-fullscreen .cloze-box,
+    html.dark-theme #gameStage.is-fullscreen .reflex-card,
+    html.dark-theme #gameStage.is-fullscreen .spell-card {
+      background: rgba(16, 24, 51, 0.92) !important;
+      border-color: rgba(148, 163, 184, 0.28) !important;
+      color: #f1f5f9 !important;
+    }
+    html.dark-theme .lv-kbd-hint {
+      background: #233362 !important;
+      color: #dbeafe !important;
+    }
+    /* Override inline white backgrounds hardcoded inside Lexivo HTML/JS */
     html.dark-theme [style*="background:#fff"],
     html.dark-theme [style*="background: #fff"],
     html.dark-theme [style*="background:#ffffff"],
@@ -2981,13 +3423,13 @@
     html.dark-theme [style*="background: #f1f5f9"] {
       background: #152042 !important;
       color: #f1f5f9 !important;
-      border-color: rgba(148, 163, 184, 0.24) !important;
+      border-color: rgba(148, 163, 184, 0.26) !important;
     }
     html.dark-theme [style*="background:#eff6ff"],
     html.dark-theme [style*="background: #eff6ff"] {
       background: rgba(59, 130, 246, 0.22) !important;
       color: #bfdbfe !important;
-      border-color: rgba(96, 165, 250, 0.42) !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
     }
     html.dark-theme [style*="color:#0f172a"],
     html.dark-theme [style*="color: #0f172a"],
@@ -3068,14 +3510,14 @@
         <h1 id="brandHomeBtn" title="Về Trang chủ">Lexivo</h1>
       </div>
       <nav class="mode-tabs" aria-label="Chế độ học">
-        <button type="button" class="mode-tab active" id="tabHomeBtn">🏠 Trang chủ</button>
-        <button type="button" class="mode-tab" id="tabDictBtn">🔍 Từ điển</button>
-        <button type="button" class="mode-tab" id="tabStudyBtn">🃏 Luyện thẻ</button>
-        <button type="button" class="mode-tab" id="tabGamesBtn">🎮 Trò chơi</button>
-        <button type="button" class="mode-tab" id="tabCorpusBtn">📚 Corpus <span class="tab-count" id="corpusCountBadge">8</span></button>
-        <button type="button" class="mode-tab hidden" id="tabManagerBtn">🎓 Quản lý</button>
+        <button type="button" class="mode-tab active" id="tabHomeBtn">Trang chủ</button>
+        <button type="button" class="mode-tab" id="tabDictBtn">Từ điển</button>
+        <button type="button" class="mode-tab" id="tabStudyBtn">Luyện thẻ</button>
+        <button type="button" class="mode-tab" id="tabGamesBtn">Trò chơi</button>
+        <button type="button" class="mode-tab" id="tabCorpusBtn">Corpus <span class="tab-count" id="corpusCountBadge">8</span></button>
+        <button type="button" class="mode-tab hidden" id="tabManagerBtn">Giao bài &amp; Theo dõi</button>
       </nav>
-      <button type="button" id="lexivoThemeToggleBtn" title="Đổi Light Study / Dark Mode">🌙 Tối</button>
+      <button type="button" id="lexivoThemeToggleBtn" title="Đổi giao diện Sáng / Tối">Tối</button>
     </header>
 
     <!-- CHẾ ĐỘ 0: TRANG CHỦ & WORD OF THE DAY -->
@@ -3087,20 +3529,20 @@
           <div class="home-srs-sub" id="homeSrsSub">Kho từ cá nhân: 8 từ · 3 bộ thẻ</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn-mini hidden" id="openManagerFromHomeBtn" style="background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe;">🎓 Quản lý lớp</button>
-          <button type="button" class="btn-mini neutral hidden" id="openJoinClassBtn" title="Nhập hoặc đổi mã lớp học">🏫 Mã lớp học</button>
-          <button type="button" class="btn-mini neutral" id="openSyncFromHomeBtn" title="Tài khoản &amp; Đồng bộ Cloud">☁️ Đồng bộ</button>
-          <button type="button" class="btn-mini danger hidden" id="homeQuickLogoutBtn" title="Đăng xuất tài khoản">🚪 Đăng xuất</button>
-          <button type="button" class="home-cta-btn" id="homeStartStudyBtn">Bắt đầu ôn ngay →</button>
+          <button type="button" class="btn-mini hidden" id="openManagerFromHomeBtn">Giao bài từ vựng</button>
+          <button type="button" class="btn-mini neutral hidden" id="openJoinClassBtn" title="Nhập hoặc đổi mã lớp học">Mã lớp học</button>
+          <button type="button" class="btn-mini neutral" id="openSyncFromHomeBtn" title="Tài khoản &amp; Đồng bộ Cloud">Đồng bộ</button>
+          <button type="button" class="btn-mini danger hidden" id="homeQuickLogoutBtn" title="Đăng xuất tài khoản">Đăng xuất</button>
+          <button type="button" class="home-cta-btn" id="homeStartStudyBtn">Bắt đầu ôn ngay</button>
         </div>
       </div>
 
       <div class="student-banner hidden" id="studentBanner">
         <div>
-          <div class="student-banner-title" id="studentBannerTitle">🎓 Học viên</div>
+          <div class="student-banner-title" id="studentBannerTitle">Học viên</div>
           <div class="student-banner-sub" id="studentBannerSub">Chế độ chỉ học theo bộ từ và bài tập được giáo viên cấp.</div>
         </div>
-        <button type="button" class="btn-mini neutral" id="switchClassFromBannerBtn">🔑 Đổi mã lớp</button>
+        <button type="button" class="btn-mini neutral" id="switchClassFromBannerBtn">Đổi mã lớp</button>
       </div>
 
       <section class="assignments-card hidden" id="homeAssignmentsCard">
@@ -3114,17 +3556,17 @@
       <section class="assignments-card hidden" id="homeLeaderboardCard">
         <div class="assignments-head">
           <h3>🏆 Bảng xếp hạng tuần của lớp</h3>
-          <span class="streak-pill" id="homeMyStreakBadge">🔥 Chuỗi: 0 ngày</span>
+          <span class="streak-pill" id="homeMyStreakBadge">Chuỗi: 0 ngày</span>
         </div>
         <div class="assign-list" id="homeLeaderboardList"></div>
       </section>
 
       <article class="wotd-card" id="wotdCard">
         <div class="wotd-top-bar">
-          <span class="wotd-eyebrow" id="wotdEyebrow">✨ Word of the Day</span>
+          <span class="wotd-eyebrow" id="wotdEyebrow">Word of the Day</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn-mini neutral" id="wotdNextBtn">🔄 Đổi từ khác</button>
-            <button type="button" class="btn-mini manager-only" id="wotdSaveBtn">⚡ Lưu vào bộ thẻ</button>
+            <button type="button" class="btn-mini neutral" id="wotdNextBtn">Đổi từ khác</button>
+            <button type="button" class="btn-mini manager-only" id="wotdSaveBtn">Lưu vào bộ thẻ</button>
           </div>
         </div>
 
@@ -3138,8 +3580,8 @@
             <div class="cambridge-labels" id="wotdLabels" style="margin-top:6px;"></div>
           </div>
           <div class="audio-group">
-            <button type="button" class="speak-btn uk" id="wotdUkBtn">🔊 UK</button>
-            <button type="button" class="speak-btn us" id="wotdUsBtn">🔊 US</button>
+            <button type="button" class="speak-btn uk" id="wotdUkBtn">UK</button>
+            <button type="button" class="speak-btn us" id="wotdUsBtn">US</button>
           </div>
         </div>
 
@@ -3154,7 +3596,7 @@
         </div>
 
         <div class="wotd-story-box">
-          <span class="wotd-story-title">💡 Fun Fact</span>
+          <span class="wotd-story-title">Fun Fact</span>
           <p class="wotd-story-text" id="wotdStory"></p>
         </div>
 
@@ -3169,22 +3611,22 @@
         </div>
 
         <div class="field-block hidden" id="wotdLiveNewsSection">
-          <span class="field-label">🌐 Trích dẫn báo chí quốc tế gần đây (The Guardian)</span>
+          <span class="field-label">Trích dẫn báo chí quốc tế gần đây (The Guardian)</span>
           <div class="wotd-news-list" id="wotdLiveNewsList"></div>
         </div>
       </article>
 
       <div class="home-quick-grid">
         <button type="button" class="home-quick-tile" id="homeQuickGamesBtn">
-          <strong>🎮 4 Trò chơi luyện từ</strong>
+          <strong>4 Trò chơi luyện từ</strong>
           <span>Ghép cặp, Điền từ, Phản xạ & Chính tả</span>
         </button>
         <button type="button" class="home-quick-tile" id="homeQuickCorpusBtn">
-          <strong>📚 Corpus A–Z</strong>
+          <strong>Corpus A-Z</strong>
           <span>Xem & quản lý toàn bộ từ đã lưu</span>
         </button>
         <button type="button" class="home-quick-tile" id="homeQuickDictBtn">
-          <strong>🔍 Tra từ điển</strong>
+          <strong>Tra từ điển</strong>
           <span>Tra đa nguồn & lưu 1 chạm vào bộ thẻ</span>
         </button>
       </div>
@@ -3200,15 +3642,16 @@
         <div class="deck-action-group manager-only">
           <button type="button" class="btn-mini neutral" id="openNewDeckBtn">+ Bộ mới</button>
           <button type="button" class="btn-mini" id="openAddWordBtn">+ Thêm từ</button>
-          <button type="button" class="btn-mini neutral" id="openCsvBtn">📥 CSV</button>
-          <button type="button" class="btn-mini danger hidden" id="openDeleteDeckBtn" title="Xóa bộ thẻ đang chọn">🗑️ Xóa bộ</button>
+          <button type="button" class="btn-mini neutral" id="openCsvBtn">CSV</button>
+          <button type="button" class="btn-mini danger hidden" id="openDeleteDeckBtn" title="Xóa bộ thẻ đang chọn">Xóa bộ</button>
         </div>
       </div>
 
+      <div id="studyAssignBanner" class="lv-study-assign-pill hidden"></div>
       <div class="srs-toolbar">
         <div class="toolbar-left">
           <button type="button" class="reverse-toggle" id="reverseToggleBtn" title="Đảo chiều: Hiện nghĩa Anh-Việt ở mặt trước, nhớ ra từ ở mặt sau">
-            🔁 Đảo chiều: Tắt
+            Đảo chiều: Tắt
           </button>
         </div>
         <div class="anki-counters" aria-label="Thống kê thẻ Anki">
@@ -3232,7 +3675,7 @@
         <p style="font-size: 0.86rem;">Bạn có thể nạp ngay file bảng .csv từ Excel/Google Sheets vào bộ thẻ này.</p>
         <div class="empty-actions">
           <button type="button" class="btn-mini manager-only" id="openAddWordFromEmptyBtn">+ Thêm từ mới</button>
-          <button type="button" class="btn-mini neutral manager-only" id="openCsvFromEmptyBtn">📥 Nạp file .csv vào bộ này</button>
+          <button type="button" class="btn-mini neutral manager-only" id="openCsvFromEmptyBtn">Nạp file .csv vào bộ này</button>
           <button type="button" class="btn-ghost" id="backToAllDecksBtn">Xem tất cả bộ thẻ</button>
         </div>
       </div>
@@ -3243,7 +3686,7 @@
           Tất cả thẻ trong bộ này đã được lên lịch nhắc lại đúng thời điểm quên. Bạn có thể chuyển sang tab Trò chơi để củng cố thêm!
         </p>
         <div class="empty-actions">
-          <button type="button" class="btn-mini" id="goGamesFromDoneBtn">🎮 Chơi game luyện từ</button>
+          <button type="button" class="btn-mini" id="goGamesFromDoneBtn">Chơi game luyện từ</button>
           <button type="button" class="btn-ghost" id="resetSrsFromDoneBtn">↺ Ôn lại bộ này từ đầu</button>
         </div>
       </div>
@@ -3258,10 +3701,10 @@
           </div>
           <div class="audio-group" id="cardAudioGroup">
             <button type="button" class="speak-btn uk" id="speakUkBtn" aria-label="Nghe phát âm Anh-Anh">
-              🔊 UK
+              UK
             </button>
             <button type="button" class="speak-btn us" id="speakUsBtn" aria-label="Nghe phát âm Anh-Mỹ">
-              🔊 US
+              US
             </button>
           </div>
         </div>
@@ -3353,10 +3796,10 @@
 
       <div class="secondary-bar" id="studySecondaryBar">
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn-ghost" id="shuffleBtn">🔀 Xáo trộn</button>
-          <button type="button" class="btn-ghost manager-only" id="editCurrentCardBtn">✏️ Sửa thẻ</button>
-          <button type="button" class="btn-ghost manager-only" id="deleteCurrentCardBtn" style="color: #dc2626; border-color: #fecaca;">🗑️ Xóa thẻ</button>
-          <button type="button" class="btn-ghost" id="resetSrsBtn">↺ Đặt lại lịch SRS</button>
+          <button type="button" class="btn-ghost" id="shuffleBtn">Xáo trộn</button>
+          <button type="button" class="btn-ghost manager-only" id="editCurrentCardBtn">Sửa thẻ</button>
+          <button type="button" class="btn-ghost manager-only" id="deleteCurrentCardBtn" style="color: #dc2626; border-color: #fca5a5;">Xóa thẻ</button>
+          <button type="button" class="btn-ghost" id="resetSrsBtn">Đặt lại lịch SRS</button>
         </div>
 
       </div>
@@ -3370,47 +3813,48 @@
           <span style="font-size: 0.82rem; font-weight: 700; color: var(--muted);">Nguồn từ:</span>
           <select class="filter-select" id="gameDeckSelect" style="width: auto; min-width: 165px;" aria-label="Chọn bộ thẻ để chơi game"></select>
         </div>
-        <button type="button" class="sound-toggle" id="soundToggleBtn">🔊 Âm thanh: Bật</button>
+        <button type="button" class="sound-toggle" id="soundToggleBtn">Âm thanh: Bật</button>
       </div>
 
       <div class="game-selector-grid" id="gameMenuGrid">
         <button type="button" class="game-card-pick" id="startMatchGameBtn">
-          <span class="game-icon match">⚡</span>
+          <span class="game-tag-badge match">Tốc độ 60s</span>
           <h3>Ghép Cặp Tốc Độ</h3>
           <p>Nối nhanh Từ vựng với Nghĩa Việt trong 60 giây để nhân điểm Combo.</p>
           <span class="game-best" id="bestMatchBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startClozeGameBtn">
-          <span class="game-icon cloze">🧩</span>
+          <span class="game-tag-badge cloze">Ngữ cảnh</span>
           <h3>Điền Từ Ngữ Cảnh</h3>
           <p>Đọc câu ví dụ IELTS bị che từ chính và chọn đúng từ điền vào chỗ trống.</p>
           <span class="game-best" id="bestClozeBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startReflexGameBtn">
-          <span class="game-icon reflex">🎯</span>
+          <span class="game-tag-badge reflex">Phản xạ 10s</span>
           <h3>Phản Xạ IELTS</h3>
           <p>Đố nhanh 10s/câu: Nghĩa Việt, chọn từ đúng ngữ cảnh/sắc thái, Collocation & Synonym.</p>
           <span class="game-best" id="bestReflexBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startSpellingGameBtn">
-          <span class="game-icon spelling">⌨️</span>
+          <span class="game-tag-badge spelling">Chính tả</span>
           <h3>Luyện Chính Tả (Spelling)</h3>
-          <p>Xem nghĩa Anh–Việt & gợi ý chữ cái rồi tự gõ chuẩn từng ký tự để nhớ sâu mặt chữ.</p>
+          <p>Xem nghĩa Anh-Việt & gợi ý chữ cái rồi tự gõ chuẩn từng ký tự để nhớ sâu mặt chữ.</p>
           <span class="game-best" id="bestSpellingBadge">Kỷ lục: 0</span>
         </button>
       </div>
 
       <div class="game-stage hidden" id="gameStage">
+        <canvas id="gameBackdropCanvas" aria-hidden="true"></canvas>
         <div class="game-hud">
           <div class="hud-pills">
             <span class="hud-pill score" id="hudScore">Điểm: 0</span>
-            <span class="hud-pill combo" id="hudCombo">🔥 Combo x1</span>
-            <span class="hud-pill timer" id="hudTimer">⏱ 60s</span>
+            <span class="hud-pill combo" id="hudCombo">Combo x1</span>
+            <span class="hud-pill timer" id="hudTimer">60s</span>
           </div>
-          <button type="button" class="btn-ghost" id="exitGameBtn">← Đổi game</button>
+          <button type="button" class="btn-ghost" id="exitGameBtn">Thoát game</button>
         </div>
 
         <div class="timer-bar-track" id="gameTimerBarWrap">
@@ -3421,7 +3865,7 @@
       </div>
     </section>
 
-    <!-- CHẾ ĐỘ 3: CORPUS (DANH SÁCH TỪ RÚT GỌN SẮP XẾP A–Z) -->
+    <!-- CHẾ ĐỘ 3: CORPUS (DANH SÁCH TỪ RÚT GỌN SẮP XẾP A-Z) -->
     <section class="corpus-panel hidden" id="corpusView">
       <div class="search-box">
         <div class="dict-search-row">
@@ -3436,16 +3880,16 @@
       </div>
 
       <div class="corpus-status">
-        <span id="corpusSummaryText">Đang hiện 8 từ (sắp xếp A–Z)</span>
+        <span id="corpusSummaryText">Đang hiện 8 từ (sắp xếp A-Z)</span>
         <div class="corpus-status-actions">
           <button type="button" class="btn-mini manager-only" id="corpusAddWordBtn">+ Thêm từ</button>
-          <button type="button" class="btn-mini neutral manager-only" id="corpusCsvBtn">📥 CSV</button>
-          <button type="button" class="btn-mini neutral" id="openSyncFromCorpusBtn" title="Đồng bộ Cloud & Sao lưu JSON">☁️ Đồng bộ</button>
-          <button type="button" class="btn-mini danger hidden manager-only" id="corpusDeleteDeckBtn" title="Xóa bộ thẻ đang lọc">🗑️ Xóa bộ</button>
+          <button type="button" class="btn-mini neutral manager-only" id="corpusCsvBtn">CSV</button>
+          <button type="button" class="btn-mini neutral" id="openSyncFromCorpusBtn" title="Đồng bộ Cloud & Sao lưu JSON">Đồng bộ</button>
+          <button type="button" class="btn-mini danger hidden manager-only" id="corpusDeleteDeckBtn" title="Xóa bộ thẻ đang lọc">Xóa bộ</button>
         </div>
       </div>
 
-      <div class="corpus-az-bar hidden" id="corpusAzBar" aria-label="Chuyển nhanh theo chữ cái A–Z"></div>
+      <div class="corpus-az-bar hidden" id="corpusAzBar" aria-label="Chuyển nhanh theo chữ cái A-Z"></div>
 
       <div class="corpus-list" id="corpusAzList"></div>
     </section>
@@ -3460,7 +3904,7 @@
             id="dictLookupInput"
             placeholder="Nhập bất kỳ từ tiếng Anh nào (VD: ephemeral, mitigate, ubiquitous)..."
           />
-          <button type="button" class="btn btn-primary" id="dictLookupBtn" style="padding: 10px 16px; white-space: nowrap;">🔍 Tra từ</button>
+          <button type="button" class="btn btn-primary" id="dictLookupBtn" style="padding: 10px 16px; white-space: nowrap;">Tra từ</button>
         </div>
         <div class="dict-quick-chips" id="dictQuickChipsBar">
           <span>Thử nhanh:</span>
@@ -3475,7 +3919,7 @@
 
       <div id="dictResultArea">
         <div class="empty-state">
-          <strong>Tra cứu từ điển Anh–Anh trực tuyến</strong>
+          <strong>Tra cứu từ điển Anh-Anh trực tuyến</strong>
           <p style="font-size: 0.86rem; max-width: 440px;">
             Nhập một từ tiếng Anh để xem phiên âm IPA, phát âm chuẩn, định nghĩa, ví dụ, đồng nghĩa/trái nghĩa, mở nhanh trên <strong>Cambridge</strong> hoặc <strong>Oxford</strong>, và bấm <strong>+ Lưu vào bộ thẻ</strong> chỉ với 1 chạm.
           </p>
@@ -3487,21 +3931,21 @@
     <section id="managerView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="mgr-page-header">
         <div>
-          <h2 style="margin:0; font-size:1.2rem; font-weight:900;">🎓 Trung tâm Quản lý Lớp học</h2>
+          <h2 style="margin:0; font-size:1.22rem; font-weight:900;">Trung tâm Giao bài &amp; Theo dõi Từ vựng</h2>
           <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Tạo lớp, quản lý học viên, theo dõi tiến độ trực quan, giao bài tập &amp; Mini Test.</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-mini neutral" id="mgrOpenAccountBtn">👤 Tài khoản</button>
-          <button type="button" class="btn-mini danger" id="mgrQuickLogoutBtn">🚪 Đăng xuất</button>
-          <button type="button" class="btn-mini neutral" id="mgrBackHomeBtn">← Về Trang chủ</button>
+          <button type="button" class="btn-mini neutral" id="mgrOpenAccountBtn">Tài khoản</button>
+          <button type="button" class="btn-mini danger" id="mgrQuickLogoutBtn">Đăng xuất</button>
+          <button type="button" class="btn-mini neutral" id="mgrBackHomeBtn">Về Trang chủ</button>
         </div>
       </div>
 
       <div class="mgr-tabs">
-        <button type="button" class="mgr-tab-btn active" data-mgr-tab="classes">🏫 Lớp học &amp; Học viên</button>
-        <button type="button" class="mgr-tab-btn" data-mgr-tab="students">📊 Theo dõi học viên</button>
-        <button type="button" class="mgr-tab-btn" data-mgr-tab="assignments">📝 Giao bài &amp; Mini Test</button>
-        <button type="button" class="mgr-tab-btn" data-mgr-tab="rules">🔒 Luật bảo mật</button>
+        <button type="button" class="mgr-tab-btn active" data-mgr-tab="classes">Lớp học &amp; Học viên</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="students">Theo dõi học viên</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="assignments">Giao bài từ vựng</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="rules">Luật bảo mật</button>
       </div>
 
       <!-- Tab 1: Lớp học & Học viên trong lớp -->
@@ -3522,7 +3966,7 @@
       <div id="mgrTabStudents" class="hidden">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
           <div style="font-weight:700; font-size:0.9rem;">Chọn lớp để xem chi tiết tiến độ học viên:</div>
-          <button type="button" class="btn-mini" id="mgrExportCsvBtn" style="background:#0f766e; border-color:#0f766e; color:#fff;">📥 Xuất báo cáo lớp (.csv)</button>
+          <button type="button" class="btn-mini" id="mgrExportCsvBtn">Xuất báo cáo lớp (.csv)</button>
         </div>
         <div class="mgr-class-grid" id="mgrTrackClassSelector"></div>
         <div id="mgrTrackDashboard" class="hidden">
@@ -3543,9 +3987,9 @@
             <div class="form-row" style="margin:0;">
               <label for="mgrAssignTypeSelect">Loại bài giao</label>
               <select class="modal-input" id="mgrAssignTypeSelect">
-                <option value="vocab">📚 Bài tập từ vựng (SRS / Game)</option>
-                <option value="vocab_test">⏱️ Mini Test Từ vựng (Tính giờ &amp; Tự chấm)</option>
-                <option value="cd_test">🎧📖 Mini Test Đọc / Nghe (CD-IELTS JSON)</option>
+                <option value="vocab">Bài tập từ vựng (SRS / Game)</option>
+                <option value="vocab_test">Mini Test Từ vựng (Tính giờ &amp; Tự chấm)</option>
+                <option value="cd_test">Mini Test Đọc / Nghe (CD-IELTS JSON)</option>
               </select>
             </div>
           </div>
@@ -3561,11 +4005,11 @@
             <div class="form-row" style="margin:0;" id="mgrAssignModeWrap">
               <label for="mgrAssignModeSelect">Chế độ học</label>
               <select class="modal-input" id="mgrAssignModeSelect">
-                <option value="srs">🃏 Luyện thẻ SRS</option>
-                <option value="match">🧩 Game: Ghép cặp</option>
-                <option value="cloze">✍️ Game: Điền từ</option>
-                <option value="reflex">⚡ Game: Phản xạ</option>
-                <option value="spelling">🔤 Game: Chính tả</option>
+                <option value="srs">Luyện thẻ SRS</option>
+                <option value="match">Game: Ghép cặp</option>
+                <option value="cloze">Game: Điền từ</option>
+                <option value="reflex">Game: Phản xạ</option>
+                <option value="spelling">Game: Chính tả</option>
               </select>
             </div>
             <div class="form-row hidden" style="margin:0;" id="mgrAssignTimeWrap">
@@ -3584,7 +4028,7 @@
           <div id="mgrAssignCdWrap" class="hidden" style="margin-bottom:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
               <label for="mgrAssignCdJsonInput" style="font-size:0.8rem; font-weight:700;">Nội dung đề Đọc / Nghe (JSON)</label>
-              <button type="button" class="btn-mini neutral" id="mgrLoadSampleCdJsonBtn">📋 Nạp mẫu đề Đọc hiểu</button>
+              <button type="button" class="btn-mini neutral" id="mgrLoadSampleCdJsonBtn">Nạp mẫu đề Đọc hiểu</button>
             </div>
             <textarea id="mgrAssignCdJsonInput" class="modal-input" rows="7" style="font-family:monospace; font-size:0.76rem;" placeholder='{"passage":"...","audioUrl":"","questions":[{"prompt":"...","options":["A","B","C","D"],"answer":0}]}'></textarea>
           </div>
@@ -3599,7 +4043,7 @@
           <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">🔒 Firestore Security Rules (dành cho Production Mode)</div>
           <p style="font-size:0.78rem; color:var(--muted); margin:0 0 8px 0;">Khi hết hạn Test Mode (30 ngày) hoặc muốn khóa chặt quyền học viên ở cấp máy chủ, hãy vào Firebase Console -> Firestore Database -> Rules và dán đoạn luật dưới đây:</p>
           <textarea id="mgrRulesTextarea" class="modal-input" rows="13" readonly style="font-family:monospace; font-size:0.75rem; background:#0f172a; color:#e2e8f0;"></textarea>
-          <button type="button" class="btn" id="mgrCopyRulesBtn" style="margin-top:8px; padding:7px 14px; font-size:0.82rem;">📋 Sao chép Rules</button>
+          <button type="button" class="btn" id="mgrCopyRulesBtn" style="margin-top:8px; padding:7px 14px; font-size:0.82rem;">Sao chép Rules</button>
         </div>
       </div>
     </section>
@@ -3608,7 +4052,7 @@
     <section id="miniTestView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <div class="mt-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <div>
-          <h2 id="mtTitle" style="margin:0; font-size:1.08rem; font-weight:800;">⏱️ Mini Test</h2>
+          <h2 id="mtTitle" style="margin:0; font-size:1.08rem; font-weight:800;">Mini Test</h2>
           <div id="mtSubtitle" style="font-size:0.8rem; color:var(--muted);"></div>
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
@@ -3679,7 +4123,7 @@
 
       <div class="csv-tools-row">
         <button type="button" class="btn-mini" id="downloadSampleCsvBtn">⬇️ Tải file .csv mẫu (Cambridge)</button>
-        <button type="button" class="btn-ghost" id="exportCorpusCsvBtn">📤 Xuất kho hiện tại (.csv)</button>
+        <button type="button" class="btn-ghost" id="exportCorpusCsvBtn">Xuất kho hiện tại (.csv)</button>
         <button type="button" class="btn-ghost" id="restoreDefaultCorpusBtn" style="color: #dc2626; border-color: #fecaca;">↺ Khôi phục 8 từ mẫu</button>
       </div>
 
@@ -3897,14 +4341,14 @@
           <div style="font-size:0.78rem; color:#1e40af; margin-top:2px;" id="fbRoleLabel">Tài khoản cá nhân</div>
           <div id="fbSyncStatusLabel" style="font-size:0.75rem; color:#15803d; margin-top:4px;">✅ Đã đồng bộ</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
-            <button type="button" class="btn-mini" id="fbSyncNowBtn">🔄 Đồng bộ</button>
-            <button type="button" class="btn-mini hidden" id="openManagerFromSyncBtn" style="background:#7c3aed; color:#fff; border-color:#7c3aed;">🎓 Quản lý lớp</button>
-            <button type="button" class="btn-mini danger" id="fbLogoutBtn" style="margin-left:auto;">🚪 Đăng xuất</button>
+            <button type="button" class="btn-mini" id="fbSyncNowBtn">Đồng bộ</button>
+            <button type="button" class="btn-mini hidden" id="openManagerFromSyncBtn">Quản lý lớp</button>
+            <button type="button" class="btn-mini danger" id="fbLogoutBtn" style="margin-left:auto;">Đăng xuất</button>
           </div>
           <div id="claimManagerBox" class="hidden" style="margin-top:10px; padding-top:8px; border-top:1px dashed #86efac;">
             <div style="display:flex; gap:6px; align-items:center;">
               <input type="text" class="modal-input" id="claimManagerCodeInput" placeholder="Nhập mã Manager..." style="flex:1; padding:6px 10px; font-size:0.8rem;" />
-              <button type="button" class="btn-mini" id="claimManagerBtn" style="background:#fef3c7; border-color:#fcd34d; color:#92400e; white-space:nowrap;">👑 Kích hoạt Manager</button>
+              <button type="button" class="btn-mini" id="claimManagerBtn" style="white-space:nowrap;">Kích hoạt Manager</button>
             </div>
           </div>
         </div>
@@ -3919,7 +4363,7 @@
             <input type="password" class="modal-input" id="fbNewPassInput" placeholder="Mật khẩu mới" style="flex:1; min-width:120px;" autocomplete="new-password" />
             <button type="button" class="btn-mini neutral" id="fbChangePassBtn">Đổi MK</button>
           </div>
-          <button type="button" class="btn-mini neutral" id="fbSendResetInAppBtn" style="font-size:0.74rem;">📧 Gửi email đặt lại mật khẩu</button>
+          <button type="button" class="btn-mini neutral" id="fbSendResetInAppBtn" style="font-size:0.74rem;">Gửi email đặt lại mật khẩu</button>
           <div id="fbProfileMsgText" style="margin-top:6px; font-size:0.78rem;" class="hidden"></div>
         </div>
       </div>
@@ -3927,8 +4371,8 @@
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid #e2e8f0; flex-wrap:wrap;">
         <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">Sao lưu tệp:</span>
         <div style="display:flex; gap:6px;">
-          <button type="button" class="btn-mini neutral" id="exportBackupJsonBtn">💾 Xuất .json</button>
-          <button type="button" class="btn-mini neutral" id="importBackupJsonBtn">📂 Nhập .json</button>
+          <button type="button" class="btn-mini neutral" id="exportBackupJsonBtn">Xuất .json</button>
+          <button type="button" class="btn-mini neutral" id="importBackupJsonBtn">Nhập .json</button>
           <input type="file" id="importBackupJsonInput" accept=".json,application/json" class="hidden" />
         </div>
       </div>
@@ -4185,10 +4629,49 @@
 
     const DAY_MS = 24 * 60 * 60 * 1000;
 
+    function normalizeCorpusItem(raw, idx) {
+      if (!raw || typeof raw !== "object") return null;
+      const word = String(raw.word || raw.term || "").trim();
+      if (!word) return null;
+      const normKey = word.toLowerCase().replace(/\s*\([^)]*\)\s*$/g, "").trim();
+      const ref = (Array.isArray(DEFAULT_CORPUS) ? DEFAULT_CORPUS : []).find(d => {
+        const dk = String(d.word || "").toLowerCase().replace(/\s*\([^)]*\)\s*$/g, "").trim();
+        return dk === normKey;
+      }) || null;
+      const viDef = String(raw.viDef || raw.meaning_vi || raw.viMeaning || raw.meaningVi || raw.meaning || raw.vi || raw.translation || (ref && ref.viDef) || "").trim();
+      const enDef = String(raw.enDef || raw.definition_en || raw.meaningEn || raw.definition || raw.def || raw.en || (ref && ref.enDef) || "").trim();
+      const examples = Array.isArray(raw.examples) && raw.examples.filter(Boolean).length
+        ? raw.examples.filter(Boolean).map(String)
+        : (raw.example ? [String(raw.example)] : ((ref && Array.isArray(ref.examples)) ? [...ref.examples] : []));
+      const regRaw = Array.isArray(raw.register) ? raw.register.filter(Boolean).join(", ") : (raw.register || (ref && ref.register) || "");
+      return {
+        ...raw,
+        id: raw.id || ("w_norm_" + idx + "_" + normKey.replace(/[^a-z0-9]/g, "")),
+        deck: String(raw.deck || (ref && ref.deck) || "IELTS Mock").trim(),
+        word,
+        cefr: String(raw.cefr || (ref && ref.cefr) || "C1"),
+        register: String(regRaw),
+        attitude: String(raw.attitude || (ref && ref.attitude) || ""),
+        grammar: String(raw.grammar || (ref && ref.grammar) || ""),
+        ipaUk: String(raw.ipaUk || raw.ipa || (ref && ref.ipaUk) || ""),
+        ipaUs: String(raw.ipaUs || raw.ipa || (ref && ref.ipaUs) || ""),
+        enDef: enDef || viDef || ("Academic IELTS item: " + word),
+        viDef: viDef || enDef || ("Từ vựng học thuật: " + word),
+        examples,
+        collocations: Array.isArray(raw.collocations) ? raw.collocations : ((ref && ref.collocations) || []),
+        synonyms: Array.isArray(raw.synonyms) ? raw.synonyms : ((ref && ref.synonyms) || []),
+        antonyms: Array.isArray(raw.antonyms) ? raw.antonyms : ((ref && ref.antonyms) || []),
+        wordFamily: Array.isArray(raw.wordFamily) ? raw.wordFamily : ((ref && ref.wordFamily) || [])
+      };
+    }
+
     function loadCorpus() {
       try {
         const saved = JSON.parse(localStorage.getItem("ielts_vocab_corpus_v1") || "null");
-        if (Array.isArray(saved)) return saved;
+        if (Array.isArray(saved) && saved.length) {
+          const normalized = saved.map((it, i) => normalizeCorpusItem(it, i)).filter(Boolean);
+          if (normalized.length) return normalized;
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CORPUS));
     }
@@ -4198,6 +4681,7 @@
         localStorage.setItem("ielts_vocab_corpus_v1", JSON.stringify(vocabCorpus));
       } catch (e) {}
       if (typeof markLocalModified === "function") markLocalModified();
+      if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_corpus_v1"]);
     }
 
     let vocabCorpus = loadCorpus();
@@ -4220,15 +4704,23 @@
         osc.connect(gain);
         gain.connect(audioCtx.destination);
 
+        const comboBoost = Math.min(8, Math.max(0, (typeof gameCombo === "number" ? gameCombo : 1) - 1));
         if (type === "correct") {
+          const semitoneRatio = Math.pow(2, comboBoost / 12);
+          const base = 523.25 * semitoneRatio;
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.498, now + 0.11);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
           osc.start(now);
-          osc.stop(now + 0.23);
+          osc.stop(now + 0.25);
+          if (comboBoost >= 2 && typeof window.__lvComboFanfare === "function") {
+            window.__lvComboFanfare(comboBoost + 1);
+          }
+          if (typeof window.__lvSpawnFx === "function") window.__lvSpawnFx("correct", comboBoost + 1);
         } else if (type === "wrong") {
+          if (typeof window.__lvSpawnFx === "function") window.__lvSpawnFx("wrong", 0);
           osc.type = "sawtooth";
           osc.frequency.setValueAtTime(220, now);
           osc.frequency.linearRampToValueAtTime(150, now + 0.16);
@@ -4429,6 +4921,7 @@
         localStorage.setItem("ielts_vocab_decks_v1", JSON.stringify(decks));
       } catch (e) {}
       if (typeof markLocalModified === "function") markLocalModified();
+      if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_decks_v1"]);
     }
 
     // 5. KẾT NỐI GIAO DIỆN
@@ -4476,7 +4969,7 @@
     const openAddWordBtn = document.getElementById("openAddWordBtn");
     const openCsvBtn = document.getElementById("openCsvBtn");
 
-    // Giao diện Corpus A–Z
+    // Giao diện Corpus A-Z
     const corpusSearchInput = document.getElementById("corpusSearchInput");
     const corpusDeckFilter = document.getElementById("corpusDeckFilter");
     const corpusSummaryText = document.getElementById("corpusSummaryText");
@@ -5235,10 +5728,10 @@
     function toggleReverseMode() {
       isReverseMode = !isReverseMode;
       reverseToggleBtn.classList.toggle("active", isReverseMode);
-      reverseToggleBtn.textContent = isReverseMode ? "🔁 Đảo chiều: Nghĩa → Từ" : "🔁 Đảo chiều: Tắt";
+      reverseToggleBtn.textContent = isReverseMode ? "Đảo chiều: Nghĩa → Từ" : "Đảo chiều: Tắt";
       isFlipped = false;
       renderCard();
-      showToast(isReverseMode ? "Đã bật thẻ đảo chiều (Nghĩa Anh–Việt → Nhớ ra Từ)." : "Đã quay về thẻ thường (Từ → Nghĩa).");
+      showToast(isReverseMode ? "Đã bật thẻ đảo chiều (Nghĩa Anh-Việt → Nhớ ra Từ)." : "Đã quay về thẻ thường (Từ → Nghĩa).");
     }
 
     function renderDeckBar() {
@@ -5310,7 +5803,7 @@
         getCleanHeadword(a.word).localeCompare(getCleanHeadword(b.word), "en", { sensitivity: "base" })
       );
 
-      corpusSummaryText.textContent = `Đang hiện ${filtered.length} / ${baseItems.length} từ (sắp xếp A–Z)`;
+      corpusSummaryText.textContent = `Đang hiện ${filtered.length} / ${baseItems.length} từ (sắp xếp A-Z)`;
       corpusAzBar.innerHTML = "";
       corpusAzList.innerHTML = "";
 
@@ -5339,7 +5832,7 @@
         return a.localeCompare(b);
       });
 
-      // Thanh nhảy nhanh A–Z
+      // Thanh nhảy nhanh A-Z
       corpusAzBar.classList.remove("hidden");
       letters.forEach((letter) => {
         const btn = document.createElement("button");
@@ -5660,6 +6153,7 @@
       };
       saveSrsMap();
       if (typeof recordStudyActivity === "function") recordStudyActivity(5);
+      if (typeof window.__ielvoTrackSrsCard === "function") window.__ielvoTrackSrsCard(item, rating);
 
       studyQueue.splice(currentIndex, 1);
 
@@ -5700,6 +6194,9 @@
       stopGameTimer();
       activeGameType = null;
       gameStageEl.classList.add("hidden");
+      gameStageEl.classList.remove("is-fullscreen");
+      document.body.classList.remove("lv-game-fullscreen");
+      if (typeof window.__lvStopBackdrop === "function") window.__lvStopBackdrop();
       gameMenuGrid.classList.remove("hidden");
     }
 
@@ -5715,7 +6212,7 @@
 
     function updateHud(timerText, barPct = 100, urgent = false) {
       hudScoreEl.textContent = `Điểm: ${gameScore}`;
-      hudComboEl.textContent = `🔥 Combo x${Math.max(1, gameCombo)}`;
+      hudComboEl.textContent = `Combo x${Math.max(1, gameCombo)}`;
       hudTimerEl.textContent = timerText;
       gameTimerBarFill.style.width = `${Math.max(0, Math.min(100, barPct))}%`;
       gameTimerBarFill.classList.toggle("urgent", urgent);
@@ -5730,17 +6227,21 @@
       }
       playTone("win");
       const accuracy = gameTotalAttempts > 0 ? Math.round((gameCorrectCount / gameTotalAttempts) * 100) : 100;
+      const completedAssign = (typeof window.__ielvoTrackGameFinish === "function")
+        ? window.__ielvoTrackGameFinish(activeGameType, activeDeck, gameScore, accuracy, Math.max(1, gameMaxCombo))
+        : false;
+      if (typeof window.__lvCelebrate === "function") window.__lvCelebrate(accuracy);
 
       gameTimerBarWrap.classList.add("hidden");
       gameBodyEl.innerHTML = "";
       const box = document.createElement("div");
       box.className = "game-result-box";
       box.innerHTML = `
-        <div style="font-size: 2rem;">${isNewRecord ? "🏆" : "🎉"}</div>
+        <div class="lv-star-row" id="lvVictoryStars"></div>
         <h2 style="font-size: 1.18rem; font-weight: 800;">${title}</h2>
         <div class="result-score-big">${gameScore} điểm</div>
         <p style="font-size: 0.88rem; color: var(--muted); max-width: 390px;">
-          ${isNewRecord ? "🔥 Kỷ lục cá nhân mới! " : ""}${subtitle} · Chính xác ${accuracy}% · Combo cao nhất x${Math.max(1, gameMaxCombo)}
+          ${isNewRecord ? "Kỷ lục cá nhân mới! " : ""}${subtitle} · Chính xác ${accuracy}% · Combo cao nhất x${Math.max(1, gameMaxCombo)}
         </p>
       `;
 
@@ -5751,7 +6252,7 @@
       replayBtn.type = "button";
       replayBtn.className = "btn btn-primary";
       replayBtn.style.padding = "10px 18px";
-      replayBtn.textContent = "🔄 Chơi lại ngay";
+      replayBtn.textContent = "Chơi lại ngay";
       replayBtn.addEventListener("click", () => startGame(activeGameType));
 
       const menuBtn = document.createElement("button");
@@ -5763,8 +6264,16 @@
 
       actions.appendChild(replayBtn);
       actions.appendChild(menuBtn);
+      if (completedAssign) {
+        const badge = document.createElement("div");
+        badge.className = "assign-badge done";
+        badge.style.cssText = "margin-bottom:10px; display:inline-block; padding:5px 14px; font-size:0.82rem; font-weight:800;";
+        badge.textContent = "Đã hoàn thành bài giao từ vựng";
+        box.insertBefore(badge, actions);
+      }
       box.appendChild(actions);
       gameBodyEl.appendChild(box);
+      if (typeof window.__lvRenderVictoryStars === "function") window.__lvRenderVictoryStars(accuracy);
     }
 
     function startGame(type) {
@@ -5784,7 +6293,10 @@
 
       gameMenuGrid.classList.add("hidden");
       gameStageEl.classList.remove("hidden");
+      gameStageEl.classList.add("is-fullscreen");
+      document.body.classList.add("lv-game-fullscreen");
       gameTimerBarWrap.classList.remove("hidden");
+      if (typeof window.__lvStartBackdrop === "function") window.__lvStartBackdrop();
 
       if (type === "match") initMatchGame(pool);
       else if (type === "cloze") initClozeGame(pool);
@@ -5806,12 +6318,12 @@
       };
 
       dealMatchWave();
-      updateHud(`⏱ 60s`, 100, false);
+      updateHud(`60s`, 100, false);
 
       gameTimerId = setInterval(() => {
         gameState.timeLeft = Math.max(0, Number((gameState.timeLeft - 0.1).toFixed(1)));
         const pct = (gameState.timeLeft / gameState.maxTime) * 100;
-        updateHud(`⏱ ${Math.ceil(gameState.timeLeft)}s`, pct, gameState.timeLeft <= 12);
+        updateHud(`${Math.ceil(gameState.timeLeft)}s`, pct, gameState.timeLeft <= 12);
         if (gameState.timeLeft <= 0) {
           showGameSummary("Hết giờ Ghép Cặp!", `Bạn đã ghép đúng ${gameCorrectCount} cặp từ.`);
         }
@@ -5907,7 +6419,7 @@
           gameState.selectedWordId = null;
           gameState.selectedDefId = null;
           playTone("correct");
-          updateHud(`⏱ ${Math.ceil(gameState.timeLeft)}s`, (gameState.timeLeft / gameState.maxTime) * 100, gameState.timeLeft <= 12);
+          updateHud(`${Math.ceil(gameState.timeLeft)}s`, (gameState.timeLeft / gameState.maxTime) * 100, gameState.timeLeft <= 12);
 
           if (gameState.matchedIds.size === gameState.waveItems.length) {
             gameScore += 25;
@@ -5927,7 +6439,7 @@
           gameCombo = 0;
           playTone("wrong");
           btnEl.classList.add("wrong");
-          updateHud(`⏱ ${Math.ceil(gameState.timeLeft)}s`, (gameState.timeLeft / gameState.maxTime) * 100, gameState.timeLeft <= 12);
+          updateHud(`${Math.ceil(gameState.timeLeft)}s`, (gameState.timeLeft / gameState.maxTime) * 100, gameState.timeLeft <= 12);
           setTimeout(() => {
             gameState.selectedWordId = null;
             gameState.selectedDefId = null;
@@ -5941,7 +6453,16 @@
 
     // --- GAME 2: ĐIỀN TỪ NGỮ CẢNH ---
     function initClozeGame(pool) {
-      const candidates = shuffledCopy(pool.filter((w) => w.examples && w.examples.length > 0));
+      let candidates = shuffledCopy(pool.filter((w) => w.examples && w.examples.length > 0));
+      if (candidates.length === 0 && Array.isArray(pool) && pool.length > 0) {
+        candidates = shuffledCopy(pool.map((w) => {
+          const clean = getCleanHeadword(w.word);
+          return {
+            ...w,
+            examples: [`In IELTS academic contexts, ${clean} means: ${w.viDef || w.enDef}.`]
+          };
+        }));
+      }
       if (candidates.length === 0) {
         showToast("Các từ hiện tại chưa có câu ví dụ để chơi Điền Từ.");
         exitToGameMenu();
@@ -6208,7 +6729,7 @@
       gameTimerId = setInterval(() => {
         gameState.qTimeLeft = Math.max(0, Number((gameState.qTimeLeft - 0.1).toFixed(1)));
         const pct = (gameState.qTimeLeft / 10) * 100;
-        updateHud(`⏱ ${Math.ceil(gameState.qTimeLeft)}s · Câu ${gameState.index + 1}/${total}`, pct, gameState.qTimeLeft <= 3);
+        updateHud(`${Math.ceil(gameState.qTimeLeft)}s · Câu ${gameState.index + 1}/${total}`, pct, gameState.qTimeLeft <= 3);
         if (gameState.qTimeLeft <= 0) {
           handleReflexAnswer(null, optGrid);
         }
@@ -6904,7 +7425,7 @@
       dictResultArea.innerHTML = `
         <div class="empty-state">
           <strong>Đang tổng hợp thẻ từ điển cho "${query}"...</strong>
-          <p style="font-size: 0.84rem;">Đang lấy nghĩa Anh–Việt, IPA UK/US, ví dụ, collocations, synonyms & word family từ nhiều nguồn...</p>
+          <p style="font-size: 0.84rem;">Đang lấy nghĩa Anh-Việt, IPA UK/US, ví dụ, collocations, synonyms & word family từ nhiều nguồn...</p>
         </div>
       `;
 
@@ -7176,13 +7697,13 @@
       const ukBtn = document.createElement("button");
       ukBtn.type = "button";
       ukBtn.className = "speak-btn uk";
-      ukBtn.textContent = "🔊 UK";
+      ukBtn.textContent = "UK";
       ukBtn.addEventListener("click", () => playAudioOrTts(audioUk, "uk"));
 
       const usBtn = document.createElement("button");
       usBtn.type = "button";
       usBtn.className = "speak-btn us";
-      usBtn.textContent = "🔊 US";
+      usBtn.textContent = "US";
       usBtn.addEventListener("click", () => playAudioOrTts(audioUs, "us"));
 
       audioWrap.appendChild(ukBtn);
@@ -7391,7 +7912,7 @@
       desc.style.cssText = "font-size: 0.86rem; color: var(--muted);";
       desc.textContent = isNotFound
         ? "Hãy bấm mở nhanh trên Cambridge, Oxford, Longman hoặc Collins bên dưới, rồi thêm vào bộ thẻ:"
-        : "Khi bạn mở file ứng dụng trên trình duyệt có mạng (Chrome/Safari hoặc GitHub Pages), app sẽ tự tổng hợp đầy đủ 1 thẻ học (Nghĩa Anh–Việt, IPA, Ví dụ, Collocations, Synonyms, Word Family) từ Wiktionary + Free Dictionary + Datamuse + MyMemory. Bạn vẫn có thể mở nhanh các từ điển uy tín bên dưới:";
+        : "Khi bạn mở file ứng dụng trên trình duyệt có mạng (Chrome/Safari hoặc GitHub Pages), app sẽ tự tổng hợp đầy đủ 1 thẻ học (Nghĩa Anh-Việt, IPA, Ví dụ, Collocations, Synonyms, Word Family) từ Wiktionary + Free Dictionary + Datamuse + MyMemory. Bạn vẫn có thể mở nhanh các từ điển uy tín bên dưới:";
 
       card.appendChild(title);
       card.appendChild(desc);
@@ -7755,8 +8276,8 @@
       activeWotdItem = item;
       const todayDisplay = new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
       wotdEyebrowEl.textContent = statusNote
-        ? `✨ Word of the Day · ${todayDisplay} · ${statusNote}`
-        : `✨ Word of the Day · ${todayDisplay}`;
+        ? `Word of the Day · ${todayDisplay} · ${statusNote}`
+        : `Word of the Day · ${todayDisplay}`;
       wotdWordEl.textContent = item.word;
       wotdCefrEl.textContent = item.cefr;
       wotdIpaEl.textContent = [
@@ -7799,7 +8320,7 @@
         (w) => getCleanHeadword(w.word).toLowerCase() === getCleanHeadword(item.word).toLowerCase()
       );
       wotdSaveBtn.disabled = alreadySaved;
-      wotdSaveBtn.textContent = alreadySaved ? "✅ Đã có trong bộ thẻ" : "⚡ Lưu vào bộ thẻ";
+      wotdSaveBtn.textContent = alreadySaved ? "Đã có trong bộ thẻ" : "Lưu vào bộ thẻ";
 
       loadWotdLiveNews(item);
     }
@@ -7863,6 +8384,44 @@
       renderWordOfTheDay();
     }
 
+    window.__lexivoApi = {
+      switchMode,
+      startGame,
+      exitToGameMenu,
+      getActiveDeck: () => activeDeck,
+      setDeck: (deckName) => {
+        if (!deckName) return;
+        if (deckName === "ALL" || decks.includes(deckName)) {
+          activeDeck = deckName;
+          if (typeof gameDeckSelect !== "undefined" && gameDeckSelect) gameDeckSelect.value = deckName;
+          if (typeof renderDeckBar === "function") renderDeckBar();
+          if (typeof buildStudyQueue === "function") buildStudyQueue();
+          if (typeof renderCard === "function") renderCard();
+        }
+      },
+      getDecks: () => Array.isArray(decks) ? [...decks] : [],
+      getCorpus: () => Array.isArray(vocabCorpus) ? [...vocabCorpus] : [],
+      getMasteredCount: () => {
+        try {
+          return Object.values(srsMap || {}).filter(s => s && (s.reps >= 2 || s.interval >= 3)).length;
+        } catch (e) { return 0; }
+      },
+      getHighScores: () => ({ ...(highScores || {}) }),
+      getStreak: () => ({ ...(studyStreak || {}) }),
+      setGameDeckAndStart: (deckName, gameType) => {
+        switchMode("games");
+        if (typeof gameDeckSelect !== "undefined" && gameDeckSelect) {
+          gameDeckSelect.value = (deckName && (deckName === "ALL" || decks.includes(deckName))) ? deckName : "ALL";
+        }
+        activeDeck = deckName || "ALL";
+        setTimeout(() => startGame(gameType), 60);
+      },
+      getActiveMode: () => activeMode,
+      isGameFullscreen: () => Boolean(gameStageEl && gameStageEl.classList.contains("is-fullscreen")),
+      rateCurrentCard: (r) => rateCurrentCard(r),
+      getStudyQueueLen: () => Array.isArray(studyQueue) ? studyQueue.length : 0
+    };
+
     // 12. CHUYỂN TAB & MODAL
     function switchMode(mode) {
       if (mode !== "games") stopGameTimer();
@@ -7882,10 +8441,19 @@
       tabCorpusBtn.classList.toggle("active", mode === "corpus");
       tabDictBtn.classList.toggle("active", mode === "dict");
       if (typeof tabManagerBtn !== "undefined" && tabManagerBtn) tabManagerBtn.classList.toggle("active", mode === "manager");
-      if (mode === "manager" && typeof openManagerPage === "function") openManagerPage();
+      if (mode === "manager") {
+        if (IS_IELVO_EMBEDDED && typeof window.__ielvoRenderManager === "function") {
+          window.__ielvoRenderManager();
+        } else if (typeof openManagerPage === "function") {
+          openManagerPage();
+        }
+      }
 
       if (mode === "home") {
         updateHomeSummary();
+        if (IS_IELVO_EMBEDDED && typeof window.__ielvoRenderHomeAssigns === "function") {
+          window.__ielvoRenderHomeAssigns();
+        }
       }
       if (mode === "corpus") {
         renderCompactDeckList();
@@ -8280,7 +8848,7 @@
     // Sự kiện Trò chơi
     soundToggleBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      soundToggleBtn.textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      soundToggleBtn.textContent = soundEnabled ? "Âm thanh: Bật" : "Âm thanh: Tắt";
       if (soundEnabled) playTone("correct");
     });
     startMatchGameBtn.addEventListener("click", () => startGame("match"));
@@ -8559,6 +9127,7 @@
         if (mainAppShellEl) mainAppShellEl.classList.remove("hidden");
         const quickLogoutHomeEmb = document.getElementById("homeQuickLogoutBtn");
         if (quickLogoutHomeEmb) quickLogoutHomeEmb.classList.add("hidden");
+        if (typeof window.__ielvoRefreshVocabHub === "function") window.__ielvoRefreshVocabHub();
         return;
       }
       if (authGatePageEl) authGatePageEl.classList.toggle("hidden", Boolean(user));
@@ -8931,12 +9500,12 @@
     let miniTestRemainSec = 0;
 
     const MODE_LABELS = {
-      srs: "🃏 Luyện thẻ SRS",
+      srs: "Luyện thẻ SRS",
       match: "🧩 Ghép cặp",
       cloze: "✍️ Điền từ",
       reflex: "⚡ Phản xạ",
       spelling: "🔤 Chính tả",
-      vocab_test: "⏱️ Mini Test Từ vựng",
+      vocab_test: "Mini Test Từ vựng",
       cd_test: "🎧📖 Mini Test Đọc/Nghe"
     };
 
@@ -9000,7 +9569,7 @@
 
     function updateStreakBadgeUi() {
       if (homeMyStreakBadge) {
-        homeMyStreakBadge.textContent = `🔥 Chuỗi: ${studyStreak.streakCount || 0} ngày · 🏆 ${studyStreak.weeklyScore || 0} điểm tuần`;
+        homeMyStreakBadge.textContent = `Chuỗi: ${studyStreak.streakCount || 0} ngày | ${studyStreak.weeklyScore || 0} điểm tuần`;
       }
     }
 
@@ -9738,7 +10307,7 @@
             <strong style="font-size:0.95rem;">${cls.name}</strong>
             <span class="mgr-code-pill">${cls.joinCode}</span>
           </div>
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">👥 ${stuCount} học viên · 📚 ${deckCount} bộ từ</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">${stuCount} học viên | ${deckCount} bộ từ</div>
         `;
         tile.addEventListener("click", () => {
           selectedMgrClassId = cls.id;
@@ -10048,7 +10617,7 @@
           <span class="mgr-stat-pill">✍️ ${hs.cloze || 0}</span>
           <span class="mgr-stat-pill">⚡ ${hs.reflex || 0}</span>
           <span class="mgr-stat-pill">🔤 ${hs.spelling || 0}</span>
-          <span class="mgr-stat-pill">⏱️ Mini Test: ${mtText}</span>
+          <span class="mgr-stat-pill">Mini Test: ${mtText}</span>
         `;
         row.appendChild(pills);
         mgrStudentsList.appendChild(row);
@@ -10672,8 +11241,16 @@ service cloud.firestore {
     rebuildQueue();
     renderHome();
   </script>
+  <canvas id="gameConfettiCanvas" aria-hidden="true"></canvas>
   <script id="lexivo-ielvo-bridge">
   (function() {
+    const ASSIGN_KEY = "lexi_mock_vocab_assigns_v1";
+    const PROGRESS_KEY = "lexi_mock_vocab_progress_v1";
+    const NOTIF_KEY = "lexi_mock_notifications_v1";
+    const USERS_KEY = "lexi_mock_users_v1";
+    const CUR_USER_KEY = "lexi_mock_current_user_v1";
+    const CLASSES_KEY = "lexi_mock_classes_v1";
+
     const isEmb = (() => {
       try {
         return new URLSearchParams(window.location.search).get("embedded") === "1" || window.parent !== window;
@@ -10681,16 +11258,828 @@ service cloud.firestore {
         return true;
       }
     })();
+
+    const MODE_LABELS = {
+      srs: "Luyện thẻ SRS",
+      match: "Game Ghép cặp",
+      cloze: "Game Điền từ",
+      reflex: "Game Phản xạ",
+      spelling: "Game Chính tả"
+    };
+
+    function safeJsonGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeJsonSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+    function notifyParentSync(keys) {
+      if (isEmb && window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: "ielvo-vocab-sync", keys: Array.isArray(keys) ? keys : [keys] }, "*");
+        } catch (e) {}
+      }
+    }
+    window.__ielvoNotifySync = notifyParentSync;
+
+    function getIelvoUser() {
+      const uid = safeJsonGet(CUR_USER_KEY, null);
+      const users = safeJsonGet(USERS_KEY, []);
+      if (!uid || !Array.isArray(users)) return null;
+      return users.find(u => u && u.id === uid) || null;
+    }
+    function getIelvoClasses() {
+      const arr = safeJsonGet(CLASSES_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function getIelvoUsers() {
+      const arr = safeJsonGet(USERS_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function getVocabAssigns() {
+      const arr = safeJsonGet(ASSIGN_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveVocabAssigns(arr) {
+      safeJsonSet(ASSIGN_KEY, arr);
+      notifyParentSync([ASSIGN_KEY]);
+    }
+    function getVocabProgressList() {
+      const arr = safeJsonGet(PROGRESS_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveVocabProgressList(arr) {
+      safeJsonSet(PROGRESS_KEY, arr);
+      notifyParentSync([PROGRESS_KEY]);
+    }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    }
+    function fmtDate(d) {
+      if (!d) return "Không giới hạn";
+      const ms = new Date(d).getTime();
+      if (!isFinite(ms)) return String(d);
+      return new Date(ms).toLocaleDateString("vi-VN");
+    }
+
+    function getOrCreateProgress(user) {
+      if (!user) return null;
+      const list = getVocabProgressList();
+      let row = list.find(x => x && x.studentId === user.id);
+      if (!row) {
+        row = {
+          id: user.id,
+          studentId: user.id,
+          studentName: user.name || user.username || "Học viên",
+          classId: user.classId || "",
+          cardsReviewed: 0,
+          masteredCount: 0,
+          gamesPlayed: 0,
+          bestScores: { match: 0, cloze: 0, reflex: 0, spelling: 0 },
+          streak: 0,
+          weeklyScore: 0,
+          lastActiveAt: Date.now(),
+          assignProgress: {},
+          updatedAt: Date.now()
+        };
+        list.push(row);
+        saveVocabProgressList(list);
+      }
+      row.studentName = user.name || user.username || row.studentName;
+      row.classId = user.classId || row.classId || "";
+      if (!row.bestScores) row.bestScores = { match: 0, cloze: 0, reflex: 0, spelling: 0 };
+      if (!row.assignProgress) row.assignProgress = {};
+      return { list, row };
+    }
+
+    let activeVocabAssignId = null;
+    let selectedMgrCls = "ALL";
+
+    function updateStudyAssignBanner() {
+      const el = document.getElementById("studyAssignBanner");
+      if (!el) return;
+      if (!activeVocabAssignId) { el.classList.add("hidden"); return; }
+      const u = getIelvoUser();
+      const a = getVocabAssigns().find(x => x.id === activeVocabAssignId && x.mode === "srs");
+      if (!u || !a) { el.classList.add("hidden"); return; }
+      const pRow = getVocabProgressList().find(x => x.studentId === u.id);
+      const ap = (pRow && pRow.assignProgress && pRow.assignProgress[a.id]) || { current: 0, target: a.targetCount || 10, completed: false };
+      el.classList.remove("hidden");
+      el.innerHTML = `<span>Bài giao: ${esc(a.title)} (${esc(ap.current)}/${esc(ap.target)} thẻ) ${ap.completed ? " | Đã hoàn thành" : ""}</span><button type="button" class="btn-mini neutral" id="lvClearAssignBannerBtn">Đóng</button>`;
+      document.getElementById("lvClearAssignBannerBtn")?.addEventListener("click", () => {
+        activeVocabAssignId = null;
+        el.classList.add("hidden");
+      });
+    }
+
+    function launchVocabAssign(assignId) {
+      const a = getVocabAssigns().find(x => x.id === assignId);
+      if (!a || !window.__lexivoApi) return;
+      activeVocabAssignId = a.id;
+      const deckName = a.deck || "ALL";
+      if (a.mode === "srs") {
+        window.__lexivoApi.setDeck(deckName);
+        window.__lexivoApi.switchMode("study");
+        updateStudyAssignBanner();
+      } else {
+        window.__lexivoApi.setGameDeckAndStart(deckName, a.mode);
+      }
+    }
+
+    // Track SRS card ratings
+    window.__ielvoTrackSrsCard = function(item, rating) {
+      if (!isEmb) return;
+      const u = getIelvoUser();
+      if (!u || u.role !== "student") return;
+      const ctx = getOrCreateProgress(u);
+      if (!ctx) return;
+      const { list, row } = ctx;
+      row.cardsReviewed = (row.cardsReviewed || 0) + 1;
+      if (window.__lexivoApi) {
+        row.masteredCount = Math.max(row.masteredCount || 0, window.__lexivoApi.getMasteredCount());
+        const st = window.__lexivoApi.getStreak();
+        row.streak = Math.max(row.streak || 0, st.streakCount || 0);
+        row.weeklyScore = Math.max(row.weeklyScore || 0, st.weeklyScore || 0);
+      }
+      row.lastActiveAt = Date.now();
+      row.updatedAt = Date.now();
+
+      const myAssigns = getVocabAssigns().filter(a => a.mode === "srs" && (!a.classId || a.classId === "ALL" || a.classId === u.classId));
+      let newlyDone = false;
+      myAssigns.forEach(a => {
+        const deckMatch = !a.deck || a.deck === "ALL" || (item && item.deck === a.deck);
+        if (!deckMatch && activeVocabAssignId !== a.id) return;
+        const target = Math.max(1, Number(a.targetCount) || 10);
+        const cur = row.assignProgress[a.id] || { current: 0, target, bestScore: 0, accuracy: 0, completed: false, completedAt: 0 };
+        cur.target = target;
+        cur.current = (cur.current || 0) + 1;
+        if (!cur.completed && cur.current >= target) {
+          cur.completed = true;
+          cur.completedAt = Date.now();
+          newlyDone = true;
+        }
+        row.assignProgress[a.id] = cur;
+      });
+      saveVocabProgressList(list);
+      updateStudyAssignBanner();
+      renderHomeAssignments();
+      if (newlyDone && typeof window.showToast === "function") {
+        window.showToast("Hoàn thành bài giao luyện thẻ từ vựng!");
+      }
+    };
+
+    // Track Game completions
+    window.__ielvoTrackGameFinish = function(gameType, deckName, score, accuracy, maxCombo) {
+      if (!isEmb) return false;
+      const u = getIelvoUser();
+      if (!u) return false;
+      const ctx = getOrCreateProgress(u);
+      if (!ctx) return false;
+      const { list, row } = ctx;
+      row.gamesPlayed = (row.gamesPlayed || 0) + 1;
+      row.bestScores[gameType] = Math.max(row.bestScores[gameType] || 0, Number(score) || 0);
+      if (window.__lexivoApi) {
+        const st = window.__lexivoApi.getStreak();
+        row.streak = Math.max(row.streak || 0, st.streakCount || 0);
+        row.weeklyScore = Math.max(row.weeklyScore || 0, st.weeklyScore || 0);
+      }
+      row.lastActiveAt = Date.now();
+      row.updatedAt = Date.now();
+
+      const myAssigns = getVocabAssigns().filter(a => a.mode === gameType && (!a.classId || a.classId === "ALL" || a.classId === u.classId));
+      let newlyCompleted = false;
+      myAssigns.forEach(a => {
+        const target = Math.max(0, Number(a.targetScore) || 0);
+        const cur = row.assignProgress[a.id] || { current: 0, target: target || 1, bestScore: 0, accuracy: 0, completed: false, completedAt: 0 };
+        cur.bestScore = Math.max(cur.bestScore || 0, Number(score) || 0);
+        cur.accuracy = Math.max(cur.accuracy || 0, Number(accuracy) || 0);
+        cur.current = target > 0 ? cur.bestScore : 1;
+        cur.target = target > 0 ? target : 1;
+        if (!cur.completed && (target === 0 || cur.bestScore >= target)) {
+          cur.completed = true;
+          cur.completedAt = Date.now();
+          newlyCompleted = true;
+        }
+        row.assignProgress[a.id] = cur;
+      });
+      saveVocabProgressList(list);
+      renderHomeAssignments();
+      return newlyCompleted;
+    };
+
+    // Student Home Assignments Renderer
+    function renderHomeAssignments() {
+      if (!isEmb) return;
+      const card = document.getElementById("homeAssignmentsCard");
+      const listEl = document.getElementById("homeAssignmentsList");
+      const badgeEl = document.getElementById("assignmentsSummaryBadge");
+      if (!card || !listEl) return;
+      const u = getIelvoUser();
+      if (!u || u.role !== "student") {
+        card.classList.add("hidden");
+        return;
+      }
+      const myAssigns = getVocabAssigns()
+        .filter(a => !a.classId || a.classId === "ALL" || a.classId === u.classId)
+        .sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+      if (!myAssigns.length) {
+        card.classList.add("hidden");
+        return;
+      }
+      const pRow = getVocabProgressList().find(x => x.studentId === u.id) || { assignProgress: {} };
+      const doneCount = myAssigns.filter(a => pRow.assignProgress && pRow.assignProgress[a.id] && pRow.assignProgress[a.id].completed).length;
+      card.classList.remove("hidden");
+      if (badgeEl) {
+        badgeEl.textContent = `${doneCount}/${myAssigns.length} hoàn thành`;
+        badgeEl.className = `assign-badge ${doneCount === myAssigns.length ? "done" : "pending"}`;
+      }
+      listEl.innerHTML = myAssigns.map(a => {
+        const ap = (pRow.assignProgress && pRow.assignProgress[a.id]) || { current: 0, target: a.mode === "srs" ? (a.targetCount || 10) : (a.targetScore || 1), completed: false };
+        const target = Math.max(1, Number(ap.target || (a.mode === "srs" ? a.targetCount : a.targetScore) || 1));
+        const pct = ap.completed ? 100 : Math.min(100, Math.round(((ap.current || 0) / target) * 100));
+        const dlMs = a.deadline ? new Date(a.deadline + "T23:59:59").getTime() : 0;
+        const overdue = !ap.completed && dlMs && Date.now() > dlMs;
+        const statusLabel = ap.completed ? "Hoàn thành" : (overdue ? "Quá hạn" : "Còn hạn");
+        const statusCls = ap.completed ? "done" : (overdue ? "overdue" : "pending");
+        const goalLabel = a.mode === "srs"
+          ? `${ap.current || 0}/${target} thẻ`
+          : (a.targetScore > 0 ? `Điểm cao nhất: ${ap.bestScore || 0}/${target}` : (ap.completed ? "Đã chơi xong" : "Hoàn thành 1 lượt chơi"));
+        return `
+          <div class="assign-row" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 14px; border-radius:12px; border:1px solid var(--border);">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="assign-badge ${statusCls}">${statusLabel}</span>
+                <strong style="font-size:0.9rem;">${esc(a.title)}</strong>
+              </div>
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+                ${esc(MODE_LABELS[a.mode] || a.mode)} | Bộ từ: ${esc(a.deck === "ALL" ? "Tất cả" : a.deck)} | Hạn: ${esc(fmtDate(a.deadline))} | ${esc(goalLabel)}
+              </div>
+              <div class="lv-assign-prog-track"><div class="lv-assign-prog-fill ${ap.completed ? "done" : ""}" style="width:${pct}%;"></div></div>
+            </div>
+            <button type="button" class="btn btn-primary" data-lv-launch-assign="${esc(a.id)}" style="padding:8px 14px; font-size:0.8rem; white-space:nowrap;">${ap.completed ? "Luyện lại" : "Làm ngay"}</button>
+          </div>
+        `;
+      }).join("");
+      listEl.querySelectorAll("[data-lv-launch-assign]").forEach(btn => {
+        btn.addEventListener("click", () => launchVocabAssign(btn.dataset.lvLaunchAssign));
+      });
+    }
+    window.__ielvoRenderHomeAssigns = renderHomeAssignments;
+
+    // Embedded Teacher Manager Hub (Classes, Vocab Keep-Track, Vocab Assignments)
+    function renderEmbeddedManager() {
+      if (!isEmb) return;
+      const classes = getIelvoClasses();
+      const users = getIelvoUsers();
+      const students = users.filter(u => u && u.role === "student");
+      const assigns = getVocabAssigns();
+      const progress = getVocabProgressList();
+
+      // TAB 1: Lớp học & Học viên
+      const clsListEl = document.getElementById("mgrClassesList");
+      const clsDetailEl = document.getElementById("mgrClassDetailPanel");
+      const createCard = document.querySelector("#mgrTabClasses > .mgr-card:first-child");
+      if (createCard) createCard.classList.add("hidden");
+      if (clsListEl) {
+        if (!classes.length) {
+          clsListEl.innerHTML = '<div class="mgr-card" style="font-size:0.85rem; color:var(--muted);">Chưa có lớp học trong IELvo. Hãy tạo lớp tại tab Lớp học trên IELvo.</div>';
+        } else {
+          clsListEl.innerHTML = classes.map(cls => {
+            const stCount = students.filter(s => s.classId === cls.id).length;
+            const aCount = assigns.filter(a => a.classId === cls.id || a.classId === "ALL").length;
+            return `
+              <button type="button" class="mgr-class-tile ${selectedMgrCls === cls.id ? "active" : ""}" data-ielvo-cls="${esc(cls.id)}" style="text-align:left; cursor:pointer; width:100%;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <strong style="font-size:0.95rem;">${esc(cls.name)}</strong>
+                  <span class="mgr-code-pill">${esc(cls.code || cls.joinCode || "CLASS")}</span>
+                </div>
+                <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;">${stCount} học viên | ${aCount} bài từ vựng</div>
+              </button>
+            `;
+          }).join("");
+          clsListEl.querySelectorAll("[data-ielvo-cls]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              selectedMgrCls = btn.dataset.ielvoCls;
+              renderEmbeddedManager();
+            });
+          });
+        }
+      }
+      if (clsDetailEl) {
+        const activeCls = classes.find(c => c.id === selectedMgrCls);
+        if (!activeCls) {
+          clsDetailEl.classList.add("hidden");
+        } else {
+          const stList = students.filter(s => s.classId === activeCls.id);
+          clsDetailEl.classList.remove("hidden");
+          clsDetailEl.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <strong>Học viên lớp ${esc(activeCls.name)} (${stList.length})</strong>
+              <span class="mgr-code-pill">Mã lớp: ${esc(activeCls.code || "")}</span>
+            </div>
+            ${stList.length ? stList.map(s => `<div style="padding:8px 10px; border-bottom:1px solid var(--border); font-size:0.84rem; display:flex; justify-content:space-between;"><span>${esc(s.name || s.username)}</span><span style="color:var(--muted);">${esc(s.username || s.email || "")}</span></div>`).join("") : '<div style="font-size:0.82rem; color:var(--muted);">Chưa có học viên nào tham gia lớp này.</div>'}
+          `;
+        }
+      }
+
+      // TAB 2: Theo dõi học viên (Keep-Track Dashboard)
+      const trackSelEl = document.getElementById("mgrTrackClassSelector");
+      const trackDashEl = document.getElementById("mgrTrackDashboard");
+      const kpiEl = document.getElementById("mgrTrackKpis");
+      const stuListEl = document.getElementById("mgrStudentsList");
+      if (trackSelEl) {
+        const allChip = `<button type="button" class="mgr-class-tile ${selectedMgrCls === "ALL" ? "active" : ""}" data-track-cls="ALL" style="text-align:left; cursor:pointer;"><strong>Tất cả học viên</strong><div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">${students.length} học viên</div></button>`;
+        const clsChips = classes.map(cls => {
+          const stCount = students.filter(s => s.classId === cls.id).length;
+          return `<button type="button" class="mgr-class-tile ${selectedMgrCls === cls.id ? "active" : ""}" data-track-cls="${esc(cls.id)}" style="text-align:left; cursor:pointer;"><strong>${esc(cls.name)}</strong><div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">${stCount} học viên</div></button>`;
+        }).join("");
+        trackSelEl.innerHTML = allChip + clsChips;
+        trackSelEl.querySelectorAll("[data-track-cls]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedMgrCls = btn.dataset.trackCls;
+            renderEmbeddedManager();
+          });
+        });
+      }
+      if (trackDashEl && kpiEl && stuListEl) {
+        trackDashEl.classList.remove("hidden");
+        const filteredStus = selectedMgrCls === "ALL" ? students : students.filter(s => s.classId === selectedMgrCls);
+        const totalCards = filteredStus.reduce((s, u) => {
+          const pr = progress.find(p => p.studentId === u.id);
+          return s + (pr ? (pr.cardsReviewed || 0) : 0);
+        }, 0);
+        const totalGames = filteredStus.reduce((s, u) => {
+          const pr = progress.find(p => p.studentId === u.id);
+          return s + (pr ? (pr.gamesPlayed || 0) : 0);
+        }, 0);
+        let donePairs = 0, totalPairs = 0;
+        filteredStus.forEach(u => {
+          const pr = progress.find(p => p.studentId === u.id);
+          assigns.filter(a => !a.classId || a.classId === "ALL" || a.classId === u.classId).forEach(a => {
+            totalPairs++;
+            if (pr && pr.assignProgress && pr.assignProgress[a.id] && pr.assignProgress[a.id].completed) donePairs++;
+          });
+        });
+        const rate = totalPairs > 0 ? Math.round((donePairs / totalPairs) * 100) : 0;
+        kpiEl.innerHTML = `
+          <div class="mgr-kpi-card"><div class="mgr-kpi-label">Học viên</div><div class="mgr-kpi-val">${filteredStus.length}</div></div>
+          <div class="mgr-kpi-card"><div class="mgr-kpi-label">Bài từ vựng đang giao</div><div class="mgr-kpi-val">${assigns.length}</div></div>
+          <div class="mgr-kpi-card"><div class="mgr-kpi-label">Tỷ lệ hoàn thành</div><div class="mgr-kpi-val">${rate}%</div></div>
+          <div class="mgr-kpi-card"><div class="mgr-kpi-label">Tổng lượt ôn / game</div><div class="mgr-kpi-val">${totalCards + totalGames}</div></div>
+        `;
+        if (!filteredStus.length) {
+          stuListEl.innerHTML = '<div class="mgr-card" style="font-size:0.84rem; color:var(--muted);">Chưa có học viên nào trong bộ lọc này.</div>';
+        } else {
+          stuListEl.innerHTML = `<div style="display:flex; flex-direction:column; gap:10px;">${filteredStus.map(u => {
+            const pr = progress.find(p => p.studentId === u.id) || { cardsReviewed: 0, masteredCount: 0, gamesPlayed: 0, bestScores: {}, streak: 0, lastActiveAt: 0, assignProgress: {} };
+            const uAssigns = assigns.filter(a => !a.classId || a.classId === "ALL" || a.classId === u.classId);
+            const uDone = uAssigns.filter(a => pr.assignProgress && pr.assignProgress[a.id] && pr.assignProgress[a.id].completed).length;
+            const clsName = (classes.find(c => c.id === u.classId) || {}).name || "Chưa xếp lớp";
+            const lastStr = pr.lastActiveAt ? new Date(pr.lastActiveAt).toLocaleString("vi-VN") : "Chưa hoạt động";
+            const bs = pr.bestScores || {};
+            const bestMax = Math.max(bs.match || 0, bs.cloze || 0, bs.reflex || 0, bs.spelling || 0);
+            return `
+              <div class="mgr-student-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div>
+                    <strong style="font-size:0.95rem;">${esc(u.name || u.username)}</strong>
+                    <span style="font-size:0.76rem; color:var(--muted); margin-left:8px;">${esc(clsName)}</span>
+                  </div>
+                  <span class="assign-badge ${uAssigns.length && uDone === uAssigns.length ? "done" : "pending"}">Bài giao: ${uDone}/${uAssigns.length}</span>
+                </div>
+                <div class="mgr-stat-pills">
+                  <span class="mgr-stat-pill blue">Thẻ đã ôn: ${pr.cardsReviewed || 0}</span>
+                  <span class="mgr-stat-pill good">Từ đã thuộc: ${pr.masteredCount || 0}</span>
+                  <span class="mgr-stat-pill">Game đã chơi: ${pr.gamesPlayed || 0}</span>
+                  <span class="mgr-stat-pill amber">Kỷ lục game: ${bestMax}</span>
+                  <span class="mgr-stat-pill">Chuỗi: ${pr.streak || 0} ngày</span>
+                </div>
+                <div style="font-size:0.74rem; color:var(--muted);">Hoạt động gần nhất: ${esc(lastStr)}</div>
+              </div>
+            `;
+          }).join("")}</div>`;
+        }
+      }
+
+      // TAB 3: Giao bài từ vựng (Cards & Games with Deadline)
+      const clsSel = document.getElementById("mgrAssignClassSelect");
+      const typeSel = document.getElementById("mgrAssignTypeSelect");
+      const deckSel = document.getElementById("mgrAssignDeckSelect");
+      const modeSel = document.getElementById("mgrAssignModeSelect");
+      const timeWrap = document.getElementById("mgrAssignTimeWrap");
+      const countWrap = document.getElementById("mgrAssignCountWrap");
+      const modeWrap = document.getElementById("mgrAssignModeWrap");
+      const cdWrap = document.getElementById("mgrAssignCdWrap");
+      const dlInput = document.getElementById("mgrAssignDeadlineInput");
+      const listEl = document.getElementById("mgrAssignmentsList");
+
+      if (typeSel) {
+        typeSel.value = "vocab";
+        typeSel.closest(".form-row")?.classList.add("hidden");
+      }
+      if (cdWrap) cdWrap.classList.add("hidden");
+      if (timeWrap) timeWrap.classList.add("hidden");
+      if (modeWrap) modeWrap.classList.remove("hidden");
+      if (countWrap) {
+        countWrap.classList.remove("hidden");
+        const lbl = countWrap.querySelector("label");
+        if (lbl) lbl.textContent = (modeSel && modeSel.value === "srs") ? "Mục tiêu (số thẻ)" : "Điểm mục tiêu (0 = chơi xong 1 lượt)";
+      }
+      if (dlInput && !dlInput.value) {
+        const d = new Date(Date.now() + 3 * 86400000);
+        dlInput.value = d.toISOString().slice(0, 10);
+      }
+      if (clsSel) {
+        const prev = clsSel.value;
+        clsSel.innerHTML = `<option value="ALL">Tất cả lớp</option>` + classes.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+        if (prev) clsSel.value = prev;
+      }
+      if (deckSel && window.__lexivoApi) {
+        const prev = deckSel.value;
+        const dks = window.__lexivoApi.getDecks();
+        deckSel.innerHTML = `<option value="ALL">Tất cả bộ từ</option>` + dks.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
+        if (prev) deckSel.value = prev;
+      }
+
+      if (listEl) {
+        if (!assigns.length) {
+          listEl.innerHTML = '<div class="mgr-card" style="font-size:0.84rem; color:var(--muted);">Chưa có bài giao từ vựng nào. Hãy tạo bài đầu tiên ở biểu mẫu phía trên.</div>';
+        } else {
+          listEl.innerHTML = `<div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">${assigns.map(a => {
+            const targetStus = students.filter(s => !a.classId || a.classId === "ALL" || s.classId === a.classId);
+            const doneStus = targetStus.filter(s => {
+              const pr = progress.find(p => p.studentId === s.id);
+              return pr && pr.assignProgress && pr.assignProgress[a.id] && pr.assignProgress[a.id].completed;
+            }).length;
+            const clsLabel = a.classId === "ALL" ? "Tất cả lớp" : ((classes.find(c => c.id === a.classId) || {}).name || "Lớp học");
+            const goalTxt = a.mode === "srs" ? `${a.targetCount || 10} thẻ` : ((a.targetScore || 0) > 0 ? `${a.targetScore} điểm` : "1 lượt chơi");
+            return `
+              <div class="mgr-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 16px;">
+                <div style="flex:1; min-width:220px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="mgr-stat-pill blue">${esc(MODE_LABELS[a.mode] || a.mode)}</span>
+                    <strong style="font-size:0.94rem;">${esc(a.title)}</strong>
+                  </div>
+                  <div style="font-size:0.78rem; color:var(--muted); margin-top:5px;">
+                    ${esc(clsLabel)} | Bộ từ: ${esc(a.deck === "ALL" ? "Tất cả" : a.deck)} | Mục tiêu: ${esc(goalTxt)} | Hạn: ${esc(fmtDate(a.deadline))} | Hoàn thành: ${doneStus}/${targetStus.length}
+                  </div>
+                </div>
+                <button type="button" class="btn-mini danger" data-del-vocab-assign="${esc(a.id)}">Xóa bài</button>
+              </div>
+            `;
+          }).join("")}</div>`;
+          listEl.querySelectorAll("[data-del-vocab-assign]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const id = btn.dataset.delVocabAssign;
+              saveVocabAssigns(getVocabAssigns().filter(x => x.id !== id));
+              renderEmbeddedManager();
+              renderHomeAssignments();
+            });
+          });
+        }
+      }
+    }
+    window.__ielvoRenderManager = renderEmbeddedManager;
+
+    function bindEmbeddedManagerActions() {
+      if (!isEmb) return;
+      document.getElementById("mgrAssignModeSelect")?.addEventListener("change", () => {
+        const modeSel = document.getElementById("mgrAssignModeSelect");
+        const countWrap = document.getElementById("mgrAssignCountWrap");
+        const lbl = countWrap && countWrap.querySelector("label");
+        const inp = document.getElementById("mgrAssignQCountInput");
+        if (lbl && modeSel) {
+          if (modeSel.value === "srs") {
+            lbl.textContent = "Mục tiêu (số thẻ)";
+            if (inp && Number(inp.value) > 50) inp.value = "10";
+          } else {
+            lbl.textContent = "Điểm mục tiêu (0 = chơi xong 1 lượt)";
+            if (inp) inp.value = "50";
+          }
+        }
+      });
+
+      const createBtn = document.getElementById("mgrCreateAssignBtn");
+      if (createBtn) {
+        // Clone to override standalone Firebase handler cleanly
+        const newBtn = createBtn.cloneNode(true);
+        createBtn.parentNode.replaceChild(newBtn, createBtn);
+        newBtn.addEventListener("click", () => {
+          const u = getIelvoUser();
+          if (!u || u.role !== "manager") return;
+          const classId = document.getElementById("mgrAssignClassSelect")?.value || "ALL";
+          const mode = document.getElementById("mgrAssignModeSelect")?.value || "srs";
+          const deck = document.getElementById("mgrAssignDeckSelect")?.value || "ALL";
+          const deadline = document.getElementById("mgrAssignDeadlineInput")?.value || "";
+          const rawGoal = Number(document.getElementById("mgrAssignQCountInput")?.value);
+          const titleRaw = (document.getElementById("mgrAssignTitleInput")?.value || "").trim();
+          const title = titleRaw || `${MODE_LABELS[mode] || mode}: ${deck === "ALL" ? "Tất cả bộ từ" : deck}`;
+          const newAssign = {
+            id: "va_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            classId,
+            title,
+            mode,
+            deck,
+            targetCount: mode === "srs" ? Math.max(1, isFinite(rawGoal) && rawGoal > 0 ? rawGoal : 10) : 0,
+            targetScore: mode !== "srs" ? Math.max(0, isFinite(rawGoal) ? rawGoal : 0) : 0,
+            deadline,
+            createdBy: u.id,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+          };
+          const arr = getVocabAssigns();
+          arr.unshift(newAssign);
+          saveVocabAssigns(arr);
+
+          // Push student notification into IELvo notification center
+          const notifs = safeJsonGet(NOTIF_KEY, []);
+          if (Array.isArray(notifs)) {
+            notifs.unshift({
+              id: "n_va_" + Date.now(),
+              classId: classId === "ALL" ? null : classId,
+              targetRole: "student",
+              title: "Bài tập từ vựng mới (Lexivo)",
+              message: `${title}${deadline ? " | Hạn: " + fmtDate(deadline) : ""}`,
+              createdAt: Date.now(),
+              readBy: []
+            });
+            safeJsonSet(NOTIF_KEY, notifs.slice(0, 80));
+            notifyParentSync([NOTIF_KEY]);
+          }
+          const tInp = document.getElementById("mgrAssignTitleInput");
+          if (tInp) tInp.value = "";
+          if (typeof window.showToast === "function") window.showToast(`Đã giao bài "${title}" thành công!`);
+          renderEmbeddedManager();
+        });
+      }
+
+      // Override CSV export for embedded manager
+      const expBtn = document.getElementById("mgrExportCsvBtn");
+      if (expBtn) {
+        const newExp = expBtn.cloneNode(true);
+        expBtn.parentNode.replaceChild(newExp, expBtn);
+        newExp.addEventListener("click", () => {
+          const students = getIelvoUsers().filter(u => u && u.role === "student" && (selectedMgrCls === "ALL" || u.classId === selectedMgrCls));
+          const progress = getVocabProgressList();
+          const rows = [["Hoc vien", "Tai khoan", "The da on", "Tu da thuoc", "Game da choi", "Chuoi ngay", "Match Best", "Cloze Best", "Reflex Best", "Spelling Best"]];
+          students.forEach(s => {
+            const pr = progress.find(p => p.studentId === s.id) || {};
+            const bs = pr.bestScores || {};
+            rows.push([
+              s.name || s.username,
+              s.username || "",
+              pr.cardsReviewed || 0,
+              pr.masteredCount || 0,
+              pr.gamesPlayed || 0,
+              pr.streak || 0,
+              bs.match || 0,
+              bs.cloze || 0,
+              bs.reflex || 0,
+              bs.spelling || 0
+            ]);
+          });
+          const csv = "\ufeff" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+          a.download = "lexivo-keep-track.csv";
+          a.click();
+        });
+      }
+
+      // Manager tab switching
+      document.querySelectorAll("#managerView .mgr-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          renderEmbeddedManager();
+        });
+      });
+    }
+
+    function refreshVocabHub() {
+      if (!isEmb) return;
+      const u = getIelvoUser();
+      const isMgr = Boolean(u && u.role === "manager");
+      const tabMgr = document.getElementById("tabManagerBtn");
+      const homeMgrBtn = document.getElementById("openManagerFromHomeBtn");
+      const stuBanner = document.getElementById("studentBanner");
+      if (tabMgr) tabMgr.classList.toggle("hidden", !isMgr);
+      if (homeMgrBtn) homeMgrBtn.classList.toggle("hidden", !isMgr);
+      if (stuBanner) stuBanner.classList.toggle("hidden", isMgr || !u);
+      if (!isMgr && u && document.getElementById("studentBannerTitle")) {
+        const cls = getIelvoClasses().find(c => c.id === u.classId);
+        document.getElementById("studentBannerTitle").textContent = `Học viên: ${u.name || u.username}${cls ? " | " + cls.name : ""}`;
+      }
+      renderHomeAssignments();
+      if (isMgr && window.__lexivoApi && window.__lexivoApi.getActiveMode() === "manager") {
+        renderEmbeddedManager();
+      }
+    }
+    window.__ielvoRefreshVocabHub = refreshVocabHub;
+
     if (isEmb) {
       document.body.classList.add("ielvo-embedded");
       const gate = document.getElementById("authGatePage");
       const shell = document.getElementById("mainAppShell");
       if (gate) gate.classList.add("hidden");
       if (shell) shell.classList.remove("hidden");
-      const logoutBtn = document.getElementById("homeQuickLogoutBtn");
-      if (logoutBtn) logoutBtn.classList.add("hidden");
+      bindEmbeddedManagerActions();
+      setTimeout(refreshVocabHub, 80);
     }
 
+    // ---------------------------------------------------------------
+    // Cosmic Animated Game Backdrop + Confetti + Combo Fanfare + Stars
+    // ---------------------------------------------------------------
+    let bgRaf = null;
+    let bgParticles = [];
+    let confRaf = null;
+    let confParticles = [];
+
+    function initBackdropParticles() {
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      bgParticles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.2 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -0.15 - Math.random() * 0.35,
+        a: 0.25 + Math.random() * 0.55
+      }));
+    }
+
+    function stepBackdrop() {
+      const cv = document.getElementById("gameBackdropCanvas");
+      if (!cv || !document.body.classList.contains("lv-game-fullscreen")) {
+        bgRaf = null;
+        return;
+      }
+      const w = cv.width = window.innerWidth || 1280;
+      const h = cv.height = window.innerHeight || 720;
+      const ctx = cv.getContext("2d");
+      const isDark = document.documentElement.classList.contains("dark-theme");
+      ctx.clearRect(0, 0, w, h);
+
+      // Soft drifting nebula orbs
+      const t = performance.now() * 0.0004;
+      const orb1 = ctx.createRadialGradient(w * (0.25 + 0.06 * Math.sin(t)), h * 0.28, 20, w * 0.25, h * 0.28, Math.max(w, h) * 0.42);
+      orb1.addColorStop(0, isDark ? "rgba(79, 70, 229, 0.22)" : "rgba(59, 130, 246, 0.14)");
+      orb1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = orb1;
+      ctx.fillRect(0, 0, w, h);
+
+      const orb2 = ctx.createRadialGradient(w * (0.78 + 0.05 * Math.cos(t * 1.2)), h * 0.72, 20, w * 0.78, h * 0.72, Math.max(w, h) * 0.38);
+      orb2.addColorStop(0, isDark ? "rgba(246, 211, 123, 0.14)" : "rgba(139, 92, 246, 0.1)");
+      orb2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = orb2;
+      ctx.fillRect(0, 0, w, h);
+
+      bgParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        if (p.x < -8) p.x = w + 8;
+        if (p.x > w + 8) p.x = -8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? `rgba(226, 232, 240, ${p.a})` : `rgba(59, 130, 246, ${p.a * 0.42})`;
+        ctx.fill();
+      });
+      bgRaf = requestAnimationFrame(stepBackdrop);
+    }
+
+    window.__lvStartBackdrop = function() {
+      initBackdropParticles();
+      if (!bgRaf) bgRaf = requestAnimationFrame(stepBackdrop);
+    };
+    window.__lvStopBackdrop = function() {
+      if (bgRaf) { cancelAnimationFrame(bgRaf); bgRaf = null; }
+      confParticles = [];
+    };
+
+    function spawnConfettiBurst(count, originX, originY) {
+      const w = window.innerWidth || 1280;
+      const h = window.innerHeight || 720;
+      const colors = ["#3b82f6", "#f6d37b", "#10b981", "#a855f7", "#fb7185", "#38bdf8"];
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+        const spd = 4 + Math.random() * 8.5;
+        confParticles.push({
+          x: originX != null ? originX : w / 2,
+          y: originY != null ? originY : h * 0.36,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 1.5,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+      if (!confRaf) confRaf = requestAnimationFrame(stepConfetti);
+    }
+
+    function stepConfetti() {
+      const cv = document.getElementById("gameConfettiCanvas");
+      if (!cv || !confParticles.length) {
+        if (cv) cv.getContext("2d")?.clearRect(0, 0, cv.width, cv.height);
+        confRaf = null;
+        return;
+      }
+      cv.width = window.innerWidth || 1280;
+      cv.height = window.innerHeight || 720;
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      confParticles = confParticles.filter(p => p.life > 0.02);
+      confParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        ctx.restore();
+      });
+      confRaf = requestAnimationFrame(stepConfetti);
+    }
+
+    window.__lvComboFanfare = function(combo) {
+      if (combo === 3 || combo === 5 || combo % 5 === 0) {
+        spawnConfettiBurst(combo >= 5 ? 36 : 20);
+      }
+    };
+
+    window.__lvSpawnFx = function(kind, combo) {
+      if (!document.body.classList.contains("lv-game-fullscreen")) return;
+      const stage = document.getElementById("gameBody");
+      const badge = document.createElement("div");
+      badge.className = "lv-float-score";
+      badge.style.left = "50%";
+      badge.style.top = "18%";
+      if (kind === "correct") {
+        badge.style.color = combo >= 3 ? "#f59e0b" : "#10b981";
+        badge.textContent = combo >= 3 ? `COMBO x${combo}!` : "Chính xác!";
+        stage?.classList.remove("lv-fx-correct");
+        void stage?.offsetWidth;
+        stage?.classList.add("lv-fx-correct");
+      } else {
+        badge.style.color = "#ef4444";
+        badge.textContent = "Thử lại!";
+        stage?.classList.remove("lv-fx-wrong");
+        void stage?.offsetWidth;
+        stage?.classList.add("lv-fx-wrong");
+      }
+      document.body.appendChild(badge);
+      setTimeout(() => badge.remove(), 880);
+    };
+
+    window.__lvCelebrate = function(accuracy) {
+      const n = accuracy >= 80 ? 80 : (accuracy >= 50 ? 45 : 22);
+      spawnConfettiBurst(n, window.innerWidth * 0.35, window.innerHeight * 0.38);
+      spawnConfettiBurst(n, window.innerWidth * 0.65, window.innerHeight * 0.38);
+    };
+
+    window.__lvRenderVictoryStars = function(accuracy) {
+      const wrap = document.getElementById("lvVictoryStars");
+      if (!wrap) return;
+      const stars = accuracy >= 85 ? 3 : (accuracy >= 55 ? 2 : 1);
+      wrap.innerHTML = [1, 2, 3].map(i => `
+        <svg class="lv-star-svg" style="animation-delay:${i * 120}ms" viewBox="0 0 24 24" fill="${i <= stars ? "#f6c945" : "rgba(148,163,184,0.3)"}" stroke="${i <= stars ? "#d97706" : "rgba(148,163,184,0.45)"}" stroke-width="1.2">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+      `).join("");
+    };
+
+    // Keyboard shortcuts in Full-Page Games (1-4 pick option, Escape exits)
+    document.addEventListener("keydown", e => {
+      if (!document.body.classList.contains("lv-game-fullscreen")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        window.__lexivoApi?.exitToGameMenu();
+        return;
+      }
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (/^[1-4]$/.test(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const opts = document.querySelectorAll("#gameBody .quiz-option:not(:disabled), #gameBody .option-btn:not(:disabled), #gameBody .cloze-opt:not(:disabled), #gameBody .reflex-opt:not(:disabled)");
+        if (opts[idx]) opts[idx].click();
+      }
+    });
+
+    // ---------------------------------------------------------------
+    // Theme Sync Bridge
+    // ---------------------------------------------------------------
     function readStoredTheme() {
       try {
         const raw = localStorage.getItem("lexi_mock_ui_theme_v1");
@@ -10707,7 +12096,7 @@ service cloud.firestore {
       document.documentElement.classList.toggle("dark-theme", clean === "dark");
       document.documentElement.classList.toggle("light-theme", clean !== "dark");
       const btn = document.getElementById("lexivoThemeToggleBtn");
-      if (btn) btn.textContent = clean === "dark" ? "☀️ Sáng" : "🌙 Tối";
+      if (btn) btn.textContent = clean === "dark" ? "Sáng" : "Tối";
       if (notifyParent) {
         try { localStorage.setItem("lexi_mock_ui_theme_v1", JSON.stringify(clean)); } catch (e) {}
         if (isEmb && window.parent && window.parent !== window) {
@@ -10725,14 +12114,31 @@ service cloud.firestore {
 
     window.addEventListener("message", ev => {
       const data = ev && ev.data;
-      if (data && data.type === "ielvo-theme" && (data.theme === "dark" || data.theme === "light")) {
+      if (!data) return;
+      if (data.type === "ielvo-theme" && (data.theme === "dark" || data.theme === "light")) {
         applyLexivoTheme(data.theme, false);
+      } else if (data.type === "ielvo-vocab-refresh") {
+        refreshVocabHub();
+      } else if (data.type === "ielvo-launch-vocab-assign" && data.assignId) {
+        launchVocabAssign(data.assignId);
+      } else if (data.type === "ielvo-open-vocab-manager") {
+        refreshVocabHub();
+        if (window.__lexivoApi) {
+          window.__lexivoApi.switchMode("manager");
+          const tab = data.tab || "assignments";
+          setTimeout(() => {
+            document.querySelector(`#managerView .mgr-tab-btn[data-mgr-tab="${tab}"]`)?.click();
+            renderEmbeddedManager();
+          }, 60);
+        }
       }
     });
 
     window.addEventListener("storage", ev => {
       if (ev.key === "lexi_mock_ui_theme_v1") {
         applyLexivoTheme(readStoredTheme(), false);
+      } else if ([CUR_USER_KEY, USERS_KEY, CLASSES_KEY, ASSIGN_KEY, PROGRESS_KEY].includes(ev.key)) {
+        refreshVocabHub();
       }
     });
 
