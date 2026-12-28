@@ -3485,8 +3485,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
   }
   #form-auth-login:not(.hidden),
   #form-auth-register:not(.hidden),
-  #form-auth-forgot:not(.hidden),
-  #form-auth-google-code:not(.hidden) {
+  #form-auth-forgot:not(.hidden) {
     animation: ielvoAuthPanelIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -3495,8 +3494,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     #view-hub.ielvo-hub-entering > main,
     #form-auth-login:not(.hidden),
     #form-auth-register:not(.hidden),
-    #form-auth-forgot:not(.hidden),
-    #form-auth-google-code:not(.hidden) {
+    #form-auth-forgot:not(.hidden) {
       animation: none !important;
       transform: none !important;
       filter: none !important;
@@ -4007,18 +4005,6 @@ html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; 
               <div id="auth-login-error" class="hidden text-xs text-rose-200 font-semibold bg-rose-500/20 border border-rose-400/40 rounded-xl px-3 py-2"></div>
               <button type="submit" class="w-full py-3 rounded-xl btn-cobalt text-sm font-bold cursor-pointer">Đăng nhập</button>
 
-              <div class="relative flex items-center py-0.5">
-                <div class="flex-grow border-t border-white/15"></div>
-                <span class="px-3 text-[11px] font-medium text-indigo-200/60">hoặc</span>
-                <div class="flex-grow border-t border-white/15"></div>
-              </div>
-
-              <button type="button" id="btn-auth-google" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2.5 transition">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"></path><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"></path><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"></path><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"></path></svg>
-                <span>Tiếp tục với tài khoản Google</span>
-              </button>
-              <div id="auth-google-hint" class="hidden text-[11px] text-amber-100 bg-amber-500/20 border border-amber-300/40 rounded-xl px-3 py-2 leading-relaxed"></div>
-
               <div class="flex items-center gap-3 pt-1">
                 <div class="h-px bg-white/15 flex-1"></div>
                 <span class="text-[11px] text-indigo-200/60">Trải nghiệm nhanh</span>
@@ -4093,51 +4079,6 @@ html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; 
               <button type="submit" id="btn-auth-reg-submit" class="w-full py-3 rounded-xl btn-cobalt text-sm font-bold transition cursor-pointer">Đăng ký</button>
             </form>
 
-            <!-- PANEL 3: GOOGLE SIGN-IN MANDATORY CLASS / REGISTRATION CODE -->
-            <form id="form-auth-google-code" class="hidden space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-white">Hoàn tất đăng nhập Google</h2>
-                <button type="button" id="btn-auth-g-back" class="text-xs font-semibold text-amber-200 hover:underline cursor-pointer">← Đổi tài khoản</button>
-              </div>
-              <div id="auth-g-user-badge" class="flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/15">
-                <div id="auth-g-avatar" class="w-9 h-9 rounded-full bg-amber-300/25 border border-amber-300/50 text-amber-100 font-extrabold text-sm flex items-center justify-center shrink-0">G</div>
-                <div class="min-w-0">
-                  <div id="auth-g-displayname" class="text-xs font-bold text-white truncate">Tài khoản Google</div>
-                  <div id="auth-g-email" class="text-[11px] text-indigo-200/80 truncate">email@gmail.com</div>
-                </div>
-              </div>
-              <p class="text-[11px] text-indigo-100/85 leading-relaxed">
-                Để vào lớp học và đồng bộ bài tập, vui lòng nhập mã đăng ký do giáo viên cung cấp.
-              </p>
-              <input type="hidden" id="auth-g-role" value="student">
-              <div>
-                <label class="block text-xs font-medium text-indigo-200 mb-1.5">Vai trò</label>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="btn-g-role-student" class="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer">🎓 Học viên</button>
-                  <button type="button" id="btn-g-role-manager" class="py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer">👩‍🏫 Giáo viên</button>
-                </div>
-              </div>
-              <div>
-                <label for="auth-g-name" class="block text-xs font-medium text-indigo-200 mb-1">Họ và tên hiển thị <span class="text-amber-300">*</span></label>
-                <input type="text" id="auth-g-name" required="" placeholder="VD: Trần Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm">
-              </div>
-              <div id="auth-g-classcode-wrap">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="auth-g-classcode" class="text-xs font-medium text-indigo-200">Mã đăng ký <span class="text-amber-300">*</span></label>
-                  <span class="text-[11px] text-indigo-200/70">Mã lớp học viên</span>
-                </div>
-                <input type="text" id="auth-g-classcode" required="" maxlength="12" placeholder="Nhập mã lớp (VD: IEL75A)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-300/40 text-white text-sm uppercase font-mono">
-              </div>
-              <div id="auth-g-mgrkey-wrap" class="hidden">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="auth-g-mgrkey" class="text-xs font-medium text-indigo-200">Mã đăng ký <span class="text-amber-300">*</span></label>
-                  <span class="text-[11px] text-indigo-200/70">Mã kích hoạt giáo viên</span>
-                </div>
-                <input type="text" id="auth-g-mgrkey" autocomplete="off" style="-webkit-text-security:disc" placeholder="Nhập mã giáo viên được cấp..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-300/40 text-white text-sm font-mono">
-              </div>
-              <div id="auth-g-error" class="hidden text-xs text-rose-200 font-semibold bg-rose-500/20 border border-rose-400/40 rounded-xl px-3 py-2"></div>
-              <button type="submit" id="btn-auth-g-submit" class="w-full py-3 rounded-xl btn-cobalt text-sm font-bold transition cursor-pointer">Xác nhận &amp; Vào lớp</button>
-            </form>
           </div>
         </div>
       </div>
@@ -6881,12 +6822,12 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
 
   <!-- MODAL: TRÌNH ĐỌC TÀI LIỆU BẢO MẬT (CANVAS + WATERMARK) -->
   <div id="modal-material-viewer" class="fixed inset-0 z-[120] bg-slate-950/95 flex flex-col hidden">
-    <div class="px-4 h-12 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-3 text-white shrink-0">
-      <div class="min-w-0 flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-red-600 text-[10px] font-bold uppercase tracking-wider shrink-0">Chỉ đọc</span>
+    <div id="mat-viewer-header" class="px-2.5 sm:px-4 py-1.5 min-h-12 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-white shrink-0">
+      <div class="min-w-0 flex-1 basis-[180px] flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-red-600 text-[10px] font-bold uppercase tracking-wider shrink-0 whitespace-nowrap">Chỉ đọc</span>
         <span id="mat-viewer-title" class="text-xs sm:text-sm font-semibold truncate">[Mẫu] Unit 01: Academic Collocations &amp; Verb Tenses</span>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 shrink-0 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0 text-xs max-w-full">
         <div class="inline-flex items-center gap-1 bg-slate-800/90 p-0.5 rounded-lg">
           <button type="button" data-mat-tool="highlight" class="mat-tool-btn w-7 h-7 rounded-md text-slate-200 hover:bg-slate-700 flex items-center justify-center transition" title="Bút lông (Highlight)" aria-label="Bút lông">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6.232-6.232a2.5 2.5 0 113.536 3.536L12.536 14.536 8 16l1.464-4.536zM4 20h16"></path></svg>
@@ -6894,14 +6835,14 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
           <button type="button" data-mat-tool="pencil" class="mat-tool-btn w-7 h-7 rounded-md text-slate-200 hover:bg-slate-700 flex items-center justify-center transition" title="Bút chì" aria-label="Bút chì">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.1 2.1 0 112.97 2.97L7.5 18.79 3 20l1.21-4.5L16.862 3.487z"></path></svg>
           </button>
-          <button type="button" data-mat-tool="text" class="mat-tool-btn w-7 h-7 rounded-md bg-yellow-400 text-slate-950 flex items-center justify-center transition" title="Thêm chữ" aria-label="Thêm chữ">
+          <button type="button" data-mat-tool="text" class="mat-tool-btn w-7 h-7 rounded-md text-slate-200 hover:bg-slate-700 flex items-center justify-center transition" title="Thêm chữ" aria-label="Thêm chữ">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 6h14M12 6v13M9 19h6"></path></svg>
           </button>
           <button type="button" data-mat-tool="eraser" class="mat-tool-btn w-7 h-7 rounded-md text-slate-200 hover:bg-slate-700 flex items-center justify-center transition" title="Cục tẩy (xóa bút lông, bút chì và chữ)" aria-label="Cục tẩy">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 19H9.5L4 13.5a2.121 2.121 0 010-3l7.5-7.5a2.121 2.121 0 013 0l5.5 5.5a2.121 2.121 0 010 3L14.5 17M8 9.5l6.5 6.5"></path></svg>
           </button>
         </div>
-        <div id="mat-hl-tools" class="items-center gap-1 bg-slate-800/90 px-1.5 py-1 rounded-lg flex">
+        <div id="mat-hl-tools" class="hidden items-center flex-wrap gap-1 bg-slate-800/90 px-1.5 py-1 rounded-lg">
           <button type="button" data-hl-color="#facc15" class="mat-hl-color w-4 h-4 rounded-full bg-yellow-400 opacity-75" title="Vàng"></button>
           <button type="button" data-hl-color="#4ade80" class="mat-hl-color w-4 h-4 rounded-full bg-green-400 opacity-75 hover:opacity-100" title="Xanh lá"></button>
           <button type="button" data-hl-color="#f472b6" class="mat-hl-color w-4 h-4 rounded-full bg-pink-400 opacity-75 hover:opacity-100" title="Hồng"></button>
@@ -21514,11 +21455,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       authView.classList.remove('hidden');
     }
     document.getElementById('auth-mode-switcher')?.classList.remove('hidden');
-    document.getElementById('form-auth-google-code')?.classList.add('hidden');
     document.getElementById('auth-login-error')?.classList.add('hidden');
     document.getElementById('auth-reg-error')?.classList.add('hidden');
-    document.getElementById('auth-g-error')?.classList.add('hidden');
-    document.getElementById('auth-google-hint')?.classList.add('hidden');
   }
 
   function closeLoginModal(opts = {}) {
@@ -21685,252 +21623,6 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     state.users.push(newUser);
     safeSet(STORAGE_KEYS.USERS, state.users);
     return completeUserSignIn(newUser);
-  }
-
-  let _pendingGoogleProfile = null;
-
-  function renderGoogleAuthHint(htmlContent) {
-    const hintEl = document.getElementById('auth-google-hint');
-    if (!hintEl) return;
-    hintEl.innerHTML = htmlContent;
-    hintEl.classList.remove('hidden');
-  }
-
-  function showGoogleAuthError(err, projectId) {
-    const code = String((err && err.code) || '');
-    const pid = escapeHtml(projectId || 'ielvo-29742');
-    const host = escapeHtml(window.location.hostname || 'nguyenchet2004-code.github.io');
-    const providersUrl = `https://console.firebase.google.com/project/${pid}/authentication/providers`;
-    const domainsUrl = `https://console.firebase.google.com/project/${pid}/authentication/settings`;
-    if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
-      renderGoogleAuthHint(
-        `<strong>Google Sign-In chưa được bật trên Firebase (${pid}).</strong><br>` +
-        `Quản trị viên chỉ cần mở <a href="${providersUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-200">Firebase Authentication</a>, bật nhà cung cấp <strong>Google</strong>, và thêm tên miền <code class="font-mono">${host}</code> vào mục Authorized Domains.`
-      );
-      return;
-    }
-    if (code === 'auth/unauthorized-domain') {
-      renderGoogleAuthHint(
-        `Tên miền <code class="font-mono">${host}</code> chưa nằm trong <strong>Authorized Domains</strong>. Vào <a href="${domainsUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-200">Firebase Settings</a> để thêm tên miền này.`
-      );
-      return;
-    }
-    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      renderGoogleAuthHint('Bạn đã đóng cửa sổ đăng nhập Google. Bấm lại để tiếp tục.');
-      return;
-    }
-    const msg = escapeHtml((err && err.message) || 'Hãy kiểm tra cấu hình Google Sign-In trên Firebase Authentication.');
-    renderGoogleAuthHint(`Chưa thể đăng nhập Google: ${msg}`);
-  }
-
-  function setGoogleRoleUI(r) {
-    const isMgr = r === 'manager';
-    const roleInp = document.getElementById('auth-g-role');
-    if (roleInp) roleInp.value = isMgr ? 'manager' : 'student';
-    const bStu = document.getElementById('btn-g-role-student');
-    const bMgr = document.getElementById('btn-g-role-manager');
-    if (bStu) bStu.className = !isMgr ? 'py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer' : 'py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer';
-    if (bMgr) bMgr.className = isMgr ? 'py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer' : 'py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer';
-    const clsWrap = document.getElementById('auth-g-classcode-wrap');
-    const mgrWrap = document.getElementById('auth-g-mgrkey-wrap');
-    const clsInp = document.getElementById('auth-g-classcode');
-    const mgrInp = document.getElementById('auth-g-mgrkey');
-    clsWrap?.classList.toggle('hidden', isMgr);
-    mgrWrap?.classList.toggle('hidden', !isMgr);
-    if (clsInp) clsInp.required = !isMgr;
-    if (mgrInp) mgrInp.required = isMgr;
-    const subBtn = document.getElementById('btn-auth-g-submit');
-    if (subBtn) subBtn.textContent = isMgr ? 'Xác nhận & Vào Quản lý' : 'Xác nhận & Vào lớp';
-    document.getElementById('auth-g-error')?.classList.add('hidden');
-  }
-
-  function openGoogleCodeOnboarding(profile) {
-    _pendingGoogleProfile = profile;
-    document.getElementById('auth-google-hint')?.classList.add('hidden');
-    document.getElementById('form-auth-login')?.classList.add('hidden');
-    document.getElementById('form-auth-register')?.classList.add('hidden');
-    document.getElementById('form-auth-forgot')?.classList.add('hidden');
-    document.getElementById('auth-mode-switcher')?.classList.add('hidden');
-    const gForm = document.getElementById('form-auth-google-code');
-    gForm?.classList.remove('hidden');
-    const avEl = document.getElementById('auth-g-avatar');
-    const nameBadge = document.getElementById('auth-g-displayname');
-    const emailBadge = document.getElementById('auth-g-email');
-    const nameInp = document.getElementById('auth-g-name');
-    const clsInp = document.getElementById('auth-g-classcode');
-    const mgrInp = document.getElementById('auth-g-mgrkey');
-    const displayName = profile.displayName || (profile.email || '').split('@')[0] || 'Học viên Google';
-    if (avEl) avEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'G';
-    if (nameBadge) nameBadge.textContent = displayName;
-    if (emailBadge) emailBadge.textContent = profile.email || 'Đã xác thực Google';
-    if (nameInp) nameInp.value = displayName;
-    if (clsInp) clsInp.value = '';
-    if (mgrInp) mgrInp.value = '';
-    setGoogleRoleUI('student');
-    setTimeout(() => clsInp?.focus(), 60);
-  }
-
-  async function handleAuthenticatedGoogleUser(gUser) {
-    if (!gUser) return false;
-    if (navigator.onLine) {
-      try {
-        if (!_cloudConnected || !_cloudDb) await initCloudSync(true);
-        else await pullAllFromFirestore(true);
-      } catch (e) {}
-      state.users = safeGet(STORAGE_KEYS.USERS, state.users);
-      state.classes = safeGet(STORAGE_KEYS.CLASSES, state.classes);
-    }
-    const uid = String(gUser.uid || '').trim();
-    const email = String(gUser.email || '').trim().toLowerCase();
-    const displayName = String(gUser.displayName || '').trim();
-    const found = (state.users || []).find(u =>
-      (email && u.email && u.email.toLowerCase() === email) ||
-      (uid && u.googleUid && u.googleUid === uid) ||
-      (email && (u.username || '').toLowerCase() === email)
-    );
-    const hasValidClass = Boolean(found && found.classId && (state.classes || []).some(c => c.id === found.classId));
-    if (found && (found.role === 'manager' || hasValidClass)) {
-      let dirty = false;
-      if (uid && !found.googleUid) { found.googleUid = uid; dirty = true; }
-      if (email && !found.email) { found.email = email; dirty = true; }
-      if (dirty) {
-        found.updatedAt = Date.now();
-        safeSet(STORAGE_KEYS.USERS, state.users);
-      }
-      _pendingGoogleProfile = null;
-      return completeUserSignIn(found);
-    }
-    // New Google user or student without a valid classId MUST enter class/registration code
-    openGoogleCodeOnboarding({
-      uid,
-      email,
-      displayName: displayName || (found && found.name) || email.split('@')[0] || 'Học viên Google',
-      existingUserId: found ? found.id : null
-    });
-    return false;
-  }
-  window.__ielvoHandleGoogleUser = handleAuthenticatedGoogleUser;
-
-  async function completeGoogleRegistrationWithCode(name, role, classCode, mgrKey) {
-    const errEl = document.getElementById('auth-g-error');
-    const showErr = m => { if (errEl) { errEl.textContent = m; errEl.classList.remove('hidden'); } };
-    if (errEl) errEl.classList.add('hidden');
-    if (!_pendingGoogleProfile) {
-      showErr('Phiên xác thực Google đã hết hạn. Vui lòng bấm đăng nhập Google lại.');
-      return false;
-    }
-    if (navigator.onLine) {
-      try {
-        if (!_cloudConnected || !_cloudDb) await initCloudSync(true);
-        else await pullAllFromFirestore(true);
-      } catch (e) {}
-      state.users = safeGet(STORAGE_KEYS.USERS, state.users);
-      state.classes = safeGet(STORAGE_KEYS.CLASSES, state.classes);
-    }
-    const cleanName = (name || '').trim();
-    const cleanRole = role === 'manager' ? 'manager' : 'student';
-    const cleanCode = (classCode || '').trim().toUpperCase();
-    const cleanMgrKey = (mgrKey || '').trim();
-    if (!cleanName) {
-      showErr('Vui lòng nhập họ và tên hiển thị.');
-      return false;
-    }
-    let matchedClassId = null;
-    if (cleanRole === 'student') {
-      if (!cleanCode) {
-        showErr('Học viên bắt buộc phải nhập mã lớp do giáo viên cung cấp.');
-        return false;
-      }
-      const cls = (state.classes || []).find(c => (c.code || '').toUpperCase() === cleanCode);
-      if (!cls) {
-        showErr(`Mã lớp "${cleanCode}" không hợp lệ hoặc không tồn tại. Vui lòng hỏi lại giáo viên.`);
-        return false;
-      }
-      matchedClassId = cls.id;
-    } else {
-      const expectedKey = getManagerActivationKey();
-      if (!cleanMgrKey || cleanMgrKey !== expectedKey) {
-        showErr('Mã kích hoạt Giáo viên (Manager) không đúng. Không thể tạo tài khoản quản trị.');
-        return false;
-      }
-    }
-    const prof = _pendingGoogleProfile;
-    const existing = prof.existingUserId ? state.users.find(u => u.id === prof.existingUserId) : null;
-    let userObj = existing;
-    if (userObj) {
-      userObj.name = cleanName;
-      userObj.role = cleanRole;
-      userObj.classId = matchedClassId;
-      if (prof.uid) userObj.googleUid = prof.uid;
-      if (prof.email) userObj.email = prof.email;
-      userObj.updatedAt = Date.now();
-    } else {
-      userObj = {
-        id: 'g_' + (prof.uid || String(Date.now())).slice(0, 12),
-        username: prof.email || ('google_' + (prof.uid || String(Date.now())).slice(0, 8)),
-        email: prof.email || '',
-        googleUid: prof.uid || '',
-        password: '',
-        name: cleanName,
-        role: cleanRole,
-        classId: matchedClassId,
-        targetBand: null,
-        uiTheme: 'light',
-        createdAt: Date.now(),
-        updatedAt: Date.now()
-      };
-      state.users.push(userObj);
-    }
-    safeSet(STORAGE_KEYS.USERS, state.users);
-    _pendingGoogleProfile = null;
-    document.getElementById('form-auth-google-code')?.classList.add('hidden');
-    document.getElementById('auth-mode-switcher')?.classList.remove('hidden');
-    return completeUserSignIn(userObj);
-  }
-
-  async function ensureFirebaseAuthReady(cfg) {
-    if (!window.firebase || !Array.isArray(window.firebase.apps)) {
-      await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-    }
-    if (typeof window.firebase?.auth !== 'function') {
-      await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-    }
-    const appName = 'lexi_mock_cloud_app';
-    const existingApp = window.firebase.apps.find(a => a.name === appName);
-    return existingApp || window.firebase.initializeApp(cfg.firebaseConfig, appName);
-  }
-
-  async function signInWithGoogleAuth() {
-    const hintEl = document.getElementById('auth-google-hint');
-    if (hintEl) hintEl.classList.add('hidden');
-    const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
-    if (!cfg || !cfg.firebaseConfig || !cfg.firebaseConfig.projectId) {
-      renderGoogleAuthHint('Đăng nhập Google sẽ tự kích hoạt sau khi kết nối Firebase (Manager > Cài đặt > Cấu hình Cloud và bật Google trong Firebase Authentication).');
-      return;
-    }
-    if (!navigator.onLine) {
-      renderGoogleAuthHint('Đang mất kết nối Internet. Vui lòng dùng tài khoản cục bộ bên trên để đăng nhập khi Offline.');
-      return;
-    }
-    try {
-      const fbApp = await ensureFirebaseAuthReady(cfg);
-      const provider = new window.firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      try {
-        const result = await fbApp.auth().signInWithPopup(provider);
-        await handleAuthenticatedGoogleUser(result && result.user);
-      } catch (popupErr) {
-        const code = String((popupErr && popupErr.code) || '');
-        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-          try { sessionStorage.setItem('ielvo_google_redirect_pending', '1'); } catch (e) {}
-          await fbApp.auth().signInWithRedirect(provider);
-          return;
-        }
-        throw popupErr;
-      }
-    } catch (err) {
-      showGoogleAuthError(err, cfg.firebaseConfig.projectId);
-    }
   }
 
   function openAccountModal() {
@@ -26494,6 +26186,7 @@ service cloud.firestore {
     if (typeof updateOfflineHeaderPill === 'function') updateOfflineHeaderPill();
     if (typeof renderClassroom === 'function' && state.hubTab === 'classroom') renderClassroom();
     if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
+    if (typeof renderTeachMaterials === 'function' && !document.getElementById('teach-materials')?.classList.contains('hidden')) renderTeachMaterials();
     if (typeof renderHistory === 'function' && state.hubTab === 'history') renderHistory();
     if (typeof renderStudentHomeAssignments === 'function') renderStudentHomeAssignments();
     if (typeof renderNotifications === 'function') renderNotifications();
@@ -26534,6 +26227,55 @@ service cloud.firestore {
     return uploaded;
   }
 
+  let _matDriveSyncBusy = false;
+  async function syncPendingMaterialBlobsToDrive() {
+    if (_matDriveSyncBusy || !navigator.onLine || typeof isDriveUploadConfigured !== 'function' || !isDriveUploadConfigured()) return 0;
+    if (typeof getMaterials !== 'function' || typeof uploadMediaToGoogleDrive !== 'function') return 0;
+    _matDriveSyncBusy = true;
+    let uploaded = 0;
+    try {
+      const list = getMaterials();
+      const map = safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {}) || {};
+      let changed = false;
+      for (const m of list) {
+        if (!m || !m.dbId) continue;
+        const knownUrl = String(m.url || map[m.dbId] || '').trim();
+        if (knownUrl) {
+          if (!m.url) {
+            m.url = knownUrl;
+            m.viewUrl = m.viewUrl || map[`${m.dbId}__view`] || '';
+            m.driveFileId = m.driveFileId || extractGoogleDriveFileId(knownUrl) || extractGoogleDriveFileId(m.viewUrl) || '';
+            m.updatedAt = Date.now();
+            changed = true;
+          }
+          continue;
+        }
+        const rec = await loadAudioBlobFromDB(m.dbId);
+        if (!rec || !rec.blob) continue;
+        try {
+          const up = await uploadMediaToGoogleDrive(rec.blob, 'materials', m.fileName || `${m.title || 'material'}.pdf`);
+          if (up && (up.streamUrl || up.viewUrl)) {
+            m.url = up.streamUrl || up.viewUrl || '';
+            m.viewUrl = up.viewUrl || '';
+            m.driveFileId = up.id || extractGoogleDriveFileId(m.url) || '';
+            m.updatedAt = Date.now();
+            map[m.dbId] = m.url;
+            if (m.viewUrl) map[`${m.dbId}__view`] = m.viewUrl;
+            changed = true;
+            uploaded++;
+          }
+        } catch (e) {}
+      }
+      if (changed) {
+        safeSet(STORAGE_KEYS.MEDIA_URL_MAP, map);
+        saveMaterials(list);
+      }
+    } finally {
+      _matDriveSyncBusy = false;
+    }
+    return uploaded;
+  }
+
   async function flushPendingCloudSync(silent = true) {
     if (!navigator.onLine) {
       updateOfflineQueueStatusUI();
@@ -26547,6 +26289,7 @@ service cloud.firestore {
       return;
     }
     const r2Count = await flushPendingR2Uploads();
+    await syncPendingMaterialBlobsToDrive();
     const pendingKeys = safeGet(STORAGE_KEYS.PENDING_SYNC_KEYS, []);
     if (!Array.isArray(pendingKeys) || !pendingKeys.length) {
       if (r2Count > 0 && !silent) showToast(`Đã tự động tải ${r2Count} file audio lên Cloudflare R2!`, 'success');
@@ -27018,13 +26761,11 @@ service cloud.firestore {
     const formLogin = document.getElementById('form-auth-login');
     const formReg = document.getElementById('form-auth-register');
     const formForgot = document.getElementById('form-auth-forgot');
-    const formGoogleCode = document.getElementById('form-auth-google-code');
     const modeSwitcher = document.getElementById('auth-mode-switcher');
     const setAuthTab = mode => {
       const isLogin = mode === 'login';
       const isForgot = mode === 'forgot';
       modeSwitcher?.classList.remove('hidden');
-      formGoogleCode?.classList.add('hidden');
       if (tabLogin) tabLogin.className = (isLogin || isForgot) ? 'py-2 rounded-lg text-sm font-semibold bg-white/15 text-white transition cursor-pointer' : 'py-2 rounded-lg text-sm font-semibold text-indigo-200/75 hover:text-white transition cursor-pointer';
       if (tabReg) tabReg.className = (!isLogin && !isForgot) ? 'py-2 rounded-lg text-sm font-semibold bg-white/15 text-white transition cursor-pointer' : 'py-2 rounded-lg text-sm font-semibold text-indigo-200/75 hover:text-white transition cursor-pointer';
       formLogin?.classList.toggle('hidden', !isLogin);
@@ -27032,7 +26773,6 @@ service cloud.firestore {
       formReg?.classList.toggle('hidden', isLogin || isForgot);
       document.getElementById('auth-login-error')?.classList.add('hidden');
       document.getElementById('auth-reg-error')?.classList.add('hidden');
-      document.getElementById('auth-g-error')?.classList.add('hidden');
       document.getElementById('auth-forgot-msg')?.classList.add('hidden');
     };
     tabLogin?.addEventListener('click', () => setAuthTab('login'));
@@ -27138,34 +26878,6 @@ service cloud.firestore {
       safeSet(STORAGE_KEYS.MANAGER_KEY, val);
       showToast('Đã cập nhật Mã kích hoạt Giáo viên!', 'success');
     });
-    document.getElementById('btn-auth-google')?.addEventListener('click', signInWithGoogleAuth);
-    document.getElementById('btn-g-role-student')?.addEventListener('click', () => setGoogleRoleUI('student'));
-    document.getElementById('btn-g-role-manager')?.addEventListener('click', () => setGoogleRoleUI('manager'));
-    document.getElementById('btn-auth-g-back')?.addEventListener('click', () => {
-      _pendingGoogleProfile = null;
-      setAuthTab('login');
-    });
-    document.getElementById('form-auth-google-code')?.addEventListener('submit', e => {
-      e.preventDefault();
-      completeGoogleRegistrationWithCode(
-        document.getElementById('auth-g-name')?.value,
-        document.getElementById('auth-g-role')?.value,
-        document.getElementById('auth-g-classcode')?.value,
-        document.getElementById('auth-g-mgrkey')?.value
-      );
-    });
-    try {
-      if (sessionStorage.getItem('ielvo_google_redirect_pending') === '1' && navigator.onLine) {
-        sessionStorage.removeItem('ielvo_google_redirect_pending');
-        const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
-        if (cfg && cfg.firebaseConfig && cfg.firebaseConfig.projectId) {
-          ensureFirebaseAuthReady(cfg)
-            .then(fbApp => fbApp.auth().getRedirectResult())
-            .then(res => { if (res && res.user) handleAuthenticatedGoogleUser(res.user); })
-            .catch(err => showGoogleAuthError(err, cfg.firebaseConfig.projectId));
-        }
-      }
-    } catch (e) {}
     document.getElementById('btn-auth-top-register')?.addEventListener('click', () => {
       setAuthTab('register');
       document.getElementById('auth-reg-name')?.focus();
@@ -28410,12 +28122,14 @@ service cloud.firestore {
         await saveAudioBlobToDB(dbId, file, { folder: 'materials', filename: file.name, skipAutoQueue: true });
         let finalUrl = '';
         let viewUrl = '';
+        let driveFileId = '';
         if (isDriveUploadConfigured() && navigator.onLine) {
           try {
             const up = await uploadMediaToGoogleDrive(file, 'materials', file.name);
             if (up) {
               finalUrl = up.streamUrl || up.viewUrl || '';
               viewUrl = up.viewUrl || '';
+              driveFileId = up.id || extractGoogleDriveFileId(finalUrl || viewUrl) || '';
               const map = safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {});
               if (finalUrl) map[dbId] = finalUrl;
               if (viewUrl) map[`${dbId}__view`] = viewUrl;
@@ -28425,7 +28139,7 @@ service cloud.firestore {
             showToast('Đã lưu nội bộ, nhưng chưa đẩy được lên Google Drive: ' + upErr.message, 'info');
           }
         }
-        return { dbId, finalUrl, viewUrl, fileName: file.name, mimeType };
+        return { dbId, finalUrl, viewUrl, driveFileId, fileName: file.name, mimeType };
       };
 
       if (!existing && files.length > 1) {
@@ -28446,6 +28160,7 @@ service cloud.firestore {
             dbId: up.dbId,
             url: up.finalUrl || '',
             viewUrl: up.viewUrl || '',
+            driveFileId: up.driveFileId || '',
             fileName: up.fileName,
             mimeType: up.mimeType,
             exercises: idx === 0 ? exercises : [],
@@ -28467,6 +28182,7 @@ service cloud.firestore {
         let dbId = existing ? (existing.dbId || '') : '';
         let finalUrl = urlInput || (existing ? (existing.url || '') : '');
         let viewUrl = existing ? (existing.viewUrl || '') : '';
+        let driveFileId = existing ? (existing.driveFileId || '') : '';
         let fileName = existing ? (existing.fileName || '') : '';
         let mimeType = existing ? (existing.mimeType || '') : '';
 
@@ -28475,8 +28191,11 @@ service cloud.firestore {
           dbId = up.dbId;
           if (up.finalUrl) finalUrl = up.finalUrl;
           viewUrl = up.viewUrl || viewUrl;
+          driveFileId = up.driveFileId || extractGoogleDriveFileId(finalUrl || viewUrl) || driveFileId;
           fileName = up.fileName;
           mimeType = up.mimeType;
+        } else if (!driveFileId && (finalUrl || viewUrl)) {
+          driveFileId = extractGoogleDriveFileId(finalUrl || viewUrl) || '';
         }
 
         const autoTitle = files.length === 1
@@ -28495,6 +28214,7 @@ service cloud.firestore {
           dbId,
           url: finalUrl,
           viewUrl,
+          driveFileId,
           fileName,
           mimeType: mimeType || (finalUrl.toLowerCase().match(/\.docx(\?|$)/) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (finalUrl.toLowerCase().match(/\.(png|jpe?g|webp)(\?|$)/) ? 'image/png' : 'application/pdf')),
           exercises,
@@ -29007,7 +28727,7 @@ service cloud.firestore {
     if (infoEl) infoEl.textContent = `${total} trang`;
     document.getElementById('mat-viewer-zoom').textContent = `${Math.round(_matViewerZoom * 100)}%`;
     const wmText = buildWatermarkLabel();
-    const containerW = Math.max(320, Math.min(920, (document.getElementById('mat-viewer-scroll')?.clientWidth || 800) - 32));
+    const containerW = Math.max(260, Math.min(920, (document.getElementById('mat-viewer-scroll')?.clientWidth || 800) - 24));
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     _matRenderedZoom = _matViewerZoom;
 
@@ -29048,7 +28768,7 @@ service cloud.firestore {
       img.onerror = () => reject(new Error('Không tải được ảnh tài liệu.'));
       img.src = srcUrl;
     });
-    const containerW = Math.max(320, Math.min(920, (document.getElementById('mat-viewer-scroll')?.clientWidth || 800) - 32));
+    const containerW = Math.max(260, Math.min(920, (document.getElementById('mat-viewer-scroll')?.clientWidth || 800) - 24));
     const scale = Math.min(1.5, containerW / img.naturalWidth) * _matViewerZoom;
     const canvas = document.createElement('canvas');
     canvas.className = 'mat-page-canvas';
@@ -29069,6 +28789,24 @@ service cloud.firestore {
     document.getElementById('mat-viewer-zoom').textContent = `${Math.round(_matViewerZoom * 100)}%`;
   }
 
+  function renderDrivePreviewFallback(fid, pagesEl, statusEl) {
+    if (!pagesEl) return;
+    if (statusEl) statusEl.classList.add('hidden');
+    pagesEl.classList.remove('w-max');
+    pagesEl.classList.add('w-full');
+    const infoEl = document.getElementById('mat-viewer-page-info');
+    if (infoEl) infoEl.textContent = 'Chỉ đọc';
+    const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(fid)}/preview`;
+    const wm = escapeHtml(buildWatermarkLabel());
+    pagesEl.innerHTML = `
+      <div class="w-full max-w-[920px] mx-auto relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl" style="height: calc(100vh - 120px); min-height: 520px;">
+        <iframe src="${previewUrl}" class="w-full h-full border-0 bg-white" allow="autoplay"></iframe>
+        <div style="position:absolute;top:0;right:0;width:64px;height:56px;z-index:20;background:transparent;" title="Đã khóa tải xuống & mở ngoài"></div>
+        <div style="position:absolute;left:12px;right:12px;bottom:8px;z-index:20;text-align:right;font-size:11px;font-weight:600;color:rgba(15,23,42,0.55);pointer-events:none;text-shadow:0 1px 2px rgba(255,255,255,0.85);">${wm}</div>
+      </div>
+    `;
+  }
+
   async function openMaterialViewer(matId) {
     const item = getMaterials().find(m => m.id === matId);
     if (!item || !canUserViewMaterial(item, state.currentUser)) {
@@ -29081,6 +28819,8 @@ service cloud.firestore {
     const infoEl = document.getElementById('mat-viewer-page-info');
     document.getElementById('mat-viewer-title').textContent = item.title || 'Tài liệu';
     document.getElementById('mat-viewer-wm-note').textContent = `Bản quyền thuộc IELvo - Đang xem bởi: ${buildWatermarkLabel()}`;
+    pagesEl.classList.add('w-max');
+    pagesEl.classList.remove('w-full');
     pagesEl.innerHTML = '';
     if (infoEl) infoEl.textContent = '';
     statusEl.textContent = 'Đang tải tài liệu ở chế độ bảo mật...';
@@ -29100,65 +28840,134 @@ service cloud.firestore {
         const rec = await loadAudioBlobFromDB(item.dbId);
         if (rec && rec.blob) blob = rec.blob;
       }
-      const lowSrc = `${item.fileName || ''} ${item.url || ''}`.toLowerCase();
-      const isDocx = (item.mimeType || '').includes('wordprocessingml') || /\.docx(\?|$)/i.test(lowSrc);
-      const isImg = (item.mimeType || '').startsWith('image/') || /\.(png|jpe?g|webp)(\?|$)/i.test(lowSrc);
-      if (isDocx) {
-        if (typeof mammoth === 'undefined') throw new Error('Cần kết nối mạng để đọc file Word (.docx).');
-        let ab = null;
-        if (blob) {
-          ab = await blob.arrayBuffer();
-        } else if (item.url) {
-          const resp = await fetch(item.url);
-          if (!resp.ok) throw new Error(`Không tải được file Word (HTTP ${resp.status}).`);
-          ab = await resp.arrayBuffer();
-        } else {
-          throw new Error('Không tìm thấy dữ liệu file Word.');
+
+      const mediaMap = safeGet(STORAGE_KEYS.MEDIA_URL_MAP, {}) || {};
+      const resolvedUrl = String(
+        item.url ||
+        item.fileUrl ||
+        (item.dbId && mediaMap[item.dbId]) ||
+        item.viewUrl ||
+        (item.dbId && mediaMap[`${item.dbId}__view`]) ||
+        ''
+      ).trim();
+      const driveFid = String(
+        item.driveFileId ||
+        extractGoogleDriveFileId(resolvedUrl) ||
+        extractGoogleDriveFileId(item.viewUrl || '') ||
+        ''
+      ).trim();
+
+      let driveProxyErr = null;
+      if (!blob && driveFid) {
+        try {
+          const cached = await loadAudioBlobFromDB(`gdrive_${driveFid}`);
+          if (cached && cached.blob) blob = cached.blob;
+        } catch (e) {}
+        if (!blob && typeof isDriveUploadConfigured === 'function' && isDriveUploadConfigured() && navigator.onLine) {
+          statusEl.textContent = 'Đang tải tài liệu từ Google Drive...';
+          try {
+            blob = await fetchGoogleDriveBlobViaScript(driveFid);
+          } catch (proxyErr) {
+            driveProxyErr = proxyErr;
+          }
         }
-        const res = await mammoth.convertToHtml({ arrayBuffer: ab });
-        statusEl.classList.add('hidden');
-        pagesEl.innerHTML = '';
-        const wrap = document.createElement('div');
-        wrap.className = 'mat-page-wrap w-full max-w-[820px]';
-        const docBox = document.createElement('div');
-        docBox.className = 'mat-docx-page';
-        docBox.innerHTML = (res.value || '<p class="text-slate-500 italic">Tài liệu trống.</p>') +
-          `<div style="position:absolute;right:18px;bottom:10px;font-size:11px;font-weight:600;color:rgba(15,23,42,0.28);pointer-events:none;">${escapeHtml(buildWatermarkLabel())}</div>`;
-        wrap.appendChild(docBox);
-        pagesEl.appendChild(wrap);
-        requestAnimationFrame(() => {
-          const rect = docBox.getBoundingClientRect();
-          mountHighlightOverlay(wrap, 'docx_1', Math.max(300, rect.width), Math.max(300, rect.height));
-        });
-        return;
       }
+
+      const mime = String(item.mimeType || (blob && blob.type) || '').toLowerCase();
+      const lowSrc = `${item.fileName || ''} ${resolvedUrl}`.toLowerCase();
+      const isDocx = mime.includes('wordprocessingml') || /\.docx(\?|$)/i.test(lowSrc);
+      const isImg = mime.startsWith('image/') || /\.(png|jpe?g|webp|gif)(\?|$)/i.test(lowSrc);
+
+      if (isDocx) {
+        if (blob) {
+          if (typeof mammoth === 'undefined') throw new Error('Cần kết nối mạng để đọc file Word (.docx).');
+          const ab = await blob.arrayBuffer();
+          const res = await mammoth.convertToHtml({ arrayBuffer: ab });
+          statusEl.classList.add('hidden');
+          pagesEl.innerHTML = '';
+          const wrap = document.createElement('div');
+          wrap.className = 'mat-page-wrap w-full max-w-[820px]';
+          const docBox = document.createElement('div');
+          docBox.className = 'mat-docx-page';
+          docBox.innerHTML = (res.value || '<p class="text-slate-500 italic">Tài liệu trống.</p>') +
+            `<div style="position:absolute;right:18px;bottom:10px;font-size:11px;font-weight:600;color:rgba(15,23,42,0.28);pointer-events:none;">${escapeHtml(buildWatermarkLabel())}</div>`;
+          wrap.appendChild(docBox);
+          pagesEl.appendChild(wrap);
+          requestAnimationFrame(() => {
+            const rect = docBox.getBoundingClientRect();
+            mountHighlightOverlay(wrap, 'docx_1', Math.max(300, rect.width), Math.max(300, rect.height));
+          });
+          return;
+        }
+        if (resolvedUrl && !driveFid) {
+          if (typeof mammoth === 'undefined') throw new Error('Cần kết nối mạng để đọc file Word (.docx).');
+          const resp = await fetch(resolvedUrl);
+          if (!resp.ok) throw new Error(`Không tải được file Word (HTTP ${resp.status}).`);
+          const ab = await resp.arrayBuffer();
+          const res = await mammoth.convertToHtml({ arrayBuffer: ab });
+          statusEl.classList.add('hidden');
+          pagesEl.innerHTML = '';
+          const wrap = document.createElement('div');
+          wrap.className = 'mat-page-wrap w-full max-w-[820px]';
+          const docBox = document.createElement('div');
+          docBox.className = 'mat-docx-page';
+          docBox.innerHTML = (res.value || '<p class="text-slate-500 italic">Tài liệu trống.</p>') +
+            `<div style="position:absolute;right:18px;bottom:10px;font-size:11px;font-weight:600;color:rgba(15,23,42,0.28);pointer-events:none;">${escapeHtml(buildWatermarkLabel())}</div>`;
+          wrap.appendChild(docBox);
+          pagesEl.appendChild(wrap);
+          requestAnimationFrame(() => {
+            const rect = docBox.getBoundingClientRect();
+            mountHighlightOverlay(wrap, 'docx_1', Math.max(300, rect.width), Math.max(300, rect.height));
+          });
+          return;
+        }
+        if (driveFid) {
+          renderDrivePreviewFallback(driveFid, pagesEl, statusEl);
+          return;
+        }
+        throw new Error('Không tìm thấy dữ liệu file Word.');
+      }
+
       if (isImg) {
-        if (blob) { statusEl.classList.add('hidden'); await renderProtectedImage(blob); return; }
-        if (item.url) { statusEl.classList.add('hidden'); await renderProtectedImage(item.url); return; }
+        if (blob) {
+          statusEl.classList.add('hidden');
+          await renderProtectedImage(blob);
+          return;
+        }
+        if (resolvedUrl && !driveFid) {
+          statusEl.classList.add('hidden');
+          await renderProtectedImage(resolvedUrl);
+          return;
+        }
+        if (driveFid) {
+          renderDrivePreviewFallback(driveFid, pagesEl, statusEl);
+          return;
+        }
         throw new Error('Không tìm thấy dữ liệu ảnh.');
       }
 
-      const pdfjsLib = await loadPdfJsOnce();
       let arrayBuf = null;
-      if (item.isBuiltinSamplePdf && !blob && !item.url) {
+      if (item.isBuiltinSamplePdf && !blob && !resolvedUrl) {
         arrayBuf = buildSampleMaterialPdfArrayBuffer();
       } else if (blob) {
         arrayBuf = await blob.arrayBuffer();
-      } else if (item.url) {
+      } else if (driveFid) {
+        if (driveProxyErr) console.warn('Drive proxy fallback to /preview:', driveProxyErr);
+        renderDrivePreviewFallback(driveFid, pagesEl, statusEl);
+        return;
+      } else if (resolvedUrl) {
         try {
-          const resp = await fetch(item.url);
+          const resp = await fetch(resolvedUrl);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           arrayBuf = await resp.arrayBuffer();
         } catch (fetchErr) {
-          const isDrive = item.url.includes('drive.google.com') || (item.viewUrl || '').includes('drive.google.com');
-          if (isDrive) {
-            throw new Error('Google Drive chặn CORS khi vẽ PDF trực tiếp lên canvas. Giáo viên hãy tải file PDF này lên thư mục materials/ trên GitHub Pages rồi dán link vào mục Tài liệu để học viên đọc trực tiếp mượt và bảo mật.');
-          }
           throw new Error('Không tải được file PDF từ đường dẫn đã cấu hình.');
         }
       } else {
-        throw new Error('Tài liệu chưa có file hoặc đường dẫn hợp lệ.');
+        throw new Error('Tài liệu chưa có file hoặc đường dẫn hợp lệ. Nếu giáo viên vừa tải lên, hãy bấm đồng bộ lại.');
       }
+
+      const pdfjsLib = await loadPdfJsOnce();
       _matViewerDoc = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
       statusEl.classList.add('hidden');
       await renderAllPdfPages();
