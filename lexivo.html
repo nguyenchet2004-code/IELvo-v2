@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#1d2a57" />
   <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d2a57'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='78' fill='%23ffffff'%3EL%3C/text%3E%3Ctext x='90' y='145' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' letter-spacing='3' fill='%23bfdbfe'%3EIELTS%3C/text%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
-  <title>Lexivo - Từ vựng IELTS C1-C2</title>
+  <title>Lexivo - Luyện từ vựng IELTS</title>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -4068,6 +4068,52 @@
       border-color: rgba(148, 163, 184, 0.26) !important;
     }
 
+  
+    /* === PART 18: CLEAN STUDY ARENA, GOLD LOGO & PERSONAL LOCAL BADGE === */
+    #studyArena .deck-menu-bar {
+      display: none !important;
+    }
+    .lex-logo-svg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(246, 211, 123, 0.35));
+    }
+    .lex-gold {
+      background: linear-gradient(135deg, #b45309 0%, #d97706 60%, #92400e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .header .lex-gold,
+    html.dark-theme .lex-gold,
+    html[data-ui-theme="dark"] .lex-gold {
+      background: linear-gradient(135deg, #fff3c4 0%, #f6d37b 55%, #d99b26 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lv-local-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+    html.dark-theme .lv-local-pill,
+    html[data-ui-theme="dark"] .lv-local-pill {
+      background: rgba(180, 83, 9, 0.28);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    body.role-student .lv-btn-local-edit {
+      display: inline-flex !important;
+    }
   </style>
 </head>
 <body>
@@ -4075,8 +4121,8 @@
   <section id="authGatePage" class="auth-gate-wrap">
     <div class="auth-gate-card">
       <div class="auth-gate-brand">
-        <span class="brand-badge" style="width:34px; height:34px; font-size:0.86rem;">LX</span>
-        <span style="font-size:1.35rem; font-weight:900; letter-spacing:-0.02em; color:#0f172a;">Lexivo</span>
+        <svg class="lex-logo-svg" width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="goldGradLexAuth" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3C4"/><stop offset="0.55" stop-color="#F6D37B"/><stop offset="1" stop-color="#D99B26"/></linearGradient></defs><path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldGradLexAuth)" stroke-width="2.1" fill="rgba(246,211,123,0.16)"/><path d="M22 21V37" stroke="url(#goldGradLexAuth)" stroke-width="1.9"/><path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldGradLexAuth)"/></svg>
+        <span style="font-size:1.35rem; font-weight:900; letter-spacing:-0.02em;"><span>Lex</span><span class="lex-gold">ivo</span></span>
       </div>
 
       <div class="mgr-tabs" style="margin-bottom:14px; padding-bottom:10px;">
@@ -4129,8 +4175,8 @@
   <main class="app hidden" id="mainAppShell">
     <header class="header">
       <div class="brand">
-        <span class="brand-badge">LX</span>
-        <h1 id="brandHomeBtn" title="Về Trang chủ">Lexivo</h1>
+        <svg class="lex-logo-svg" width="28" height="28" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="goldGradLexTop" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3C4"/><stop offset="0.55" stop-color="#F6D37B"/><stop offset="1" stop-color="#D99B26"/></linearGradient></defs><path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldGradLexTop)" stroke-width="2.1" fill="rgba(246,211,123,0.16)"/><path d="M22 21V37" stroke="url(#goldGradLexTop)" stroke-width="1.9"/><path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldGradLexTop)"/></svg>
+        <h1 id="brandHomeBtn" title="Về Trang chủ"><span>Lex</span><span class="lex-gold">ivo</span></h1>
       </div>
       <nav class="mode-tabs" aria-label="Chế độ học">
         <button type="button" class="mode-tab active" id="tabHomeBtn">Trang chủ</button>
@@ -4197,7 +4243,7 @@
           <span class="wotd-eyebrow" id="wotdEyebrow">Word of the Day</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn-mini neutral" id="wotdNextBtn">Đổi từ khác</button>
-            <button type="button" class="btn-mini manager-only" id="wotdSaveBtn">Lưu vào bộ thẻ</button>
+            <button type="button" class="btn-mini" id="wotdSaveBtn">Lưu vào bộ thẻ</button>
           </div>
         </div>
 
@@ -4249,8 +4295,8 @@
 
       <div class="home-quick-grid">
         <button type="button" class="home-quick-tile" id="homeQuickGamesBtn">
-          <strong>4 Trò chơi luyện từ</strong>
-          <span>Ghép cặp, Điền từ, Phản xạ & Chính tả</span>
+          <strong>5 Trò chơi luyện từ</strong>
+          <span>Ghép cặp, Điền từ, Phản xạ, Anagram &amp; Thiên thạch</span>
         </button>
         <button type="button" class="home-quick-tile" id="homeQuickCorpusBtn">
           <strong>Corpus A-Z</strong>
@@ -4269,12 +4315,11 @@
         <div class="lv-deck-hub-header">
           <div>
             <h2 style="margin:0; font-size:1.18rem; font-weight:900;">Chọn bộ thẻ để luyện</h2>
-            <p style="margin:3px 0 0; font-size:0.82rem; color:var(--muted);">Nhấn "Luyện bộ thẻ" để mở không gian ôn tập toàn màn hình theo thuật toán SRS.</p>
           </div>
-          <div class="deck-action-group manager-only" id="studyDeckHubActions">
+          <div class="deck-action-group" id="studyDeckHubActions">
             <button type="button" class="btn-mini neutral" id="hubNewDeckBtn">+ Bộ mới</button>
             <button type="button" class="btn-mini" id="hubAddWordBtn">+ Thêm từ</button>
-            <button type="button" class="btn-mini neutral" id="hubCsvBtn">CSV</button>
+            <button type="button" class="btn-mini neutral manager-only" id="hubCsvBtn">CSV</button>
           </div>
         </div>
         <div class="lv-deck-grid" id="studyDeckGrid"></div>
@@ -4472,35 +4517,35 @@
         <button type="button" class="game-card-pick" id="startMatchGameBtn">
           <span class="game-tag-badge match">Tốc độ 60s</span>
           <h3>Ghép Cặp Tốc Độ</h3>
-          <p>Bảng 8 thẻ trộn EN/VI kiểu Quizlet Match: nối siêu tốc để nhân Combo và thưởng thêm +3 giây.</p>
+          <p>Nối nhanh 8 thẻ EN/VI, nhân Combo và cộng giờ.</p>
           <span class="game-best" id="bestMatchBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startClozeGameBtn">
           <span class="game-tag-badge cloze">Ngữ cảnh</span>
           <h3>Điền Từ Ngữ Cảnh</h3>
-          <p>Thợ săn ngữ cảnh kiểu Duolingo: điền từ vào ô trống từ Word Bank kèm phát âm và collocation.</p>
+          <p>Chọn từ trong Word Bank điền vào câu ngữ cảnh.</p>
           <span class="game-best" id="bestClozeBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startReflexGameBtn">
           <span class="game-tag-badge reflex">Phản xạ 10s</span>
           <h3>Phản Xạ IELTS</h3>
-          <p>Đấu trường 4 màu kiểu Kahoot với 3 mạng, vòng đếm ngược 10 giây, trợ giúp 50/50 và Đóng băng.</p>
+          <p>4 màu, 3 mạng, đếm ngược 10s, hỗ trợ 50/50 &amp; Đóng băng.</p>
           <span class="game-best" id="bestReflexBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startSpellingGameBtn">
           <span class="game-tag-badge spelling">Chính tả</span>
           <h3>Xếp Chữ Anagram</h3>
-          <p>Chạm các ô chữ cái xáo trộn hoặc gõ bàn phím để ghép đúng chính tả từng từ học thuật.</p>
+          <p>Ghép chữ cái xáo trộn hoặc gõ phím đúng chính tả.</p>
           <span class="game-best" id="bestSpellingBadge">Kỷ lục: 0</span>
         </button>
 
         <button type="button" class="game-card-pick" id="startGravityGameBtn">
           <span class="game-tag-badge gravity">Arcade Thiên Thạch</span>
           <h3>Mưa Thiên Thạch Từ Vựng</h3>
-          <p>Chọn nhanh nghĩa đúng để bắn tia laser phá hủy thiên thạch từ vựng trước khi chạm lá chắn.</p>
+          <p>Chọn đúng nghĩa để bắn thiên thạch trước khi chạm lá chắn.</p>
           <span class="game-best" id="bestGravityBadge">Kỷ lục: 0</span>
         </button>
       </div>
@@ -4541,7 +4586,7 @@
       <div class="corpus-status">
         <span id="corpusSummaryText">Đang hiện 8 từ (sắp xếp A-Z)</span>
         <div class="corpus-status-actions">
-          <button type="button" class="btn-mini manager-only" id="corpusAddWordBtn">+ Thêm từ</button>
+          <button type="button" class="btn-mini" id="corpusAddWordBtn">+ Thêm từ</button>
           <button type="button" class="btn-mini neutral manager-only" id="corpusCsvBtn">CSV</button>
           <button type="button" class="btn-mini neutral" id="openSyncFromCorpusBtn" title="Đồng bộ Cloud & Sao lưu JSON">Đồng bộ</button>
           <button type="button" class="btn-mini danger hidden manager-only" id="corpusDeleteDeckBtn" title="Xóa bộ thẻ đang lọc">Xóa bộ</button>
@@ -4580,7 +4625,7 @@
         <div class="empty-state">
           <strong>Tra cứu từ điển Anh-Anh trực tuyến</strong>
           <p style="font-size: 0.86rem; max-width: 440px;">
-            Nhập một từ tiếng Anh để xem phiên âm IPA, phát âm chuẩn, định nghĩa, ví dụ, đồng nghĩa/trái nghĩa, mở nhanh trên <strong>Cambridge</strong> hoặc <strong>Oxford</strong>, và bấm <strong>+ Lưu vào bộ thẻ</strong> chỉ với 1 chạm.
+            Tra nhanh IPA, phát âm, nghĩa, ví dụ và lưu trực tiếp vào bộ thẻ cá nhân.
           </p>
         </div>
       </div>
@@ -4591,7 +4636,6 @@
       <div class="mgr-page-header">
         <div>
           <h2 style="margin:0; font-size:1.22rem; font-weight:900;">Trung tâm Giao bài &amp; Theo dõi Từ vựng</h2>
-          <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">Tạo lớp, quản lý học viên, theo dõi tiến độ trực quan, giao bài tập &amp; Mini Test.</div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-mini neutral" id="mgrOpenAccountBtn">Tài khoản</button>
@@ -5325,7 +5369,53 @@
       };
     }
 
-    function loadCorpus() {
+    function getLexivoLocalUid() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("lexi_mock_current_user_v1") || "null");
+        if (typeof raw === "string" && raw) return raw;
+        if (raw && raw.id) return String(raw.id);
+      } catch (e) {}
+      return "anon";
+    }
+
+    function isLexivoTeacher() {
+      try {
+        const users = JSON.parse(localStorage.getItem("lexi_mock_users_v1") || "[]");
+        const curRaw = JSON.parse(localStorage.getItem("lexi_mock_current_user_v1") || "null");
+        const curId = typeof curRaw === "string" ? curRaw : (curRaw && curRaw.id ? String(curRaw.id) : null);
+        if (curId && Array.isArray(users)) {
+          const me = users.find((u) => u && (u.id === curId || (u.username || "").toLowerCase() === curId.toLowerCase()));
+          if (me) return me.role === "manager";
+        }
+        if (typeof userRole !== "undefined" && userRole === "student") return false;
+      } catch (e) {}
+      return true;
+    }
+    window.__lvIsTeacher = isLexivoTeacher;
+
+    function getStudentLocalCorpusKey() {
+      return "lv_student_local_corpus_v1_" + getLexivoLocalUid();
+    }
+
+    function getStudentLocalDecksKey() {
+      return "lv_student_local_decks_v1_" + getLexivoLocalUid();
+    }
+
+    function loadStudentLocalCorpusRaw() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(getStudentLocalCorpusKey()) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function loadStudentLocalDecksRaw() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(getStudentLocalDecksKey()) || "[]");
+        return Array.isArray(arr) ? arr.filter((d) => typeof d === "string" && d.trim()).map((d) => d.trim()) : [];
+      } catch (e) { return []; }
+    }
+
+    function loadSharedCorpusRaw() {
       try {
         const saved = JSON.parse(localStorage.getItem("ielts_vocab_corpus_v1") || "null");
         if (Array.isArray(saved) && saved.length) {
@@ -5335,13 +5425,48 @@
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CORPUS));
     }
+    window.__lvLoadSharedCorpus = loadSharedCorpusRaw;
+
+    function loadCorpus() {
+      const shared = loadSharedCorpusRaw();
+      if (isLexivoTeacher()) return shared;
+      const localItems = loadStudentLocalCorpusRaw()
+        .map((it, i) => {
+          const n = normalizeCorpusItem(it, i);
+          if (n) n._localOnly = true;
+          return n;
+        })
+        .filter(Boolean);
+      const ids = new Set(shared.map((x) => x.id));
+      localItems.forEach((it) => {
+        if (!ids.has(it.id)) {
+          shared.push(it);
+          ids.add(it.id);
+        }
+      });
+      return shared;
+    }
 
     function saveCorpus() {
+      if (isLexivoTeacher()) {
+        try {
+          const clean = vocabCorpus.map((w) => {
+            const copy = { ...w };
+            delete copy._localOnly;
+            return copy;
+          });
+          localStorage.setItem("ielts_vocab_corpus_v1", JSON.stringify(clean));
+        } catch (e) {}
+        if (typeof markLocalModified === "function") markLocalModified();
+        if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_corpus_v1"]);
+        return;
+      }
+      // Student: save ONLY personal local-only words to student local storage; NEVER push to cloud or overwrite shared corpus!
       try {
-        localStorage.setItem("ielts_vocab_corpus_v1", JSON.stringify(vocabCorpus));
+        const sharedIds = new Set(loadSharedCorpusRaw().map((x) => x.id));
+        const localOnly = vocabCorpus.filter((w) => w && (w._localOnly || !sharedIds.has(w.id))).map((w) => ({ ...w, _localOnly: true }));
+        localStorage.setItem(getStudentLocalCorpusKey(), JSON.stringify(localOnly));
       } catch (e) {}
-      if (typeof markLocalModified === "function") markLocalModified();
-      if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_corpus_v1"]);
     }
 
     let vocabCorpus = loadCorpus();
@@ -5556,11 +5681,8 @@
     let gameTotalAttempts = 0;
     let gameState = {};
 
-    function loadCustomDecks() {
+    function loadSharedDecksRaw() {
       const set = new Set();
-      vocabCorpus.forEach((w) => {
-        if (w.deck) set.add(w.deck);
-      });
       try {
         const rawDecks = localStorage.getItem("ielts_vocab_decks_v1");
         if (rawDecks !== null) {
@@ -5569,20 +5691,44 @@
             saved.forEach((d) => {
               if (typeof d === "string" && d.trim()) set.add(d.trim());
             });
-            return Array.from(set);
           }
         }
       } catch (e) {}
+      return set;
+    }
+    window.__lvLoadSharedDecks = loadSharedDecksRaw;
+
+    function loadCustomDecks() {
+      const set = new Set();
+      vocabCorpus.forEach((w) => {
+        if (w.deck) set.add(w.deck);
+      });
+      const sharedSet = loadSharedDecksRaw();
+      sharedSet.forEach((d) => set.add(d));
+      if (!isLexivoTeacher()) {
+        loadStudentLocalDecksRaw().forEach((d) => set.add(d));
+      }
       if (set.size === 0) DEFAULT_DECKS.forEach((d) => set.add(d));
       return Array.from(set);
     }
 
     function saveDecks() {
+      if (isLexivoTeacher()) {
+        try {
+          localStorage.setItem("ielts_vocab_decks_v1", JSON.stringify(decks));
+        } catch (e) {}
+        if (typeof markLocalModified === "function") markLocalModified();
+        if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_decks_v1"]);
+        return;
+      }
+      // Student: save ONLY newly created personal decks to student local storage; NEVER push to cloud or overwrite shared decks!
       try {
-        localStorage.setItem("ielts_vocab_decks_v1", JSON.stringify(decks));
+        const sharedSet = loadSharedDecksRaw();
+        DEFAULT_DECKS.forEach((d) => sharedSet.add(d));
+        loadSharedCorpusRaw().forEach((w) => { if (w && w.deck) sharedSet.add(w.deck); });
+        const localOnlyDecks = decks.filter((d) => d && !sharedSet.has(d));
+        localStorage.setItem(getStudentLocalDecksKey(), JSON.stringify(localOnlyDecks));
       } catch (e) {}
-      if (typeof markLocalModified === "function") markLocalModified();
-      if (typeof window.__ielvoNotifySync === "function") window.__ielvoNotifySync(["ielts_vocab_decks_v1"]);
     }
 
     // 5. KẾT NỐI GIAO DIỆN
@@ -6580,14 +6726,15 @@
 
           const editBtn = document.createElement("button");
           editBtn.type = "button";
-          editBtn.className = "icon-btn-sm manager-only";
+          const canStuEditLocal = !isLexivoTeacher() && Boolean(item._localOnly);
+          editBtn.className = canStuEditLocal ? "icon-btn-sm lv-btn-local-edit" : "icon-btn-sm manager-only";
           editBtn.title = "Sửa từ";
           editBtn.textContent = "Sửa";
           editBtn.addEventListener("click", () => openWordEditorModal(item.id));
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
-          delBtn.className = "icon-btn-sm del manager-only";
+          delBtn.className = canStuEditLocal ? "icon-btn-sm del lv-btn-local-edit" : "icon-btn-sm del manager-only";
           delBtn.title = "Xóa từ";
           delBtn.textContent = "Xóa";
           delBtn.addEventListener("click", () => openDeleteWordModal(item.id));
@@ -8511,7 +8658,7 @@
     }
 
     function openWordEditorPrefilled(prefill) {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên không được thêm từ mới."); return; }
+      // Students may add personal local-only words (not synced to cloud)
       openWordEditorModal(null);
       if (!prefill) return;
       if (prefill.word) editWordInput.value = prefill.word;
@@ -8548,7 +8695,7 @@
     }
 
     function saveCardDirectlyFromDict(cardDraft, targetDeck) {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên không được lưu từ mới."); return; }
+      // Students may save personal local-only words from Dict/WOTD (not synced to cloud)
       const deckName = targetDeck || (decks[0] || "Chung");
       if (!decks.includes(deckName)) {
         decks.push(deckName);
@@ -8580,9 +8727,11 @@
         antonyms: cardDraft.antonyms || [],
         wordFamily: cardDraft.wordFamily || []
       };
+      if (!isLexivoTeacher()) newItem._localOnly = true;
       vocabCorpus.push(newItem);
       saveCorpus();
       rebuildQueue();
+      if (typeof window.__lvRenderDeckHub === "function") window.__lvRenderDeckHub();
       showToast(`⚡ Đã lưu "${newItem.word}" đầy đủ vào bộ "${deckName}"!`);
     }
 
@@ -9505,18 +9654,18 @@
           : "";
         const story = wikiExtract
           ? `Ngữ cảnh học thuật & báo chí: ${wikiExtract}${wikiSummary.extract.length > 220 ? "..." : ""} ${famHint}`.trim()
-          : `Từ "${clean}" thuộc nhóm từ vựng C1-C2 xuất hiện thường xuyên trong báo chí quốc tế và bài đọc IELTS Academic. ${famHint || "Bạn có thể bấm nghe phát âm UK/US và xem tin tức thực tế bên dưới để nắm ngữ cảnh tự nhiên."}`;
+          : `Từ "${clean}" xuất hiện thường xuyên trong báo chí quốc tế và bài đọc IELTS Academic. ${famHint || "Bạn có thể bấm nghe phát âm UK/US và xem tin tức thực tế bên dưới để nắm ngữ cảnh tự nhiên."}`;
 
         return {
           word: `${clean} (${posShort})`,
           queryTerm: clean,
-          cefr: "C1-C2",
+          cefr: "IELTS",
           register: "formal",
           attitude: "",
           grammar: "",
           ipaUk,
           ipaUs,
-          viDef: viDef || "Từ vựng học thuật C1-C2 (xem định nghĩa tiếng Anh bên dưới)",
+          viDef: viDef || "Từ vựng học thuật (xem định nghĩa tiếng Anh bên dưới)",
           enDef,
           story,
           examples,
@@ -9658,7 +9807,7 @@
       applyWotdToDom({
         word: targetWord,
         queryTerm: targetWord,
-        cefr: "C1-C2",
+        cefr: "IELTS",
         register: "formal",
         attitude: "",
         grammar: "",
@@ -9729,9 +9878,10 @@
       getDueCount: (deckName) => getDeckItems(deckName || "ALL").filter(w => isCardDue(w.id)).length,
       openStudyDeck: (deckName) => {
         activeDeck = deckName || "ALL";
-        if (typeof renderDeckBar === "function") renderDeckBar();
-        if (typeof buildStudyQueue === "function") buildStudyQueue();
-        if (typeof renderCard === "function") renderCard();
+        if (typeof deckSelect !== "undefined" && deckSelect) deckSelect.value = activeDeck;
+        if (typeof selectDeck === "function") selectDeck(activeDeck);
+        else if (typeof rebuildQueue === "function") rebuildQueue();
+        if (typeof updateAnkiStats === "function") updateAnkiStats();
         document.getElementById("studyDeckHub")?.classList.add("hidden");
         const ar = document.getElementById("studyArena");
         if (ar) { ar.classList.remove("hidden"); ar.classList.add("is-fullscreen"); }
@@ -9824,7 +9974,7 @@
     }
 
     function openNewDeckModal() {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên không được tạo bộ thẻ mới."); return; }
+      // Students may create personal local-only decks (not synced to cloud)
       newDeckInput.value = "";
       newDeckModal.classList.remove("hidden");
       setTimeout(() => newDeckInput.focus(), 50);
@@ -9847,8 +9997,11 @@
       decks.push(name);
       saveDecks();
       closeNewDeckModal();
-      selectDeck(name);
-      showToast(`Đã tạo bộ thẻ "${name}"!`);
+      if (typeof renderDeckBar === "function") renderDeckBar();
+      if (typeof window.__lvRenderDeckHub === "function") window.__lvRenderDeckHub();
+      const inArena = document.getElementById("studyArena")?.classList.contains("is-fullscreen");
+      if (inArena) selectDeck(name);
+      showToast(isLexivoTeacher() ? `Đã tạo bộ thẻ "${name}"!` : `Đã tạo bộ thẻ cá nhân "${name}" (chỉ lưu trên máy bạn).`);
     }
 
     function openResetSrsModal() {
@@ -9874,7 +10027,13 @@
 
     // 12B. THÊM / SỬA / XÓA TỪ VỰNG TRỰC TIẾP TRÊN APP
     function openWordEditorModal(wordId = null) {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên chỉ được xem và luyện tập."); return; }
+      if (!isLexivoTeacher()) {
+        if (!wordId) { /* creating a local word is allowed */ }
+        else {
+          const targetItem = vocabCorpus.find((w) => w.id === wordId);
+          if (!targetItem || !targetItem._localOnly) { showToast("Bạn chỉ có thể sửa từ do chính bạn thêm (Cá nhân)."); return; }
+        }
+      }
       editingWordId = wordId;
       const existing = wordId ? vocabCorpus.find((w) => w.id === wordId) : null;
 
@@ -10021,13 +10180,16 @@
         showToast(`Đã cập nhật từ "${word}"!`);
       } else {
         const newId = `w_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        vocabCorpus.push({ id: newId, ...payload });
+        const newEntry = { id: newId, ...payload };
+        if (!isLexivoTeacher()) newEntry._localOnly = true;
+        vocabCorpus.push(newEntry);
         saveCorpus();
         closeWordEditorModal();
         if (activeDeck !== "ALL" && activeDeck !== targetDeck) {
           activeDeck = targetDeck;
         }
         rebuildQueue();
+        if (typeof window.__lvRenderDeckHub === "function") window.__lvRenderDeckHub();
         showToast(`Đã thêm "${word}" vào bộ "${targetDeck}"!`);
       }
     }
@@ -13251,9 +13413,13 @@ service cloud.firestore {
       const corpus = window.__lexivoApi.getCorpus();
       const dks = window.__lexivoApi.getDecks();
       const srs = window.__lexivoApi.getSrsMap();
+      const sharedDeckSet = typeof window.__lvLoadSharedDecks === "function" ? window.__lvLoadSharedDecks() : new Set();
+      const sharedCorpusDecks = new Set((typeof window.__lvLoadSharedCorpus === "function" ? window.__lvLoadSharedCorpus() : []).map(w => w.deck));
+      const isTeacherNow = typeof window.__lvIsTeacher === "function" ? window.__lvIsTeacher() : true;
       const cards = ["ALL", ...dks];
       grid.innerHTML = cards.map(dk => {
         const items = dk === "ALL" ? corpus : corpus.filter(w => w.deck === dk);
+        const isPersonalDeck = !isTeacherNow && dk !== "ALL" && !sharedDeckSet.has(dk) && !sharedCorpusDecks.has(dk);
         const total = items.length;
         const due = window.__lexivoApi.getDueCount(dk);
         const mastered = items.filter(w => srs[w.id] && (srs[w.id].reps >= 2 || srs[w.id].interval >= 3)).length;
@@ -13262,7 +13428,7 @@ service cloud.firestore {
         return `
           <div class="lv-deck-card">
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <div class="lv-deck-card-title">${esc(label)}</div>
+              <div class="lv-deck-card-title">${esc(label)}${isPersonalDeck ? ` <span class="lv-local-pill">Cá nhân</span>` : ""}</div>
               <div class="lv-deck-stats">
                 <span class="mgr-stat-pill blue">${total} từ</span>
                 <span class="mgr-stat-pill amber">${due} cần ôn</span>

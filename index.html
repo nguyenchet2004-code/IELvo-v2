@@ -3809,6 +3809,88 @@ html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-
 html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-sp-ai-report, [id^="res-sp-q-ai-"]) .v41-header-card .text-slate-600 {
   color: #cbd5e1 !important;
 }
+
+/* === PART 18: FULL-PAGE FINISH SCREEN, WRITING IMAGE FIT, TEACH MATERIALS === */
+#split-container.hidden,
+#exam-finish-screen.hidden,
+#part-banner-wrap.hidden,
+#listening-audio-bar.hidden,
+#mobile-split-tabs.hidden {
+  display: none !important;
+}
+#exam-finish-screen:not(.hidden) {
+  display: flex !important;
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+.wr-task-visual-img {
+  max-width: 100%;
+  max-height: 340px;
+  width: auto;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.wr-task-visual-img:hover {
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.25);
+}
+.wr-task-visual-svg-wrap > svg {
+  max-height: 340px;
+  width: auto;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+html.dark-theme #teach-materials .mat-set-card,
+html.dark-theme #teach-materials .mat-set-header-bar {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html.dark-theme #teach-materials .text-slate-900 { color: #f8fafc !important; }
+html.dark-theme #teach-materials .text-slate-700,
+html.dark-theme #teach-materials .text-slate-600 { color: #cbd5e1 !important; }
+html.dark-theme #teach-materials .text-slate-500 { color: #94a3b8 !important; }
+html.dark-theme #teach-materials input,
+html.dark-theme #teach-materials select {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+}
+html.dark-theme #teach-materials .bg-white {
+  background: rgba(15, 23, 42, 0.88) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html.dark-theme #teach-materials .bg-slate-100 {
+  background: rgba(51, 65, 85, 0.72) !important;
+  color: #e2e8f0 !important;
+}
+html.dark-theme #teach-materials .bg-blue-50 {
+  background: rgba(37, 99, 235, 0.26) !important;
+  color: #93c5fd !important;
+}
+html.dark-theme #teach-materials .bg-emerald-50 {
+  background: rgba(5, 150, 105, 0.26) !important;
+  color: #6ee7b7 !important;
+}
+html.dark-theme #teach-materials button.bg-slate-900 {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #ffffff !important;
+}
+html.dark-theme #teach-materials .text-blue-700 { color: #93c5fd !important; }
+html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; }
+#teach-materials:not(.hidden) {
+  animation: ielvoPanelReveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col role-manager">
@@ -4276,7 +4358,6 @@ html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-
           <div class="max-w-6xl mx-auto px-4 relative z-10">
             <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Không gian Lớp học</div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Quản lý lớp, giao bài &amp; theo dõi tiến độ</h2>
-            <p class="text-xs text-indigo-100/80 mt-0.5">Theo dõi Target Band, bài nộp L/R/W/S và bài tập Tài liệu đồng bộ trực tuyến.</p>
           </div>
           <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-9 block">
@@ -4298,7 +4379,6 @@ html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-
           <div class="max-w-6xl mx-auto px-4 relative z-10">
             <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Thư viện Học liệu</div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Tài liệu bài giảng &amp; Bài tập về nhà</h2>
-            <p class="text-xs text-indigo-100/80 mt-0.5">Đọc PDF bảo mật, giao bài từ vựng / ngữ pháp và chấm tự động.</p>
           </div>
           <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-9 block">
@@ -4320,7 +4400,6 @@ html.dark-theme :is(#view-results, #writing-ai-report, [id^="res-wr-ai-"], #res-
           <div class="max-w-6xl mx-auto px-4 relative z-10">
             <div class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Studio Biên soạn</div>
             <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">Nhập đề thi &amp; Tài liệu mới</h2>
-            <p class="text-xs text-indigo-100/80 mt-0.5">Nhập thủ công tự lưu lên Drive, hoặc mở tab Kho Google Drive để nạp nhanh theo từng bộ sách.</p>
           </div>
           <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
             <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-9 block">
@@ -4523,7 +4602,6 @@ What are the drawbacks of mass tourism?"></textarea>
           <div id="imp-panel-material" class="hidden space-y-4">
             <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <div class="text-sm font-bold text-slate-900">Tải lên tài liệu &amp; tạo bài tập trực tiếp</div>
-              <p class="text-xs text-slate-600">Tải lên file PDF/ảnh bài giảng hoặc homework, chọn lớp/học viên được cấp quyền xem, đặt hạn nộp bài và dùng AI tách tự động câu hỏi Ngữ pháp / Từ vựng từ file PDF để học viên làm và chấm trực tiếp trên app.</p>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button type="button" id="btn-imp-open-mat-form" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">+ Tải lên Tài liệu / Tạo bài tập</button>
                 <button type="button" id="btn-imp-goto-materials" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold">Mở kho Tài liệu</button>
@@ -6681,16 +6759,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
         <!-- INTERACTIVE HOMEWORK BUILDER -->
         <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="text-xs font-bold text-emerald-950">Bài tập làm trực tiếp trên app (Ngữ pháp / Từ vựng)</div>
-              <div class="text-[11px] text-emerald-800">Học viên làm, nộp bài theo hạn và được chấm điểm tự động ngay trong app (câu tự luận chờ giáo viên chấm).</div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="btn-mat-add-mcq" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Trắc nghiệm</button>
-              <button type="button" id="btn-mat-add-fill" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Điền từ</button>
-              <button type="button" id="btn-mat-add-short" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 text-[11px] font-semibold">+ Tự luận</button>
-              <button type="button" id="btn-mat-toggle-json" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-semibold">Dán JSON</button>
-            </div>
+            <div class="text-xs font-bold text-emerald-950">Bài tập làm trực tiếp trên app (Ngữ pháp / Từ vựng)</div>
           </div>
           <div class="p-2.5 rounded-lg bg-white border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0 flex-1 space-y-1">
@@ -6701,12 +6770,6 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               <button type="button" id="btn-mat-dl-ex-sample" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold">Tải mẫu .json</button>
               <button type="button" id="btn-mat-copy-gemini-skill" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Copy Prompt Skill Gemini</button>
-            </div>
-          </div>
-          <div id="mat-json-wrap" class="hidden space-y-2 p-2.5 rounded-lg bg-white border border-emerald-200">
-            <textarea id="mat-json-input" rows="4" placeholder="[{&quot;type&quot;:&quot;mcq&quot;,&quot;prompt&quot;:&quot;She ___ to school every day.&quot;,&quot;options&quot;:[&quot;go&quot;,&quot;goes&quot;,&quot;going&quot;,&quot;gone&quot;],&quot;answer&quot;:&quot;B&quot;,&quot;explanation&quot;:&quot;Chủ ngữ ngôi thứ 3 số ít.&quot;},{&quot;type&quot;:&quot;fill&quot;,&quot;prompt&quot;:&quot;I have ____ (live) here for 5 years.&quot;,&quot;answer&quot;:&quot;lived&quot;,&quot;explanation&quot;:&quot;Hiện tại hoàn thành.&quot;}]" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-mono text-[11px]"></textarea>
-            <div class="flex items-center justify-end gap-2">
-              <button type="button" id="btn-mat-import-json" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">Thêm các câu từ JSON</button>
             </div>
           </div>
           <div id="mat-exercises-builder" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 custom-scroll"></div>
@@ -6913,7 +6976,6 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
         <div class="max-w-5xl mx-auto px-4 text-center relative z-10 space-y-3">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full cosmic-glass-gold text-[11px] font-semibold text-amber-200">✦ IELvo Live Classroom</div>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">Không gian <span class="text-gold">Giảng dạy</span> trực tiếp</h1>
-          <p class="text-sm text-indigo-100/80 max-w-2xl mx-auto">Trình chiếu PDF / Word, chiếu video nổi, chữa đề thi trực tiếp kèm bút vẽ, màn che, đồng hồ bấm giờ và gọi tên học viên ngẫu nhiên.</p>
         </div>
         <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 sm:h-16 block">
@@ -6935,7 +6997,6 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             </div>
             <div>
               <h3 class="font-bold text-theme-main text-base">Trình chiếu tài liệu</h3>
-              <p class="text-xs text-theme-muted leading-relaxed mt-1">Mở tài liệu từ kho hoặc từ máy tính, sửa Word trực tiếp, viết vẽ chú thích và chia 2 khung song song.</p>
             </div>
           </button>
 
@@ -6948,7 +7009,6 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             </div>
             <div>
               <h3 class="font-bold text-theme-main text-base">Chiếu Video lớp học</h3>
-              <p class="text-xs text-theme-muted leading-relaxed mt-1">Mở video từ máy tính, hỗ trợ thu nhỏ thành cửa sổ nổi tùy chỉnh kích thước để vừa chiếu vừa ghi chú.</p>
             </div>
           </button>
 
@@ -6961,11 +7021,43 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
             </div>
             <div>
               <h3 class="font-bold text-theme-main text-base">Chữa đề từ Kho đề thi</h3>
-              <p class="text-xs text-theme-muted leading-relaxed mt-1">Mở giao diện thi thật, check đáp án ngay tại chỗ, vẽ trực tiếp lên đề và double-click tra từ nhanh.</p>
             </div>
           </button>
         </div>
       </main>
+    </div>
+
+    <!-- SUB-VIEW 2B: FULL-PAGE TEACHING MATERIAL LIBRARY PICKER -->
+    <div id="teach-materials" class="flex-1 flex flex-col study-surface overflow-y-auto custom-scroll hidden">
+      <header class="bg-[#0a0f24] text-white border-b border-white/10 sticky top-0 z-20 shrink-0">
+        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" id="btn-tm-back" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white shrink-0 cursor-pointer">&larr; Quay lại</button>
+            <h2 id="tm-header-title" class="font-bold text-sm sm:text-base text-white truncate">Trình chiếu tài liệu</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-tm-local-doc" class="px-3 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold whitespace-nowrap cursor-pointer">Chọn file từ máy</button>
+            <button type="button" id="btn-tm-whiteboard" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">Bảng trắng</button>
+            <button type="button" class="teach-theme-toggle-btn" title="Đổi Light Study / Dark Mode"><svg class="teach-theme-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg><svg class="teach-theme-sun w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span class="teach-theme-label">Tối</span></button>
+          </div>
+        </div>
+      </header>
+      <div class="max-w-6xl w-full mx-auto px-4 py-6 pb-20 space-y-4">
+        <div id="tm-playlist-banner" class="hidden rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
+          <span class="font-bold">Chọn tài liệu để thêm vào Bộ bài giảng</span>
+          <button type="button" id="btn-tm-cancel-playlist" class="px-3 py-1 rounded-lg bg-white border border-blue-300 text-blue-800 font-semibold cursor-pointer">Hủy</button>
+        </div>
+        <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="tm-pane-badge" class="text-sm font-bold text-slate-900">Chọn bộ hoặc tài liệu để trình chiếu</div>
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <input type="text" id="tm-search-input" placeholder="Tìm bộ hoặc tài liệu..." class="flex-1 sm:w-56 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <select id="tm-class-filter" class="px-2.5 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option value="all">Tất cả lớp</option>
+            </select>
+          </div>
+        </div>
+        <div id="tm-content-grid" class="space-y-4"></div>
+      </div>
     </div>
 
     <!-- SUB-VIEW 2: TEACHING EXAM LIBRARY -->
@@ -7299,7 +7391,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     <button type="button" data-switch-workspace="lexivo" class="ws-opt-btn">
       <div>
         <div class="text-xs font-bold">Lexivo Từ vựng</div>
-        <div class="ws-opt-sub">Luyện từ vựng IELTS C1-C2</div>
+        <div class="ws-opt-sub">Luyện từ vựng</div>
       </div>
       <span class="text-xs font-bold opacity-80">→</span>
     </button>
@@ -10490,6 +10582,12 @@ ${numberedScript}`;
     return cloned || target;
   }
 
+  const IELVO_DEMO_MODE_KEY = 'ielvo_demo_mode_v1';
+  let _pendingDemoSignIn = false;
+  function isDemoModeActive() {
+    try { return localStorage.getItem(IELVO_DEMO_MODE_KEY) === '1'; } catch (e) { return false; }
+  }
+
   function reloadStateTests() {
     const deleted = new Set(safeGet(STORAGE_KEYS.DELETED_BUILTINS, []));
     const delIds = typeof getDeletedIdSet === 'function' ? getDeletedIdSet() : new Set();
@@ -10502,10 +10600,10 @@ ${numberedScript}`;
       return kept.length === t.parts.length ? t : Object.assign({}, t, { parts: kept });
     };
 
-    const activeBuiltins = BUILTIN_TESTS
-      .filter(t => !deleted.has(t.id))
-      .map(t => filterDeletedParts(t, ''))
-      .filter(Boolean);
+    const demoOnly = isDemoModeActive();
+    const activeBuiltins = demoOnly
+      ? BUILTIN_TESTS.slice()
+      : [];
     const customTests = safeGet(STORAGE_KEYS.TESTS, []);
     const mergedMap = new Map();
     const manifestAudioRef = new Map();
@@ -10552,11 +10650,14 @@ ${numberedScript}`;
       }
     };
 
-    activeBuiltins.forEach(t => putTest(t, false));
-    (Array.isArray(_bundledCamManifestTests) ? _bundledCamManifestTests : []).forEach(t => putTest(t, false));
-    (Array.isArray(_cloudDriveManifestTests) ? _cloudDriveManifestTests : []).forEach(t => putTest(t, true));
-    (Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache : []).forEach(t => putTest(t, true));
-    (Array.isArray(customTests) ? customTests : []).forEach(t => putTest(t, true));
+    if (demoOnly) {
+      activeBuiltins.forEach(t => { if (t && t.id) mergedMap.set(normKey(t.id) || t.id, t); });
+    } else {
+      (Array.isArray(_bundledCamManifestTests) ? _bundledCamManifestTests : []).forEach(t => putTest(t, false));
+      (Array.isArray(_cloudDriveManifestTests) ? _cloudDriveManifestTests : []).forEach(t => putTest(t, true));
+      (Array.isArray(_idbDriveTestsCache) ? _idbDriveTestsCache : []).forEach(t => putTest(t, true));
+      (Array.isArray(customTests) ? customTests : []).forEach(t => putTest(t, true));
+    }
 
     const baseTests = Array.from(mergedMap.values()).sort((a, b) => {
       const ba = extractBookSortNumSafe(`${a?.source || ''} ${a?.title || ''} ${a?.id || ''}`);
@@ -10565,8 +10666,8 @@ ${numberedScript}`;
       return compareTestsInBookAsc(a, b);
     });
 
-    const activeBuiltinFts = BUILTIN_FULLTESTS.filter(f => !deleted.has(f.id));
-    const customFullTests = safeGet(STORAGE_KEYS.FULLTESTS, []);
+    const activeBuiltinFts = demoOnly ? BUILTIN_FULLTESTS.slice() : [];
+    const customFullTests = demoOnly ? [] : safeGet(STORAGE_KEYS.FULLTESTS, []);
     const savedFts = [...activeBuiltinFts, ...customFullTests];
 
     const { autoFts, extraVirtualTests } = buildAutoSetFullTests(baseTests, savedFts);
@@ -11217,7 +11318,7 @@ ${numberedScript}`;
   }
 
   function getActiveFullTest() {
-    return state.fullTests.find(ft => ft.id === state.activeFullTestId) || state.fullTests[0] || BUILTIN_FULLTESTS[0];
+    return state.fullTests.find(ft => ft.id === state.activeFullTestId) || state.fullTests[0] || (isDemoModeActive() ? BUILTIN_FULLTESTS[0] : null);
   }
 
   function getUsedFullTestComponentIds() {
@@ -12529,8 +12630,10 @@ ${numberedScript}`;
       const flaggedCnt = allQ.filter(q => Boolean(state.flags[q.id])).length;
       if (sum) sum.textContent = `Đã trả lời ${ans}/${allQ.length} câu hỏi${flaggedCnt ? ` · ${flaggedCnt} câu đang gắn cờ` : ''}.`;
     }
+    const audioBar = document.getElementById('listening-audio-bar');
     if (banner) banner.classList.add('hidden');
     if (mobTabs) mobTabs.classList.add('hidden');
+    if (audioBar) audioBar.classList.add('hidden');
     if (split) split.classList.add('hidden');
     scr.classList.remove('hidden');
     document.getElementById('btn-submit-exam')?.classList.add('bg-slate-200');
@@ -12543,6 +12646,10 @@ ${numberedScript}`;
     if (scr) scr.classList.add('hidden');
     if (banner) banner.classList.remove('hidden');
     if (split) split.classList.remove('hidden');
+    const audioBar = document.getElementById('listening-audio-bar');
+    if (audioBar && state.activeTest && state.activeTest.module === 'listening' && !state.reviewMode) {
+      audioBar.classList.remove('hidden');
+    }
     if (typeof syncMobilePanes === 'function' && state.activeTest) syncMobilePanes();
     document.getElementById('btn-submit-exam')?.classList.remove('bg-slate-200');
   }
@@ -13139,7 +13246,7 @@ ${numberedScript}`;
       leftPane.innerHTML = `
         <div class="space-y-5 pb-10">
           <p class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(part.instructions)}</p>
-          ${(part.chartSvg || part.diagramSvg || part.visualSvg) ? `<div class="pt-1">${part.chartSvg || part.diagramSvg || part.visualSvg}</div>` : ''}${(part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg) ? `<div class="pt-1"><img src="${part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg}" alt="Task 1 visual" class="max-w-full h-auto border border-slate-200 rounded-xs" /></div>` : ''}
+          ${(part.chartSvg || part.diagramSvg || part.visualSvg) ? `<div class="pt-1 wr-task-visual-svg-wrap">${part.chartSvg || part.diagramSvg || part.visualSvg}</div>` : ''}${(part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg) ? `<div class="pt-1 text-center"><img src="${part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg}" alt="Task 1 visual" title="Bấm để phóng to hình" class="wr-task-visual-img" /></div>` : ''}
           ${state.reviewMode ? `
             <div class="space-y-3 pt-2 border-t border-slate-200">
               ${part.guide ? `<div class="p-3.5 rounded bg-emerald-50 border border-emerald-200 text-slate-900 text-xs space-y-1"><div class="font-bold uppercase text-emerald-800">Gợi ý dàn ý</div><p class="leading-relaxed">${escapeHtml(part.guide)}</p></div>` : ''}
@@ -20795,6 +20902,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       }
       if (!document.getElementById('view-teach')?.classList.contains('hidden')) {
         if (!document.getElementById('teach-desk')?.classList.contains('hidden')) return { view: 'teach-desk' };
+        if (!document.getElementById('teach-materials')?.classList.contains('hidden')) return { view: 'teach-materials' };
         if (!document.getElementById('teach-exams')?.classList.contains('hidden')) return { view: 'teach-exams' };
         return { view: 'teach-home' };
       }
@@ -20864,7 +20972,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           document.getElementById('view-hub')?.classList.remove('hidden');
           if (typeof syncCornerModeLabel === 'function') syncCornerModeLabel(false);
           if (typeof switchHubTab === 'function') switchHubTab(snap.tab || 'library');
-        } else if (snap.view === 'teach-home' || snap.view === 'teach-exams' || snap.view === 'teach-desk') {
+        } else if (snap.view === 'teach-home' || snap.view === 'teach-exams' || snap.view === 'teach-materials' || snap.view === 'teach-desk') {
           if (!document.getElementById('view-exam')?.classList.contains('hidden')) {
             try { stopAudio(); stopTimer(); } catch (e) {}
           }
@@ -20872,10 +20980,12 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           document.getElementById('view-teach')?.classList.remove('hidden');
           document.getElementById('teach-home')?.classList.toggle('hidden', snap.view !== 'teach-home');
           document.getElementById('teach-exams')?.classList.toggle('hidden', snap.view !== 'teach-exams');
+          document.getElementById('teach-materials')?.classList.toggle('hidden', snap.view !== 'teach-materials');
           document.getElementById('teach-desk')?.classList.toggle('hidden', snap.view !== 'teach-desk');
           state.teachExamMode = false;
           if (typeof syncTeachExamOverlayVisibility === 'function') syncTeachExamOverlayVisibility();
           if (snap.view === 'teach-exams' && typeof renderTeachExams === 'function') renderTeachExams();
+          if (snap.view === 'teach-materials' && typeof renderTeachMaterials === 'function') renderTeachMaterials();
           if (typeof syncCornerModeLabel === 'function') syncCornerModeLabel(true);
         } else if (snap.view === 'lobby' && state.activeTest) {
           ['view-hub', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
@@ -21451,8 +21561,14 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
 
   function completeUserSignIn(user) {
     if (!user) return false;
+    try {
+      if (_pendingDemoSignIn) localStorage.setItem(IELVO_DEMO_MODE_KEY, '1');
+      else localStorage.removeItem(IELVO_DEMO_MODE_KEY);
+    } catch (e) {}
+    _pendingDemoSignIn = false;
     state.currentUser = user;
     safeSet(STORAGE_KEYS.CURRENT_USER, user.id);
+    reloadStateTests();
     closeLoginModal();
     applyRoleUI();
     checkDeadlineNotifications();
@@ -25066,8 +25182,11 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-acc-close')?.addEventListener('click', () => document.getElementById('modal-account').classList.add('hidden'));
     document.getElementById('btn-acc-logout')?.addEventListener('click', () => {
       document.getElementById('modal-account').classList.add('hidden');
+      _pendingDemoSignIn = false;
+      try { localStorage.removeItem(IELVO_DEMO_MODE_KEY); } catch (e) {}
       state.currentUser = null;
       safeSet(STORAGE_KEYS.CURRENT_USER, null);
+      reloadStateTests();
       applyRoleUI();
       openLoginModal();
     });
@@ -27052,6 +27171,8 @@ service cloud.firestore {
       document.getElementById('auth-reg-name')?.focus();
     });
     document.getElementById('btn-auth-demo-manager')?.addEventListener('click', () => {
+      _pendingDemoSignIn = true;
+      try { localStorage.setItem(IELVO_DEMO_MODE_KEY, '1'); } catch (e) {}
       setAuthTab('login');
       const u = document.getElementById('auth-login-user');
       const p = document.getElementById('auth-login-pass');
@@ -27060,6 +27181,8 @@ service cloud.firestore {
       loginWithCredentials('manager', 'admin123');
     });
     document.getElementById('btn-auth-demo-student')?.addEventListener('click', () => {
+      _pendingDemoSignIn = true;
+      try { localStorage.setItem(IELVO_DEMO_MODE_KEY, '1'); } catch (e) {}
       setAuthTab('login');
       const u = document.getElementById('auth-login-user');
       const p = document.getElementById('auth-login-pass');
@@ -27870,7 +27993,7 @@ service cloud.firestore {
       <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Tài liệu</h2>
-          ${isMgr ? '<p class="text-xs text-slate-500">Quản lý theo Bộ tài liệu, tải lên nhiều file cùng lúc, nạp bài tập .json và cấp quyền theo lớp hoặc từng học viên.</p>' : ''}
+
         </div>
         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <input type="text" id="mat-search-input" value="${escapeHtml(_matSearchQuery)}" placeholder="Tìm bộ hoặc tài liệu..." class="flex-1 sm:w-52 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900" />
@@ -28098,9 +28221,11 @@ service cloud.firestore {
     const wrap = document.getElementById('mat-exercises-builder');
     if (!wrap) return;
     if (!_matBuilderItems.length) {
-      wrap.innerHTML = '<div class="text-xs text-emerald-800/70 italic p-2 text-center bg-white/70 rounded-lg border border-dashed border-emerald-200">Chưa có câu hỏi nào. Bấm + Trắc nghiệm / + Điền từ / + Tự luận, tải file .json hoặc dán JSON.</div>';
+      wrap.innerHTML = '';
+      wrap.classList.add('hidden');
       return;
     }
+    wrap.classList.remove('hidden');
     wrap.innerHTML = _matBuilderItems.map((q, i) => {
       const typeLbl = q.type === 'mcq' ? 'Trắc nghiệm' : (q.type === 'fill' ? 'Điền từ' : 'Tự luận');
       const opts = Array.isArray(q.options) ? q.options : ['', '', '', ''];
@@ -29055,26 +29180,6 @@ service cloud.firestore {
   document.getElementById('btn-mat-form-close')?.addEventListener('click', closeMaterialForm);
   document.getElementById('btn-mat-form-cancel')?.addEventListener('click', closeMaterialForm);
   document.getElementById('btn-mat-form-save')?.addEventListener('click', saveMaterialForm);
-  document.getElementById('btn-mat-add-mcq')?.addEventListener('click', () => addBuilderExercise('mcq'));
-  document.getElementById('btn-mat-add-fill')?.addEventListener('click', () => addBuilderExercise('fill'));
-  document.getElementById('btn-mat-add-short')?.addEventListener('click', () => addBuilderExercise('short'));
-  document.getElementById('btn-mat-toggle-json')?.addEventListener('click', () => {
-    document.getElementById('mat-json-wrap')?.classList.toggle('hidden');
-  });
-  document.getElementById('btn-mat-import-json')?.addEventListener('click', () => {
-    try {
-      const raw = document.getElementById('mat-json-input')?.value || '';
-      const { items, meta } = parseExerciseJsonPayload(raw);
-      items.forEach(q => _matBuilderItems.push(q));
-      if (meta && (meta.title || meta.setName || meta.description)) _matExJsonMeta = meta;
-      renderExercisesBuilder();
-      document.getElementById('mat-json-input').value = '';
-      document.getElementById('mat-json-wrap').classList.add('hidden');
-      showToast(`Đã nạp ${items.length} câu hỏi từ JSON!`, 'success');
-    } catch (e) {
-      showToast('Lỗi đọc JSON: ' + e.message, 'error');
-    }
-  });
 
   document.getElementById('mat-form-file')?.addEventListener('change', e => {
     const info = document.getElementById('mat-form-file-info');
@@ -29700,9 +29805,11 @@ service cloud.firestore {
     document.getElementById('view-teach')?.classList.remove('hidden');
     document.getElementById('teach-home')?.classList.toggle('hidden', sub !== 'home');
     document.getElementById('teach-exams')?.classList.toggle('hidden', sub !== 'exams');
+    document.getElementById('teach-materials')?.classList.toggle('hidden', sub !== 'materials');
     document.getElementById('teach-desk')?.classList.toggle('hidden', sub !== 'desk');
     syncCornerModeLabel(true);
     if (sub === 'exams') renderTeachExams();
+    if (sub === 'materials') renderTeachMaterials();
     if (sub === 'desk') {
       renderTeachPane('a');
       if (_teachLayout === 2) renderTeachPane('b');
@@ -31338,7 +31445,194 @@ service cloud.firestore {
     }
   }
 
+  const _tmState = { paneId: 'a', activeSet: null, search: '', classFilter: 'all', returnTo: 'home', playlistCb: null };
+
+  function openTeachMaterialsView(paneId = 'a', onPlaylistPick = null, returnTo = null) {
+    closeAllCornerPanels();
+    closeAllPaneMenus();
+    document.getElementById('modal-teach-picker')?.classList.add('hidden');
+    _teachPickerTargetPane = paneId || 'a';
+    _tmState.paneId = paneId || 'a';
+    _tmState.playlistCb = typeof onPlaylistPick === 'function' ? onPlaylistPick : null;
+    if (returnTo) _tmState.returnTo = returnTo;
+    else {
+      const inDesk = !document.getElementById('teach-desk')?.classList.contains('hidden') && !document.getElementById('view-teach')?.classList.contains('hidden');
+      _tmState.returnTo = inDesk ? 'desk' : 'home';
+    }
+    showTeachSubView('materials', true);
+  }
+
+  function renderTeachMaterials() {
+    const grid = document.getElementById('tm-content-grid');
+    if (!grid) return;
+    const titleEl = document.getElementById('tm-header-title');
+    const badgeEl = document.getElementById('tm-pane-badge');
+    const plBanner = document.getElementById('tm-playlist-banner');
+    const clsSel = document.getElementById('tm-class-filter');
+    const isPl = Boolean(_tmState.playlistCb);
+
+    if (titleEl) titleEl.textContent = isPl ? 'Chọn tài liệu vào Bộ bài giảng' : `Trình chiếu tài liệu (Khung ${String(_tmState.paneId || 'a').toUpperCase()})`;
+    if (badgeEl) badgeEl.textContent = isPl ? 'Chọn tài liệu để thêm vào bài giảng' : `Đang chọn cho Khung ${String(_tmState.paneId || 'a').toUpperCase()}`;
+    if (plBanner) plBanner.classList.toggle('hidden', !isPl);
+
+    const classes = Array.isArray(state.classes) ? state.classes : [];
+    if (clsSel) {
+      clsSel.innerHTML = `<option value="all">Tất cả lớp</option><option value="unassigned">Chưa cấp quyền</option>` +
+        classes.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+      clsSel.value = _tmState.classFilter || 'all';
+    }
+
+    let mats = typeof getMaterials === 'function' ? getMaterials() : [];
+    if (_tmState.classFilter !== 'all') {
+      if (_tmState.classFilter === 'unassigned') {
+        mats = mats.filter(m => (!m.allowedClassIds || !m.allowedClassIds.length) && (!m.allowedStudentIds || !m.allowedStudentIds.length));
+      } else {
+        mats = mats.filter(m => Array.isArray(m.allowedClassIds) && m.allowedClassIds.includes(_tmState.classFilter));
+      }
+    }
+    const q = (_tmState.search || '').trim().toLowerCase();
+    const hasSearch = Boolean(q);
+    if (hasSearch) {
+      mats = mats.filter(m =>
+        (m.title || '').toLowerCase().includes(q) ||
+        getMatSetName(m).toLowerCase().includes(q) ||
+        (m.category || '').toLowerCase().includes(q)
+      );
+    }
+    mats.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    if (_tmState.activeSet && !mats.some(m => getMatSetName(m) === _tmState.activeSet) && !hasSearch) {
+      _tmState.activeSet = null;
+    }
+
+    if (!mats.length) {
+      grid.innerHTML = `<div class="p-10 text-center bg-white rounded-xl border border-dashed border-slate-300 text-sm text-slate-600">Chưa có tài liệu nào phù hợp.</div>`;
+      return;
+    }
+
+    if (!_tmState.activeSet && !hasSearch) {
+      const setMap = new Map();
+      mats.forEach(m => {
+        const sn = getMatSetName(m);
+        if (!setMap.has(sn)) setMap.set(sn, []);
+        setMap.get(sn).push(m);
+      });
+      const sets = Array.from(setMap.entries()).sort((a, b) => {
+        const maxA = Math.max(...a[1].map(x => x.updatedAt || x.createdAt || 0));
+        const maxB = Math.max(...b[1].map(x => x.updatedAt || x.createdAt || 0));
+        return maxB - maxA;
+      });
+      grid.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${sets.map(([sn, items]) => {
+        const fileTotal = items.filter(x => x.dbId || x.url || x.isBuiltinSamplePdf).length;
+        const exTotal = items.reduce((sum, x) => sum + (Array.isArray(x.exercises) ? x.exercises.length : 0), 0);
+        return `
+          <div class="mat-set-card bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 cursor-pointer" data-tm-open-set="${escapeHtml(sn)}">
+            <div class="space-y-2">
+              <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(sn)}</h3>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${items.length} tài liệu</span>
+                ${fileTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700">${fileTotal} file</span>` : ''}
+                ${exTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${exTotal} câu BT</span>` : ''}
+              </div>
+            </div>
+            <div>
+              <button type="button" data-tm-open-set="${escapeHtml(sn)}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Mở bộ tài liệu</button>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+      grid.querySelectorAll('[data-tm-open-set]').forEach(el => {
+        el.addEventListener('click', () => {
+          _tmState.activeSet = el.dataset.tmOpenSet;
+          renderTeachMaterials();
+        });
+      });
+      return;
+    }
+
+    const listItems = hasSearch ? mats : mats.filter(m => getMatSetName(m) === _tmState.activeSet);
+    const bar = !hasSearch ? `
+      <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" id="btn-tm-back-sets" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0 cursor-pointer">&larr; Tất cả bộ tài liệu</button>
+          <span class="font-extrabold text-slate-900 truncate">${escapeHtml(_tmState.activeSet)}</span>
+        </div>
+        <span class="text-xs text-slate-500">${listItems.length} tài liệu</span>
+      </div>
+    ` : `<div class="text-xs font-bold text-slate-600 px-1">Kết quả tìm kiếm (${listItems.length})</div>`;
+
+    grid.innerHTML = bar + `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${listItems.map(m => {
+      const exCnt = Array.isArray(m.exercises) ? m.exercises.length : 0;
+      const clsNames = (m.allowedClassIds || []).map(cid => (classes.find(c => c.id === cid) || {}).name).filter(Boolean);
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(m.title || 'Tài liệu')}</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+              ${hasSearch ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">${escapeHtml(getMatSetName(m))}</span>` : ''}
+              ${m.category ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(m.category)}</span>` : ''}
+              ${exCnt > 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${exCnt} câu BT</span>` : ''}
+              ${clsNames.length ? `<span>${escapeHtml(clsNames.join(', '))}</span>` : ''}
+            </div>
+          </div>
+          <button type="button" data-tm-pick-mat="${escapeHtml(m.id)}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 cursor-pointer">${isPl ? '+ Thêm vào bài giảng' : 'Trình chiếu'}</button>
+        </div>
+      `;
+    }).join('')}</div>`;
+
+    document.getElementById('btn-tm-back-sets')?.addEventListener('click', () => {
+      _tmState.activeSet = null;
+      renderTeachMaterials();
+    });
+    grid.querySelectorAll('[data-tm-pick-mat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mid = btn.dataset.tmPickMat;
+        const m = getMaterials().find(x => x.id === mid);
+        if (!m) return;
+        if (_tmState.playlistCb) {
+          const cb = _tmState.playlistCb;
+          _tmState.playlistCb = null;
+          cb({ kind: 'material', id: m.id, title: m.title || 'Tài liệu' });
+          showTeachSubView('desk', true);
+        } else {
+          loadMaterialIntoTeachPane(_tmState.paneId || 'a', mid);
+        }
+      });
+    });
+  }
+
+  document.getElementById('btn-tm-back')?.addEventListener('click', () => {
+    const ret = _tmState.returnTo || 'home';
+    _tmState.playlistCb = null;
+    if (ret === 'desk') showTeachSubView('desk', true);
+    else showTeachSubView('home', true);
+  });
+  document.getElementById('btn-tm-cancel-playlist')?.addEventListener('click', () => {
+    _tmState.playlistCb = null;
+    showTeachSubView('desk', true);
+  });
+  document.getElementById('btn-tm-local-doc')?.addEventListener('click', () => {
+    _teachPickerTargetPane = _tmState.paneId || 'a';
+    const inp = document.getElementById('td-file-input');
+    if (inp) { inp.value = ''; inp.click(); }
+  });
+  document.getElementById('btn-tm-whiteboard')?.addEventListener('click', () => {
+    const pid = _tmState.paneId || 'a';
+    const p = _teachPanes[pid];
+    p.type = 'whiteboard'; p.title = 'Bảng trắng'; p.docKey = `wb_${pid}`; p.zoom = 1.0; p.boardPages = p.boardPages || 1;
+    openTeachDesk(true);
+  });
+  document.getElementById('tm-search-input')?.addEventListener('input', (e) => {
+    _tmState.search = e.target.value || '';
+    renderTeachMaterials();
+  });
+  document.getElementById('tm-class-filter')?.addEventListener('change', (e) => {
+    _tmState.classFilter = e.target.value || 'all';
+    renderTeachMaterials();
+  });
+
   function openTeachPickerModal(mode, paneId, onPlaylistPick = null) {
+    if (mode === 'library') { openTeachMaterialsView(paneId, onPlaylistPick); return; }
     closeAllCornerPanels();
     _teachPickerTargetPane = paneId;
     const modal = document.getElementById('modal-teach-picker');
@@ -31790,8 +32084,10 @@ service cloud.firestore {
         STORAGE_KEYS.VOCAB_PROGRESS,
         STORAGE_KEYS.NOTIFICATIONS
       ]);
+      const isMgrSync = Boolean(state.currentUser && state.currentUser.role === 'manager');
       data.keys.forEach(k => {
         if (!k || !allowedVocabKeys.has(k)) return;
+        if (!isMgrSync && (k === STORAGE_KEYS.LEXI_DECKS || k === STORAGE_KEYS.LEXI_CORPUS)) return;
         if (k === STORAGE_KEYS.NOTIFICATIONS) state.notifications = safeGet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
         if (typeof scheduleCloudPushKey === 'function') scheduleCloudPushKey(k);
       });
@@ -33931,4 +34227,29 @@ service cloud.firestore {
 
 
 
+
+  <!-- LIGHTBOX: PHÓNG TO HÌNH ĐỀ WRITING TASK 1 -->
+  <div id="modal-wr-img-zoom" class="fixed inset-0 z-[120] bg-slate-950/85 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true">
+    <button type="button" id="btn-wr-img-zoom-close" class="fixed top-4 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer" aria-label="Đóng">&times;</button>
+    <img id="wr-img-zoom-el" src="" alt="Task 1 enlarged visual" class="max-w-[92vw] max-h-[86vh] w-auto h-auto object-contain rounded-xl bg-white p-2 shadow-2xl" />
+  </div>
+<script>
+  (function() {
+    const m = document.getElementById('modal-wr-img-zoom');
+    const imgEl = document.getElementById('wr-img-zoom-el');
+    const closeZoom = () => { if (m) m.classList.add('hidden'); };
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (target && target.classList && target.classList.contains('wr-task-visual-img') && target.src && m && imgEl) {
+        imgEl.src = target.src;
+        m.classList.remove('hidden');
+      } else if (target === m || (target && target.closest && target.closest('#btn-wr-img-zoom-close'))) {
+        closeZoom();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && m && !m.classList.contains('hidden')) closeZoom();
+    });
+  })();
+</script>
 </body></html>
