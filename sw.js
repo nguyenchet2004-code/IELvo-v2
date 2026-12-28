@@ -1,6 +1,6 @@
-const CACHE_NAME = 'ielvo-v2-shell-v3';
+const CACHE_NAME = 'ielvo-v2-shell-v4';
 const CAM_DATA_CACHE = 'ielvo-v2-cam-data-v2';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.svg'];
+const APP_SHELL = ['./', './index.html', './lexivo.html', './manifest.webmanifest', './icon-192.svg'];
 
 const BYPASS_HOSTS = [
   'firestore.googleapis.com',

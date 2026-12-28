@@ -2597,7 +2597,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     border-color: rgba(96, 165, 250, 0.5) !important;
     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
   }
-  body:has(#view-exam:not(.hidden)) #teach-corner-dock {
+  body:has(#view-exam:not(.hidden)):not(.teach-exam-active) #teach-corner-dock {
     display: none !important;
   }
   #btn-exam-brand-home > span > span:first-child {
@@ -3501,6 +3501,194 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
       transform: none !important;
       filter: none !important;
     }
+  }
+  /* ===== PART 15: UNIFIED WORKSPACE DOCK, TEXT RESIZE-X, MULTIPLY HIGHLIGHTER ===== */
+  /* Show teacher taggers in Chữa đề (docked cleanly inside the 40px footer left side, zero overlap!) */
+  body.teach-exam-active #teach-corner-dock {
+    display: inline-flex !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: 5px !important;
+    gap: 5px !important;
+    z-index: 165 !important;
+  }
+  body.teach-exam-active #teach-corner-dock .td-corner-pill {
+    padding: 5px 10px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  body.teach-exam-active #view-exam > footer > div:first-child {
+    visibility: hidden !important;
+  }
+  body.teach-exam-active #td-playlist-drawer,
+  body.teach-exam-active .td-corner-popover,
+  body.teach-exam-active #corner-mode-popover {
+    left: 12px !important;
+    right: auto !important;
+    bottom: 46px !important;
+  }
+
+  /* Student floating Lexivo switcher pill */
+  #student-lexivo-dock {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 165;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  body:not(.role-student) #student-lexivo-dock,
+  #student-lexivo-dock.hidden,
+  body:has(#view-auth:not(.hidden)) #student-lexivo-dock,
+  body:has(#view-exam:not(.hidden)) #student-lexivo-dock,
+  body:has(#modal-listening-practice:not(.hidden)) #student-lexivo-dock {
+    display: none !important;
+  }
+  body:has(#view-auth:not(.hidden)) #teach-corner-dock,
+  body:has(#view-lexivo:not(.hidden)) #teach-corner-dock #btn-corner-timer,
+  body:has(#view-lexivo:not(.hidden)) #teach-corner-dock #btn-corner-picker,
+  body:has(#view-lexivo:not(.hidden)) #teach-corner-dock #btn-corner-playlist {
+    display: none !important;
+  }
+
+  /* Teacher 3-workspace chooser popover */
+  #corner-mode-popover {
+    width: 248px;
+    padding: 10px;
+  }
+  #corner-mode-popover .ws-opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 130ms ease, border-color 130ms ease, transform 120ms ease;
+  }
+  #corner-mode-popover .ws-opt-btn:hover {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  #corner-mode-popover .ws-opt-btn.is-active {
+    border-color: #2563eb;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+  #corner-mode-popover .ws-opt-btn.is-active .ws-opt-sub {
+    color: rgba(219, 234, 254, 0.92);
+  }
+  #corner-mode-popover .ws-opt-sub {
+    font-size: 10.5px;
+    color: #64748b;
+    font-weight: 500;
+  }
+  html.dark-theme #corner-mode-popover .ws-opt-btn {
+    background: #152042 !important;
+    border-color: rgba(148, 163, 184, 0.26) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #corner-mode-popover .ws-opt-btn:hover {
+    background: #1d2c5a !important;
+    border-color: #60a5fa !important;
+  }
+  html.dark-theme #corner-mode-popover .ws-opt-btn.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
+    border-color: rgba(147, 197, 253, 0.65) !important;
+    color: #ffffff !important;
+  }
+  html.dark-theme #corner-mode-popover .ws-opt-sub {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #corner-mode-popover .ws-opt-btn.is-active .ws-opt-sub {
+    color: rgba(219, 234, 254, 0.95) !important;
+  }
+  html.dark-theme #view-lexivo {
+    background: #090e22 !important;
+  }
+  html.dark-theme #te-playlist-pick-banner {
+    background: rgba(37, 99, 235, 0.22) !important;
+    border-color: rgba(96, 165, 250, 0.48) !important;
+    color: #dbeafe !important;
+  }
+  html.dark-theme .v41-header-card .text-slate-900,
+  html.dark-theme .v41-header-card .text-slate-800,
+  html.dark-theme .v41-crit-card .text-slate-900,
+  html.dark-theme .v41-crit-card .text-slate-800 {
+    color: #f8fafc !important;
+  }
+  html.dark-theme .v41-header-card .text-blue-700 {
+    color: #93c5fd !important;
+  }
+  html.dark-theme .v41-header-card .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+
+  /* Unified crisp multiply highlighter across all 3 annotation surfaces */
+  #view-teach canvas.td-annot-layer,
+  #modal-material-viewer canvas.mat-hl-layer {
+    mix-blend-mode: multiply;
+  }
+  .te-pane-annot-canvas {
+    z-index: 1;
+  }
+
+  /* Enhanced text boxes: multi-line, horizontal resize handle, always-grabbable bar */
+  .td-text-bar .td-text-drag-grip {
+    cursor: grab;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #93c5fd;
+    font-weight: 800;
+    user-select: none;
+    touch-action: none;
+  }
+  .td-text-bar .td-text-drag-grip:active {
+    cursor: grabbing;
+  }
+  .td-text-resize-x {
+    display: none;
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #2563eb;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+    cursor: ew-resize;
+    z-index: 33;
+    touch-action: none;
+  }
+  .td-text-box:hover .td-text-resize-x,
+  .td-text-box.is-selected .td-text-resize-x {
+    display: block;
+  }
+  .te-pane-text-layer .td-text-box {
+    min-width: 92px !important;
+    max-width: 94% !important;
+    padding: 4px 10px 4px 8px !important;
+  }
+  .td-text-box .td-text-content {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    min-height: 1.35em;
+  }
+  .te-pane-text-layer .td-text-box .td-text-bar {
+    bottom: calc(100% + 5px);
+    left: 0;
+  }
+  .te-pane-text-layer .td-text-box.is-selected .td-text-bar {
+    display: flex;
   }
 </style>
 
@@ -6636,6 +6824,10 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
           </div>
         </div>
       <main class="max-w-6xl w-full mx-auto px-4 pt-3 pb-20 space-y-5 flex-1">
+        <div id="te-playlist-pick-banner" class="hidden rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
+          <div class="font-semibold">Đang chọn đề thi để thêm vào <strong>Bộ bài giảng</strong>. Bấm <strong>+ Thêm vào bài giảng</strong> trên đề bất kỳ.</div>
+          <button type="button" id="btn-te-playlist-cancel" class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold cursor-pointer">← Quay lại</button>
+        </div>
         <div class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
             <button type="button" data-te-filter="all" class="te-filter-chip px-2.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-slate-900 text-white">Tất cả</button>
@@ -6894,9 +7086,51 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       <svg class="w-3.5 h-3.5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7"></path><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l4 2.5-4 2.5v-5z"></path></svg>
       <span>Bài giảng</span>
     </button>
-    <button type="button" id="btn-corner-mode-switch" class="td-corner-pill" title="Chuyển giữa chế độ Quản lý và Giảng dạy">
+    <button type="button" id="btn-corner-mode-switch" class="td-corner-pill" title="Chọn giao diện: Quản lý / Giảng dạy / Lexivo Từ vựng">
       <span class="td-corner-dot"></span>
-      <span id="corner-mode-label">Giảng dạy</span>
+      <span id="corner-mode-label">Quản lý ▾</span>
+    </button>
+  </div>
+
+  <!-- EMBEDDED LEXIVO VOCABULARY WORKSPACE -->
+  <section id="view-lexivo" class="hidden fixed inset-0 z-[106] flex flex-col bg-slate-50">
+    <iframe id="lexivo-iframe" title="Lexivo - Luyện từ vựng IELTS" class="w-full h-full border-0 flex-1"></iframe>
+  </section>
+
+  <!-- STUDENT FLOATING CORNER TAGGER: IELvo <-> Lexivo -->
+  <div id="student-lexivo-dock" class="student-only hidden">
+    <button type="button" id="btn-student-lexivo-switch" class="td-corner-pill" title="Chuyển sang giao diện luyện từ vựng Lexivo">
+      <span class="td-corner-dot"></span>
+      <span id="student-lexivo-label">Lexivo Từ vựng</span>
+    </button>
+  </div>
+
+  <!-- TEACHER WORKSPACE CHOOSER POPOVER -->
+  <div id="corner-mode-popover" class="td-corner-popover hidden space-y-1.5">
+    <div class="flex items-center justify-between px-1 pb-1">
+      <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Chuyển giao diện</span>
+      <button type="button" id="btn-ws-pop-close" class="text-xs font-bold text-slate-400 hover:text-slate-900 cursor-pointer">×</button>
+    </div>
+    <button type="button" data-switch-workspace="manage" class="ws-opt-btn">
+      <div>
+        <div class="text-xs font-bold">Quản lý</div>
+        <div class="ws-opt-sub">Kho đề, Lớp học &amp; Tiến độ</div>
+      </div>
+      <span class="text-xs font-bold opacity-80">→</span>
+    </button>
+    <button type="button" data-switch-workspace="teach" class="ws-opt-btn">
+      <div>
+        <div class="text-xs font-bold">Giảng dạy</div>
+        <div class="ws-opt-sub">Trình chiếu &amp; Chữa đề</div>
+      </div>
+      <span class="text-xs font-bold opacity-80">→</span>
+    </button>
+    <button type="button" data-switch-workspace="lexivo" class="ws-opt-btn">
+      <div>
+        <div class="text-xs font-bold">Lexivo Từ vựng</div>
+        <div class="ws-opt-sub">Luyện từ vựng IELTS C1-C2</div>
+      </div>
+      <span class="text-xs font-bold opacity-80">→</span>
     </button>
   </div>
 
@@ -7116,6 +7350,12 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       safeSet(STORAGE_KEYS.USERS, state.users);
     }
     syncUiThemeButtons();
+    try {
+      const lvFrame = document.getElementById('lexivo-iframe');
+      if (lvFrame && lvFrame.contentWindow) {
+        lvFrame.contentWindow.postMessage({ type: 'ielvo-theme', theme: clean }, '*');
+      }
+    } catch (e) {}
     if (typeof state !== 'undefined' && state.hubTab === 'history') {
       if (typeof renderProgressChart === 'function') renderProgressChart();
       if (typeof renderSkillsRadarChart === 'function') renderSkillsRadarChart();
@@ -10972,7 +11212,7 @@ ${numberedScript}`;
     }
     const testsForMod = state.tests.filter(t => mod === 'all' || t.module === mod);
 
-    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').map(t => extractCollectionName(t.source)))].sort(compareBookNamesDesc);
+    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading' || t.module === 'writing').map(t => extractCollectionName(t.source)))].sort(compareBookNamesDesc);
     const lrTypes = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').flatMap(t => getTestQuestionTypeTags(t)))];
     const wrTypes = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => (t.parts || []).map(p => detectWritingTaskType(p))))];
     const wrTopics = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => [t.topic, ...(t.parts || []).map(p => inferTopicFromText(p.instructions || ''))]).filter(Boolean))];
@@ -11000,6 +11240,14 @@ ${numberedScript}`;
         `;
       }
     } else if (mod === 'writing') {
+      if (collections.length) {
+        html += `
+          <select id="lib-collection-select" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+            <option value="all">Tất cả bộ đề</option>
+            ${collections.map(c => `<option value="${escapeHtml(c)}" ${state.libCollection === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+          </select>
+        `;
+      }
       html += `
         <select id="lib-part-select" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
           <option value="all" ${state.libPart === 'all' ? 'selected' : ''}>Tất cả Task</option>
@@ -11182,11 +11430,12 @@ ${numberedScript}`;
             const taskNum = isT2 ? '2' : '1';
             const wType = detectWritingTaskType(p);
             const wTopic = inferTopicFromText(p.instructions || '') || t.topic || '';
+            if (state.libCollection !== 'all' && coll !== state.libCollection) return;
             if (state.libPart !== 'all' && state.libPart !== taskNum) return;
             if (state.libType !== 'all' && state.libType !== wType) return;
             if (state.libTopic !== 'all' && state.libTopic !== wTopic && state.libTopic !== t.topic) return;
             const promptName = (t.parts.length === 1 && t.promptTitle) ? t.promptTitle : suggestWritingTitle(isT2 ? '' : p.instructions, isT2 ? p.instructions : '', t.source, wTopic);
-            const hay = `task ${taskNum} ${t.source || ''} ${t.promptTitle || ''} ${promptName} ${wType} ${wTopic} ${p.instructions || ''}`.toLowerCase();
+            const hay = `task ${taskNum} ${coll} ${t.source || ''} ${t.promptTitle || ''} ${promptName} ${wType} ${wTopic} ${p.instructions || ''}`.toLowerCase();
             if (q && !hay.includes(q)) return;
             units.push({
               groupKey: isT2 ? 'Writing - Task 2' : 'Writing - Task 1',
@@ -11363,7 +11612,7 @@ ${numberedScript}`;
       if (state.libStatus === 'todo' && isDone) return false;
       const coll = extractCollectionName(t.source);
       const tags = getTestQuestionTypeTags(t);
-      if ((t.module === 'listening' || t.module === 'reading') && state.libCollection !== 'all' && coll !== state.libCollection) return false;
+      if ((t.module === 'listening' || t.module === 'reading' || t.module === 'writing') && state.libCollection !== 'all' && coll !== state.libCollection) return false;
       if (state.libType !== 'all' && !tags.includes(state.libType)) return false;
       if (q) {
         const hay = `${t.title} ${t.source || ''} ${coll} ${t.promptTitle || ''} ${t.topic || ''} ${tags.join(' ')}`.toLowerCase();
@@ -11379,9 +11628,9 @@ ${numberedScript}`;
 
     const grouped = new Map();
     filteredFull.forEach(t => {
-      const grp = (t.module === 'listening' || t.module === 'reading')
+      const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing')
         ? extractCollectionName(t.source)
-        : (t.module === 'writing' ? 'IELTS Academic Writing' : 'IELTS Speaking');
+        : 'IELTS Speaking';
       if (!grouped.has(grp)) grouped.set(grp, []);
       grouped.get(grp).push(t);
     });
@@ -11398,7 +11647,7 @@ ${numberedScript}`;
         ? ((t.module === 'reading' || t.module === 'listening')
           ? `${totalQ} câu`
           : (t.module === 'speaking' ? (t.parts[0]?.cueCard ? 'Cue Card' : `${(t.parts[0]?.questionsText || []).length} câu hỏi`) : ''))
-        : '';
+        : (t.module === 'writing' ? 'Full 2 Task' : '');
       return `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3.5 hover:border-slate-400 hover:shadow-md transition">
           <div class="space-y-2">
@@ -20947,6 +21196,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     if (dotEl) {
       dotEl.className = 'hidden w-1.5 h-1.5 rounded-full shrink-0 ' + (u ? (u.role === 'manager' ? 'bg-blue-400' : 'bg-emerald-400') : 'bg-slate-400');
     }
+    const stuDock = document.getElementById('student-lexivo-dock');
+    if (stuDock) stuDock.classList.toggle('hidden', !(u && u.role === 'student'));
     if (u && u.role === 'student' && (state.hubTab === 'import' || state.hubTab === 'settings')) {
       switchHubTab('library');
     }
@@ -20967,6 +21218,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       hubView.classList.remove('ielvo-hub-entering');
       hubView.classList.add('hidden');
     }
+    document.getElementById('view-lexivo')?.classList.add('hidden');
+    document.getElementById('view-teach')?.classList.add('hidden');
     document.getElementById('view-exam')?.classList.add('hidden');
     document.getElementById('view-lobby')?.classList.add('hidden');
     document.getElementById('view-results')?.classList.add('hidden');
@@ -26753,11 +27006,11 @@ service cloud.firestore {
       if (!Array.isArray(st.pts) || st.pts.length < 2) return;
       const isPencil = st.kind === 'pencil';
       ctx.save();
-      ctx.globalAlpha = isPencil ? 0.92 : 0.34;
+      ctx.globalAlpha = isPencil ? 0.92 : 0.42;
       ctx.strokeStyle = st.color || (isPencil ? '#ef4444' : '#facc15');
       ctx.lineWidth = isPencil
         ? Math.max(2, Math.round(w * (st.widthRatio || 0.0038)))
-        : Math.max(10, Math.round(w * (st.widthRatio || 0.024)));
+        : Math.min(18, Math.max(11, Math.round(w * (st.widthRatio || 0.015))));
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -26886,10 +27139,7 @@ service cloud.firestore {
 
       content.addEventListener('keydown', e => {
         e.stopPropagation();
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
-          content.blur();
-        } else if (e.key === 'Escape') {
+        if ((e.key === 'Enter' && (e.ctrlKey || e.metaKey)) || e.key === 'Escape') {
           e.preventDefault();
           content.blur();
         }
@@ -26899,8 +27149,8 @@ service cloud.firestore {
         if (content.contentEditable !== 'true') return;
         content.contentEditable = 'false';
         box.classList.remove('is-editing');
-        const val = (content.innerText || '').replace(/\r/g, '').trim();
-        if (!val) {
+        const val = (content.innerText || '').replace(/\r/g, '');
+        if (!val.trim()) {
           updateAndPersist(item.id, () => 'DELETE', false);
         } else {
           updateAndPersist(item.id, obj => { obj.text = val; }, true);
@@ -27136,7 +27386,7 @@ service cloud.firestore {
       curStroke = {
         kind: isPencil ? 'pencil' : 'highlight',
         color: _matHlColor,
-        widthRatio: isPencil ? 0.0038 : 0.024,
+        widthRatio: isPencil ? 0.0038 : 0.015,
         pts: [pt, pt]
       };
     });
@@ -28641,6 +28891,8 @@ service cloud.firestore {
   let _teachExamAnnots = {};
   let _teachExamUndoStack = [];
   let _teachExamResizeObs = null;
+  let _teachExamPlaylistCb = null;
+  let _teachExamPlaylistReturn = null;
   const _teachExamState = {
     filter: 'all',
     mode: 'full',
@@ -28660,13 +28912,53 @@ service cloud.firestore {
   function closeAllCornerPanels() {
     document.getElementById('corner-timer-popover')?.classList.add('hidden');
     document.getElementById('corner-picker-popover')?.classList.add('hidden');
+    document.getElementById('corner-mode-popover')?.classList.add('hidden');
     document.getElementById('td-playlist-drawer')?.classList.add('hidden');
   }
 
+  function getCurrentWorkspace() {
+    const lv = document.getElementById('view-lexivo');
+    if (lv && !lv.classList.contains('hidden')) return 'lexivo';
+    const tv = document.getElementById('view-teach');
+    if ((tv && !tv.classList.contains('hidden')) || state.teachExamMode) return 'teach';
+    return 'manage';
+  }
+
+  function ensureLexivoIframeLoaded() {
+    const frame = document.getElementById('lexivo-iframe');
+    if (!frame) return;
+    const theme = getCurrentUiTheme();
+    if (!frame.getAttribute('src')) {
+      frame.addEventListener('load', () => {
+        try {
+          frame.contentWindow?.postMessage({ type: 'ielvo-theme', theme: getCurrentUiTheme() }, '*');
+        } catch (e) {}
+      });
+      frame.setAttribute('src', './lexivo.html?embedded=1');
+    } else {
+      try {
+        frame.contentWindow?.postMessage({ type: 'ielvo-theme', theme }, '*');
+      } catch (e) {}
+    }
+  }
+
   function syncCornerModeLabel(inTeach) {
+    const ws = getCurrentWorkspace();
+    const effectiveTeach = (typeof inTeach === 'boolean') ? (inTeach || state.teachExamMode) : (ws === 'teach');
     const lbl = document.getElementById('corner-mode-label');
-    if (lbl) lbl.textContent = inTeach ? 'Quản lý' : 'Giảng dạy';
-    const showTools = Boolean(inTeach || state.teachExamMode);
+    if (lbl) {
+      if (ws === 'lexivo') lbl.textContent = 'Lexivo ▾';
+      else if (effectiveTeach) lbl.textContent = 'Giảng dạy ▾';
+      else lbl.textContent = 'Quản lý ▾';
+    }
+    const stuLbl = document.getElementById('student-lexivo-label');
+    if (stuLbl) stuLbl.textContent = ws === 'lexivo' ? '← Về IELvo' : 'Lexivo Từ vựng';
+    document.querySelectorAll('#corner-mode-popover [data-switch-workspace]').forEach(btn => {
+      const target = btn.dataset.switchWorkspace;
+      const isCur = (ws === 'lexivo' && target === 'lexivo') || (ws !== 'lexivo' && effectiveTeach && target === 'teach') || (ws !== 'lexivo' && !effectiveTeach && target === 'manage');
+      btn.classList.toggle('is-active', isCur);
+    });
+    const showTools = Boolean(ws !== 'lexivo' && effectiveTeach);
     document.getElementById('btn-corner-timer')?.classList.toggle('hidden', !showTools);
     document.getElementById('btn-corner-picker')?.classList.toggle('hidden', !showTools);
     document.getElementById('btn-corner-playlist')?.classList.toggle('hidden', !showTools);
@@ -28680,6 +28972,34 @@ service cloud.firestore {
     const dot = document.getElementById('teach-laser-dot');
     if (!showTools && dot) dot.style.display = 'none';
   }
+
+  function openLexivoWorkspace(pushHist = true) {
+    closeAllCornerPanels();
+    clearAllTeachExamAnnots();
+    state.teachExamMode = false;
+    syncTeachExamOverlayVisibility();
+    try { stopAudio(); stopTimer(); } catch (e) {}
+    ['view-hub', 'view-teach', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    document.getElementById('view-lexivo')?.classList.remove('hidden');
+    ensureLexivoIframeLoaded();
+    syncCornerModeLabel(false);
+    if (pushHist && typeof pushNavSnapshot === 'function') pushNavSnapshot();
+  }
+
+  function switchWorkspace(target) {
+    closeAllCornerPanels();
+    if (target === 'lexivo') {
+      openLexivoWorkspace(true);
+      return;
+    }
+    document.getElementById('view-lexivo')?.classList.add('hidden');
+    if (target === 'teach') {
+      openTeachHome(true);
+    } else {
+      exitTeachingModeToManage(true);
+    }
+  }
+  window.__ielvoSwitchWorkspace = switchWorkspace;
 
   function getTeachAnnotsMap() {
     const m = safeGet(TEACH_ANNOTS_KEY, {});
@@ -28714,7 +29034,7 @@ service cloud.firestore {
     clearAllTeachExamAnnots();
     state.teachExamMode = false;
     syncTeachExamOverlayVisibility();
-    ['view-hub', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    ['view-hub', 'view-lexivo', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
     document.getElementById('view-teach')?.classList.remove('hidden');
     document.getElementById('teach-home')?.classList.toggle('hidden', sub !== 'home');
     document.getElementById('teach-exams')?.classList.toggle('hidden', sub !== 'exams');
@@ -28738,7 +29058,7 @@ service cloud.firestore {
     state.teachExamMode = false;
     syncTeachExamOverlayVisibility();
     try { stopAudio(); stopTimer(); } catch (e) {}
-    ['view-teach', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    ['view-teach', 'view-lexivo', 'view-lobby', 'view-exam', 'view-results'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
     document.getElementById('view-hub')?.classList.remove('hidden');
     syncCornerModeLabel(false);
     if (pushHist && typeof pushNavSnapshot === 'function') pushNavSnapshot();
@@ -28829,8 +29149,8 @@ service cloud.firestore {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       if (it.kind === 'highlight') {
-        ctx.globalAlpha = 0.36;
-        ctx.lineWidth = it.lineWidth || 18;
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = it.lineWidth || 15;
       } else {
         ctx.globalAlpha = 0.94;
         ctx.lineWidth = it.lineWidth || 2.6;
@@ -28862,49 +29182,75 @@ service cloud.firestore {
     const items = getTeachExamAnnotList(pageKey);
     const isPassthrough = ['pen', 'highlight', 'line', 'box', 'eraser', 'laser'].includes(_teachExamTool);
     tLayer.classList.toggle('td-passthrough', isPassthrough);
+    const layerW = Math.max(240, parseFloat(layer.style.width) || layer.clientWidth || 500);
+    const layerH = Math.max(240, parseFloat(layer.style.height) || layer.clientHeight || 500);
     items.filter(x => x && x.kind === 'text').forEach(item => {
       const box = document.createElement('div');
       box.className = 'td-text-box' + (autoEditId === item.id ? ' is-selected' : '');
       box.dataset.teTextId = item.id;
       box.style.left = `${Math.max(4, item.x || 0)}px`;
       box.style.top = `${Math.max(4, item.y || 0)}px`;
+      if (item.w) box.style.width = `${Math.max(92, Math.min(layerW - 12, item.w))}px`;
+      else box.style.width = `${Math.min(220, Math.max(140, Math.round(layerW * 0.36)))}px`;
+
+      const bar = document.createElement('div');
+      bar.className = 'td-text-bar';
+      bar.innerHTML = '<span class="td-text-drag-grip" title="Kéo để di chuyển ô chữ">⋮⋮</span><button type="button" data-a="sm" title="Giảm cỡ chữ">A-</button><button type="button" data-a="lg" title="Tăng cỡ chữ">A+</button><button type="button" data-a="ed" title="Chỉnh sửa">Sửa</button><button type="button" data-a="del" title="Xóa ghi chú">×</button>';
+
       const content = document.createElement('div');
       content.className = 'td-text-content';
-      content.dataset.placeholder = 'Ghi chú...';
+      content.dataset.placeholder = 'Ghi chú (Enter xuống dòng, Esc xong)...';
       content.style.color = item.color || '#ef4444';
-      content.style.fontSize = '14px';
+      content.style.fontSize = `${Math.max(11, Math.min(34, item.fontSize || 14))}px`;
       content.textContent = item.text || '';
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'te-text-del';
-      delBtn.title = 'Xóa ghi chú';
-      delBtn.textContent = '×';
+
+      const rzX = document.createElement('div');
+      rzX.className = 'td-text-resize-x';
+      rzX.title = 'Kéo ngang để đổi chiều rộng ô chữ';
+
+      box.appendChild(bar);
       box.appendChild(content);
-      box.appendChild(delBtn);
+      box.appendChild(rzX);
       tLayer.appendChild(box);
 
       const startEd = () => {
+        tLayer.querySelectorAll('.td-text-box').forEach(b => b.classList.remove('is-selected'));
         box.classList.add('is-selected');
         content.contentEditable = 'true';
         content.focus();
       };
-      delBtn.addEventListener('pointerdown', e => e.stopPropagation());
-      delBtn.addEventListener('click', e => {
+      bar.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) e.stopPropagation();
+      });
+      bar.addEventListener('click', e => {
         e.stopPropagation();
-        _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
-        renderTeachExamPaneTexts(layer, pageKey);
+        const a = e.target.closest('button')?.dataset?.a;
+        if (a === 'sm') {
+          item.fontSize = Math.max(11, (item.fontSize || 14) - 2);
+          renderTeachExamPaneTexts(layer, pageKey);
+        } else if (a === 'lg') {
+          item.fontSize = Math.min(34, (item.fontSize || 14) + 2);
+          renderTeachExamPaneTexts(layer, pageKey);
+        } else if (a === 'ed') {
+          startEd();
+        } else if (a === 'del') {
+          _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
+          renderTeachExamPaneTexts(layer, pageKey);
+        }
       });
       content.addEventListener('blur', () => {
+        if (content.contentEditable !== 'true') return;
         content.contentEditable = 'false';
         box.classList.remove('is-selected');
-        const v = (content.innerText || '').trim();
-        if (!v) _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
+        const v = (content.innerText || '').replace(/\r/g, '');
+        if (!v.trim()) _teachExamAnnots[pageKey] = getTeachExamAnnotList(pageKey).filter(s => s.id !== item.id);
         else item.text = v;
         renderTeachExamPaneTexts(layer, pageKey);
       });
       content.addEventListener('keydown', e => {
         e.stopPropagation();
-        if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') {
+        // Plain Enter inserts a real newline; Ctrl/Cmd+Enter or Escape commits & saves
+        if ((e.key === 'Enter' && (e.ctrlKey || e.metaKey)) || e.key === 'Escape') {
           e.preventDefault();
           content.blur();
         }
@@ -28913,31 +29259,52 @@ service cloud.firestore {
         e.stopPropagation();
         startEd();
       });
-      // Drag text box in content coordinates
+      // Drag text box cleanly using window pointer events (works on box or drag grip even while editing)
       box.addEventListener('pointerdown', e => {
-        if (content.isContentEditable || e.target.closest('.te-text-del')) return;
+        const onGrip = Boolean(e.target.closest('.td-text-drag-grip'));
+        if (!onGrip && (content.isContentEditable || e.target.closest('button') || e.target.closest('.td-text-resize-x'))) return;
+        e.preventDefault();
         e.stopPropagation();
+        tLayer.querySelectorAll('.td-text-box').forEach(b => b.classList.remove('is-selected'));
+        box.classList.add('is-selected');
         const sx = e.clientX, sy = e.clientY;
         const ox = item.x || 0, oy = item.y || 0;
-        let moved = false;
-        box.setPointerCapture?.(e.pointerId);
         const onM = ev => {
           const dx = ev.clientX - sx, dy = ev.clientY - sy;
-          if (!moved && Math.hypot(dx, dy) < 3) return;
-          moved = true;
-          item.x = Math.max(4, Math.round(ox + dx));
-          item.y = Math.max(4, Math.round(oy + dy));
+          item.x = Math.max(4, Math.min(Math.max(4, layerW - 48), Math.round(ox + dx)));
+          item.y = Math.max(4, Math.min(Math.max(4, layerH - 28), Math.round(oy + dy)));
           box.style.left = `${item.x}px`;
           box.style.top = `${item.y}px`;
         };
         const onU = () => {
-          box.removeEventListener('pointermove', onM);
-          box.removeEventListener('pointerup', onU);
-          box.removeEventListener('pointercancel', onU);
+          window.removeEventListener('pointermove', onM);
+          window.removeEventListener('pointerup', onU);
+          window.removeEventListener('pointercancel', onU);
         };
-        box.addEventListener('pointermove', onM);
-        box.addEventListener('pointerup', onU);
-        box.addEventListener('pointercancel', onU);
+        window.addEventListener('pointermove', onM);
+        window.addEventListener('pointerup', onU);
+        window.addEventListener('pointercancel', onU);
+      });
+      // Horizontal width resize handle (does NOT scale font size)
+      rzX.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const sx = e.clientX;
+        const sw = Math.max(92, box.getBoundingClientRect().width);
+        const maxW = Math.max(160, layerW - (item.x || 0) - 8);
+        const onM = ev => {
+          const nw = Math.max(92, Math.min(maxW, Math.round(sw + (ev.clientX - sx))));
+          item.w = nw;
+          box.style.width = `${nw}px`;
+        };
+        const onU = () => {
+          window.removeEventListener('pointermove', onM);
+          window.removeEventListener('pointerup', onU);
+          window.removeEventListener('pointercancel', onU);
+        };
+        window.addEventListener('pointermove', onM);
+        window.addEventListener('pointerup', onU);
+        window.addEventListener('pointercancel', onU);
       });
       if (autoEditId === item.id) setTimeout(startEd, 0);
     });
@@ -29005,7 +29372,7 @@ service cloud.firestore {
         id,
         kind: _teachExamTool,
         color: _teachExamColor,
-        lineWidth: _teachExamTool === 'highlight' ? 18 : 2.6,
+        lineWidth: _teachExamTool === 'highlight' ? 15 : 2.6,
         pts: [pt, pt]
       };
       drawTeachExamPaneCanvas(cv, getTeachExamAnnotList(activeKey), curItem);
@@ -29117,6 +29484,7 @@ service cloud.firestore {
     }
     requestAnimationFrame(() => mountTeachExamPaneAnnotations());
     syncTeachExamToolbarUI();
+    syncCornerModeLabel(true);
   }
 
   function syncTeachExamCanvasSize() {
@@ -29221,12 +29589,36 @@ service cloud.firestore {
 
     const bindLaunchers = () => {
       container.querySelectorAll('[data-te-open-ft]').forEach(btn => {
-        btn.addEventListener('click', () => launchExamInTeachingMode(btn.dataset.teOpenFt, true));
+        btn.addEventListener('click', e => {
+          const fid = btn.dataset.teOpenFt;
+          if (_teachExamPlaylistCb) {
+            e.stopPropagation();
+            const ft = (state.fullTests || []).find(x => x.id === fid);
+            const title = `[FULL TEST] ${(ft && (ft.title || ft.source)) || 'Full Test'}`;
+            const cb = _teachExamPlaylistCb;
+            closeTeachExamsPlaylistMode(true);
+            cb({ kind: 'exam', id: fid, isFullTest: true, title });
+            return;
+          }
+          launchExamInTeachingMode(fid, true);
+        });
       });
       container.querySelectorAll('[data-te-start-test]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', e => {
           const tid = btn.dataset.teStartTest;
           const t = (state.tests || []).find(x => x.id === tid);
+          if (_teachExamPlaylistCb && t) {
+            e.stopPropagation();
+            const isSingle = (t.parts || []).length === 1;
+            const rawTitle = isSingle ? getSinglePartDisplayTitle(t, t.parts[0], 0) : (t.module === 'writing' ? getWritingDisplayTitle(t) : (t.title || ''));
+            const isGeneric = /^IELTS (Listening|Academic Reading|Reading|Academic Writing|Writing|Speaking)$/i.test(String(rawTitle || '').trim());
+            const fullName = t.source ? (rawTitle && !isGeneric && !rawTitle.includes(t.source) ? `${t.source} - ${rawTitle}` : t.source) : (rawTitle || 'Đề thi');
+            const title = `[${String(t.module || 'EXAM').toUpperCase()}] ${fullName}`;
+            const cb = _teachExamPlaylistCb;
+            closeTeachExamsPlaylistMode(true);
+            cb({ kind: 'exam', id: tid, isFullTest: false, title });
+            return;
+          }
           if (t && t.module === 'listening') {
             openListeningModePicker(
               t.title || t.source || 'Listening',
@@ -29293,7 +29685,7 @@ service cloud.firestore {
                   </div>
                 </div>
                 <div class="pt-2 border-t border-slate-100">
-                  <button type="button" data-te-open-ft="${escapeHtml(ft.id)}" class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Mở chữa bài</button>
+                  <button type="button" data-te-open-ft="${escapeHtml(ft.id)}" class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">${_teachExamPlaylistCb ? '+ Thêm vào bài giảng' : 'Mở chữa bài'}</button>
                 </div>
               </div>
             `;
@@ -29310,7 +29702,9 @@ service cloud.firestore {
       const tags = getTestQuestionTypeTags(t);
       const isSingle = (t.parts || []).length === 1;
       const totalQ = (t.module === 'reading' || t.module === 'listening') ? getTotalQuestions(t) : 0;
-      const cardTitle = isSingle ? getSinglePartDisplayTitle(t, t.parts[0], 0) : (t.module === 'writing' ? getWritingDisplayTitle(t) : t.title);
+      const baseTitle = isSingle ? getSinglePartDisplayTitle(t, t.parts[0], 0) : (t.module === 'writing' ? getWritingDisplayTitle(t) : t.title);
+      const isGeneric = /^IELTS (Listening|Academic Reading|Reading|Academic Writing|Writing|Speaking)$/i.test(String(baseTitle || '').trim());
+      const cardTitle = (!isSingle && t.source && isGeneric) ? `${t.source} - ${baseTitle}` : baseTitle;
       return `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3.5 hover:border-slate-400 hover:shadow-md transition">
           <div class="space-y-2">
@@ -29325,7 +29719,7 @@ service cloud.firestore {
             ${tags.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${tags.slice(0, 4).map(tag => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
           </div>
           <div class="pt-2.5 border-t border-slate-100">
-            <button type="button" data-te-start-test="${escapeHtml(t.id)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Mở đề chữa bài</button>
+            <button type="button" data-te-start-test="${escapeHtml(t.id)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">${_teachExamPlaylistCb ? '+ Thêm vào bài giảng' : 'Mở đề chữa bài'}</button>
           </div>
         </div>
       `;
@@ -29361,7 +29755,7 @@ service cloud.firestore {
 
     const grouped = new Map();
     filteredFull.forEach(t => {
-      const grp = (t.module === 'listening' || t.module === 'reading') ? extractCollectionName(t.source) : (t.module === 'writing' ? 'IELTS Academic Writing' : 'IELTS Speaking');
+      const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing') ? extractCollectionName(t.source) : 'IELTS Speaking';
       if (!grouped.has(grp)) grouped.set(grp, []);
       grouped.get(grp).push(t);
     });
@@ -29496,8 +29890,8 @@ service cloud.firestore {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       if (it.kind === 'highlight') {
-        ctx.globalAlpha = 0.34;
-        ctx.lineWidth = Math.max(12, Math.round(w * (it.sizeRatio || 0.024)));
+        ctx.globalAlpha = 0.42;
+        ctx.lineWidth = Math.min(18, Math.max(11, Math.round(w * (it.sizeRatio || 0.015))));
       } else {
         ctx.globalAlpha = 0.94;
         ctx.lineWidth = Math.max(2, Math.round(w * (it.sizeRatio || 0.004)));
@@ -29552,18 +29946,21 @@ service cloud.firestore {
 
       const bar = document.createElement('div');
       bar.className = 'td-text-bar';
-      bar.innerHTML = '<button type="button" data-a="sm">A-</button><button type="button" data-a="lg">A+</button><button type="button" data-a="ed">Sửa</button><button type="button" data-a="del">×</button>';
+      bar.innerHTML = '<span class="td-text-drag-grip" title="Kéo để di chuyển ô chữ">⋮⋮</span><button type="button" data-a="sm">A-</button><button type="button" data-a="lg">A+</button><button type="button" data-a="ed">Sửa</button><button type="button" data-a="del">×</button>';
 
       const content = document.createElement('div');
       content.className = 'td-text-content';
-      content.dataset.placeholder = item.kind === 'sticky' ? 'Ghi chú dán...' : 'Nhập chữ...';
+      content.dataset.placeholder = item.kind === 'sticky' ? 'Ghi chú dán...' : 'Nhập chữ (Enter xuống dòng)...';
       content.style.color = item.kind === 'sticky' ? '#0f172a' : (item.color || '#ef4444');
       content.style.fontSize = `${Math.max(12, Math.round(pageW * (item.fontRatio || 0.022)))}px`;
       content.textContent = item.text || '';
 
       const rz = document.createElement('div');
       rz.className = 'td-text-resize';
-      box.appendChild(bar); box.appendChild(content); box.appendChild(rz);
+      const rzX = document.createElement('div');
+      rzX.className = 'td-text-resize-x';
+      rzX.title = 'Kéo ngang để đổi chiều rộng ô chữ';
+      box.appendChild(bar); box.appendChild(content); box.appendChild(rz); box.appendChild(rzX);
       layer.appendChild(box);
 
       const startEdit = () => {
@@ -29575,16 +29972,17 @@ service cloud.firestore {
       };
       content.addEventListener('keydown', e => {
         e.stopPropagation();
-        if ((e.key === 'Enter' && !e.shiftKey && item.kind !== 'sticky') || e.key === 'Escape') { e.preventDefault(); content.blur(); }
+        // Plain Enter inserts newline; Ctrl/Cmd+Enter or Escape commits & saves
+        if ((e.key === 'Enter' && (e.ctrlKey || e.metaKey)) || e.key === 'Escape') { e.preventDefault(); content.blur(); }
       });
       content.addEventListener('blur', () => {
         if (content.contentEditable !== 'true') return;
         content.contentEditable = 'false';
-        const val = (content.innerText || '').replace(/\r/g, '').trim();
-        if (!val) updateItem(item.id, () => 'DELETE');
+        const val = (content.innerText || '').replace(/\r/g, '');
+        if (!val.trim()) updateItem(item.id, () => 'DELETE');
         else updateItem(item.id, o => { o.text = val; });
       });
-      bar.addEventListener('pointerdown', e => e.stopPropagation());
+      bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.stopPropagation(); });
       bar.addEventListener('click', e => {
         e.stopPropagation();
         const a = e.target.closest('button')?.dataset?.a;
@@ -29595,7 +29993,8 @@ service cloud.firestore {
       });
       box.addEventListener('dblclick', e => { e.stopPropagation(); if (_teachTool !== 'eraser') startEdit(); });
       box.addEventListener('pointerdown', e => {
-        if (e.target.closest('.td-text-bar') || e.target.closest('.td-text-resize') || content.contentEditable === 'true') return;
+        const onGrip = Boolean(e.target.closest('.td-text-drag-grip'));
+        if (!onGrip && (e.target.closest('.td-text-bar') || e.target.closest('.td-text-resize') || e.target.closest('.td-text-resize-x') || content.contentEditable === 'true')) return;
         e.stopPropagation();
         if (_teachTool === 'eraser') { updateItem(item.id, () => 'DELETE'); return; }
         e.preventDefault();
@@ -29631,6 +30030,24 @@ service cloud.firestore {
         };
         const onU = () => { window.removeEventListener('pointermove', onM); window.removeEventListener('pointerup', onU); updateItem(item.id, o => { o.w = nw; o.fontRatio = nfr; }); };
         window.addEventListener('pointermove', onM); window.addEventListener('pointerup', onU);
+      });
+      rzX.addEventListener('pointerdown', e => {
+        e.stopPropagation(); e.preventDefault();
+        const rect = wrapEl.getBoundingClientRect(), brect = box.getBoundingClientRect();
+        const sx = e.clientX, sw = Math.max(72, brect.width);
+        let nw = sw / Math.max(1, rect.width);
+        const maxW = Math.max(0.18, 0.96 - (item.x || 0));
+        const onM = ev => {
+          nw = Math.max(0.08, Math.min(maxW, Math.round(((sw + (ev.clientX - sx)) / Math.max(1, rect.width)) * 10000) / 10000));
+          box.style.width = `${nw * 100}%`;
+        };
+        const onU = () => {
+          window.removeEventListener('pointermove', onM);
+          window.removeEventListener('pointerup', onU);
+          updateItem(item.id, o => { o.w = nw; });
+        };
+        window.addEventListener('pointermove', onM);
+        window.addEventListener('pointerup', onU);
       });
       if (autoEditId === item.id) setTimeout(startEdit, 0);
     });
@@ -29699,7 +30116,7 @@ service cloud.firestore {
       cv.setPointerCapture?.(e.pointerId);
       drawing = true;
       if (_teachTool === 'eraser') { eraseAt(pt); return; }
-      const sizeRatio = _teachTool === 'highlight' ? (0.014 + _teachSize * 0.0025) : (0.0016 + _teachSize * 0.00075);
+      const sizeRatio = _teachTool === 'highlight' ? (0.011 + _teachSize * 0.0012) : (0.0016 + _teachSize * 0.00075);
       curItem = { kind: _teachTool, color: _teachColor, sizeRatio, pts: [pt, pt] };
     });
     cv.addEventListener('pointermove', e => {
@@ -30494,7 +30911,7 @@ service cloud.firestore {
       _teachPanes.a.type = 'video'; _teachPanes.a.videoUrl = sv.url; _teachPanes.a.title = sv.title; _teachPanes.a.docKey = it.id;
       renderTeachPane('a');
     } else if (it.kind === 'exam') {
-      launchExamInTeachingMode(it.id, false);
+      launchExamInTeachingMode(it.id, Boolean(it.isFullTest));
     }
   }
 
@@ -30544,7 +30961,47 @@ service cloud.firestore {
     const inp = document.getElementById('td-video-input');
     if (inp) { inp.value = ''; inp.click(); }
   });
-  document.getElementById('btn-td-pl-add-exam')?.addEventListener('click', () => openTeachPickerModal('playlist-exam', 'a', addPlItem));
+  function openTeachExamsForPlaylist(onPick) {
+    _teachExamPlaylistCb = onPick;
+    const inExam = !document.getElementById('view-exam')?.classList.contains('hidden') && state.teachExamMode;
+    const inDesk = !document.getElementById('teach-desk')?.classList.contains('hidden') && !document.getElementById('view-teach')?.classList.contains('hidden');
+    _teachExamPlaylistReturn = inExam ? 'exam' : (inDesk ? 'desk' : 'home');
+    document.getElementById('td-playlist-drawer')?.classList.add('hidden');
+    document.getElementById('te-playlist-pick-banner')?.classList.remove('hidden');
+    if (inExam) {
+      document.getElementById('view-exam')?.classList.add('hidden');
+      document.getElementById('view-teach')?.classList.remove('hidden');
+      document.getElementById('teach-home')?.classList.add('hidden');
+      document.getElementById('teach-desk')?.classList.add('hidden');
+      document.getElementById('teach-exams')?.classList.remove('hidden');
+      renderTeachExams();
+    } else {
+      showTeachSubView('exams', false);
+    }
+    syncCornerModeLabel(true);
+  }
+  function closeTeachExamsPlaylistMode(reopenDrawer = false) {
+    _teachExamPlaylistCb = null;
+    document.getElementById('te-playlist-pick-banner')?.classList.add('hidden');
+    const ret = _teachExamPlaylistReturn || 'home';
+    _teachExamPlaylistReturn = null;
+    if (ret === 'exam' && state.teachExamMode) {
+      document.getElementById('view-teach')?.classList.add('hidden');
+      document.getElementById('view-exam')?.classList.remove('hidden');
+      syncCornerModeLabel(true);
+    } else {
+      showTeachSubView(ret === 'desk' ? 'desk' : 'home', false);
+    }
+    if (reopenDrawer) {
+      document.getElementById('td-playlist-drawer')?.classList.remove('hidden');
+      renderTeachPlaylistDrawer();
+    }
+  }
+  document.getElementById('btn-te-playlist-cancel')?.addEventListener('click', e => {
+    e.stopPropagation();
+    closeTeachExamsPlaylistMode(true);
+  });
+  document.getElementById('btn-td-pl-add-exam')?.addEventListener('click', () => openTeachExamsForPlaylist(addPlItem));
   document.getElementById('btn-td-pl-prev')?.addEventListener('click', () => {
     const pl = getTeachPlaylists().find(p => p.id === _teachPlActiveId);
     if (pl && pl.items?.length) runTeachPlaylistItem(Math.max(0, (_teachPlActiveItemIdx <= 0 ? 0 : _teachPlActiveItemIdx - 1)));
@@ -30618,11 +31075,46 @@ service cloud.firestore {
     showToast(`Đã xuất ảnh PNG trang ${curIdx + 1}!`, 'success');
   });
 
-  // ---- FLOATING CORNER TAGGERS: TIMER + RANDOM PICKER + MODE SWITCH ----
-  document.getElementById('btn-corner-mode-switch')?.addEventListener('click', () => {
-    const inTeach = !document.getElementById('view-teach')?.classList.contains('hidden') || state.teachExamMode;
-    if (inTeach) exitTeachingModeToManage(true);
-    else openTeachHome(true);
+  // ---- FLOATING CORNER TAGGERS: TIMER + RANDOM PICKER + 3-WORKSPACE SWITCHER ----
+  document.getElementById('corner-mode-popover')?.addEventListener('click', e => e.stopPropagation());
+  document.getElementById('btn-corner-mode-switch')?.addEventListener('click', e => {
+    e.stopPropagation();
+    const pop = document.getElementById('corner-mode-popover');
+    if (!pop) return;
+    const willOpen = pop.classList.contains('hidden');
+    closeAllCornerPanels();
+    if (willOpen) {
+      syncCornerModeLabel();
+      pop.classList.remove('hidden');
+    }
+  });
+  document.getElementById('btn-ws-pop-close')?.addEventListener('click', () => {
+    document.getElementById('corner-mode-popover')?.classList.add('hidden');
+  });
+  document.querySelectorAll('#corner-mode-popover [data-switch-workspace]').forEach(btn => {
+    btn.addEventListener('click', () => switchWorkspace(btn.dataset.switchWorkspace));
+  });
+  document.addEventListener('click', e => {
+    const pop = document.getElementById('corner-mode-popover');
+    if (!pop || pop.classList.contains('hidden')) return;
+    if (!e.target.closest('#corner-mode-popover') && !e.target.closest('#btn-corner-mode-switch')) {
+      pop.classList.add('hidden');
+    }
+  });
+  document.getElementById('btn-student-lexivo-switch')?.addEventListener('click', () => {
+    if (getCurrentWorkspace() === 'lexivo') {
+      document.getElementById('view-lexivo')?.classList.add('hidden');
+      document.getElementById('view-hub')?.classList.remove('hidden');
+      syncCornerModeLabel(false);
+    } else {
+      openLexivoWorkspace(true);
+    }
+  });
+  window.addEventListener('message', ev => {
+    const data = ev && ev.data;
+    if (data && data.type === 'ielvo-set-theme' && (data.theme === 'dark' || data.theme === 'light')) {
+      setUiTheme(data.theme, true);
+    }
   });
 
   // Corner Countdown Timer
