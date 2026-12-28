@@ -3315,6 +3315,193 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     background-color: rgba(6,78,59,0.32) !important;
     border-color: rgba(52,211,153,0.4) !important;
   }
+  /* ===== PART 13: DARK MODE TEACHING PLAYLIST/POPOVERS + SMOOTH AUTH->HUB TRANSITION ===== */
+  html.dark-theme #td-playlist-drawer {
+    background: #0f172f !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    box-shadow: 0 22px 48px rgba(2, 6, 23, 0.72) !important;
+  }
+  html.dark-theme #td-playlist-drawer .border-slate-100,
+  html.dark-theme #td-playlist-drawer .border-slate-200,
+  html.dark-theme #td-playlist-drawer .border-slate-300 {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-items {
+    background: #0b1226 !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-items .text-slate-400 {
+    color: #94a3b8 !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-items > div {
+    background: #152040 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-items > div.border-slate-900 {
+    background: rgba(37, 99, 235, 0.22) !important;
+    border-color: #60a5fa !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-items .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #td-playlist-drawer [data-pl-rm] {
+    color: #94a3b8 !important;
+  }
+  html.dark-theme #td-playlist-drawer [data-pl-rm]:hover {
+    color: #fca5a5 !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-select {
+    background: #162040 !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.34) !important;
+  }
+  html.dark-theme #td-playlist-drawer #td-pl-select option {
+    background: #0f172f !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme #td-playlist-drawer #btn-td-pl-del {
+    background: rgba(153, 27, 27, 0.34) !important;
+    border-color: rgba(248, 113, 113, 0.48) !important;
+    color: #fecaca !important;
+  }
+  html.dark-theme #td-playlist-drawer #btn-td-pl-del:hover {
+    background: rgba(185, 28, 28, 0.5) !important;
+  }
+  html.dark-theme #td-playlist-drawer #btn-td-pl-close,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-prev,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-mat,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-vid,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-exam {
+    background: #172347 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #td-playlist-drawer #btn-td-pl-close:hover,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-prev:hover,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-mat:hover,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-vid:hover,
+  html.dark-theme #td-playlist-drawer #btn-td-pl-add-exam:hover {
+    background: #233362 !important;
+    border-color: rgba(96, 165, 250, 0.5) !important;
+  }
+  html.dark-theme .td-corner-popover {
+    background: #0f172f !important;
+    color: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.28) !important;
+    box-shadow: 0 22px 48px rgba(2, 6, 23, 0.72) !important;
+  }
+  html.dark-theme .td-corner-popover input,
+  html.dark-theme .td-corner-popover select {
+    background: #162040 !important;
+    color: #f8fafc !important;
+    border-color: rgba(148, 163, 184, 0.34) !important;
+  }
+  html.dark-theme .td-corner-popover select option {
+    background: #0f172f !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme .td-corner-popover #corner-picker-result {
+    background: #131c38 !important;
+    border-color: rgba(96, 165, 250, 0.5) !important;
+    color: #f8fafc !important;
+  }
+  html.dark-theme .td-corner-popover .border-slate-300 {
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #modal-teach-picker [data-pl-exam],
+  html.dark-theme #modal-teach-picker [data-pick-mat] {
+    background: #141e3d !important;
+    border-color: rgba(148, 163, 184, 0.26) !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-theme #modal-teach-picker [data-pl-exam]:hover,
+  html.dark-theme #modal-teach-picker [data-pick-mat]:hover {
+    background: #1b2952 !important;
+    border-color: #60a5fa !important;
+  }
+  html.dark-theme #modal-teach-picker .text-slate-700 {
+    color: #cbd5e1 !important;
+  }
+  html.dark-theme #modal-teach-picker .bg-slate-100 {
+    background: #1e2c56 !important;
+    color: #e2e8f0 !important;
+  }
+  html.dark-theme #modal-teach-picker .border-slate-200,
+  html.dark-theme #modal-teach-picker .border-slate-300 {
+    border-color: rgba(148, 163, 184, 0.26) !important;
+  }
+
+  /* Smooth Auth -> Hub transition (GPU-composited) */
+  @keyframes ielvoAuthExit {
+    from {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      filter: blur(0px);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.024) translateY(-10px);
+      filter: blur(4px);
+    }
+  }
+  @keyframes ielvoHubEnter {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes ielvoAuthPanelIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  #view-auth.ielvo-auth-exiting {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 120 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    animation: ielvoAuthExit 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    will-change: opacity, transform, filter;
+  }
+  #view-hub.ielvo-hub-entering {
+    animation: ielvoHubEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    will-change: opacity, transform;
+  }
+  #view-hub.ielvo-hub-entering > main {
+    animation: ielvoAuthPanelIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  }
+  #form-auth-login:not(.hidden),
+  #form-auth-register:not(.hidden),
+  #form-auth-forgot:not(.hidden),
+  #form-auth-google-code:not(.hidden) {
+    animation: ielvoAuthPanelIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #view-auth.ielvo-auth-exiting,
+    #view-hub.ielvo-hub-entering,
+    #view-hub.ielvo-hub-entering > main,
+    #form-auth-login:not(.hidden),
+    #form-auth-register:not(.hidden),
+    #form-auth-forgot:not(.hidden),
+    #form-auth-google-code:not(.hidden) {
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
 </style>
 
 </head>
@@ -3409,7 +3596,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
         <div class="lg:col-span-5">
           <div class="cosmic-glass rounded-3xl p-6 sm:p-7 shadow-2xl relative">
             <!-- Mode Switcher -->
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5 border border-white/10 mb-5">
+            <div id="auth-mode-switcher" class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/5 border border-white/10 mb-5">
               <button type="button" id="btn-auth-tab-login" class="py-2 rounded-lg text-sm font-semibold bg-white/15 text-white transition cursor-pointer">Đăng nhập</button>
               <button type="button" id="btn-auth-tab-register" class="py-2 rounded-lg text-sm font-semibold text-indigo-200/75 hover:text-white transition cursor-pointer">Đăng ký</button>
             </div>
@@ -3516,6 +3703,52 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
               </div>
               <div id="auth-reg-error" class="hidden text-xs text-rose-200 font-semibold bg-rose-500/20 border border-rose-400/40 rounded-xl px-3 py-2"></div>
               <button type="submit" id="btn-auth-reg-submit" class="w-full py-3 rounded-xl btn-cobalt text-sm font-bold transition cursor-pointer">Đăng ký</button>
+            </form>
+
+            <!-- PANEL 3: GOOGLE SIGN-IN MANDATORY CLASS / REGISTRATION CODE -->
+            <form id="form-auth-google-code" class="hidden space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-white">Hoàn tất đăng nhập Google</h2>
+                <button type="button" id="btn-auth-g-back" class="text-xs font-semibold text-amber-200 hover:underline cursor-pointer">← Đổi tài khoản</button>
+              </div>
+              <div id="auth-g-user-badge" class="flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/15">
+                <div id="auth-g-avatar" class="w-9 h-9 rounded-full bg-amber-300/25 border border-amber-300/50 text-amber-100 font-extrabold text-sm flex items-center justify-center shrink-0">G</div>
+                <div class="min-w-0">
+                  <div id="auth-g-displayname" class="text-xs font-bold text-white truncate">Tài khoản Google</div>
+                  <div id="auth-g-email" class="text-[11px] text-indigo-200/80 truncate">email@gmail.com</div>
+                </div>
+              </div>
+              <p class="text-[11px] text-indigo-100/85 leading-relaxed">
+                Để vào lớp học và đồng bộ bài tập, vui lòng nhập mã đăng ký do giáo viên cung cấp.
+              </p>
+              <input type="hidden" id="auth-g-role" value="student">
+              <div>
+                <label class="block text-xs font-medium text-indigo-200 mb-1.5">Vai trò</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btn-g-role-student" class="py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer">🎓 Học viên</button>
+                  <button type="button" id="btn-g-role-manager" class="py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer">👩‍🏫 Giáo viên</button>
+                </div>
+              </div>
+              <div>
+                <label for="auth-g-name" class="block text-xs font-medium text-indigo-200 mb-1">Họ và tên hiển thị <span class="text-amber-300">*</span></label>
+                <input type="text" id="auth-g-name" required="" placeholder="VD: Trần Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-sm">
+              </div>
+              <div id="auth-g-classcode-wrap">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="auth-g-classcode" class="text-xs font-medium text-indigo-200">Mã đăng ký <span class="text-amber-300">*</span></label>
+                  <span class="text-[11px] text-indigo-200/70">Mã lớp học viên</span>
+                </div>
+                <input type="text" id="auth-g-classcode" required="" maxlength="12" placeholder="Nhập mã lớp (VD: IEL75A)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-300/40 text-white text-sm uppercase font-mono">
+              </div>
+              <div id="auth-g-mgrkey-wrap" class="hidden">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="auth-g-mgrkey" class="text-xs font-medium text-indigo-200">Mã đăng ký <span class="text-amber-300">*</span></label>
+                  <span class="text-[11px] text-indigo-200/70">Mã kích hoạt giáo viên</span>
+                </div>
+                <input type="text" id="auth-g-mgrkey" autocomplete="off" style="-webkit-text-security:disc" placeholder="Nhập mã giáo viên được cấp..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-300/40 text-white text-sm font-mono">
+              </div>
+              <div id="auth-g-error" class="hidden text-xs text-rose-200 font-semibold bg-rose-500/20 border border-rose-400/40 rounded-xl px-3 py-2"></div>
+              <button type="submit" id="btn-auth-g-submit" class="w-full py-3 rounded-xl btn-cobalt text-sm font-bold transition cursor-pointer">Xác nhận &amp; Vào lớp</button>
             </form>
           </div>
         </div>
@@ -8491,6 +8724,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       updatePauseBtn();
       if (state.audioUsingFile && audioEl && audioEl.getAttribute('src') && hasStart) {
         dictMode = 'audio';
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
         const clipStart = typeof q.startSec === 'number' ? Math.max(0, q.startSec) : Math.max(0, q.audioTimestamp - 2);
         const clipEnd = typeof q.endSec === 'number' ? q.endSec : (clipStart + 7.5);
         if (state.dictationStopHandler) {
@@ -8516,6 +8750,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       }
       if ('speechSynthesis' in window) {
         dictMode = 'tts';
+        if (audioEl && !audioEl.paused) { try { audioEl.pause(); state.audioPaused = true; if (typeof syncAudioPlayPauseIcon === 'function') syncAudioPlayPauseIcon(false); } catch (e) {} }
         try { window.speechSynthesis.cancel(); } catch (e) {}
         const u = new SpeechSynthesisUtterance(target);
         u.lang = 'en-GB';
@@ -8700,13 +8935,40 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     ttsPlaying: false,
     ttsLineIdx: 0,
     hasFileAudio: false,
+    audioStatus: 'idle', // 'idle' | 'loading' | 'ready' | 'tts'
+    pendingPlay: null,   // { type: 'play' | 'line', lineIdx, loop }
+    fileLoopRange: null, // { lineIdx, startSec, endSec }
     lastVol: 1
   };
+  window.__ielvoGetLpState = () => ({
+    audioStatus: lpState.audioStatus,
+    hasFileAudio: lpState.hasFileAudio,
+    ttsPlaying: lpState.ttsPlaying,
+    activeLineIdx: lpState.activeLineIdx,
+    loopLineIdx: lpState.loopLineIdx,
+    pendingPlay: Boolean(lpState.pendingPlay)
+  });
+
+  function lpKillTts() {
+    lpState.ttsPlaying = false;
+    if (!lpState.fileLoopRange) lpState.loopLineIdx = -1;
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+
+  function lpKillOtherAudio() {
+    const mainAudio = document.getElementById('custom-audio-el');
+    if (mainAudio && !mainAudio.paused) {
+      try { mainAudio.pause(); } catch (e) {}
+      state.audioPaused = true;
+      if (typeof syncAudioPlayPauseIcon === 'function') syncAudioPlayPauseIcon(false);
+    }
+  }
 
   function lpStopAudio() {
-    lpState.ttsPlaying = false;
+    lpState.pendingPlay = null;
+    lpState.fileLoopRange = null;
     lpState.loopLineIdx = -1;
-    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    lpKillTts();
     const audioEl = document.getElementById('lp-audio-el');
     if (audioEl && !audioEl.paused) { try { audioEl.pause(); } catch (e) {} }
     lpSetPlayIcon(false);
@@ -8727,15 +8989,38 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     }
   }
 
+  function lpStartOriginalPlay(audioEl, fallbackLineIdx = -1, fallbackLoop = false) {
+    if (!audioEl) return;
+    lpKillTts();
+    lpKillOtherAudio();
+    audioEl.playbackRate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
+    lpSetPlayIcon(true);
+    const pPlay = audioEl.play();
+    if (pPlay && typeof pPlay.catch === 'function') {
+      pPlay.catch(err => {
+        const ename = err && err.name;
+        if (ename === 'NotAllowedError' || ename === 'AbortError') {
+          lpSetPlayIcon(false);
+          return;
+        }
+        lpSwitchToTtsMode('Giọng đọc AI (lỗi phát MP3)');
+        if (fallbackLineIdx >= 0) lpPlaySingleLine(fallbackLineIdx, fallbackLoop);
+      });
+    }
+  }
+
   function lpSwitchToTtsMode(reasonBadge = 'Giọng đọc AI (TTS)') {
     const audioEl = document.getElementById('lp-audio-el');
     if (audioEl) {
       audioEl._loadToken = (audioEl._loadToken || 0) + 1;
+      audioEl.onerror = null;
       try { audioEl.pause(); } catch (e) {}
       audioEl.removeAttribute('src');
       try { audioEl.load(); } catch (e) {}
     }
     lpState.hasFileAudio = false;
+    lpState.audioStatus = 'tts';
+    lpState.fileLoopRange = null;
     lpState.usingFullAudioFallback = false;
     const lines = lpGetCurrentPartLines();
     const rate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
@@ -8748,6 +9033,12 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     if (durEl) durEl.textContent = formatTime(estDur);
     if (seekBar) seekBar.value = '0';
     lpSetAudioSourceBadge(reasonBadge, 'tts');
+    const pending = lpState.pendingPlay;
+    lpState.pendingPlay = null;
+    if (pending && lpState.open) {
+      const targetIdx = pending.type === 'line' ? pending.lineIdx : Math.max(0, lpState.activeLineIdx >= 0 ? lpState.activeLineIdx : 0);
+      lpPlaySingleLine(targetIdx, Boolean(pending.loop));
+    }
   }
 
   function lpSetPlayIcon(playing) {
@@ -8847,40 +9138,74 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     });
   }
 
+  function lpComputeLineRange(lines, lineIdx, duration) {
+    const totalChars = lines.reduce((a, l) => a + Math.max(1, (l.text || '').length), 0) || 1;
+    const charsBefore = lines.slice(0, lineIdx).reduce((a, l) => a + Math.max(1, (l.text || '').length), 0);
+    const charsThis = Math.max(1, (lines[lineIdx]?.text || '').length);
+    const startSec = typeof lines[lineIdx]?.startSec === 'number'
+      ? lines[lineIdx].startSec
+      : (typeof lines[lineIdx]?.time === 'number'
+        ? lines[lineIdx].time
+        : (charsBefore / totalChars) * duration);
+    const endSec = typeof lines[lineIdx]?.endSec === 'number'
+      ? lines[lineIdx].endSec
+      : (lineIdx + 1 < lines.length && typeof lines[lineIdx + 1]?.startSec === 'number'
+        ? lines[lineIdx + 1].startSec
+        : Math.min(duration, startSec + Math.max(1.5, (charsThis / totalChars) * duration)));
+    return {
+      startSec: Math.max(0, Math.min(Math.max(0, duration - 0.5), startSec)),
+      endSec: Math.max(startSec + 0.5, Math.min(duration, endSec))
+    };
+  }
+
   function lpPlaySingleLine(lineIdx, loop = false) {
     const lines = lpGetCurrentPartLines();
     if (!lines[lineIdx]) return;
     const audioEl = document.getElementById('lp-audio-el');
-    if (lpState.hasFileAudio && audioEl && audioEl.src && isFinite(audioEl.duration) && audioEl.duration > 0) {
-      lpStopAudio();
-      const totalChars = lines.reduce((a, l) => a + l.text.length, 0) || 1;
-      const charsBefore = lines.slice(0, lineIdx).reduce((a, l) => a + l.text.length, 0);
-      const estSec = typeof lines[lineIdx].startSec === 'number'
-        ? lines[lineIdx].startSec
-        : (typeof lines[lineIdx].time === 'number'
-          ? lines[lineIdx].time
-          : (charsBefore / totalChars) * audioEl.duration);
-      audioEl.currentTime = Math.max(0, Math.min(audioEl.duration - 0.5, estSec));
-      audioEl.playbackRate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
-      lpSetPlayIcon(true);
+    // ALWAYS prioritize syncing original audio; NEVER start AI TTS while loading!
+    if (lpState.audioStatus === 'loading') {
+      lpKillTts();
       lpHighlightLine(lineIdx);
-      const pPlay = audioEl.play();
-      if (pPlay && typeof pPlay.catch === 'function') {
-        pPlay.catch(err => {
-          if (err && err.name === 'NotAllowedError') {
-            lpSetPlayIcon(false);
-          } else {
-            lpSwitchToTtsMode('Giọng đọc AI (lỗi phát MP3)');
-            lpPlaySingleLine(lineIdx, loop);
-          }
-        });
+      lpState.pendingPlay = { type: 'line', lineIdx, loop };
+      showToast('Đang đồng bộ audio gốc, sẽ tự phát ngay khi sẵn sàng...', 'info');
+      return;
+    }
+    if ((lpState.audioStatus === 'ready' || lpState.hasFileAudio) && audioEl && audioEl.getAttribute('src')) {
+      lpKillTts();
+      lpKillOtherAudio();
+      lpState.pendingPlay = null;
+      const runSeekAndPlay = () => {
+        const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+        if (!dur) return;
+        const rng = lpComputeLineRange(lines, lineIdx, dur);
+        lpState.fileLoopRange = loop ? { lineIdx, startSec: rng.startSec, endSec: rng.endSec } : null;
+        lpState.loopLineIdx = loop ? lineIdx : -1;
+        audioEl.currentTime = rng.startSec;
+        lpHighlightLine(lineIdx);
+        lpStartOriginalPlay(audioEl, lineIdx, loop);
+      };
+      if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+        runSeekAndPlay();
+      } else {
+        lpHighlightLine(lineIdx);
+        lpState.pendingPlay = { type: 'line', lineIdx, loop };
+        audioEl.addEventListener('loadedmetadata', () => {
+          if (lpState.audioStatus === 'ready' || lpState.hasFileAudio) runSeekAndPlay();
+        }, { once: true });
       }
+      return;
+    }
+    if (lpState.audioStatus !== 'tts') {
+      lpKillTts();
       return;
     }
     if (!('speechSynthesis' in window)) {
       showToast('Trình duyệt không hỗ trợ đọc audio TTS.', 'error');
       return;
     }
+    if (audioEl && !audioEl.paused) { try { audioEl.pause(); } catch (e) {} }
+    lpKillOtherAudio();
+    lpState.fileLoopRange = null;
     window.speechSynthesis.cancel();
     lpState.ttsPlaying = true;
     lpState.ttsLineIdx = lineIdx;
@@ -8890,6 +9215,14 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
   }
 
   function lpSpeakFromLine(lineIdx) {
+    // Hard mutex guard: NEVER allow TTS to speak when original audio mode is active or loading
+    if (lpState.audioStatus !== 'tts' || lpState.hasFileAudio) {
+      lpKillTts();
+      return;
+    }
+    const audioEl = document.getElementById('lp-audio-el');
+    if (audioEl && !audioEl.paused) { try { audioEl.pause(); } catch (e) {} }
+    lpKillOtherAudio();
     const lines = lpGetCurrentPartLines();
     if (!lpState.ttsPlaying || !lines[lineIdx]) {
       lpState.ttsPlaying = false;
@@ -9464,7 +9797,15 @@ ${numberedScript}`;
   function lpLoadAudioForCurrentPart() {
     const test = state.activeTest;
     if (!test) return;
+    lpStopAudio();
     const audioEl = document.getElementById('lp-audio-el');
+    if (audioEl) {
+      audioEl._loadToken = (audioEl._loadToken || 0) + 1;
+      audioEl.onerror = null;
+      try { audioEl.pause(); } catch (e) {}
+      audioEl.removeAttribute('src');
+      try { audioEl.load(); } catch (e) {}
+    }
     const seekWrap = document.getElementById('lp-seek-wrap');
     const curEl = document.getElementById('lp-time-cur');
     const durEl = document.getElementById('lp-time-dur');
@@ -9474,16 +9815,24 @@ ${numberedScript}`;
     const chosenAudio = perPartAudio || test.audioUrl || null;
     const loadPartSnapshot = lpState.partIdx;
     const loadTestId = test.id;
+    const sessionSeq = (lpState._sessionSeq || 0) + 1;
+    lpState._sessionSeq = sessionSeq;
+    lpState.hasFileAudio = false;
+    lpState.fileLoopRange = null;
+    lpState.pendingPlay = null;
     lpState.usingFullAudioFallback = Boolean(!perPartAudio && test.audioUrl);
     if (curEl) curEl.textContent = '00:00';
     if (durEl) durEl.textContent = '00:00';
     if (seekBar) seekBar.value = '0';
     seekWrap?.classList.remove('hidden');
 
+    const isStale = () => lpState._sessionSeq !== sessionSeq || !state.activeTest || state.activeTest.id !== loadTestId || lpState.partIdx !== loadPartSnapshot;
+
     if (chosenAudio && audioEl) {
-      lpSetAudioSourceBadge('Đang tải audio...', 'neutral');
+      lpState.audioStatus = 'loading';
+      lpSetAudioSourceBadge('Đang đồng bộ audio gốc...', 'neutral');
       resolveAudioSourceDetailed(chosenAudio).then(info => {
-        if (!state.activeTest || state.activeTest.id !== loadTestId || lpState.partIdx !== loadPartSnapshot) return;
+        if (isStale()) return;
         if (!info.candidates.length) {
           lpSwitchToTtsMode('Giọng đọc AI (thiếu MP3 Cloud)');
           if (state.currentUser?.role === 'manager') {
@@ -9491,37 +9840,60 @@ ${numberedScript}`;
           }
           return;
         }
-        lpState.hasFileAudio = true;
-        if (info.source === 'idb') lpSetAudioSourceBadge('Audio MP3 cục bộ', 'local');
-        else if (info.source === 'drive') lpSetAudioSourceBadge('Audio Google Drive', 'cloud');
-        else if (info.source === 'r2') lpSetAudioSourceBadge('Audio Cloud R2', 'cloud');
-        else lpSetAudioSourceBadge('Audio MP3 Cloud', 'cloud');
-
+        const sourceBadgeText = info.source === 'idb'
+          ? 'Audio MP3 cục bộ'
+          : (info.source === 'drive' ? 'Audio Google Drive' : (info.source === 'r2' ? 'Audio Cloud R2' : 'Audio MP3 Cloud'));
+        const sourceTone = info.source === 'idb' ? 'local' : 'cloud';
         const partStart = typeof activePart?.partStartSec === 'number'
           ? activePart.partStartSec
           : (typeof activePart?.transcript?.[0]?.startSec === 'number' && lpState.usingFullAudioFallback ? activePart.transcript[0].startSec : 0);
-        const setInitialPos = () => {
-          if (isFinite(audioEl.duration) && audioEl.duration > 0) {
-            if (durEl) durEl.textContent = formatTime(Math.floor(audioEl.duration));
-            if (partStart > 0 && partStart < audioEl.duration) {
-              audioEl.currentTime = partStart;
-              if (curEl) curEl.textContent = formatTime(Math.floor(partStart));
-              if (seekBar) seekBar.value = String((partStart / audioEl.duration) * 100);
+
+        let readyHandled = false;
+        const markOriginalReady = () => {
+          if (isStale() || readyHandled) return;
+          if (!isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+          readyHandled = true;
+          lpKillTts();
+          lpState.hasFileAudio = true;
+          lpState.audioStatus = 'ready';
+          lpSetAudioSourceBadge(sourceBadgeText, sourceTone);
+          if (durEl) durEl.textContent = formatTime(Math.floor(audioEl.duration));
+          const pending = lpState.pendingPlay;
+          lpState.pendingPlay = null;
+          if (pending && lpState.open) {
+            if (pending.type === 'line') {
+              lpPlaySingleLine(pending.lineIdx, Boolean(pending.loop));
             } else {
-              audioEl.currentTime = 0;
+              if (partStart > 0 && partStart < audioEl.duration) audioEl.currentTime = partStart;
+              lpStartOriginalPlay(audioEl, Math.max(0, lpState.activeLineIdx >= 0 ? lpState.activeLineIdx : 0), false);
             }
+          } else if (partStart > 0 && partStart < audioEl.duration) {
+            audioEl.currentTime = partStart;
+            if (curEl) curEl.textContent = formatTime(Math.floor(partStart));
+            if (seekBar) seekBar.value = String((partStart / audioEl.duration) * 100);
+          } else {
+            audioEl.currentTime = 0;
           }
         };
+
         audioEl.volume = state.audioVolume;
         audioEl.playbackRate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
-        audioEl.addEventListener('loadedmetadata', setInitialPos, { once: true });
+        const onMeta = () => {
+          if (isStale()) return;
+          markOriginalReady();
+        };
+        audioEl.addEventListener('loadedmetadata', onMeta, { once: true });
+        audioEl.addEventListener('canplay', onMeta, { once: true });
         attachAudioWithFallback(audioEl, info.candidates, () => {
-          if (!state.activeTest || state.activeTest.id !== loadTestId || lpState.partIdx !== loadPartSnapshot) return;
-          lpSwitchToTtsMode('Giọng đọc AI (lỗi tải MP3)');
-          showToast('Không tải được file MP3 từ link gốc, đã tự chuyển sang giọng đọc AI.', 'info');
-        });
+          if (isStale()) return;
+          lpSwitchToTtsMode('Giọng đọc AI (không đồng bộ được audio gốc)');
+          showToast('Không đồng bộ được audio gốc, đã tự chuyển sang giọng đọc AI.', 'info');
+        }, { autoPlayOnProxy: false });
+        if (audioEl.readyState >= 1 && isFinite(audioEl.duration) && audioEl.duration > 0) {
+          markOriginalReady();
+        }
       }).catch(() => {
-        if (!state.activeTest || state.activeTest.id !== loadTestId || lpState.partIdx !== loadPartSnapshot) return;
+        if (isStale()) return;
         lpSwitchToTtsMode('Giọng đọc AI (lỗi audio)');
       });
     } else {
@@ -18845,26 +19217,25 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     });
     document.getElementById('lp-btn-play')?.addEventListener('click', () => {
       const audioEl = document.getElementById('lp-audio-el');
-      if (lpState.hasFileAudio && audioEl && audioEl.getAttribute('src') && !audioEl.error) {
+      if (lpState.audioStatus === 'loading') {
+        lpKillTts();
+        if (lpState.pendingPlay) {
+          lpState.pendingPlay = null;
+          showToast('Đã hủy chờ phát audio gốc.', 'info');
+        } else {
+          lpState.pendingPlay = { type: 'play', lineIdx: Math.max(0, lpState.activeLineIdx >= 0 ? lpState.activeLineIdx : 0), loop: false };
+          showToast('Đang đồng bộ audio gốc, sẽ tự phát ngay khi sẵn sàng...', 'info');
+        }
+        return;
+      }
+      if ((lpState.audioStatus === 'ready' || lpState.hasFileAudio) && audioEl && audioEl.getAttribute('src') && !audioEl.error) {
         if (audioEl.paused) {
-          audioEl.playbackRate = parseFloat(document.getElementById('lp-speed-select')?.value || '1') || 1;
-          lpSetPlayIcon(true);
-          const p = audioEl.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(err => {
-              if (err && err.name === 'NotAllowedError') {
-                lpSetPlayIcon(false);
-              } else {
-                lpSwitchToTtsMode('Giọng đọc AI (lỗi phát MP3)');
-                lpPlaySingleLine(Math.max(0, lpState.activeLineIdx >= 0 ? lpState.activeLineIdx : 0), false);
-              }
-            });
-          }
+          lpStartOriginalPlay(audioEl, Math.max(0, lpState.activeLineIdx >= 0 ? lpState.activeLineIdx : 0), false);
         } else {
           lpSetPlayIcon(false);
           audioEl.pause();
         }
-      } else {
+      } else if (lpState.audioStatus === 'tts') {
         if (lpState.ttsPlaying) {
           lpStopAudio();
         } else {
@@ -18903,8 +19274,20 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     });
     const lpAudioEl = document.getElementById('lp-audio-el');
     if (lpAudioEl) {
+      lpAudioEl.addEventListener('play', () => {
+        lpKillTts();
+        lpKillOtherAudio();
+        lpSetPlayIcon(true);
+      });
+      lpAudioEl.addEventListener('pause', () => {
+        if (!lpState.ttsPlaying) lpSetPlayIcon(false);
+      });
       lpAudioEl.addEventListener('timeupdate', () => {
         const cur = lpAudioEl.currentTime || 0;
+        if (lpState.fileLoopRange && lpState.loopLineIdx === lpState.fileLoopRange.lineIdx && cur >= lpState.fileLoopRange.endSec) {
+          lpAudioEl.currentTime = lpState.fileLoopRange.startSec;
+          return;
+        }
         const dur = isFinite(lpAudioEl.duration) && lpAudioEl.duration > 0 ? lpAudioEl.duration : 0;
         const curEl = document.getElementById('lp-time-cur');
         const durEl = document.getElementById('lp-time-dur');
@@ -20520,26 +20903,71 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     renderStudentHomeAssignments();
   }
 
+  let _authExitTimer = null;
+  let _hubEnterTimer = null;
+
   function openLoginModal() {
+    if (_authExitTimer) { clearTimeout(_authExitTimer); _authExitTimer = null; }
+    if (_hubEnterTimer) { clearTimeout(_hubEnterTimer); _hubEnterTimer = null; }
     document.getElementById('modal-login')?.classList.add('hidden');
     document.getElementById('modal-account')?.classList.add('hidden');
-    document.getElementById('view-hub')?.classList.add('hidden');
+    const hubView = document.getElementById('view-hub');
+    if (hubView) {
+      hubView.classList.remove('ielvo-hub-entering');
+      hubView.classList.add('hidden');
+    }
     document.getElementById('view-exam')?.classList.add('hidden');
     document.getElementById('view-lobby')?.classList.add('hidden');
     document.getElementById('view-results')?.classList.add('hidden');
     const authView = document.getElementById('view-auth');
-    if (authView) authView.classList.remove('hidden');
+    if (authView) {
+      authView.classList.remove('ielvo-auth-exiting');
+      authView.classList.remove('hidden');
+    }
+    document.getElementById('auth-mode-switcher')?.classList.remove('hidden');
+    document.getElementById('form-auth-google-code')?.classList.add('hidden');
     document.getElementById('auth-login-error')?.classList.add('hidden');
     document.getElementById('auth-reg-error')?.classList.add('hidden');
+    document.getElementById('auth-g-error')?.classList.add('hidden');
     document.getElementById('auth-google-hint')?.classList.add('hidden');
   }
 
-  function closeLoginModal() {
+  function closeLoginModal(opts = {}) {
     document.getElementById('modal-login')?.classList.add('hidden');
-    document.getElementById('view-auth')?.classList.add('hidden');
-    document.getElementById('view-hub')?.classList.remove('hidden');
+    const authView = document.getElementById('view-auth');
+    const hubView = document.getElementById('view-hub');
+    const instant = Boolean(opts && opts.instant);
+    const shouldAnimate = Boolean(!instant && authView && !authView.classList.contains('hidden'));
+    if (_authExitTimer) { clearTimeout(_authExitTimer); _authExitTimer = null; }
+    if (_hubEnterTimer) { clearTimeout(_hubEnterTimer); _hubEnterTimer = null; }
+    if (hubView) {
+      hubView.classList.remove('hidden');
+      hubView.classList.remove('ielvo-hub-entering');
+      void hubView.offsetWidth;
+      if (shouldAnimate) {
+        hubView.classList.add('ielvo-hub-entering');
+        _hubEnterTimer = setTimeout(() => {
+          hubView.classList.remove('ielvo-hub-entering');
+          _hubEnterTimer = null;
+        }, 620);
+      }
+    }
+    if (shouldAnimate && authView) {
+      authView.classList.remove('ielvo-auth-exiting');
+      void authView.offsetWidth;
+      authView.classList.add('ielvo-auth-exiting');
+      _authExitTimer = setTimeout(() => {
+        authView.classList.add('hidden');
+        authView.classList.remove('ielvo-auth-exiting');
+        _authExitTimer = null;
+      }, 420);
+    } else if (authView) {
+      authView.classList.remove('ielvo-auth-exiting');
+      authView.classList.add('hidden');
+    }
     setUiTheme(getCurrentUiTheme(), false);
     if (typeof switchHubTab === 'function') switchHubTab('home');
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
 
   function completeUserSignIn(user) {
@@ -20664,52 +21092,249 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     return completeUserSignIn(newUser);
   }
 
+  let _pendingGoogleProfile = null;
+
+  function renderGoogleAuthHint(htmlContent) {
+    const hintEl = document.getElementById('auth-google-hint');
+    if (!hintEl) return;
+    hintEl.innerHTML = htmlContent;
+    hintEl.classList.remove('hidden');
+  }
+
+  function showGoogleAuthError(err, projectId) {
+    const code = String((err && err.code) || '');
+    const pid = escapeHtml(projectId || 'ielvo-29742');
+    const host = escapeHtml(window.location.hostname || 'nguyenchet2004-code.github.io');
+    const providersUrl = `https://console.firebase.google.com/project/${pid}/authentication/providers`;
+    const domainsUrl = `https://console.firebase.google.com/project/${pid}/authentication/settings`;
+    if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
+      renderGoogleAuthHint(
+        `<strong>Google Sign-In chưa được bật trên Firebase (${pid}).</strong><br>` +
+        `Quản trị viên chỉ cần mở <a href="${providersUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-200">Firebase Authentication</a>, bật nhà cung cấp <strong>Google</strong>, và thêm tên miền <code class="font-mono">${host}</code> vào mục Authorized Domains.`
+      );
+      return;
+    }
+    if (code === 'auth/unauthorized-domain') {
+      renderGoogleAuthHint(
+        `Tên miền <code class="font-mono">${host}</code> chưa nằm trong <strong>Authorized Domains</strong>. Vào <a href="${domainsUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-200">Firebase Settings</a> để thêm tên miền này.`
+      );
+      return;
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      renderGoogleAuthHint('Bạn đã đóng cửa sổ đăng nhập Google. Bấm lại để tiếp tục.');
+      return;
+    }
+    const msg = escapeHtml((err && err.message) || 'Hãy kiểm tra cấu hình Google Sign-In trên Firebase Authentication.');
+    renderGoogleAuthHint(`Chưa thể đăng nhập Google: ${msg}`);
+  }
+
+  function setGoogleRoleUI(r) {
+    const isMgr = r === 'manager';
+    const roleInp = document.getElementById('auth-g-role');
+    if (roleInp) roleInp.value = isMgr ? 'manager' : 'student';
+    const bStu = document.getElementById('btn-g-role-student');
+    const bMgr = document.getElementById('btn-g-role-manager');
+    if (bStu) bStu.className = !isMgr ? 'py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer' : 'py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer';
+    if (bMgr) bMgr.className = isMgr ? 'py-2 px-3 rounded-xl text-xs font-semibold bg-amber-400/20 border border-amber-300/50 text-amber-100 transition cursor-pointer' : 'py-2 px-3 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-indigo-200 hover:bg-white/10 transition cursor-pointer';
+    const clsWrap = document.getElementById('auth-g-classcode-wrap');
+    const mgrWrap = document.getElementById('auth-g-mgrkey-wrap');
+    const clsInp = document.getElementById('auth-g-classcode');
+    const mgrInp = document.getElementById('auth-g-mgrkey');
+    clsWrap?.classList.toggle('hidden', isMgr);
+    mgrWrap?.classList.toggle('hidden', !isMgr);
+    if (clsInp) clsInp.required = !isMgr;
+    if (mgrInp) mgrInp.required = isMgr;
+    const subBtn = document.getElementById('btn-auth-g-submit');
+    if (subBtn) subBtn.textContent = isMgr ? 'Xác nhận & Vào Quản lý' : 'Xác nhận & Vào lớp';
+    document.getElementById('auth-g-error')?.classList.add('hidden');
+  }
+
+  function openGoogleCodeOnboarding(profile) {
+    _pendingGoogleProfile = profile;
+    document.getElementById('auth-google-hint')?.classList.add('hidden');
+    document.getElementById('form-auth-login')?.classList.add('hidden');
+    document.getElementById('form-auth-register')?.classList.add('hidden');
+    document.getElementById('form-auth-forgot')?.classList.add('hidden');
+    document.getElementById('auth-mode-switcher')?.classList.add('hidden');
+    const gForm = document.getElementById('form-auth-google-code');
+    gForm?.classList.remove('hidden');
+    const avEl = document.getElementById('auth-g-avatar');
+    const nameBadge = document.getElementById('auth-g-displayname');
+    const emailBadge = document.getElementById('auth-g-email');
+    const nameInp = document.getElementById('auth-g-name');
+    const clsInp = document.getElementById('auth-g-classcode');
+    const mgrInp = document.getElementById('auth-g-mgrkey');
+    const displayName = profile.displayName || (profile.email || '').split('@')[0] || 'Học viên Google';
+    if (avEl) avEl.textContent = displayName.trim().charAt(0).toUpperCase() || 'G';
+    if (nameBadge) nameBadge.textContent = displayName;
+    if (emailBadge) emailBadge.textContent = profile.email || 'Đã xác thực Google';
+    if (nameInp) nameInp.value = displayName;
+    if (clsInp) clsInp.value = '';
+    if (mgrInp) mgrInp.value = '';
+    setGoogleRoleUI('student');
+    setTimeout(() => clsInp?.focus(), 60);
+  }
+
+  async function handleAuthenticatedGoogleUser(gUser) {
+    if (!gUser) return false;
+    if (navigator.onLine) {
+      try {
+        if (!_cloudConnected || !_cloudDb) await initCloudSync(true);
+        else await pullAllFromFirestore(true);
+      } catch (e) {}
+      state.users = safeGet(STORAGE_KEYS.USERS, state.users);
+      state.classes = safeGet(STORAGE_KEYS.CLASSES, state.classes);
+    }
+    const uid = String(gUser.uid || '').trim();
+    const email = String(gUser.email || '').trim().toLowerCase();
+    const displayName = String(gUser.displayName || '').trim();
+    const found = (state.users || []).find(u =>
+      (email && u.email && u.email.toLowerCase() === email) ||
+      (uid && u.googleUid && u.googleUid === uid) ||
+      (email && (u.username || '').toLowerCase() === email)
+    );
+    const hasValidClass = Boolean(found && found.classId && (state.classes || []).some(c => c.id === found.classId));
+    if (found && (found.role === 'manager' || hasValidClass)) {
+      let dirty = false;
+      if (uid && !found.googleUid) { found.googleUid = uid; dirty = true; }
+      if (email && !found.email) { found.email = email; dirty = true; }
+      if (dirty) {
+        found.updatedAt = Date.now();
+        safeSet(STORAGE_KEYS.USERS, state.users);
+      }
+      _pendingGoogleProfile = null;
+      return completeUserSignIn(found);
+    }
+    // New Google user or student without a valid classId MUST enter class/registration code
+    openGoogleCodeOnboarding({
+      uid,
+      email,
+      displayName: displayName || (found && found.name) || email.split('@')[0] || 'Học viên Google',
+      existingUserId: found ? found.id : null
+    });
+    return false;
+  }
+  window.__ielvoHandleGoogleUser = handleAuthenticatedGoogleUser;
+
+  async function completeGoogleRegistrationWithCode(name, role, classCode, mgrKey) {
+    const errEl = document.getElementById('auth-g-error');
+    const showErr = m => { if (errEl) { errEl.textContent = m; errEl.classList.remove('hidden'); } };
+    if (errEl) errEl.classList.add('hidden');
+    if (!_pendingGoogleProfile) {
+      showErr('Phiên xác thực Google đã hết hạn. Vui lòng bấm đăng nhập Google lại.');
+      return false;
+    }
+    if (navigator.onLine) {
+      try {
+        if (!_cloudConnected || !_cloudDb) await initCloudSync(true);
+        else await pullAllFromFirestore(true);
+      } catch (e) {}
+      state.users = safeGet(STORAGE_KEYS.USERS, state.users);
+      state.classes = safeGet(STORAGE_KEYS.CLASSES, state.classes);
+    }
+    const cleanName = (name || '').trim();
+    const cleanRole = role === 'manager' ? 'manager' : 'student';
+    const cleanCode = (classCode || '').trim().toUpperCase();
+    const cleanMgrKey = (mgrKey || '').trim();
+    if (!cleanName) {
+      showErr('Vui lòng nhập họ và tên hiển thị.');
+      return false;
+    }
+    let matchedClassId = null;
+    if (cleanRole === 'student') {
+      if (!cleanCode) {
+        showErr('Học viên bắt buộc phải nhập mã lớp do giáo viên cung cấp.');
+        return false;
+      }
+      const cls = (state.classes || []).find(c => (c.code || '').toUpperCase() === cleanCode);
+      if (!cls) {
+        showErr(`Mã lớp "${cleanCode}" không hợp lệ hoặc không tồn tại. Vui lòng hỏi lại giáo viên.`);
+        return false;
+      }
+      matchedClassId = cls.id;
+    } else {
+      const expectedKey = getManagerActivationKey();
+      if (!cleanMgrKey || cleanMgrKey !== expectedKey) {
+        showErr('Mã kích hoạt Giáo viên (Manager) không đúng. Không thể tạo tài khoản quản trị.');
+        return false;
+      }
+    }
+    const prof = _pendingGoogleProfile;
+    const existing = prof.existingUserId ? state.users.find(u => u.id === prof.existingUserId) : null;
+    let userObj = existing;
+    if (userObj) {
+      userObj.name = cleanName;
+      userObj.role = cleanRole;
+      userObj.classId = matchedClassId;
+      if (prof.uid) userObj.googleUid = prof.uid;
+      if (prof.email) userObj.email = prof.email;
+      userObj.updatedAt = Date.now();
+    } else {
+      userObj = {
+        id: 'g_' + (prof.uid || String(Date.now())).slice(0, 12),
+        username: prof.email || ('google_' + (prof.uid || String(Date.now())).slice(0, 8)),
+        email: prof.email || '',
+        googleUid: prof.uid || '',
+        password: '',
+        name: cleanName,
+        role: cleanRole,
+        classId: matchedClassId,
+        targetBand: null,
+        uiTheme: 'light',
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.users.push(userObj);
+    }
+    safeSet(STORAGE_KEYS.USERS, state.users);
+    _pendingGoogleProfile = null;
+    document.getElementById('form-auth-google-code')?.classList.add('hidden');
+    document.getElementById('auth-mode-switcher')?.classList.remove('hidden');
+    return completeUserSignIn(userObj);
+  }
+
+  async function ensureFirebaseAuthReady(cfg) {
+    if (!window.firebase || !Array.isArray(window.firebase.apps)) {
+      await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    }
+    if (typeof window.firebase?.auth !== 'function') {
+      await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+    }
+    const appName = 'lexi_mock_cloud_app';
+    const existingApp = window.firebase.apps.find(a => a.name === appName);
+    return existingApp || window.firebase.initializeApp(cfg.firebaseConfig, appName);
+  }
+
   async function signInWithGoogleAuth() {
     const hintEl = document.getElementById('auth-google-hint');
-    const showHint = m => { if (hintEl) { hintEl.textContent = m; hintEl.classList.remove('hidden'); } };
+    if (hintEl) hintEl.classList.add('hidden');
     const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
     if (!cfg || !cfg.firebaseConfig || !cfg.firebaseConfig.projectId) {
-      showHint('Đăng nhập Google sẽ tự kích hoạt ngay sau khi kết nối Firebase (tài khoản Manager > Cài đặt > Cấu hình Cloud và bật nhà cung cấp Google trong Firebase Authentication). Hiện tại bạn có thể đăng nhập hoặc tạo tài khoản trực tiếp ở trên.');
+      renderGoogleAuthHint('Đăng nhập Google sẽ tự kích hoạt sau khi kết nối Firebase (Manager > Cài đặt > Cấu hình Cloud và bật Google trong Firebase Authentication).');
       return;
     }
     if (!navigator.onLine) {
-      showHint('Đang mất kết nối Internet. Vui lòng dùng tài khoản cục bộ bên trên để đăng nhập khi Offline.');
+      renderGoogleAuthHint('Đang mất kết nối Internet. Vui lòng dùng tài khoản cục bộ bên trên để đăng nhập khi Offline.');
       return;
     }
     try {
-      if (!window.firebase || !Array.isArray(window.firebase.apps)) {
-        await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-      }
-      if (typeof window.firebase?.auth !== 'function') {
-        await loadExternalScriptOnce('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
-      }
-      const appName = 'lexi_mock_cloud_app';
-      const existingApp = window.firebase.apps.find(a => a.name === appName);
-      const fbApp = existingApp || window.firebase.initializeApp(cfg.firebaseConfig, appName);
+      const fbApp = await ensureFirebaseAuthReady(cfg);
       const provider = new window.firebase.auth.GoogleAuthProvider();
-      const result = await fbApp.auth().signInWithPopup(provider);
-      const gUser = result && result.user;
-      if (!gUser) return;
-      const email = (gUser.email || '').toLowerCase();
-      let found = state.users.find(u => (u.email && u.email.toLowerCase() === email) || (u.googleUid && u.googleUid === gUser.uid) || (u.username || '').toLowerCase() === email);
-      if (!found) {
-        found = {
-          id: 'g_' + gUser.uid.slice(0, 12),
-          username: email || ('google_' + gUser.uid.slice(0, 8)),
-          email,
-          googleUid: gUser.uid,
-          password: '',
-          name: gUser.displayName || email.split('@')[0] || 'Học viên Google',
-          role: 'student',
-          classId: state.classes.length === 1 ? state.classes[0].id : null,
-          createdAt: Date.now()
-        };
-        state.users.push(found);
-        safeSet(STORAGE_KEYS.USERS, state.users);
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        const result = await fbApp.auth().signInWithPopup(provider);
+        await handleAuthenticatedGoogleUser(result && result.user);
+      } catch (popupErr) {
+        const code = String((popupErr && popupErr.code) || '');
+        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+          try { sessionStorage.setItem('ielvo_google_redirect_pending', '1'); } catch (e) {}
+          await fbApp.auth().signInWithRedirect(provider);
+          return;
+        }
+        throw popupErr;
       }
-      completeUserSignIn(found);
     } catch (err) {
-      showHint('Chưa thể đăng nhập Google: ' + (err.message || 'Hãy kiểm tra đã bật Google Sign-In và thêm tên miền GitHub Pages vào Authorized Domains trên Firebase Authentication.'));
+      showGoogleAuthError(err, cfg.firebaseConfig.projectId);
     }
   }
 
@@ -24946,7 +25571,7 @@ service cloud.firestore {
     return { url: '', candidates: [], source: 'missing', idbKey: id };
   }
 
-  function attachAudioWithFallback(audioEl, candidates, onAllFailed) {
+  function attachAudioWithFallback(audioEl, candidates, onAllFailed, opts = {}) {
     if (!audioEl) return;
     const list = Array.isArray(candidates) ? candidates.filter(Boolean) : [];
     const token = (audioEl._loadToken || 0) + 1;
@@ -24959,6 +25584,7 @@ service cloud.firestore {
     }
     let idx = 0;
     let proxyTried = false;
+    const allowAutoPlayOnProxy = opts.autoPlayOnProxy !== false && audioEl.id !== 'lp-audio-el';
     const driveFid = list.map(extractGoogleDriveFileId).find(Boolean) || '';
     const isLocalDirect = list[0].startsWith('blob:') || list[0].startsWith('data:');
     const loadViaProxy = () => {
@@ -24972,8 +25598,13 @@ service cloud.firestore {
         const bUrl = URL.createObjectURL(blob);
         audioEl.src = bUrl;
         try { audioEl.load(); } catch (e) {}
-        const p = audioEl.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        if (typeof opts.onProxyAttached === 'function') {
+          try { opts.onProxyAttached(bUrl); } catch (e) {}
+        }
+        if (allowAutoPlayOnProxy) {
+          const p = audioEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
       }).catch(err => {
         if (audioEl._loadToken !== token) return;
         console.warn('[IELvo Drive Proxy]', err);
@@ -25682,9 +26313,13 @@ service cloud.firestore {
     const formLogin = document.getElementById('form-auth-login');
     const formReg = document.getElementById('form-auth-register');
     const formForgot = document.getElementById('form-auth-forgot');
+    const formGoogleCode = document.getElementById('form-auth-google-code');
+    const modeSwitcher = document.getElementById('auth-mode-switcher');
     const setAuthTab = mode => {
       const isLogin = mode === 'login';
       const isForgot = mode === 'forgot';
+      modeSwitcher?.classList.remove('hidden');
+      formGoogleCode?.classList.add('hidden');
       if (tabLogin) tabLogin.className = (isLogin || isForgot) ? 'py-2 rounded-lg text-sm font-semibold bg-white/15 text-white transition cursor-pointer' : 'py-2 rounded-lg text-sm font-semibold text-indigo-200/75 hover:text-white transition cursor-pointer';
       if (tabReg) tabReg.className = (!isLogin && !isForgot) ? 'py-2 rounded-lg text-sm font-semibold bg-white/15 text-white transition cursor-pointer' : 'py-2 rounded-lg text-sm font-semibold text-indigo-200/75 hover:text-white transition cursor-pointer';
       formLogin?.classList.toggle('hidden', !isLogin);
@@ -25692,6 +26327,7 @@ service cloud.firestore {
       formReg?.classList.toggle('hidden', isLogin || isForgot);
       document.getElementById('auth-login-error')?.classList.add('hidden');
       document.getElementById('auth-reg-error')?.classList.add('hidden');
+      document.getElementById('auth-g-error')?.classList.add('hidden');
       document.getElementById('auth-forgot-msg')?.classList.add('hidden');
     };
     tabLogin?.addEventListener('click', () => setAuthTab('login'));
@@ -25798,6 +26434,33 @@ service cloud.firestore {
       showToast('Đã cập nhật Mã kích hoạt Giáo viên!', 'success');
     });
     document.getElementById('btn-auth-google')?.addEventListener('click', signInWithGoogleAuth);
+    document.getElementById('btn-g-role-student')?.addEventListener('click', () => setGoogleRoleUI('student'));
+    document.getElementById('btn-g-role-manager')?.addEventListener('click', () => setGoogleRoleUI('manager'));
+    document.getElementById('btn-auth-g-back')?.addEventListener('click', () => {
+      _pendingGoogleProfile = null;
+      setAuthTab('login');
+    });
+    document.getElementById('form-auth-google-code')?.addEventListener('submit', e => {
+      e.preventDefault();
+      completeGoogleRegistrationWithCode(
+        document.getElementById('auth-g-name')?.value,
+        document.getElementById('auth-g-role')?.value,
+        document.getElementById('auth-g-classcode')?.value,
+        document.getElementById('auth-g-mgrkey')?.value
+      );
+    });
+    try {
+      if (sessionStorage.getItem('ielvo_google_redirect_pending') === '1' && navigator.onLine) {
+        sessionStorage.removeItem('ielvo_google_redirect_pending');
+        const cfg = typeof getCloudConfig === 'function' ? getCloudConfig() : null;
+        if (cfg && cfg.firebaseConfig && cfg.firebaseConfig.projectId) {
+          ensureFirebaseAuthReady(cfg)
+            .then(fbApp => fbApp.auth().getRedirectResult())
+            .then(res => { if (res && res.user) handleAuthenticatedGoogleUser(res.user); })
+            .catch(err => showGoogleAuthError(err, cfg.firebaseConfig.projectId));
+        }
+      }
+    } catch (e) {}
     document.getElementById('btn-auth-top-register')?.addEventListener('click', () => {
       setAuthTab('register');
       document.getElementById('auth-reg-name')?.focus();
