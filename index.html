@@ -12942,7 +12942,7 @@ ${numberedScript}`;
               type: 'mcq',
               ieltsType,
               groupKey: b.qIds.join('-'),
-              prompt: b.prompt,
+              prompt: b.prompt || b.instruction || b.instructions || b.title || '',
               answer: (b.answers || [])[idx] || '',
               validPool: b.answers || [],
               evidence: b.evidence || '',
@@ -12950,7 +12950,7 @@ ${numberedScript}`;
             });
           });
         } else if (Array.isArray(b.questions)) {
-          b.questions.forEach(q => list.push(Object.assign({}, q, { ieltsType })));
+          b.questions.forEach(q => list.push(Object.assign({}, q, { prompt: q.prompt || q.statement || q.text || q.question || '', ieltsType })));
         }
       });
     } else if (Array.isArray(part.groups)) {
@@ -15383,11 +15383,13 @@ ${numberedScript}`;
     const part = test.parts[state.activePartIdx];
     if (!part) return;
 
-    document.getElementById('part-banner-title').textContent = part.label;
+    document.getElementById('part-banner-title').textContent = part.label || `Part ${state.activePartIdx + 1}`;
     document.getElementById('part-banner-sub').textContent = part.rangeLabel || part.instructions || part.title || '';
 
     const leftPane = document.getElementById('left-pane');
     const rightPane = document.getElementById('right-pane');
+    if (leftPane) leftPane.scrollTop = 0;
+    if (rightPane) rightPane.scrollTop = 0;
 
     if (test.module === 'listening') {
       if (state.reviewMode) {
@@ -15404,11 +15406,14 @@ ${numberedScript}`;
 
     if (test.module === 'reading') {
       const passageBodyHtml = (Array.isArray(part.paragraphs) && part.paragraphs.length)
-        ? part.paragraphs.map((para, idx) => `
+        ? part.paragraphs.map((rawPara, idx) => {
+            const para = typeof rawPara === 'string' ? { label: '', text: rawPara } : (rawPara || {});
+            return `
             <p data-para-idx="${idx}" class="leading-[1.8]">
               ${para.label ? `<span class="inspera-q-num mr-2.5 align-baseline">${escapeHtml(para.label)}</span>` : ''}${escapeHtml(stripLocatorMarks(para.text || ''))}
             </p>
-          `).join('')
+          `;
+          }).join('')
         : (part.passageHtml ? `<div class="exam-reading-prose exam-table-scroll">${sanitizeExamHtml(cleanExamHtmlText(part.passageHtml))}</div>` : '<div class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">Đề này chưa có nội dung bài đọc.</div>');
       leftPane.innerHTML = `
         <article class="space-y-5 w-full max-w-none pb-14">
@@ -15757,6 +15762,40 @@ ${numberedScript}`;
   // -------------------------------------------------------------------------
   // AUTHENTIC INSPERA LISTENING RENDERER (ALL 5 FORMATS)
   // -------------------------------------------------------------------------
+  function getQuestionPrompt(q) {
+    if (!q || typeof q !== 'object') return '';
+    return String(q.prompt ?? q.statement ?? q.text ?? q.question ?? '');
+  }
+
+  function getBankItemLabel(item) {
+    if (typeof item === 'string') return item;
+    if (!item || typeof item !== 'object') return '';
+    if (item.label !== undefined && item.label !== null && String(item.label).trim() !== '') {
+      return String(item.label);
+    }
+    const key = item.key !== undefined && item.key !== null ? String(item.key).trim() : '';
+    const txt = item.text !== undefined && item.text !== null ? String(item.text).trim() : '';
+    if (key && txt) {
+      const prefixRe = new RegExp(`^${escapeRegex(key)}[.)\\s]`, 'i');
+      return prefixRe.test(txt) ? txt : `${key}. ${txt}`;
+    }
+    return txt || key;
+  }
+
+  function parseOptionEntry(opt, idx) {
+    const fallbackLetter = String.fromCharCode(65 + (idx || 0));
+    if (opt && typeof opt === 'object') {
+      const rawKey = opt.key ?? opt.letter ?? opt.label ?? fallbackLetter;
+      const letter = String(rawKey).trim().toUpperCase().replace(/[.)]+$/, '') || fallbackLetter;
+      const text = String(opt.text ?? opt.value ?? opt.label ?? '').trim();
+      return { letter, text };
+    }
+    const raw = String(opt ?? '').trim();
+    const m = raw.match(/^([A-H])[.)]\s*(.*)$/i);
+    if (m) return { letter: m[1].toUpperCase(), text: m[2] };
+    return { letter: fallbackLetter, text: raw };
+  }
+
   function renderListeningPart(part, container) {
     if (!Array.isArray(part.blocks)) {
       renderStandardGroups(part, container);
@@ -15785,7 +15824,9 @@ ${numberedScript}`;
       : '';
 
     const html = part.blocks.map((block, bIdx) => {
-      const blkTitle = block.title || block.heading || '';
+      try {
+      if (!block || typeof block !== 'object') return '';
+      const blkTitle = block.title || block.heading || block.range || block.rangeLabel || '';
       const blkInstr = block.instruction || block.instructions || '';
       const headerHtml = (blkTitle || blkInstr) ? `
         <div class="inspera-block-header space-y-1">
@@ -15798,25 +15839,32 @@ ${numberedScript}`;
       if (block.kind === 'table_fill') {
         const qMap = {};
         (block.questions || []).forEach(q => { qMap[q.id] = q; });
+        const headers = Array.isArray(block.headers) ? block.headers : (Array.isArray(block.columns) ? block.columns : []);
+        const rows = Array.isArray(block.rows) ? block.rows : [];
         return `
           <section class="mb-10">
             ${headerHtml}
             ${block.tableTitle ? `<h3 class="font-bold text-base mb-2">${escapeHtml(block.tableTitle)}</h3>` : ''}
             <div class="overflow-x-auto">
               <table class="inspera-table text-sm">
+                ${headers.length ? `
                 <thead>
                   <tr>
-                    ${block.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}
+                    ${headers.map(h => `<th>${escapeHtml(String(h ?? ''))}</th>`).join('')}
                     ${!state.reviewMode ? '<th class="w-10 text-center"></th>' : ''}
                   </tr>
-                </thead>
+                </thead>` : ''}
                 <tbody>
-                  ${block.rows.map(row => {
+                  ${rows.map(rawRow => {
+                    const row = Array.isArray(rawRow) ? rawRow : [rawRow];
                     const rowQIds = [];
-                    row.forEach(cell => extractQIdsFromText(cell).forEach(id => { if (!rowQIds.includes(id)) rowQIds.push(id); }));
+                    row.forEach(rawCell => extractQIdsFromText(typeof rawCell === 'string' ? rawCell : String(rawCell ?? '')).forEach(id => { if (!rowQIds.includes(id)) rowQIds.push(id); }));
                     return `
                     <tr>
-                      ${row.map(cell => `<td class="whitespace-pre-line leading-7">${replaceInlineInputs(cell, qMap)}</td>`).join('')}
+                      ${row.map(rawCell => {
+                        const cell = typeof rawCell === 'string' ? rawCell : String(rawCell ?? '');
+                        return `<td class="whitespace-pre-line leading-7">${replaceInlineInputs(cell, qMap)}</td>`;
+                      }).join('')}
                       
                     </tr>
                   `;
@@ -15833,30 +15881,36 @@ ${numberedScript}`;
       if (block.kind === 'notes_fill') {
         const qMap = {};
         (block.questions || []).forEach(q => { qMap[q.id] = q; });
+        const sections = Array.isArray(block.sections) ? block.sections : [];
         return `
           <section class="mb-10 max-w-5xl">
             ${headerHtml}
             ${block.notesTitle ? `<h3 class="font-bold text-base text-center my-4">${escapeHtml(block.notesTitle)}</h3>` : ''}
             <div class="space-y-5">
-              ${(block.sections || []).map(sec => `
+              ${sections.map(sec => {
+                const secItems = Array.isArray(sec?.items) ? sec.items : (Array.isArray(sec?.bullets) ? sec.bullets : (Array.isArray(sec?.lines) ? sec.lines : []));
+                return `
                 <div class="space-y-2.5">
-                  <h4 class="font-bold text-sm">${escapeHtml(sec.heading)}</h4>
+                  ${sec?.heading ? `<h4 class="font-bold text-sm">${escapeHtml(sec.heading)}</h4>` : ''}
                   <ul class="space-y-2.5 pl-1">
-                    ${sec.items.map(item => {
-                      const lineQIds = extractQIdsFromText(item.text);
+                    ${secItems.map(item => {
+                      const itemText = typeof item === 'string' ? item : String(item?.text ?? item?.label ?? '');
+                      const subItems = (item && typeof item === 'object' && Array.isArray(item.subItems)) ? item.subItems : [];
+                      const lineQIds = extractQIdsFromText(itemText);
                       return `
                         <li class="leading-8">
                           <div class="flex items-start justify-between gap-3">
-                            <div class="flex-1"><span class="mr-2">&bull;</span>${replaceInlineInputs(item.text, qMap)}</div>
+                            <div class="flex-1"><span class="mr-2">&bull;</span>${replaceInlineInputs(itemText, qMap)}</div>
                             ${renderRowBookmarks(lineQIds)}
                           </div>
-                          ${item.subItems ? `
+                          ${subItems.length ? `
                             <ul class="pl-5 mt-2 space-y-2">
-                              ${item.subItems.map(sub => {
-                                const subQIds = extractQIdsFromText(sub.text);
+                              ${subItems.map(sub => {
+                                const subText = typeof sub === 'string' ? sub : String(sub?.text ?? sub?.label ?? '');
+                                const subQIds = extractQIdsFromText(subText);
                                 return `
                                   <li class="flex items-start justify-between gap-3 leading-8">
-                                    <div class="flex-1"><span class="mr-2">-</span>${replaceInlineInputs(sub.text, qMap)}</div>
+                                    <div class="flex-1"><span class="mr-2">-</span>${replaceInlineInputs(subText, qMap)}</div>
                                     ${renderRowBookmarks(subQIds)}
                                   </li>
                                 `;
@@ -15868,7 +15922,8 @@ ${numberedScript}`;
                     }).join('')}
                   </ul>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
             ${state.reviewMode ? renderBlockExplanations(block.questions) : ''}
           </section>
@@ -15887,14 +15942,15 @@ ${numberedScript}`;
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-start gap-2.5 font-semibold text-sm leading-snug">
                       <span class="inspera-q-num mt-0.5">${q.id}</span>
-                      <span>${escapeHtml(q.prompt)}</span>
+                      <span>${escapeHtml(getQuestionPrompt(q))}</span>
                     </div>
                     ${!state.reviewMode ? renderInlineBookmark(q.id) : ''}
                   </div>
                   <div class="space-y-1 pl-1">
-                    ${q.options.map((opt, idx) => {
-                      const letter = opt.match(/^([A-H])[\.\)]/) ? opt.match(/^([A-H])[\.\)]/)[1] : String.fromCharCode(65 + idx);
-                      const cleanLabel = opt.replace(/^[A-H][\.\)]\s*/, '');
+                    ${(Array.isArray(q.options) ? q.options : []).map((opt, idx) => {
+                      const parsed = parseOptionEntry(opt, idx);
+                      const letter = parsed.letter;
+                      const cleanLabel = parsed.text;
                       const checked = userVal === letter;
                       return `
                         <label class="inspera-opt-row text-sm">
@@ -15948,7 +16004,7 @@ ${numberedScript}`;
                       return `
                         <tr id="q-card-${q.id}" data-q-card="${q.id}">
                           <td>
-                            <span class="font-semibold mr-1.5">${q.id}</span>${escapeHtml(q.prompt)}
+                            <span class="font-semibold mr-1.5">${q.id}</span>${escapeHtml(getQuestionPrompt(q))}
                           </td>
                           ${cols.map(c => {
                             const checked = userVal === c;
@@ -15974,26 +16030,34 @@ ${numberedScript}`;
 
       // 5. MULTI-SELECT CHECKBOXES (Part 3 - image_b2c68a.jpg)
       if (block.kind === 'multi_check') {
-        const qIds = block.qIds || [];
+        const qIds = Array.isArray(block.qIds) ? block.qIds : [];
         const selected = qIds.map(id => state.answers[id]).filter(Boolean);
+        const mcTitle = block.title || block.range || block.rangeLabel || '';
+        const mcInstr = block.instruction || block.instructions || '';
+        const mcRawPrompt = block.prompt || block.question || '';
+        const mcDisplayPrompt = mcRawPrompt || mcInstr || mcTitle;
+        const mcSubInstr = mcRawPrompt ? mcInstr : '';
+        const mcOpts = Array.isArray(block.options) ? block.options : [];
         return `
           <section id="q-card-${qIds[0]}" class="mb-9 max-w-5xl">
             <div class="inspera-q-card space-y-2.5">
-              <div class="text-xs exam-theme-muted">${escapeHtml(block.instruction)}</div>
+              ${mcTitle && mcDisplayPrompt !== mcTitle ? `<div class="text-xs font-bold text-slate-700">${escapeHtml(mcTitle)}</div>` : ''}
+              ${mcSubInstr ? `<div class="text-xs exam-theme-muted">${escapeHtml(mcSubInstr)}</div>` : ''}
               <div class="flex items-start justify-between gap-2.5">
                 <div class="flex items-start gap-2.5 font-semibold text-sm leading-snug">
                   <span class="inspera-q-num mt-0.5">${qIds[0]}-${qIds[qIds.length - 1]}</span>
-                  <span>${escapeHtml(block.prompt)}</span>
+                  <span>${escapeHtml(mcDisplayPrompt)}</span>
                 </div>
                 ${!state.reviewMode && qIds[0] !== undefined ? renderInlineBookmark(qIds[0]) : ''}
               </div>
               <div class="space-y-1 pl-1">
-                ${block.options.map(opt => {
-                  const isChecked = selected.includes(opt.key);
+                ${mcOpts.map((opt, oi) => {
+                  const parsed = parseOptionEntry(opt, oi);
+                  const isChecked = selected.includes(parsed.letter);
                   return `
                     <label class="inspera-opt-row text-sm">
-                      <input type="checkbox" data-multi-group="${qIds.join(',')}" value="${opt.key}" ${isChecked ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} class="inspera-checkbox rounded-xs" />
-                      <span class="flex-1"><strong class="mr-1.5 font-semibold">${opt.key}.</strong>${escapeHtml(opt.text)}</span>
+                      <input type="checkbox" data-multi-group="${qIds.join(',')}" value="${parsed.letter}" ${isChecked ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} class="inspera-checkbox rounded-xs" />
+                      <span class="flex-1"><strong class="mr-1.5 font-semibold">${parsed.letter}.</strong>${escapeHtml(parsed.text)}</span>
                     </label>
                   `;
                 }).join('')}
@@ -16015,7 +16079,7 @@ ${numberedScript}`;
       if (block.kind === 'drag_match') {
         const usedKeys = new Set((block.questions || []).map(q => state.answers[q.id]).filter(Boolean));
         const bankMap = {};
-        (block.bank || []).forEach(item => { bankMap[item.key] = item.label; });
+        (Array.isArray(block.bank) ? block.bank : []).forEach(item => { bankMap[item.key] = getBankItemLabel(item); });
 
         return `
           <section class="mb-10 max-w-5xl">
@@ -16032,7 +16096,7 @@ ${numberedScript}`;
                     : '';
                   return `
                     <div id="q-card-${q.id}" data-q-card="${q.id}" class="inspera-drag-match-row py-2 border-b border-slate-100 last:border-b-0 text-sm">
-                      <span class="min-w-0 flex-1 leading-snug"><strong class="mr-1">${q.id}.</strong>${escapeHtml(q.prompt)}</span>
+                      <span class="min-w-0 flex-1 leading-snug"><strong class="mr-1">${q.id}.</strong>${escapeHtml(getQuestionPrompt(q))}</span>
                       <div class="flex items-center gap-1.5 shrink-0">
                         <div data-drop-q="${q.id}" class="drop-slot min-w-[165px] max-w-[235px] ${assignedKey ? 'filled' : ''} ${revCls}">
                           ${assignedKey
@@ -16050,12 +16114,12 @@ ${numberedScript}`;
               <div class="w-full min-w-0">
                 <div class="font-semibold text-sm mb-2">${escapeHtml(block.rightHeading || 'Options')}</div>
                 <div class="bg-slate-100 border border-slate-200 p-3 space-y-2 rounded-md">
-                  ${(block.bank || []).map(item => {
+                  ${(Array.isArray(block.bank) ? block.bank : []).map(item => {
                     const isUsed = usedKeys.has(item.key);
                     const isSel = state.selectedDragKey === item.key;
                     return `
                       <button type="button" draggable="${!state.reviewMode}" data-drag-key="${item.key}" class="drag-chip w-full text-left leading-snug ${isUsed ? 'used-chip' : ''} ${isSel ? 'selected-chip' : ''}">
-                        ${escapeHtml(item.label)}
+                        ${escapeHtml(getBankItemLabel(item))}
                       </button>
                     `;
                   }).join('')}
@@ -16081,7 +16145,7 @@ ${numberedScript}`;
                   <div class="flex items-start justify-between gap-2.5">
                     <div class="flex items-start gap-2.5 font-semibold text-sm leading-snug">
                       <span class="inspera-q-num mt-0.5">${q.id}</span>
-                      <span>${escapeHtml(q.prompt)}</span>
+                      <span>${escapeHtml(getQuestionPrompt(q))}</span>
                     </div>
                     ${!state.reviewMode ? renderInlineBookmark(q.id) : ''}
                   </div>
@@ -16103,7 +16167,7 @@ ${numberedScript}`;
 
       // 8. MATCHING INFORMATION RADIO MATRIX A-G (Reading Part 2 - image_b32483.jpg)
       if (block.kind === 'info_matrix') {
-        const cols = block.columns || ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+        const cols = Array.isArray(block.columns) ? block.columns : ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
         return `
           <section class="mb-10">
             ${headerHtml}
@@ -16121,7 +16185,7 @@ ${numberedScript}`;
                     const userVal = (state.answers[q.id] || '').toUpperCase();
                     return `
                       <tr id="q-card-${q.id}" data-q-card="${q.id}">
-                        <td><span class="font-semibold mr-1.5">${q.id}</span>${escapeHtml(q.prompt)}</td>
+                        <td><span class="font-semibold mr-1.5">${q.id}</span>${escapeHtml(getQuestionPrompt(q))}</td>
                         ${cols.map(c => {
                           const checked = userVal === c;
                           const isAns = state.reviewMode && q.answer === c;
@@ -16168,7 +16232,8 @@ ${numberedScript}`;
       if (block.kind === 'drag_sentence_endings') {
         const usedKeys = new Set((block.questions || []).map(q => state.answers[q.id]).filter(Boolean));
         const bankMap = {};
-        (block.bank || []).forEach(item => { bankMap[item.key] = item.label; });
+        const bankList = Array.isArray(block.bank) ? block.bank : [];
+        bankList.forEach(item => { bankMap[item.key] = getBankItemLabel(item); });
         return `
           <section class="mb-10 max-w-5xl space-y-4">
             ${headerHtml}
@@ -16182,7 +16247,7 @@ ${numberedScript}`;
                 return `
                   <div id="q-card-${q.id}" data-q-card="${q.id}" class="flex items-start justify-between gap-3 text-sm leading-8">
                     <div class="flex-1">
-                      <span class="font-semibold mr-1.5">${q.id}</span><span>${escapeHtml(q.prompt)}</span>
+                      <span class="font-semibold mr-1.5">${q.id}</span><span>${escapeHtml(getQuestionPrompt(q))}</span>
                       <span data-drop-q="${q.id}" class="drop-slot inline-slot ${assignedKey ? 'filled' : ''} ${revCls}">
                         ${assignedKey
                           ? `<span class="truncate max-w-[260px]">${escapeHtml(assignedLabel)}</span>${!state.reviewMode ? `<button type="button" data-clear-slot="${q.id}" class="text-slate-400 hover:text-red-600 font-bold ml-1">&times;</button>` : ''}`
@@ -16195,12 +16260,12 @@ ${numberedScript}`;
               }).join('')}
             </div>
             <div class="bg-slate-100 border border-slate-200 p-3.5 space-y-2 rounded-xs">
-              ${(block.bank || []).map(item => {
+              ${bankList.map(item => {
                 const isUsed = usedKeys.has(item.key);
                 const isSel = state.selectedDragKey === item.key;
                 return `
                   <button type="button" draggable="${!state.reviewMode}" data-drag-key="${item.key}" class="drag-chip ${isUsed ? 'used-chip' : ''} ${isSel ? 'selected-chip' : ''}">
-                    ${escapeHtml(item.label)}
+                    ${escapeHtml(getBankItemLabel(item))}
                   </button>
                 `;
               }).join('')}
@@ -16242,7 +16307,8 @@ ${numberedScript}`;
       if (block.kind === 'matching_headings') {
         const usedKeys = new Set((block.questions || []).map(q => state.answers[q.id]).filter(Boolean));
         const bankMap = {};
-        (block.bank || []).forEach(item => { bankMap[item.key] = item.label; });
+        const bankList = Array.isArray(block.bank) ? block.bank : [];
+        bankList.forEach(item => { bankMap[item.key] = getBankItemLabel(item); });
         return `
           <section class="mb-10 max-w-5xl space-y-5">
             ${headerHtml}
@@ -16257,7 +16323,7 @@ ${numberedScript}`;
                   <div id="q-card-${q.id}" data-q-card="${q.id}" class="flex items-center justify-between gap-3 text-sm">
                     <div class="flex flex-wrap items-center gap-2.5 flex-1">
                       <span class="font-bold w-6">${q.id}</span>
-                      <span class="w-28 font-medium">${escapeHtml(q.prompt)}</span>
+                      <span class="w-28 font-medium">${escapeHtml(getQuestionPrompt(q))}</span>
                       <span data-drop-q="${q.id}" class="drop-slot min-w-[230px] ${assignedKey ? 'filled' : ''} ${revCls}">
                         ${assignedKey
                           ? `<span class="truncate max-w-[300px]">${escapeHtml(assignedLabel)}</span>${!state.reviewMode ? `<button type="button" data-clear-slot="${q.id}" class="text-slate-400 hover:text-red-600 font-bold ml-1">&times;</button>` : ''}`
@@ -16272,12 +16338,12 @@ ${numberedScript}`;
             <div class="space-y-2 pt-2">
               <div class="text-sm font-semibold">List of Headings</div>
               <div class="bg-slate-100 border border-slate-200 p-3.5 space-y-2 rounded-xs">
-                ${(block.bank || []).map(item => {
+                ${bankList.map(item => {
                   const isUsed = usedKeys.has(item.key);
                   const isSel = state.selectedDragKey === item.key;
                   return `
                     <button type="button" draggable="${!state.reviewMode}" data-drag-key="${item.key}" class="drag-chip ${isUsed ? 'used-chip' : ''} ${isSel ? 'selected-chip' : ''}">
-                      ${escapeHtml(item.label)}
+                      ${escapeHtml(getBankItemLabel(item))}
                     </button>
                   `;
                 }).join('')}
@@ -16293,7 +16359,8 @@ ${numberedScript}`;
       if (block.kind === 'summary_drag') {
         const usedKeys = new Set((block.questions || []).map(q => state.answers[q.id]).filter(Boolean));
         const bankMap = {};
-        (block.bank || []).forEach(item => { bankMap[item.key] = item.label; });
+        const bankList = Array.isArray(block.bank) ? block.bank : [];
+        bankList.forEach(item => { bankMap[item.key] = getBankItemLabel(item); });
         const qMap = {};
         (block.questions || []).forEach(q => { qMap[q.id] = q; });
 
@@ -16325,12 +16392,12 @@ ${numberedScript}`;
               ` : ''}
             </div>
             <div class="bg-slate-100 border border-slate-200 p-3.5 space-y-2 rounded-xs max-w-sm">
-              ${(block.bank || []).map(item => {
+              ${bankList.map(item => {
                 const isUsed = usedKeys.has(item.key);
                 const isSel = state.selectedDragKey === item.key;
                 return `
                   <button type="button" draggable="${!state.reviewMode}" data-drag-key="${item.key}" class="drag-chip ${isUsed ? 'used-chip' : ''} ${isSel ? 'selected-chip' : ''}">
-                    ${escapeHtml(item.label)}
+                    ${escapeHtml(getBankItemLabel(item))}
                   </button>
                 `;
               }).join('')}
@@ -16351,7 +16418,7 @@ ${numberedScript}`;
               ${qs.map((q, qIdx) => {
                 const qId = q.id;
                 const dispNum = q.displayNumber || String(qId != null ? qId : (qIdx + 1));
-                const qPrompt = q.prompt || q.text || '';
+                const qPrompt = getQuestionPrompt(q);
                 const userVal = String(state.answers[qId] || '');
                 const iType = String(q.ieltsType || '').toLowerCase();
                 const qType = q.type || (iType === 'tfng' ? 'tfng' : (iType === 'ynng' ? 'ynng' : (iType === 'mcq_multi' ? 'multi_select' : (iType === 'matching' ? 'matching' : (Array.isArray(q.options) && q.options.length ? 'mcq' : 'short_answer')))));
@@ -16370,13 +16437,11 @@ ${numberedScript}`;
                 } else if (qType === 'mcq') {
                   const opts = Array.isArray(q.options) ? q.options : [];
                   ctrlHtml = `<div class="space-y-1 pl-1 mt-2">${opts.map((opt, idx) => {
-                    const m = String(opt).match(/^([A-H])[.)]\s*(.*)$/);
-                    const letter = m ? m[1].toUpperCase() : String.fromCharCode(65 + idx);
-                    const cleanLabel = m ? m[2] : String(opt);
+                    const parsed = parseOptionEntry(opt, idx);
                     return `
                       <label class="inspera-opt-row text-sm">
-                        <input type="radio" name="q-${qId}" value="${letter}" ${userVal.toUpperCase() === letter ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} data-q-input="${qId}" class="inspera-radio" />
-                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${letter}.</strong>${escapeHtml(cleanLabel)}</span>
+                        <input type="radio" name="q-${qId}" value="${parsed.letter}" ${userVal.toUpperCase() === parsed.letter ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} data-q-input="${qId}" class="inspera-radio" />
+                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${parsed.letter}.</strong>${escapeHtml(parsed.text)}</span>
                       </label>
                     `;
                   }).join('')}</div>`;
@@ -16385,22 +16450,20 @@ ${numberedScript}`;
                   const selectedSet = new Set(userVal.toUpperCase().split(/[,/|;\s]+/).filter(Boolean));
                   const maxSel = Number(q.maxSelections) || 2;
                   ctrlHtml = `<div class="space-y-1 pl-1 mt-2">${opts.map((opt, idx) => {
-                    const m = String(opt).match(/^([A-H])[.)]\s*(.*)$/);
-                    const letter = m ? m[1].toUpperCase() : String.fromCharCode(65 + idx);
-                    const cleanLabel = m ? m[2] : String(opt);
+                    const parsed = parseOptionEntry(opt, idx);
                     return `
                       <label class="inspera-opt-row text-sm">
-                        <input type="checkbox" data-q-multi-single="${qId}" data-max-sel="${maxSel}" value="${letter}" ${selectedSet.has(letter) ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} class="inspera-checkbox rounded-xs" />
-                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${letter}.</strong>${escapeHtml(cleanLabel)}</span>
+                        <input type="checkbox" data-q-multi-single="${qId}" data-max-sel="${maxSel}" value="${parsed.letter}" ${selectedSet.has(parsed.letter) ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} class="inspera-checkbox rounded-xs" />
+                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${parsed.letter}.</strong>${escapeHtml(parsed.text)}</span>
                       </label>
                     `;
                   }).join('')}</div>`;
                 } else if (qType === 'matching' || qType === 'dropdown') {
                   const opts = (Array.isArray(q.options) && q.options.length) ? q.options : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
                   ctrlHtml = `<select data-q-input="${qId}" ${state.reviewMode ? 'disabled' : ''} class="mt-2 rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white text-slate-900 ${state.reviewMode ? (isCorrect ? 'border-emerald-600' : 'border-red-500') : ''}"><option value="">-- Chọn đáp án --</option>${opts.map((o, oi) => {
-                    const m = String(o).match(/^([A-H]|[ivxIVX]+)[.)]\s*(.*)$/);
-                    const val = m ? m[1] : String(o);
-                    const label = String(o);
+                    const parsed = parseOptionEntry(o, oi);
+                    const val = parsed.letter && typeof o === 'object' ? parsed.letter : (String(o).match(/^([A-H]|[ivxIVX]+)[.)]\s*/) ? String(o).match(/^([A-H]|[ivxIVX]+)[.)]\s*/)[1] : String(o));
+                    const label = typeof o === 'object' ? getBankItemLabel(o) : String(o);
                     return `<option value="${escapeHtml(val)}" ${userVal === val || userVal === label ? 'selected' : ''}>${escapeHtml(label)}</option>`;
                   }).join('')}</select>`;
                 } else {
@@ -16429,6 +16492,10 @@ ${numberedScript}`;
       }
 
       return '';
+      } catch (blkErr) {
+        console.error('[renderBlock]', block?.kind, blkErr);
+        return '<div class="p-3 mb-4 rounded-lg border border-red-200 bg-red-50 text-xs text-red-700">Không thể hiển thị nhóm câu hỏi này.</div>';
+      }
     }).join('');
 
     container.innerHTML = `<div class="pb-16">${listeningWorksheetHtml}${extraImagesHtml}${html}</div>`;
@@ -16595,15 +16662,16 @@ ${numberedScript}`;
         return `<label class="cursor-pointer px-3 py-1 rounded border text-xs font-semibold ${checked ? 'bg-blue-600 text-white border-blue-600' : 'exam-theme-border'}"><input type="radio" name="q-${q.id}" value="${opt}" ${checked ? 'checked' : ''} ${isRev ? 'disabled' : ''} data-q-input="${q.id}" class="sr-only" />${opt}</label>`;
       }).join('')}</div>`;
     } else if (q.type === 'mcq') {
-      inputHtml = `<div class="space-y-1 mt-2.5">${(q.options || []).map((opt, i) => {
-        const letter = opt.match(/^([A-H])[\.\)]/) ? opt.match(/^([A-H])[\.\)]/)[1] : String.fromCharCode(65 + i);
-        const cleanLabel = opt.replace(/^[A-H][\.\)]\s*/, '');
+      inputHtml = `<div class="space-y-1 mt-2.5">${(Array.isArray(q.options) ? q.options : []).map((opt, i) => {
+        const parsed = parseOptionEntry(opt, i);
+        const letter = parsed.letter;
+        const cleanLabel = parsed.text;
         const checked = userVal.toUpperCase() === letter;
         return `<label class="inspera-opt-row text-sm"><input type="radio" name="q-${q.id}" value="${letter}" ${checked ? 'checked' : ''} ${isRev ? 'disabled' : ''} data-q-input="${q.id}" class="inspera-radio" /><span class="flex-1"><strong class="mr-1.5 font-semibold">${letter}.</strong>${escapeHtml(cleanLabel)}</span></label>`;
       }).join('')}</div>`;
     } else if (q.type === 'matching') {
       const opts = q.options && q.options.length ? q.options : ['A', 'B', 'C', 'D', 'E', 'F'];
-      inputHtml = `<select data-q-input="${q.id}" ${isRev ? 'disabled' : ''} class="mt-2 rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold"><option value="">-- Chọn --</option>${opts.map(o => `<option value="${o}" ${userVal === o ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+      inputHtml = `<select data-q-input="${q.id}" ${isRev ? 'disabled' : ''} class="mt-2 rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold"><option value="">-- Chọn --</option>${opts.map(o => `<option value="${escapeHtml(String(o))}" ${userVal === String(o) ? 'selected' : ''}>${escapeHtml(String(o))}</option>`).join('')}</select>`;
     } else {
       inputHtml = `<input type="text" data-q-input="${q.id}" value="${escapeHtml(userVal)}" ${isRev ? 'disabled' : ''} placeholder="${q.id}" class="inspera-input mt-2 w-56" />`;
     }
@@ -16611,7 +16679,7 @@ ${numberedScript}`;
     return `
       <div id="q-card-${q.id}" data-q-card="${q.id}" class="p-3.5 rounded border ${isRev ? (isCorrect ? 'border-emerald-500' : 'border-red-400') : 'exam-theme-border'}">
         <div class="flex items-start justify-between gap-2.5">
-          <div class="flex items-start gap-2.5 text-sm font-semibold leading-snug"><span class="inspera-q-num mt-0.5">${q.id}</span><span>${escapeHtml(q.prompt)}</span></div>
+          <div class="flex items-start gap-2.5 text-sm font-semibold leading-snug"><span class="inspera-q-num mt-0.5">${q.id}</span><span>${escapeHtml(getQuestionPrompt(q))}</span></div>
           ${!isRev ? renderInlineBookmark(q.id) : ''}
         </div>
         ${inputHtml}
@@ -16872,7 +16940,7 @@ ${numberedScript}`;
     const ansRaw = String(q?.answer || '').split('/')[0].trim();
     const isBoolAns = /^(true|false|not given|yes|no|[a-i]|i{1,3}|iv|v|vi{0,3}|ix|x)$/i.test(ansRaw);
     const stopwords = new Set(['the','and','for','that','with','from','this','are','was','were','have','has','not','but','they','their','which','into','more','than','about','there','would','could','should']);
-    const promptTokens = String(q?.prompt || '').toLowerCase().match(/[a-z]{4,}/g) || [];
+    const promptTokens = String(q?.prompt || q?.statement || q?.text || q?.question || '').toLowerCase().match(/[a-z]{4,}/g) || [];
     const keywords = [...new Set(promptTokens.filter(t => !stopwords.has(t)))];
 
     let bestSentence = '';
@@ -16928,7 +16996,7 @@ ${numberedScript}`;
     if (state.settings.geminiKey && !q.aiEnhanced) {
       expEl.innerHTML = `<span class="text-blue-700 font-medium">Đề chưa có sẵn giải thích - đang phân tích bằng Gemini AI...</span>`;
       try {
-        const promptText = `Bạn là giáo viên IELTS 8.5. Hãy giải thích ngắn gọn bằng tiếng Việt (3 câu, dùng dấu gạch nối chuẩn -, không dùng dấu gạch dài) vì sao đáp án Câu ${q.id} là "${q.answer}".\nCâu hỏi: ${formatExplanationText(q.prompt || '')}\nNội dung:\n${passageText.slice(0, 4000)}`;
+        const promptText = `Bạn là giáo viên IELTS 8.5. Hãy giải thích ngắn gọn bằng tiếng Việt (3 câu, dùng dấu gạch nối chuẩn -, không dùng dấu gạch dài) vì sao đáp án Câu ${q.id} là "${q.answer}".\nCâu hỏi: ${formatExplanationText(q.prompt || q.statement || q.text || q.question || '')}\nNội dung:\n${passageText.slice(0, 4000)}`;
         const res = await callGeminiApi(promptText, { temperature: 0.2, maxOutputTokens: 400 });
         const text = res.text;
         if (text) {
@@ -19203,6 +19271,10 @@ ${numberedScript}`;
     playlist.forEach((track, i) => {
       resolveAudioSourceDetailed(track.url).then(info => {
         if (!info.candidates.length || state.audioPlaylist !== playlist) return;
+        const firstCand = String(info.candidates[0] || '');
+        if (extractGoogleDriveFileId(track.url) && !firstCand.startsWith('blob:') && !firstCand.startsWith('data:')) {
+          return;
+        }
         const probe = new Audio();
         probe.preload = 'metadata';
         probe.addEventListener('loadedmetadata', () => {
@@ -19211,7 +19283,7 @@ ${numberedScript}`;
             syncAudioTimelineUI();
           }
         }, { once: true });
-        probe.src = info.candidates[0];
+        probe.src = firstCand;
       }).catch(() => {});
     });
   }
@@ -19291,7 +19363,7 @@ ${numberedScript}`;
     }
   }
 
-  function playListeningPlaylistAt(idx, seekOffsetSec = 0) {
+  function playListeningPlaylistAt(idx, seekOffsetSec = 0, opts = {}) {
     const playlist = state.audioPlaylist || [];
     const statusEl = document.getElementById('audio-status-text');
     const audioEl = document.getElementById('custom-audio-el');
@@ -19308,8 +19380,8 @@ ${numberedScript}`;
     const track = playlist[idx];
     const multiLabel = playlist.length > 1 ? ` (${track.label} - ${idx + 1}/${playlist.length})` : '';
 
-    // Auto-switch part tab when stitched per-part audio advances or user seeks into another part
-    if (track.partIdx >= 0 && state.activeTest && state.activePartIdx !== track.partIdx) {
+    // Never hijack the user's viewed Part tab unless explicitly requested via opts.syncPartTab === true
+    if (opts && opts.syncPartTab === true && track.partIdx >= 0 && state.activeTest && state.activePartIdx !== track.partIdx) {
       state.activePartIdx = track.partIdx;
       renderExamPart();
       renderInsperaBottomNav();
@@ -19392,21 +19464,18 @@ ${numberedScript}`;
       attachAudioWithFallback(audioEl, info.candidates, () => {
         if (!state.audioUsingFile || state.audioPlaylist !== playlist || state.audioPlaylistIdx !== idx) return;
         fallbackExamListeningToTts('Không tải được file MP3 từ Cloud', wantAutoPlay);
-      });
-      if (wantAutoPlay) {
-        const pPlay = audioEl.play();
-        if (pPlay && typeof pPlay.catch === 'function') {
-          pPlay.catch(err => {
-            if (err && err.name === 'NotAllowedError') {
-              state.audioLoadingHoldTimer = false;
-              if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
-              state.audioPaused = true;
-              if (statusEl) statusEl.textContent = `Bấm nút Phát để nghe${multiLabel}`;
-              syncAudioPlayPauseIcon(false);
-            }
-          });
+      }, {
+        autoPlay: wantAutoPlay,
+        autoPlayOnProxy: wantAutoPlay,
+        onAutoPlayBlocked: () => {
+          state.audioLoadingHoldTimer = false;
+          if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
+          state.audioPaused = true;
+          if (statusEl) statusEl.textContent = `Bấm nút Phát để nghe${multiLabel}`;
+          syncAudioPlayPauseIcon(false);
         }
-      } else {
+      });
+      if (!wantAutoPlay) {
         state.audioLoadPaused = false;
         state.audioPaused = true;
         if (statusEl) statusEl.textContent = `Bấm nút Phát để nghe${multiLabel}`;
@@ -25084,17 +25153,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       if (sw) {
         if (state.finishScreenOpen) hideFinishSectionScreen();
         const nextPartIdx = parseInt(sw.dataset.switchPart, 10);
+        if (isNaN(nextPartIdx) || !state.activeTest || !Array.isArray(state.activeTest.parts) || !state.activeTest.parts[nextPartIdx]) return;
         state.activePartIdx = nextPartIdx;
         const pQs = getPartQuestions(state.activeTest.parts[state.activePartIdx]);
         if (pQs[0]) state.activeQuestionId = pQs[0].id;
-        if (state.activeTest?.module === 'listening' && !isListeningControlsLocked() && state.audioUsingFile && Array.isArray(state.audioPlaylist) && state.audioPlaylist.length > 1) {
-          const targetPl = state.audioPlaylist.findIndex(tr => tr.partIdx === nextPartIdx);
-          if (targetPl >= 0 && targetPl !== state.audioPlaylistIdx) {
-            state.audioLoadPaused = Boolean(state.audioPaused);
-            playListeningPlaylistAt(targetPl, 0);
-            return;
-          }
-        }
         renderExamPart();
         renderInsperaBottomNav();
         const rp = document.getElementById('right-pane');
@@ -29972,9 +30034,7 @@ service cloud.firestore {
     if (fid) {
       const list = [
         `https://drive.usercontent.google.com/download?id=${fid}&export=download&confirm=t`,
-        `https://docs.google.com/uc?export=download&id=${fid}`,
-        `https://drive.google.com/uc?export=open&id=${fid}`,
-        s
+        `https://docs.google.com/uc?export=download&id=${fid}`
       ];
       return Array.from(new Set(list));
     }
@@ -29990,6 +30050,26 @@ service cloud.firestore {
     return 'url';
   }
 
+  function normalizeAudioMimeType(mime, filename) {
+    const m = String(mime || '').trim().toLowerCase();
+    const fn = String(filename || '').trim().toLowerCase();
+    if (m === 'audio/x-m4a' || m === 'audio/m4a' || m === 'audio/mp4a-latm' || m === 'audio/aac' || /\.(m4a|mp4)(\?|$)/i.test(fn)) {
+      return 'audio/mp4';
+    }
+    if (/\.mp3(\?|$)/i.test(fn)) return 'audio/mpeg';
+    if (/\.wav(\?|$)/i.test(fn)) return 'audio/wav';
+    if (/\.ogg(\?|$)/i.test(fn)) return 'audio/ogg';
+    return m || 'audio/mpeg';
+  }
+
+  function makePlayableBlobUrl(blob, filename = '') {
+    if (!blob) return '';
+    const rawType = String(blob.type || '').trim().toLowerCase();
+    const safeType = normalizeAudioMimeType(rawType, filename);
+    const outBlob = (safeType && safeType !== rawType) ? blob.slice(0, blob.size, safeType) : blob;
+    return URL.createObjectURL(outBlob);
+  }
+
   const _driveProxyInflight = new Map();
   let _driveDirectBlocked = false;
 
@@ -30001,25 +30081,41 @@ service cloud.firestore {
       const cfg = getCloudConfig();
       const sep = cfg.driveUploadUrl.includes('?') ? '&' : '?';
       const proxyUrl = `${cfg.driveUploadUrl}${sep}id=${encodeURIComponent(fid)}&token=${encodeURIComponent(cfg.driveUploadToken || '')}`;
-      const resp = await fetch(proxyUrl, { method: 'GET', cache: 'no-store' });
-      if (!resp.ok) throw new Error(`Drive Proxy HTTP ${resp.status}`);
-      const ct = resp.headers.get('content-type') || '';
-      if (!ct.includes('json')) {
-        throw new Error('Apps Script chưa cập nhật hàm doGet(e) (hãy dán Code.gs mới và Deploy phiên bản mới).');
+      let lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 35000) : null;
+        try {
+          const resp = await fetch(proxyUrl, { method: 'GET', cache: 'no-store', signal: controller ? controller.signal : undefined });
+          if (!resp.ok) throw new Error(`Drive Proxy HTTP ${resp.status}`);
+          const ct = resp.headers.get('content-type') || '';
+          if (!ct.includes('json')) {
+            throw new Error('Apps Script chưa cập nhật hàm doGet(e) (hãy dán Code.gs mới và Deploy phiên bản mới).');
+          }
+          const data = await resp.json();
+          if (!data || !data.ok || !data.base64) {
+            throw new Error((data && data.error) || 'Drive Proxy không trả về dữ liệu audio hợp lệ.');
+          }
+          const binStr = atob(data.base64);
+          const len = binStr.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+          const safeMime = normalizeAudioMimeType(data.mimeType, data.name);
+          const blob = new Blob([bytes], { type: safeMime });
+          try {
+            await saveAudioBlobToDB(`gdrive_${fid}`, blob, { folder: 'listening', filename: data.name || `${fid}.mp3`, skipAutoQueue: true });
+          } catch (e) {}
+          return blob;
+        } catch (err) {
+          lastErr = err;
+          if (attempt === 0) {
+            await new Promise(res => setTimeout(res, 800));
+          }
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
       }
-      const data = await resp.json();
-      if (!data || !data.ok || !data.base64) {
-        throw new Error((data && data.error) || 'Drive Proxy không trả về dữ liệu audio hợp lệ.');
-      }
-      const binStr = atob(data.base64);
-      const len = binStr.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
-      const blob = new Blob([bytes], { type: data.mimeType || 'audio/mpeg' });
-      try {
-        await saveAudioBlobToDB(`gdrive_${fid}`, blob, { folder: 'listening', filename: data.name || `${fid}.mp3`, skipAutoQueue: true });
-      } catch (e) {}
-      return blob;
+      throw lastErr || new Error('Drive Proxy failed');
     })();
     _driveProxyInflight.set(fid, task);
     try {
@@ -30038,10 +30134,19 @@ service cloud.firestore {
         try {
           const cached = await loadAudioBlobFromDB(`gdrive_${fid}`);
           if (cached && cached.blob) {
-            const bUrl = URL.createObjectURL(cached.blob);
+            const bUrl = makePlayableBlobUrl(cached.blob, cached.meta?.filename || '');
             return { url: bUrl, candidates: [bUrl], source: 'drive', idbKey: `gdrive_${fid}` };
           }
         } catch (e) {}
+        if (_driveProxyInflight.has(fid)) {
+          try {
+            const inflightBlob = await _driveProxyInflight.get(fid);
+            if (inflightBlob) {
+              const bUrl = makePlayableBlobUrl(inflightBlob);
+              return { url: bUrl, candidates: [bUrl], source: 'drive', idbKey: `gdrive_${fid}` };
+            }
+          } catch (e) {}
+        }
       }
       const cands = buildPlayableAudioCandidates(raw);
       return { url: cands[0] || '', candidates: cands, source: classifyAudioSource(raw), idbKey: '' };
@@ -30050,7 +30155,7 @@ service cloud.firestore {
     try {
       const rec = await loadAudioBlobFromDB(id);
       if (rec && rec.blob) {
-        const blobUrl = URL.createObjectURL(rec.blob);
+        const blobUrl = makePlayableBlobUrl(rec.blob, rec.meta?.filename || '');
         return { url: blobUrl, candidates: [blobUrl], source: 'idb', idbKey: id };
       }
     } catch (e) {}
@@ -30062,10 +30167,19 @@ service cloud.firestore {
         try {
           const cached = await loadAudioBlobFromDB(`gdrive_${fid}`);
           if (cached && cached.blob) {
-            const bUrl = URL.createObjectURL(cached.blob);
+            const bUrl = makePlayableBlobUrl(cached.blob, cached.meta?.filename || '');
             return { url: bUrl, candidates: [bUrl], source: 'drive', idbKey: `gdrive_${fid}` };
           }
         } catch (e) {}
+        if (_driveProxyInflight.has(fid)) {
+          try {
+            const inflightBlob = await _driveProxyInflight.get(fid);
+            if (inflightBlob) {
+              const bUrl = makePlayableBlobUrl(inflightBlob);
+              return { url: bUrl, candidates: [bUrl], source: 'drive', idbKey: `gdrive_${fid}` };
+            }
+          } catch (e) {}
+        }
       }
       const cands = buildPlayableAudioCandidates(mapped);
       return { url: cands[0] || '', candidates: cands, source: classifyAudioSource(mapped), idbKey: id };
@@ -30078,6 +30192,7 @@ service cloud.firestore {
     const list = Array.isArray(candidates) ? candidates.filter(Boolean) : [];
     const token = (audioEl._loadToken || 0) + 1;
     audioEl._loadToken = token;
+    if (audioEl._candTimer) { clearTimeout(audioEl._candTimer); audioEl._candTimer = null; }
     audioEl.removeAttribute('crossorigin');
     audioEl.preload = 'auto';
     if (!list.length) {
@@ -30086,45 +30201,46 @@ service cloud.firestore {
     }
     let idx = 0;
     let proxyTried = false;
-    const allowAutoPlayOnProxy = opts.autoPlayOnProxy !== false && audioEl.id !== 'lp-audio-el';
+    const shouldAutoPlay = opts.autoPlay !== undefined
+      ? Boolean(opts.autoPlay)
+      : (opts.autoPlayOnProxy !== undefined ? (Boolean(opts.autoPlayOnProxy) && audioEl.id !== 'lp-audio-el') : false);
+    const allowAutoPlayOnProxy = opts.autoPlayOnProxy !== false && audioEl.id !== 'lp-audio-el' && (opts.autoPlay === undefined ? true : Boolean(opts.autoPlay));
     const driveFid = list.map(extractGoogleDriveFileId).find(Boolean) || '';
     const isLocalDirect = list[0].startsWith('blob:') || list[0].startsWith('data:');
-    const loadViaProxy = () => {
-      if (proxyTried || !driveFid || !isDriveUploadConfigured() || !navigator.onLine) return false;
-      proxyTried = true;
-      audioEl.onerror = null;
-      fetchGoogleDriveBlobViaScript(driveFid).then(blob => {
-        if (audioEl._loadToken !== token) return;
-        if (!blob) throw new Error('Empty Drive proxy blob');
-        _driveDirectBlocked = true;
-        const bUrl = URL.createObjectURL(blob);
-        audioEl.src = bUrl;
-        try { audioEl.load(); } catch (e) {}
-        if (typeof opts.onProxyAttached === 'function') {
-          try { opts.onProxyAttached(bUrl); } catch (e) {}
-        }
-        if (allowAutoPlayOnProxy) {
-          const p = audioEl.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }
-      }).catch(err => {
-        if (audioEl._loadToken !== token) return;
-        console.warn('[IELvo Drive Proxy]', err);
-        if (typeof onAllFailed === 'function') onAllFailed(err || audioEl.error || new Error('Drive proxy failed'));
-      });
-      return true;
+
+    const clearCandTimer = () => {
+      if (audioEl._candTimer) { clearTimeout(audioEl._candTimer); audioEl._candTimer = null; }
     };
-    const tryCurrent = () => {
-      if (audioEl._loadToken !== token) return;
-      const src = list[idx];
-      audioEl.src = src;
-      try { audioEl.load(); } catch (e) {}
+    const triggerAutoPlay = (forcePlay) => {
+      if ((!shouldAutoPlay && !forcePlay) || audioEl._loadToken !== token) return;
+      try {
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(err => {
+            if (audioEl._loadToken !== token) return;
+            if (err && err.name === 'NotAllowedError' && typeof opts.onAutoPlayBlocked === 'function') {
+              opts.onAutoPlayBlocked(err);
+            }
+          });
+        }
+      } catch (err) {
+        if (err && err.name === 'NotAllowedError' && typeof opts.onAutoPlayBlocked === 'function') {
+          opts.onAutoPlayBlocked(err);
+        }
+      }
     };
-    if (_driveDirectBlocked && driveFid && !isLocalDirect && isDriveUploadConfigured() && navigator.onLine) {
-      if (loadViaProxy()) return;
-    }
-    audioEl.onerror = () => {
+    const onReady = () => {
       if (audioEl._loadToken !== token) return;
+      clearCandTimer();
+    };
+    audioEl.addEventListener('loadedmetadata', onReady, { once: true });
+    audioEl.addEventListener('loadeddata', onReady, { once: true });
+    audioEl.addEventListener('canplay', onReady, { once: true });
+    audioEl.addEventListener('playing', onReady, { once: true });
+
+    const advanceOrFail = () => {
+      if (audioEl._loadToken !== token) return;
+      clearCandTimer();
       idx++;
       if (idx < list.length) {
         tryCurrent();
@@ -30133,6 +30249,57 @@ service cloud.firestore {
       if (loadViaProxy()) return;
       audioEl.onerror = null;
       if (typeof onAllFailed === 'function') onAllFailed(audioEl.error || new Error('Audio load failed'));
+    };
+
+    const loadViaProxy = () => {
+      if (proxyTried || !driveFid || !isDriveUploadConfigured() || !navigator.onLine) return false;
+      proxyTried = true;
+      clearCandTimer();
+      audioEl.onerror = null;
+      fetchGoogleDriveBlobViaScript(driveFid).then(blob => {
+        if (audioEl._loadToken !== token) return;
+        if (!blob) throw new Error('Empty Drive proxy blob');
+        _driveDirectBlocked = true;
+        const bUrl = makePlayableBlobUrl(blob);
+        audioEl.src = bUrl;
+        try { audioEl.load(); } catch (e) {}
+        if (typeof opts.onProxyAttached === 'function') {
+          try { opts.onProxyAttached(bUrl); } catch (e) {}
+        }
+        if (allowAutoPlayOnProxy) {
+          triggerAutoPlay(true);
+        }
+      }).catch(err => {
+        if (audioEl._loadToken !== token) return;
+        console.warn('[IELvo Drive Proxy]', err);
+        if (typeof onAllFailed === 'function') onAllFailed(err || audioEl.error || new Error('Drive proxy failed'));
+      });
+      return true;
+    };
+
+    const tryCurrent = () => {
+      if (audioEl._loadToken !== token) return;
+      clearCandTimer();
+      const src = list[idx];
+      audioEl.src = src;
+      try { audioEl.load(); } catch (e) {}
+      if (!src.startsWith('blob:') && !src.startsWith('data:') && extractGoogleDriveFileId(src)) {
+        audioEl._candTimer = setTimeout(() => {
+          if (audioEl._loadToken !== token) return;
+          if (audioEl.readyState < 1) {
+            advanceOrFail();
+          }
+        }, 7000);
+      }
+      if (shouldAutoPlay) triggerAutoPlay(false);
+    };
+
+    if (_driveDirectBlocked && driveFid && !isLocalDirect && isDriveUploadConfigured() && navigator.onLine) {
+      if (loadViaProxy()) return;
+    }
+    audioEl.onerror = () => {
+      if (audioEl._loadToken !== token) return;
+      advanceOrFail();
     };
     tryCurrent();
   }

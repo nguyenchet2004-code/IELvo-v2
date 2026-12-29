@@ -334,4 +334,29 @@ test('formatStorageError returns Vietnamese guidance for QuotaExceededError', ()
   assert.match(msg, /đầy/i);
 });
 
+test('part switching is decoupled from Listening audio playback', () => {
+  const navStart = html.indexOf("document.getElementById('inspera-part-nav').addEventListener('click'");
+  assert.ok(navStart > 0, 'Missing #inspera-part-nav click handler');
+  const navSlice = html.slice(navStart, navStart + 1200);
+  assert.ok(!navSlice.includes('playListeningPlaylistAt('), '#inspera-part-nav click handler must not call playListeningPlaylistAt');
+  assert.ok(html.includes('opts && opts.syncPartTab === true'), 'playListeningPlaylistAt must gate activePartIdx auto-switch behind opts.syncPartTab === true');
+});
+
+test('audio pipeline normalizes M4A MIME types and handles fallback timeout/autoplay', () => {
+  assert.ok(html.includes('function normalizeAudioMimeType('), 'Missing normalizeAudioMimeType');
+  assert.ok(html.includes('function makePlayableBlobUrl('), 'Missing makePlayableBlobUrl');
+  assert.ok(html.includes("'audio/x-m4a'") && html.includes("'audio/mp4'"), 'Missing audio/x-m4a -> audio/mp4 mapping');
+  assert.ok(html.includes('audioEl._candTimer = setTimeout'), 'Missing per-candidate timeout in attachAudioWithFallback');
+  assert.ok(html.includes('if (shouldAutoPlay) triggerAutoPlay(false)'), 'Missing autoplay retry on fallback candidates');
+});
+
+test('renderListeningPart handles Cam 6-11 schema variants safely', () => {
+  assert.ok(html.includes('function getQuestionPrompt('), 'Missing getQuestionPrompt helper');
+  assert.ok(html.includes('function getBankItemLabel('), 'Missing getBankItemLabel helper');
+  assert.ok(html.includes('function parseOptionEntry('), 'Missing parseOptionEntry helper');
+  assert.ok(html.includes('Array.isArray(block.columns) ? block.columns'), 'Missing table_fill block.columns fallback');
+  assert.ok(html.includes('Array.isArray(sec?.bullets) ? sec.bullets'), 'Missing notes_fill sec.bullets fallback');
+  assert.ok(html.includes("console.error('[renderBlock]'"), 'Missing per-block try/catch in renderListeningPart');
+});
+
 console.log(`\nSummary: ${passed} passed${process.exitCode ? ' (WITH FAILURES)' : ', 0 failed'}.`);
