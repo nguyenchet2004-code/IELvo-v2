@@ -4601,6 +4601,23 @@ html.dark-theme #modal-account input {
 }
 
 /* === TEACH STUDIO HOMEPAGE REDESIGN (004) === */
+#teach-corner-dock,
+#teach-corner-dock *,
+#student-lexivo-dock,
+#student-lexivo-dock *,
+.td-corner-pill,
+#view-teach select,
+#view-teach button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.dark-theme #teach-materials select,
+html.dark-theme #teach-materials input,
+#home-target-exam-date,
+#hist-target-date-input,
+#res-target-date-input {
+  color-scheme: dark;
+}
 body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-timer,
 body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-picker,
 body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-playlist {
@@ -5591,6 +5608,7 @@ What are the drawbacks of mass tourism?"></textarea>
                 </select>
                 <button type="button" id="btn-hist-toggle-target-editor" class="cosmic-glass-gold px-4 py-1.5 rounded-full text-xs font-semibold text-amber-100 hover:bg-amber-300/20 transition cursor-pointer flex items-center gap-1.5">
                   <span>🎯 Target Band: <strong id="hist-target-val">Chưa đặt</strong></span>
+                  <span id="hist-exam-date-chip" class="hidden text-sky-200 border-l border-amber-300/35 pl-1.5 ml-0.5"></span>
                   <span class="underline text-amber-300">Thay đổi</span>
                 </button>
                 <button type="button" id="btn-clear-history" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-rose-500/30 border border-white/15 text-xs font-semibold text-rose-200 transition">Xóa lịch sử</button>
@@ -5598,19 +5616,31 @@ What are the drawbacks of mass tourism?"></textarea>
             </div>
 
             <!-- Expandable Target Band Editor -->
-            <div id="hist-target-editor" class="hidden cosmic-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-              <div class="text-xs sm:text-sm text-indigo-100">
-                <strong>Cập nhật Target Band:</strong> Đường mục tiêu trên biểu đồ và đánh giá khoảng cách band sẽ tự động đồng bộ Online.
+            <div id="hist-target-editor" class="hidden cosmic-glass rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm text-indigo-100">
+                  <strong>Cập nhật Target Band:</strong> Đường mục tiêu trên biểu đồ và đánh giá khoảng cách band sẽ tự động đồng bộ Online.
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-set-target="5.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">5.5</button>
+                  <button type="button" data-set-target="6.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">6.0</button>
+                  <button type="button" data-set-target="6.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">6.5</button>
+                  <button type="button" data-set-target="7.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">7.0</button>
+                  <button type="button" data-set-target="7.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">7.5</button>
+                  <button type="button" data-set-target="8.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">8.0</button>
+                  <button type="button" data-set-target="8.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">8.5</button>
+                  <button type="button" data-set-target="9.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">9.0</button>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" data-set-target="5.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">5.5</button>
-                <button type="button" data-set-target="6.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">6.0</button>
-                <button type="button" data-set-target="6.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">6.5</button>
-                <button type="button" data-set-target="7.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">7.0</button>
-                <button type="button" data-set-target="7.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">7.5</button>
-                <button type="button" data-set-target="8.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">8.0</button>
-                <button type="button" data-set-target="8.5" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">8.5</button>
-                <button type="button" data-set-target="9.0" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer transition">9.0</button>
+              <div class="border-t border-white/10 pt-3 w-full flex flex-wrap items-center justify-between gap-2.5">
+                <div class="text-xs sm:text-sm text-indigo-100">
+                  <strong>Ngày thi dự kiến:</strong> Đếm ngược tự động ngay tại trang chủ &amp; bảng tiến độ.
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="date" id="hist-target-date-input" style="color-scheme:dark" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400/60" />
+                  <button type="button" id="btn-hist-save-exam-date" class="px-3 py-1.5 rounded-xl bg-sky-500/80 hover:bg-sky-500 border border-sky-300/40 text-xs font-bold text-white cursor-pointer transition">Lưu ngày thi</button>
+                  <button type="button" id="btn-hist-clear-exam-date" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/30 border border-white/15 text-xs font-semibold text-rose-200 cursor-pointer transition">Xóa</button>
+                </div>
               </div>
             </div>
 
@@ -8715,6 +8745,72 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     return clean;
   }
 
+  function getCurrentUserTargetExamDate(userObj) {
+    const u = userObj || (typeof state !== 'undefined' ? state.currentUser : null);
+    const raw = u && u.targetExamDate ? String(u.targetExamDate).trim() : '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
+  }
+
+  function formatTargetExamDateInfo(dateStr) {
+    const raw = String(dateStr || '').trim();
+    const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const target = new Date(y, mo - 1, d);
+    if (isNaN(target.getTime()) || target.getFullYear() !== y || target.getMonth() !== mo - 1 || target.getDate() !== d) return null;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const daysLeft = Math.round((target.getTime() - today.getTime()) / 86400000);
+    const formatted = `${String(d).padStart(2, '0')}/${String(mo).padStart(2, '0')}/${y}`;
+    let badgeText = `Còn ${daysLeft} ngày`;
+    let shortText = `Còn ${daysLeft} ngày`;
+    let tone = 'sky';
+    if (daysLeft === 0) {
+      badgeText = 'Hôm nay thi!';
+      shortText = 'Hôm nay!';
+      tone = 'amber';
+    } else if (daysLeft < 0) {
+      badgeText = `Đã qua ${Math.abs(daysLeft)} ngày`;
+      shortText = `Qua ${Math.abs(daysLeft)} ngày`;
+      tone = 'slate';
+    } else if (daysLeft <= 14) {
+      tone = 'amber';
+    }
+    return { dateStr: raw, formatted, daysLeft, badgeText, shortText, tone };
+  }
+
+  function setCurrentUserTargetExamDate(rawVal) {
+    if (!state || !state.currentUser) return null;
+    const trimmed = String(rawVal ?? '').trim();
+    let clean = null;
+    if (trimmed) {
+      const info = formatTargetExamDateInfo(trimmed);
+      if (!info) return undefined;
+      clean = info.dateStr;
+    }
+    state.currentUser.targetExamDate = clean;
+    state.currentUser.updatedAt = Date.now();
+    const latestUsers = safeGet(STORAGE_KEYS.USERS, state.users);
+    if (Array.isArray(latestUsers) && latestUsers.length) state.users = latestUsers;
+    const idx = state.users.findIndex(x => x.id === state.currentUser.id || (x.username || '').toLowerCase() === (state.currentUser.username || '').toLowerCase());
+    if (idx >= 0) {
+      state.users[idx].targetExamDate = clean;
+      state.users[idx].updatedAt = Date.now();
+      state.currentUser = state.users[idx];
+    } else {
+      state.users.push(state.currentUser);
+    }
+    safeSet(STORAGE_KEYS.USERS, state.users);
+    if (typeof renderHomepage === 'function') renderHomepage();
+    if (typeof renderStreakAndGoalBar === 'function') renderStreakAndGoalBar();
+    if (typeof renderHistory === 'function' && state.hubTab === 'history') renderHistory();
+    if (typeof showResultsPage === 'function' && !document.getElementById('view-results')?.classList.contains('hidden')) {
+      const rec = state.history.find(h => h.id === state.activeRecordId);
+      if (rec) showResultsPage(rec, state.activeTypeStats || {});
+    }
+    return clean;
+  }
+
   let _cloudDb = null;
   let _cloudConnected = false;
   let _cloudPulling = false;
@@ -10063,7 +10159,8 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
           if (!agg[name]) agg[name] = { correct: 0, total: 0, module: h.module };
           agg[name].total++;
           const uAns = h.answers[q.id] || '';
-          const ok = q.validPool ? q.validPool.includes(uAns) : checkAnswer(uAns, q.answer);
+          const isMulti = q.type === 'multi_select' || q.ieltsType === 'mcq_multi';
+          const ok = q.validPool ? q.validPool.includes(uAns) : checkAnswer(uAns, q.answer, isMulti);
           if (ok) agg[name].correct++;
         });
       }
@@ -10380,8 +10477,12 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     document.getElementById('stu-rep-meta').textContent = `Lớp: ${cls ? cls.name : 'Chưa gán'} - Tài khoản: ${stu.username} - Chuỗi: ${st.streak} ngày`;
     const tbEl = document.getElementById('stu-rep-target-badge');
     if (tbEl) {
-      if (stu.targetBand) {
-        tbEl.textContent = `🎯 Target Band: ${Number(stu.targetBand).toFixed(1)}`;
+      const edInfo = typeof formatTargetExamDateInfo === 'function' ? formatTargetExamDateInfo(stu.targetExamDate) : null;
+      if (stu.targetBand || edInfo) {
+        const parts = [];
+        if (stu.targetBand) parts.push(`🎯 Target Band: ${Number(stu.targetBand).toFixed(1)}`);
+        if (edInfo) parts.push(`Thi ${edInfo.formatted} (${edInfo.shortText})`);
+        tbEl.textContent = parts.join(' · ');
         tbEl.classList.remove('hidden');
       } else {
         tbEl.classList.add('hidden');
@@ -12977,6 +13078,10 @@ ${numberedScript}`;
                 <span>Chọn nhanh:</span>
                 ${[6.0, 6.5, 7.0, 7.5, 8.0, 8.5].map(v => `<button type="button" data-home-preset-band="${v}" class="px-2.5 py-0.5 rounded-full ${v === 7.5 ? 'bg-amber-400/20 text-amber-200 border border-amber-300/40' : 'bg-white/10 hover:bg-white/20 text-white'} transition cursor-pointer font-semibold">Band ${v.toFixed(1)}</button>`).join('')}
               </div>
+              <div class="cosmic-glass rounded-2xl px-4 py-2.5 mt-3 flex flex-wrap items-center justify-between gap-2">
+                <label for="home-target-exam-date" class="text-xs font-semibold text-indigo-100">Ngày thi dự kiến <span class="text-indigo-200/70 font-normal">(tuỳ chọn)</span>:</label>
+                <input id="home-target-exam-date" type="date" value="${escapeHtml(getCurrentUserTargetExamDate(u) || '')}" style="color-scheme:dark" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400/60" />
+              </div>
             </div>
           </div>
           <div class="lg:col-span-5 flex justify-center">
@@ -13014,6 +13119,7 @@ ${numberedScript}`;
       const gapText = !isNaN(myOvNum)
         ? (myOvNum >= targetBand ? '🎉 Đã đạt mục tiêu!' : `Còn ${(targetBand - myOvNum).toFixed(1)} band nữa`)
         : 'Làm 1 đề để đo band hiện tại';
+      const examDateInfo = formatTargetExamDateInfo(getCurrentUserTargetExamDate(u));
       const starsLit = Math.min(5, Math.round((pct / 100) * 5));
       const starsHtml = Array.from({ length: 5 }, (_, i) => `<span class="${i < starsLit ? 'text-amber-300' : 'text-white/25'}">★</span>`).join('');
 
@@ -13023,6 +13129,7 @@ ${numberedScript}`;
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-semibold">🔥 Chuỗi ${streak} ngày</span>
               <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-indigo-100 font-medium">🎯 Mục tiêu: <strong class="text-amber-200">Band ${targetBand.toFixed(1)}</strong></span>
+              ${examDateInfo ? `<button type="button" data-home-nav="history" class="px-2.5 py-0.5 rounded-full bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/40 text-sky-100 font-semibold transition cursor-pointer">📅 Thi ${examDateInfo.formatted} · ${examDateInfo.badgeText}</button>` : ''}
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
               Chào ${displayName}, tiến tới <span class="text-gold">Band ${targetBand.toFixed(1)}</span>!
@@ -13156,9 +13263,13 @@ ${numberedScript}`;
     });
     document.getElementById('btn-home-target-save')?.addEventListener('click', () => {
       const inp = document.getElementById('home-target-input');
+      const dateInp = document.getElementById('home-target-exam-date');
+      const rawDate = dateInp ? dateInp.value.trim() : '';
       const saved = setCurrentUserTargetBand(inp ? inp.value : 7.5);
       if (saved !== null) {
-        showToast(`Đã lưu Target Band ${saved.toFixed(1)}! Bạn có thể đổi lại trong Kết quả & Tiến độ.`, 'success');
+        if (rawDate) setCurrentUserTargetExamDate(rawDate);
+        const info = rawDate ? formatTargetExamDateInfo(rawDate) : null;
+        showToast(info ? `Đã lưu Target Band ${saved.toFixed(1)} · Ngày thi ${info.formatted}!` : `Đã lưu Target Band ${saved.toFixed(1)}! Bạn có thể đổi lại trong Kết quả & Tiến độ.`, 'success');
       } else {
         showToast('Vui lòng nhập Target Band hợp lệ từ 4.0 đến 9.0.', 'error');
       }
@@ -14169,18 +14280,37 @@ ${numberedScript}`;
     const tBand = getCurrentUserTargetBand(viewingUser);
     const tValEl = document.getElementById('hist-target-val');
     if (tValEl) tValEl.textContent = tBand !== null ? `Band ${tBand.toFixed(1)}` : 'Chưa đặt';
+    const edStr = getCurrentUserTargetExamDate(viewingUser);
+    const edInfo = formatTargetExamDateInfo(edStr);
+    const edChip = document.getElementById('hist-exam-date-chip');
+    if (edChip) {
+      if (edInfo) {
+        edChip.textContent = `📅 ${edInfo.formatted}`;
+        edChip.classList.remove('hidden');
+      } else {
+        edChip.textContent = '';
+        edChip.classList.add('hidden');
+      }
+    }
+    const edInput = document.getElementById('hist-target-date-input');
+    if (edInput) edInput.value = edStr || '';
     const gapBanner = document.getElementById('hist-target-gap-banner');
     if (gapBanner) {
+      let bandBannerHtml = '';
       if (tBand !== null && overall !== '--') {
         const diff = +(tBand - parseFloat(overall)).toFixed(1);
-        gapBanner.innerHTML = diff <= 0
+        bandBannerHtml = diff <= 0
           ? `<span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 font-semibold">✦ Đã chạm mốc Target Band ${tBand.toFixed(1)}!</span>`
           : `<span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-semibold">✦ Còn ${diff.toFixed(1)} band nữa đạt Target Band ${tBand.toFixed(1)}</span>`;
       } else if (tBand === null) {
-        gapBanner.innerHTML = `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200">Bấm "Thay đổi" để đặt Target Band và xem đường mục tiêu trên biểu đồ.</span>`;
+        bandBannerHtml = `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200">Bấm "Thay đổi" để đặt Target Band &amp; ngày thi dự kiến.</span>`;
       } else {
-        gapBanner.innerHTML = `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200">Hoàn thành bài thi đầu tiên để đo khoảng cách tới Target Band ${tBand.toFixed(1)}.</span>`;
+        bandBannerHtml = `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200">Hoàn thành bài thi đầu tiên để đo khoảng cách tới Target Band ${tBand.toFixed(1)}.</span>`;
       }
+      const dateBannerHtml = edInfo
+        ? `<span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 font-semibold">📅 Ngày thi dự kiến: ${edInfo.formatted} · ${edInfo.badgeText}</span>`
+        : '';
+      gapBanner.innerHTML = bandBannerHtml + dateBannerHtml;
     }
 
     const overviewEl = document.getElementById('history-overview-cards');
@@ -15633,13 +15763,36 @@ ${numberedScript}`;
       return;
     }
 
+    let listeningWorksheetHtml = '';
+    if (state.activeTest?.module === 'listening' && part.passageHtml) {
+      const qMapAll = {};
+      part.blocks.forEach(b => (b.questions || []).forEach(q => { qMapAll[q.id] = q; }));
+      let wsHtml = sanitizeExamHtml(cleanExamHtmlText(part.passageHtml));
+      if (/\{\{\d+\}\}/.test(wsHtml)) {
+        wsHtml = wsHtml.replace(/\{\{(\d+)\}\}/g, (_, numStr) => {
+          const qId = parseInt(numStr, 10);
+          const val = state.answers[qId] || '';
+          const q = qMapAll[qId];
+          let cls = 'inspera-input w-40 mx-1';
+          if (state.reviewMode && q) cls += checkAnswer(val, q.answer, q.type === 'multi_select' || q.ieltsType === 'mcq_multi') ? ' ans-correct' : ' ans-wrong';
+          return `<input type="text" id="q-card-${qId}" data-q-input="${qId}" value="${escapeHtml(val)}" placeholder="${qId}" ${state.reviewMode ? 'disabled' : ''} class="${cls}" autocomplete="off" />`;
+        });
+      }
+      listeningWorksheetHtml = `<div class="exam-reading-prose exam-table-scroll mb-6 p-4 rounded-xl border exam-theme-border exam-theme-surface">${wsHtml}</div>`;
+    }
+    const extraImagesHtml = (Array.isArray(part.imageDataUrls) && part.imageDataUrls.length)
+      ? `<div class="space-y-3 mb-6">${part.imageDataUrls.map(src => `<div class="p-2.5 rounded-xl border border-slate-200 bg-white inline-block max-w-full"><img src="${escapeHtml(src)}" alt="Exam figure" class="max-w-full h-auto max-h-[520px] object-contain mx-auto" /></div>`).join('')}</div>`
+      : '';
+
     const html = part.blocks.map((block, bIdx) => {
-      const headerHtml = `
+      const blkTitle = block.title || block.heading || '';
+      const blkInstr = block.instruction || block.instructions || '';
+      const headerHtml = (blkTitle || blkInstr) ? `
         <div class="inspera-block-header space-y-1">
-          <div class="font-bold text-[15px]">${escapeHtml(block.title)}</div>
-          <div class="whitespace-pre-line text-sm exam-theme-muted leading-relaxed">${escapeHtml(block.instruction)}</div>
+          ${blkTitle ? `<div class="font-bold text-[15px]">${escapeHtml(blkTitle)}</div>` : ''}
+          ${blkInstr ? `<div class="whitespace-pre-line text-sm exam-theme-muted leading-relaxed">${escapeHtml(blkInstr)}</div>` : ''}
         </div>
-      `;
+      ` : '';
 
       // 1. TABLE COMPLETION (Part 1 - image_b2c646.png)
       if (block.kind === 'table_fill') {
@@ -16188,10 +16341,97 @@ ${numberedScript}`;
         `;
       }
 
+      // 14. STANDARD LIST / IMPORTED BLOCK (IELTS-OPEN Reading & Listening)
+      if (block.kind === 'standard_list' || block.type === 'standard' || (!block.kind && Array.isArray(block.questions))) {
+        const qs = Array.isArray(block.questions) ? block.questions : [];
+        return `
+          <section class="mb-10 max-w-5xl space-y-4">
+            ${headerHtml}
+            <div class="space-y-3.5">
+              ${qs.map((q, qIdx) => {
+                const qId = q.id;
+                const dispNum = q.displayNumber || String(qId != null ? qId : (qIdx + 1));
+                const qPrompt = q.prompt || q.text || '';
+                const userVal = String(state.answers[qId] || '');
+                const iType = String(q.ieltsType || '').toLowerCase();
+                const qType = q.type || (iType === 'tfng' ? 'tfng' : (iType === 'ynng' ? 'ynng' : (iType === 'mcq_multi' ? 'multi_select' : (iType === 'matching' ? 'matching' : (Array.isArray(q.options) && q.options.length ? 'mcq' : 'short_answer')))));
+                const isMulti = qType === 'multi_select' || iType === 'mcq_multi';
+                const isCorrect = state.reviewMode ? checkAnswer(userVal, q.answer, isMulti) : false;
+
+                let ctrlHtml = '';
+                if (qType === 'tfng' || qType === 'ynng') {
+                  const opts = qType === 'tfng' ? ['TRUE', 'FALSE', 'NOT GIVEN'] : ['YES', 'NO', 'NOT GIVEN'];
+                  ctrlHtml = `<div class="space-y-1 pl-1 mt-2">${opts.map(opt => `
+                    <label class="inspera-opt-row text-sm">
+                      <input type="radio" name="q-${qId}" value="${opt}" ${userVal.toUpperCase() === opt ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} data-q-input="${qId}" class="inspera-radio" />
+                      <span class="font-medium">${opt}</span>
+                    </label>
+                  `).join('')}</div>`;
+                } else if (qType === 'mcq') {
+                  const opts = Array.isArray(q.options) ? q.options : [];
+                  ctrlHtml = `<div class="space-y-1 pl-1 mt-2">${opts.map((opt, idx) => {
+                    const m = String(opt).match(/^([A-H])[.)]\s*(.*)$/);
+                    const letter = m ? m[1].toUpperCase() : String.fromCharCode(65 + idx);
+                    const cleanLabel = m ? m[2] : String(opt);
+                    return `
+                      <label class="inspera-opt-row text-sm">
+                        <input type="radio" name="q-${qId}" value="${letter}" ${userVal.toUpperCase() === letter ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} data-q-input="${qId}" class="inspera-radio" />
+                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${letter}.</strong>${escapeHtml(cleanLabel)}</span>
+                      </label>
+                    `;
+                  }).join('')}</div>`;
+                } else if (isMulti) {
+                  const opts = Array.isArray(q.options) ? q.options : [];
+                  const selectedSet = new Set(userVal.toUpperCase().split(/[,/|;\s]+/).filter(Boolean));
+                  const maxSel = Number(q.maxSelections) || 2;
+                  ctrlHtml = `<div class="space-y-1 pl-1 mt-2">${opts.map((opt, idx) => {
+                    const m = String(opt).match(/^([A-H])[.)]\s*(.*)$/);
+                    const letter = m ? m[1].toUpperCase() : String.fromCharCode(65 + idx);
+                    const cleanLabel = m ? m[2] : String(opt);
+                    return `
+                      <label class="inspera-opt-row text-sm">
+                        <input type="checkbox" data-q-multi-single="${qId}" data-max-sel="${maxSel}" value="${letter}" ${selectedSet.has(letter) ? 'checked' : ''} ${state.reviewMode ? 'disabled' : ''} class="inspera-checkbox rounded-xs" />
+                        <span class="flex-1"><strong class="mr-1.5 font-semibold">${letter}.</strong>${escapeHtml(cleanLabel)}</span>
+                      </label>
+                    `;
+                  }).join('')}</div>`;
+                } else if (qType === 'matching' || qType === 'dropdown') {
+                  const opts = (Array.isArray(q.options) && q.options.length) ? q.options : ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+                  ctrlHtml = `<select data-q-input="${qId}" ${state.reviewMode ? 'disabled' : ''} class="mt-2 rounded border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white text-slate-900 ${state.reviewMode ? (isCorrect ? 'border-emerald-600' : 'border-red-500') : ''}"><option value="">-- Chọn đáp án --</option>${opts.map((o, oi) => {
+                    const m = String(o).match(/^([A-H]|[ivxIVX]+)[.)]\s*(.*)$/);
+                    const val = m ? m[1] : String(o);
+                    const label = String(o);
+                    return `<option value="${escapeHtml(val)}" ${userVal === val || userVal === label ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+                  }).join('')}</select>`;
+                } else {
+                  let cls = 'inspera-input mt-2 w-64 max-w-full';
+                  if (state.reviewMode) cls += isCorrect ? ' ans-correct' : ' ans-wrong';
+                  ctrlHtml = `<input type="text" data-q-input="${qId}" value="${escapeHtml(userVal)}" ${state.reviewMode ? 'disabled' : ''} placeholder="${escapeHtml(dispNum)}" class="${cls}" autocomplete="off" />`;
+                }
+
+                return `
+                  <div id="q-card-${qId}" data-q-card="${qId}" class="inspera-q-card space-y-1.5 ${state.reviewMode ? (isCorrect ? 'border-emerald-400' : 'border-red-300') : ''}">
+                    <div class="flex items-start justify-between gap-2.5">
+                      <div class="flex items-start gap-2.5 text-sm font-semibold leading-snug">
+                        <span class="inspera-q-num mt-0.5 shrink-0">${escapeHtml(dispNum)}</span>
+                        <span>${escapeHtml(qPrompt)}</span>
+                      </div>
+                      ${!state.reviewMode ? renderInlineBookmark(qId) : ''}
+                    </div>
+                    ${ctrlHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${state.reviewMode ? renderBlockExplanations(qs) : ''}
+          </section>
+        `;
+      }
+
       return '';
     }).join('');
 
-    container.innerHTML = `<div class="pb-16">${html}</div>`;
+    container.innerHTML = `<div class="pb-16">${listeningWorksheetHtml}${extraImagesHtml}${html}</div>`;
   }
 
   function extractQIdsFromText(text) {
@@ -16296,7 +16536,8 @@ ${numberedScript}`;
         ${questions.map(q => {
           const isNumericId = typeof q.id === 'number';
           const userAns = q.userOverride !== undefined ? q.userOverride : (state.answers[q.id] || '');
-          const ok = q.isMultiOk !== undefined ? q.isMultiOk : checkAnswer(userAns, q.answer);
+          const isMulti = q.type === 'multi_select' || q.ieltsType === 'mcq_multi';
+          const ok = q.isMultiOk !== undefined ? q.isMultiOk : checkAnswer(userAns, q.answer, isMulti);
           return `
             <div class="p-2.5 rounded border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-red-50/70 border-red-200'} space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -17016,9 +17257,88 @@ ${numberedScript}`;
     return map;
   }
 
+  function normalizeExternalAnswerMap(rawAnswers) {
+    const result = {};
+    if (!rawAnswers) return result;
+    if (Array.isArray(rawAnswers)) {
+      rawAnswers.forEach((entry, idx) => {
+        if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+          const key = String(entry.number ?? entry.num ?? entry.key ?? entry.id ?? (idx + 1)).trim();
+          const val = entry.answer ?? entry.value ?? entry.correctAnswer ?? entry.correct_answer;
+          if (key && val !== undefined && val !== null) {
+            result[key] = Array.isArray(val) ? val.map(v => String(v ?? '').trim()).filter(Boolean) : String(val).trim();
+          }
+        } else if (typeof entry === 'string' && entry.trim()) {
+          result[String(idx + 1)] = entry.trim();
+        }
+      });
+      return result;
+    }
+    if (typeof rawAnswers === 'object') {
+      Object.entries(rawAnswers).forEach(([k, v]) => {
+        const key = String(k || '').trim();
+        if (!key || v === null || v === undefined) return;
+        if (Array.isArray(v)) {
+          const cleaned = v.map(x => String(x ?? '').trim()).filter(Boolean);
+          if (cleaned.length) result[key] = cleaned;
+        } else {
+          const str = String(v).trim();
+          if (str) result[key] = str;
+        }
+      });
+    }
+    return result;
+  }
+
+  function normalizeExternalOptions(rawOpts, kind) {
+    let opts = [];
+    if (Array.isArray(rawOpts)) {
+      opts = rawOpts.map(item => {
+        if (typeof item === 'string') return item.trim();
+        if (item && typeof item === 'object') {
+          const label = String(item.label ?? item.key ?? item.value ?? '').trim();
+          const text = String(item.text ?? item.content ?? item.title ?? '').trim();
+          if (label && text && label !== text) return `${label}. ${text}`;
+          return text || label;
+        }
+        return item != null ? String(item).trim() : '';
+      }).filter(Boolean);
+    }
+    if (!opts.length) {
+      if (kind === 'tfng') return ['TRUE', 'FALSE', 'NOT GIVEN'];
+      if (kind === 'ynng') return ['YES', 'NO', 'NOT GIVEN'];
+    }
+    return opts;
+  }
+
+  function normalizeExternalQuestionKind(rawType, options, answerHint) {
+    const t = String(rawType || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
+    if (t.includes('true_false') || t === 'tfng') return 'tfng';
+    if (t.includes('yes_no') || t === 'ynng') return 'ynng';
+    const upperOpts = new Set((options || []).map(o => String(o || '').trim().toUpperCase()));
+    if (upperOpts.has('TRUE') && upperOpts.has('FALSE') && upperOpts.has('NOT GIVEN')) return 'tfng';
+    if (upperOpts.has('YES') && upperOpts.has('NO') && upperOpts.has('NOT GIVEN')) return 'ynng';
+    if (
+      t.includes('checkbox') ||
+      t.includes('multiple_choice_many') ||
+      t.includes('mcq_multi') ||
+      t === 'multi_select' ||
+      t === 'multiple_choice' ||
+      (Array.isArray(answerHint) && answerHint.length > 1 && (options || []).length > 0)
+    ) return 'mcq_multi';
+    if (t.includes('matching') || t.includes('dropdown') || t.includes('selection') || t === 'select') return 'matching';
+    if (t.includes('radio') || t.includes('single_choice') || t.includes('multiple_choice_one') || t.includes('mcq_single') || t === 'mcq') {
+      return (options || []).length > 0 ? 'mcq_single' : 'fill_blank';
+    }
+    if (t.includes('fill') || t.includes('blank') || t.includes('gap') || t === 'text' || t.includes('short_answer') || t.includes('completion')) {
+      return 'fill_blank';
+    }
+    if ((options || []).length >= 2) return options.length > 5 ? 'matching' : 'mcq_single';
+    return 'fill_blank';
+  }
+
   function adaptExternalIeltsJson(parsed, fallbackTitle = 'Imported Test') {
     if (!parsed || typeof parsed !== 'object') return [];
-    // Support wrapper arrays or { tests: [...] }
     const candidates = Array.isArray(parsed)
       ? parsed
       : (Array.isArray(parsed.tests) ? parsed.tests : [parsed]);
@@ -17031,15 +17351,35 @@ ${numberedScript}`;
         out.push(item);
         return;
       }
-      // OpenIeltsTest format (IELTS-OPEN v1.0.x): { skill, sections, answers }
-      const rawSkill = String(item.skill || item.module || '').toLowerCase();
-      if ((rawSkill === 'reading' || rawSkill === 'listening') && Array.isArray(item.sections)) {
-        const answersMap = (item.answers && typeof item.answers === 'object') ? item.answers : {};
-        const parts = item.sections.map((sec, sIdx) => {
-          const secNum = sec.sectionNumber || (sIdx + 1);
-          const rawHtml = cleanExamHtmlText(sec.passageHtml || '');
-          const rawText = stripLocatorMarks(sec.passageText || '').trim();
-          const paragraphs = [];
+
+      const rawSections = item.sections ?? item.parts ?? item.passages;
+      if (!Array.isArray(rawSections) || !rawSections.length) return;
+
+      const title = stripLocatorMarks(String(item.title ?? item.name ?? item.exam_title ?? item.examTitle ?? fallbackTitle ?? `Imported Test ${idx + 1}`).trim()) || `Imported Test ${idx + 1}`;
+      let rawSkill = String(item.skill ?? item.module ?? item.exam_skill ?? '').toLowerCase().trim();
+      if (rawSkill !== 'reading' && rawSkill !== 'listening') {
+        const hint = `${rawSkill} ${title} ${fallbackTitle}`.toLowerCase();
+        if (hint.includes('listening') || rawSections.some(s => s && (s.audioPath || s.audio_path || s.audio || s.audioUrl))) rawSkill = 'listening';
+        else if (rawSkill === 'writing' || rawSkill === 'speaking') return;
+        else rawSkill = 'reading';
+      }
+
+      const answersMap = normalizeExternalAnswerMap(item.answers ?? item.answer_key ?? item.answerKey);
+      let runningOrder = 1;
+
+      const parts = rawSections.map((sec, sIdx) => {
+        const sObj = (sec && typeof sec === 'object') ? sec : {};
+        const secNum = Number(sObj.sectionNumber ?? sObj.section_number ?? sObj.part_number ?? sObj.number) || (sIdx + 1);
+        const secTitle = stripLocatorMarks(String(sObj.title ?? sObj.heading ?? sObj.name ?? (rawSkill === 'reading' ? `Passage ${secNum}` : `Part ${secNum}`))).trim() || `Part ${secNum}`;
+        const cleanInstr = stripLocatorMarks(String(sObj.instructions ?? sObj.direction ?? sObj.description ?? '')).trim();
+        const rawHtmlSrc = stripLocatorMarks(String(sObj.passageHtml ?? sObj.passage_html ?? sObj.content_html ?? sObj.content ?? ''));
+        const rawHtml = cleanExamHtmlText(rawHtmlSrc);
+        const safeHtml = rawHtml ? sanitizeExamHtml(rawHtml) : '';
+        const rawText = stripLocatorMarks(String(sObj.passageText ?? sObj.passage_text ?? sObj.text ?? '')).trim();
+
+        const hasRichHtml = /<(table|img|svg|ul|ol|h[1-6]|input)\b|data-gap=/i.test(safeHtml);
+        const paragraphs = [];
+        if (!hasRichHtml) {
           if (rawText) {
             rawText.split(/\n{2,}/).forEach(chunk => {
               const t = chunk.trim();
@@ -17048,74 +17388,203 @@ ${numberedScript}`;
               if (lm) paragraphs.push({ label: lm[1], text: lm[2].trim() });
               else paragraphs.push({ label: '', text: t });
             });
-          } else if (rawHtml) {
-            const plain = rawHtml.replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+          } else if (safeHtml) {
+            const plain = safeHtml.replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
             plain.split(/\n{2,}/).forEach(chunk => {
               const t = chunk.replace(/\s+/g, ' ').trim();
               if (t) paragraphs.push({ label: '', text: t });
             });
           }
+        }
 
-          const questions = (Array.isArray(sec.questions) ? sec.questions : []).map((q, qIdx) => {
-            const qKey = String(q.key != null ? q.key : (q.displayNumber != null ? q.displayNumber : (qIdx + 1)));
-            const dispNum = String(q.displayNumber != null ? q.displayNumber : qKey);
-            const rawAns = answersMap[qKey] != null ? answersMap[qKey] : (q.answer != null ? q.answer : '');
-            const ansStr = Array.isArray(rawAns) ? rawAns.join(' | ') : String(rawAns);
-            const kind = String(q.kind || 'fill_blank').toLowerCase();
-            let qType = 'short_answer';
-            if (kind === 'mcq_single' || kind === 'tfng' || kind === 'ynng') qType = 'mcq';
-            else if (kind === 'mcq_multi') qType = 'multi_select';
-            else if (kind === 'matching') qType = 'dropdown';
-            return {
-              id: parseInt(dispNum, 10) || (qIdx + 1),
-              displayNumber: dispNum,
-              key: qKey,
-              type: qType,
-              ieltsType: kind,
-              text: stripLocatorMarks(q.prompt || '').trim(),
-              options: Array.isArray(q.options) ? q.options.slice() : (kind === 'tfng' ? ['TRUE','FALSE','NOT GIVEN'] : (kind === 'ynng' ? ['YES','NO','NOT GIVEN'] : [])),
-              answer: ansStr,
-              explanation: stripLocatorMarks(q.explanation || '').trim(),
-              marks: q.marks || 1
-            };
-          });
-
-          const transcriptLines = sec.transcript
-            ? stripLocatorMarks(sec.transcript).split(/\r?\n/).map(l => l.trim()).filter(Boolean)
-            : [];
-
-          const partObj = {
-            id: `p${secNum}`,
-            label: `Part ${secNum}`,
-            rangeLabel: sec.instructions ? stripLocatorMarks(sec.instructions).slice(0, 140) : '',
-            title: stripLocatorMarks(sec.title || `Part ${secNum}`),
-            passageHtml: sanitizeExamHtml(rawHtml),
-            paragraphs,
-            transcript: transcriptLines,
-            audioPath: sec.audioPath || null,
-            imagePaths: Array.isArray(sec.imagePaths) ? sec.imagePaths.slice() : [],
-            blocks: [{
-              type: 'standard',
-              heading: sec.title || `Part ${secNum}`,
-              instructions: stripLocatorMarks(sec.instructions || ''),
-              questions
-            }]
-          };
-          return partObj;
+        // Deduplicate empty duplicate stubs for the same question number
+        const rawQList = (Array.isArray(sObj.questions) ? sObj.questions : []).map(q => (q && typeof q === 'object') ? q : {});
+        const isFilled = q => Boolean(String(q.prompt ?? q.question ?? q.text ?? q.stem ?? '').trim()) || (Array.isArray(q.options) && q.options.length > 0);
+        const getPromptText = q => String(q.prompt ?? q.question ?? q.text ?? q.stem ?? '').trim();
+        const getChoiceCount = q => Array.isArray(q.options) ? q.options.length : 0;
+        const dedupedRawQs = rawQList.filter((q, qi) => {
+          if (q.number === undefined) return true;
+          return !rawQList.some((o, oi) =>
+            oi !== qi &&
+            o.number === q.number &&
+            ((!isFilled(q) && isFilled(o)) ||
+              (getPromptText(o) === getPromptText(q) && (getChoiceCount(o) > getChoiceCount(q) || (getChoiceCount(o) === getChoiceCount(q) && oi < qi))))
+          );
         });
 
-        const title = stripLocatorMarks(item.title || fallbackTitle || `Imported ${rawSkill} ${idx + 1}`);
-        const hashParts = [rawSkill, title].concat(parts.map(p => (p.paragraphs || []).map(x => x.text).join(' ') + (p.blocks[0]?.questions || []).map(q => q.text).join(' ')));
-        out.push({
-          id: item.id || `imp-${rawSkill}-${computeContentHash(hashParts)}`,
-          title,
-          source: item.subtitle || (item.metadata && item.metadata.collection) || 'IELTS-OPEN Pack',
-          module: rawSkill,
-          durationMinutes: item.durationMinutes || (rawSkill === 'listening' ? 32 : 60),
-          contentHash: item.contentHash || computeContentHash(hashParts),
-          parts
+        const blocks = [];
+        const stdQuestions = [];
+
+        dedupedRawQs.forEach((q, qIdx) => {
+          const rawNum = String(q.number ?? q.num ?? q.key ?? q.displayNumber ?? '').trim();
+          const dispNum = String(q.displayNumber ?? rawNum ?? runningOrder).trim() || String(runningOrder);
+          const qKey = String(q.key ?? rawNum ?? dispNum).trim();
+          const numMatch = dispNum.match(/\d+/);
+          const numericId = numMatch ? parseInt(numMatch[0], 10) : runningOrder;
+          runningOrder = Math.max(runningOrder + 1, numericId + 1);
+
+          const rawAns = answersMap[qKey] !== undefined
+            ? answersMap[qKey]
+            : (answersMap[dispNum] !== undefined
+              ? answersMap[dispNum]
+              : (answersMap[String(numericId)] !== undefined
+                ? answersMap[String(numericId)]
+                : (q.answer ?? q.correctAnswer ?? q.correct_answer ?? '')));
+
+          const initialOpts = Array.isArray(q.options)
+            ? q.options.map(o => (typeof o === 'string' ? o.trim() : String((o && (o.text ?? o.content ?? o.title ?? o.label)) ?? '').trim())).filter(Boolean)
+            : [];
+          const kind = normalizeExternalQuestionKind(q.kind ?? q.question_type ?? q.questionType ?? q.type, initialOpts, rawAns);
+          const options = normalizeExternalOptions(q.options, kind);
+          const rawPrompt = stripLocatorMarks(getPromptText(q)).trim();
+          const cleanedPrompt = (/^\d+$/.test(dispNum) ? rawPrompt.replace(new RegExp(`^${dispNum}[.)]\\s+`), '') : rawPrompt)
+            || (kind === 'fill_blank' ? `Điền đáp án câu ${dispNum}` : '');
+          const qMeta = (q.metadata && typeof q.metadata === 'object') ? q.metadata : {};
+          const explanation = stripLocatorMarks(String(q.explanation ?? qMeta.explanation ?? '')).trim();
+          const ansArr = Array.isArray(rawAns) ? rawAns.map(a => String(a).trim()).filter(Boolean) : [];
+          const ansStr = Array.isArray(rawAns) ? ansArr.join(',') : String(rawAns ?? '').trim();
+
+          const rangeMatch = dispNum.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+          if (rangeMatch && kind === 'mcq_multi' && options.length >= 2) {
+            const startId = parseInt(rangeMatch[1], 10);
+            const endId = parseInt(rangeMatch[2], 10);
+            if (endId > startId && endId - startId <= 5) {
+              const qIds = [];
+              for (let id = startId; id <= endId; id++) qIds.push(id);
+              const parsedOpts = options.map((opt, oi) => {
+                const m = opt.match(/^([A-H])[.)]\s*(.*)$/);
+                return m ? { key: m[1].toUpperCase(), text: m[2].trim() } : { key: String.fromCharCode(65 + oi), text: opt };
+              });
+              const letters = ansArr.length ? ansArr.map(x => x.toUpperCase()) : (ansStr.toUpperCase().match(/\b[A-H]\b/g) || []);
+              blocks.push({
+                kind: 'multi_check',
+                title: secTitle,
+                instruction: cleanInstr || `Choose ${qIds.length} letters.`,
+                prompt: cleanedPrompt,
+                qIds,
+                options: parsedOpts,
+                answers: letters,
+                explanation
+              });
+              runningOrder = Math.max(runningOrder, endId + 1);
+              return;
+            }
+          }
+
+          let qType = 'short_answer';
+          if (kind === 'tfng') qType = 'tfng';
+          else if (kind === 'ynng') qType = 'ynng';
+          else if (kind === 'mcq_single') qType = 'mcq';
+          else if (kind === 'mcq_multi') qType = 'multi_select';
+          else if (kind === 'matching') qType = 'matching';
+
+          const maxSelections = kind === 'mcq_multi'
+            ? (Number(q.maxSelections ?? q.max_selections) || (ansArr.length > 1 ? ansArr.length : 2))
+            : undefined;
+
+          stdQuestions.push({
+            id: numericId,
+            displayNumber: dispNum,
+            key: qKey,
+            type: qType,
+            ieltsType: kind,
+            prompt: cleanedPrompt,
+            text: cleanedPrompt,
+            options,
+            answer: ansStr,
+            maxSelections,
+            explanation,
+            marks: q.marks || 1
+          });
+        });
+
+        if (stdQuestions.length) {
+          blocks.unshift({
+            kind: 'standard_list',
+            type: 'standard',
+            title: secTitle,
+            heading: secTitle,
+            instruction: cleanInstr,
+            instructions: cleanInstr,
+            questions: stdQuestions
+          });
+        } else if (!blocks.length) {
+          blocks.push({
+            kind: 'standard_list',
+            type: 'standard',
+            title: secTitle,
+            heading: secTitle,
+            instruction: cleanInstr,
+            instructions: cleanInstr,
+            questions: []
+          });
+        }
+
+        const rawTranscript = stripLocatorMarks(String(sObj.transcript ?? sObj.audio_script ?? sObj.script ?? '')).trim();
+        const transcriptLines = rawTranscript
+          ? rawTranscript.replace(/<\/(p|div|li|h[1-6])>/gi, '\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+          : [];
+
+        const rawAudio = String(sObj.audioPath ?? sObj.audio_path ?? sObj.audio ?? sObj.audioUrl ?? '').trim();
+        const rawImages = sObj.imagePaths ?? sObj.image_paths ?? sObj.images;
+        const imagePaths = Array.isArray(rawImages) ? rawImages.map(x => normalizeMediaPath(String(x || ''))).filter(Boolean) : [];
+
+        return {
+          id: `p${secNum}`,
+          label: `Part ${secNum}`,
+          rangeLabel: cleanInstr ? cleanInstr.slice(0, 140) : '',
+          title: secTitle,
+          passageHtml: safeHtml,
+          paragraphs,
+          transcript: transcriptLines,
+          audioPath: rawAudio ? normalizeMediaPath(rawAudio) : null,
+          imagePaths,
+          blocks
+        };
+      });
+
+      const mediaFiles = [];
+      const seenMedia = new Set();
+      const rawMedia = item.mediaFiles ?? item.media_files;
+      if (Array.isArray(rawMedia)) {
+        rawMedia.forEach(m => {
+          if (!m || typeof m !== 'object') return;
+          const p = normalizeMediaPath(String(m.relativePath ?? m.localPath ?? m.local_path ?? m.path ?? ''));
+          if (!p || p.startsWith('data:') || seenMedia.has(p)) return;
+          seenMedia.add(p);
+          const mtRaw = String(m.mediaType ?? m.media_type ?? m.type ?? '').toLowerCase();
+          const mediaType = (mtRaw === 'audio' || /\.(mp3|m4a|ogg|wav|aac|flac|webm)$/i.test(p)) ? 'audio' : 'image';
+          mediaFiles.push({ relativePath: p, mediaType });
         });
       }
+      parts.forEach(p => {
+        if (p.audioPath && !seenMedia.has(p.audioPath)) {
+          seenMedia.add(p.audioPath);
+          mediaFiles.push({ relativePath: p.audioPath, mediaType: 'audio' });
+        }
+        (p.imagePaths || []).forEach(ip => {
+          if (ip && !seenMedia.has(ip)) {
+            seenMedia.add(ip);
+            mediaFiles.push({ relativePath: ip, mediaType: 'image' });
+          }
+        });
+      });
+
+      const rawDur = Number(item.durationMinutes ?? item.duration_minutes ?? item.duration);
+      const durationMinutes = (Number.isFinite(rawDur) && rawDur > 0 && rawDur <= 180)
+        ? Math.round(rawDur)
+        : (rawSkill === 'listening' ? 32 : 60);
+      const hashParts = [rawSkill, title].concat(parts.map(p => (p.paragraphs || []).map(x => x.text).join(' ') + (p.passageHtml || '').replace(/<[^>]+>/g, ' ').slice(0, 600) + ((p.blocks[0] && p.blocks[0].questions) || []).map(q => q.prompt || q.text || '').join(' ')));
+      out.push({
+        id: String(item.id ?? item.testId ?? item.test_id ?? '').trim() || `imp-${rawSkill}-${computeContentHash(hashParts)}`,
+        title,
+        source: item.subtitle || (item.metadata && item.metadata.collection) || 'IELTS-OPEN Pack',
+        module: rawSkill,
+        durationMinutes,
+        contentHash: item.contentHash || computeContentHash(hashParts),
+        mediaFiles,
+        parts
+      });
     });
     return out;
   }
@@ -17719,7 +18188,8 @@ ${numberedScript}`;
         if (!typeStats[t]) typeStats[t] = { correct: 0, total: 0 };
         typeStats[t].total++;
         const userAns = state.answers[q.id] || '';
-        const isOk = q.validPool ? q.validPool.includes(userAns) : checkAnswer(userAns, q.answer);
+        const isMulti = q.type === 'multi_select' || q.ieltsType === 'mcq_multi';
+        const isOk = q.validPool ? q.validPool.includes(userAns) : checkAnswer(userAns, q.answer, isMulti);
         if (isOk) {
           correct++;
           typeStats[t].correct++;
@@ -18042,6 +18512,11 @@ ${numberedScript}`;
         ? `<span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-200 text-xs font-semibold">✦ Đã chạm mốc Target Band ${curTarget.toFixed(1)}!</span>`
         : `<span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold">✦ Còn ${diff.toFixed(1)} band tới Target ${curTarget.toFixed(1)}</span>`;
     }
+    const resExamDateStr = getCurrentUserTargetExamDate();
+    const resExamDateInfo = formatTargetExamDateInfo(resExamDateStr);
+    const resDateBadgeHtml = resExamDateInfo
+      ? `<span class="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-xs font-semibold">📅 Thi ${resExamDateInfo.formatted} · ${resExamDateInfo.badgeText}</span>`
+      : '';
     const isStu = state.currentUser && state.currentUser.role === 'student';
     const hasSyncedSub = state.submissions.some(s => s.historyId === record.id);
     const syncBadgeHtml = isStu
@@ -18057,15 +18532,25 @@ ${numberedScript}`;
           <div class="star w-1 h-1 top-12 right-[26%]" style="--dur:2.6s;--op:0.8"></div>
           <div class="max-w-5xl mx-auto px-4 relative z-10 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">${gapBadgeHtml}${syncBadgeHtml}</div>
+              <div class="flex flex-wrap items-center gap-2">${gapBadgeHtml}${resDateBadgeHtml}${syncBadgeHtml}</div>
               <button type="button" id="btn-res-toggle-target" class="cosmic-glass-gold px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-100 hover:bg-amber-300/20 transition cursor-pointer">
                 🎯 Target Band: <strong>${curTarget !== null ? curTarget.toFixed(1) : 'Chưa đặt'}</strong> <span class="underline text-amber-300 ml-1">Thay đổi</span>
               </button>
             </div>
-            <div id="res-target-editor" class="hidden cosmic-glass rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs text-indigo-100 font-semibold">Chọn Target Band mới:</span>
-              <div class="flex flex-wrap gap-1.5">
-                ${[5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map(v => `<button type="button" data-res-set-target="${v}" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer">${v.toFixed(1)}</button>`).join('')}
+            <div id="res-target-editor" class="hidden cosmic-glass rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-indigo-100 font-semibold">Chọn Target Band mới:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${[5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map(v => `<button type="button" data-res-set-target="${v}" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-amber-400/25 border border-white/15 text-xs font-bold text-white cursor-pointer">${v.toFixed(1)}</button>`).join('')}
+                </div>
+              </div>
+              <div class="border-t border-white/10 pt-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-indigo-100 font-semibold">Ngày thi dự kiến:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="date" id="res-target-date-input" value="${escapeHtml(resExamDateStr || '')}" style="color-scheme:dark" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sky-400/60" />
+                  <button type="button" id="btn-res-save-exam-date" class="px-3 py-1 rounded-lg bg-sky-500/80 hover:bg-sky-500 border border-sky-300/40 text-xs font-bold text-white cursor-pointer transition">Lưu ngày thi</button>
+                  <button type="button" id="btn-res-clear-exam-date" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-rose-500/30 border border-white/15 text-xs font-semibold text-rose-200 cursor-pointer transition">Xóa</button>
+                </div>
               </div>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -18115,6 +18600,22 @@ ${numberedScript}`;
           const saved = setCurrentUserTargetBand(btn.dataset.resSetTarget);
           if (saved !== null) showToast(`Đã cập nhật Target Band ${saved.toFixed(1)}!`, 'success');
         });
+      });
+      document.getElementById('btn-res-save-exam-date')?.addEventListener('click', () => {
+        const val = document.getElementById('res-target-date-input')?.value || '';
+        const saved = setCurrentUserTargetExamDate(val);
+        if (saved === undefined) {
+          showToast('Vui lòng chọn ngày thi hợp lệ.', 'error');
+        } else if (saved) {
+          const info = formatTargetExamDateInfo(saved);
+          showToast(`Đã lưu ngày thi dự kiến ${info.formatted}!`, 'success');
+        } else {
+          showToast('Đã xóa ngày thi dự kiến.', 'info');
+        }
+      });
+      document.getElementById('btn-res-clear-exam-date')?.addEventListener('click', () => {
+        setCurrentUserTargetExamDate('');
+        showToast('Đã xóa ngày thi dự kiến.', 'info');
       });
       document.getElementById('btn-res-force-send-teacher')?.addEventListener('click', () => {
         onExamSubmittedClassroomSync(record, true);
@@ -19835,25 +20336,64 @@ ${numberedScript}`;
       if (target) repaintExamPaneById(target.paneId);
       renderNotesDrawer();
       if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+      try { window.getSelection()?.removeAllRanges(); } catch (e) {}
       state.pendingSelection = null;
       document.getElementById('selection-toolbar').classList.add('hidden');
       return;
     }
-    const sel = window.getSelection();
-    if (sel && sel.anchorNode) {
-      const markEl = sel.anchorNode.parentElement ? sel.anchorNode.parentElement.closest('mark[data-hl-id]') : null;
-      if (markEl && markEl.dataset.hlId) {
-        const hlId = markEl.dataset.hlId;
-        const target = (state.highlights || []).find(h => h && h.id === hlId);
-        state.highlights = (state.highlights || []).filter(h => h && h.id !== hlId);
-        state.notes = (state.notes || []).filter(n => n.highlightId !== hlId);
-        if (target) repaintExamPaneById(target.paneId);
+    if (ps && ps.paneId && Number.isFinite(ps.startOffset) && Number.isFinite(ps.endOffset) && ps.endOffset > ps.startOffset && Array.isArray(state.highlights)) {
+      const overlapping = state.highlights.filter(h => h && h.paneId === ps.paneId && Number.isFinite(h.startOffset) && Number.isFinite(h.endOffset) && h.startOffset < ps.endOffset && h.endOffset > ps.startOffset);
+      if (overlapping.length) {
+        const removeIds = new Set(overlapping.map(h => h.id));
+        state.highlights = state.highlights.filter(h => h && !removeIds.has(h.id));
+        state.notes = (state.notes || []).filter(n => !removeIds.has(n.highlightId));
+        repaintExamPaneById(ps.paneId);
         renderNotesDrawer();
         if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+        try { window.getSelection()?.removeAllRanges(); } catch (e) {}
+        state.pendingSelection = null;
         document.getElementById('selection-toolbar').classList.add('hidden');
         return;
       }
-      const parent = sel.anchorNode.parentElement;
+    }
+    const sel = window.getSelection();
+    if (sel) {
+      const hitIds = new Set();
+      let affectedPaneId = null;
+      const checkNode = node => {
+        if (!node) return;
+        const el = node.nodeType === 1 ? node : node.parentElement;
+        const markEl = el ? el.closest('mark[data-hl-id]') : null;
+        if (markEl && markEl.dataset.hlId) hitIds.add(markEl.dataset.hlId);
+      };
+      checkNode(sel.anchorNode);
+      checkNode(sel.focusNode);
+      if (sel.rangeCount > 0) {
+        try {
+          const r = sel.getRangeAt(0);
+          const root = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+          if (root && root.querySelectorAll) {
+            root.querySelectorAll('mark[data-hl-id]').forEach(m => {
+              if (m.dataset.hlId && r.intersectsNode(m)) hitIds.add(m.dataset.hlId);
+            });
+          }
+        } catch (e) {}
+      }
+      if (hitIds.size && Array.isArray(state.highlights)) {
+        const targets = state.highlights.filter(h => h && hitIds.has(h.id));
+        const panes = new Set(targets.map(h => h.paneId).filter(Boolean));
+        if (!panes.size && affectedPaneId) panes.add(affectedPaneId);
+        state.highlights = state.highlights.filter(h => h && !hitIds.has(h.id));
+        state.notes = (state.notes || []).filter(n => !hitIds.has(n.highlightId));
+        panes.forEach(pid => repaintExamPaneById(pid));
+        renderNotesDrawer();
+        if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+        try { sel.removeAllRanges(); } catch (e) {}
+        state.pendingSelection = null;
+        document.getElementById('selection-toolbar').classList.add('hidden');
+        return;
+      }
+      const parent = sel.anchorNode && sel.anchorNode.parentElement;
       if (parent && (parent.classList.contains('hl-yellow') || parent.classList.contains('hl-green') || parent.classList.contains('hl-pink'))) {
         parent.replaceWith(document.createTextNode(parent.textContent));
       }
@@ -20914,6 +21454,62 @@ ${numberedScript}`;
     return Array.from(dt.files || []).filter(f => !isIgnoredSystemFile(f.webkitRelativePath || f.name));
   }
 
+  async function unpackZipNative(file) {
+    const buf = await file.arrayBuffer();
+    const view = new DataView(buf);
+    const bytes = new Uint8Array(buf);
+    const decoder = new TextDecoder('utf-8');
+
+    // Locate End of Central Directory (0x06054b50)
+    let eocdOffset = -1;
+    const minSearch = Math.max(0, bytes.length - 65558);
+    for (let i = bytes.length - 22; i >= minSearch; i--) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset < 0) throw new Error('Tệp .zip không hợp lệ (không tìm thấy End-of-Central-Directory).');
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    let cdOffset = view.getUint32(eocdOffset + 16, true);
+    const entries = [];
+
+    for (let i = 0; i < totalEntries && cdOffset + 46 <= bytes.length; i++) {
+      if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+      const method = view.getUint16(cdOffset + 10, true);
+      const compSize = view.getUint32(cdOffset + 20, true);
+      const nameLen = view.getUint16(cdOffset + 28, true);
+      const extraLen = view.getUint16(cdOffset + 30, true);
+      const commentLen = view.getUint16(cdOffset + 32, true);
+      const localOffset = view.getUint32(cdOffset + 42, true);
+      const rawPath = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+      cdOffset += 46 + nameLen + extraLen + commentLen;
+
+      if (!rawPath || rawPath.endsWith('/') || isIgnoredSystemFile(rawPath)) continue;
+      if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) continue;
+      const lhNameLen = view.getUint16(localOffset + 26, true);
+      const lhExtraLen = view.getUint16(localOffset + 28, true);
+      const dataStart = localOffset + 30 + lhNameLen + lhExtraLen;
+      const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+
+      let blob;
+      if (method === 0) {
+        blob = new Blob([compSlice]);
+      } else if (method === 8) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Trình duyệt không hỗ trợ DecompressionStream và chưa tải được JSZip.');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        blob = await new Response(new Blob([compSlice]).stream().pipeThrough(ds)).blob();
+      } else {
+        continue;
+      }
+      entries.push({ path: rawPath, blob });
+    }
+    return entries;
+  }
+
   async function expandArchivesAndFolders(rawFiles, onProgress) {
     const out = [];
     const folderHints = [];
@@ -20927,24 +21523,37 @@ ${numberedScript}`;
         if (topDir && !folderHints.includes(topDir)) folderHints.push(topDir);
       }
       if (/\.(zip|ielts)$/i.test(f.name || '')) {
-        if (typeof window.JSZip === 'undefined') {
-          throw new Error('Cần kết nối mạng (lần đầu) để tải bộ giải nén JSZip trước khi mở file .zip / .ielts.');
-        }
         const zipBase = String(f.name || 'archive').replace(/\.(zip|ielts)$/i, '').trim();
         if (zipBase && !folderHints.includes(zipBase)) folderHints.push(zipBase);
         if (typeof onProgress === 'function') onProgress(`Đang giải nén ${f.name}...`);
-        const zip = await window.JSZip.loadAsync(f);
-        const entryPaths = Object.keys(zip.files).filter(p => !zip.files[p].dir && !isIgnoredSystemFile(p));
-        for (let k = 0; k < entryPaths.length; k++) {
-          const innerPath = normalizeMediaPath(entryPaths[k]);
-          const baseName = innerPath.split('/').pop() || innerPath;
-          const rawBlob = await zip.files[entryPaths[k]].async('blob');
-          const mime = inferMimeFromPath(innerPath);
-          const typedBlob = (rawBlob.type && rawBlob.type !== 'application/octet-stream') ? rawBlob : new Blob([rawBlob], { type: mime });
-          const innerFile = new File([typedBlob], baseName, { type: mime });
-          const fullRel = `${zipBase}/${innerPath}`;
-          try { Object.defineProperty(innerFile, '_ielvoRelPath', { value: fullRel, configurable: true }); } catch (e) {}
-          out.push(innerFile);
+        if (typeof window.JSZip !== 'undefined') {
+          const zip = await window.JSZip.loadAsync(f);
+          const entryPaths = Object.keys(zip.files).filter(p => !zip.files[p].dir && !isIgnoredSystemFile(p));
+          for (let k = 0; k < entryPaths.length; k++) {
+            const innerPath = normalizeMediaPath(entryPaths[k]);
+            const baseName = innerPath.split('/').pop() || innerPath;
+            const rawBlob = await zip.files[entryPaths[k]].async('blob');
+            const mime = inferMimeFromPath(innerPath);
+            const typedBlob = (rawBlob.type && rawBlob.type !== 'application/octet-stream') ? rawBlob : new Blob([rawBlob], { type: mime });
+            const innerFile = new File([typedBlob], baseName, { type: mime });
+            const fullRel = `${zipBase}/${innerPath}`;
+            try { Object.defineProperty(innerFile, '_ielvoRelPath', { value: fullRel, configurable: true }); } catch (e) {}
+            out.push(innerFile);
+          }
+        } else if (typeof DecompressionStream !== 'undefined') {
+          const nativeEntries = await unpackZipNative(f);
+          for (let k = 0; k < nativeEntries.length; k++) {
+            const innerPath = normalizeMediaPath(nativeEntries[k].path);
+            const baseName = innerPath.split('/').pop() || innerPath;
+            const mime = inferMimeFromPath(innerPath);
+            const typedBlob = new Blob([nativeEntries[k].blob], { type: mime });
+            const innerFile = new File([typedBlob], baseName, { type: mime });
+            const fullRel = `${zipBase}/${innerPath}`;
+            try { Object.defineProperty(innerFile, '_ielvoRelPath', { value: fullRel, configurable: true }); } catch (e) {}
+            out.push(innerFile);
+          }
+        } else {
+          throw new Error('Cần kết nối mạng (lần đầu) để tải bộ giải nén JSZip trước khi mở file .zip / .ielts.');
         }
       } else {
         out.push(f);
@@ -21172,13 +21781,25 @@ ${numberedScript}`;
       rows.push({ fileName, status: res.status, detail: res.label || res.reason || '', dupKey });
     };
 
-    const attachMatchedZipAudio = async (testObj, jsonDir) => {
+    const blobToDataUrlSafe = (blob) => new Promise((resolve) => {
+      if (!blob || blob.size > 1.5 * 1024 * 1024) { resolve(null); return; }
+      const r = new FileReader();
+      r.onload = () => resolve(typeof r.result === 'string' ? r.result : null);
+      r.onerror = () => resolve(null);
+      r.readAsDataURL(blob);
+    });
+
+    const attachMatchedZipAudio = async (testObj, jsonDir, totalListeningTestsInBatch = 1) => {
       if (!mediaEntries.length || !testObj || !Array.isArray(testObj.parts)) return;
       const audioEntries = mediaEntries.filter(m => m.mediaType === 'audio');
       if (!audioEntries.length) return;
+      let attachedCount = 0;
+
+      // 1. Match each part's explicit audioPath
       for (let pIdx = 0; pIdx < testObj.parts.length; pIdx++) {
         const part = testObj.parts[pIdx];
-        if (!part || !part.audioPath || part.audioUrl) continue;
+        if (!part || part.audioUrl) { if (part && part.audioUrl) attachedCount++; continue; }
+        if (!part.audioPath) continue;
         const matched = findMatchingMediaEntry(part.audioPath, jsonDir, testObj.id, audioEntries);
         if (matched && matched.file) {
           const idbKey = `zipaud_${testObj.id}_p${pIdx + 1}`;
@@ -21186,22 +21807,171 @@ ${numberedScript}`;
             await saveAudioBlobToDB(idbKey, matched.file, { folder: 'listening', filename: matched.basename, skipAutoQueue: true });
             part.audioDbId = idbKey;
             part.audioUrl = `idb:${idbKey}`;
+            attachedCount++;
           } catch (e) {
             showToast(formatStorageError(e), 'error');
           }
         }
       }
+
+      // 2. Fallback: root mediaFiles entries declared on the JSON
+      if (attachedCount === 0 && Array.isArray(testObj.mediaFiles)) {
+        const mfAudios = testObj.mediaFiles.filter(m => m && m.mediaType === 'audio' && m.relativePath);
+        if (mfAudios.length === 1) {
+          const matched = findMatchingMediaEntry(mfAudios[0].relativePath, jsonDir, testObj.id, audioEntries);
+          if (matched && matched.file) {
+            const idbKey = `zipaud_${testObj.id}_full`;
+            try {
+              await saveAudioBlobToDB(idbKey, matched.file, { folder: 'listening', filename: matched.basename, skipAutoQueue: true });
+              testObj.audioDbId = idbKey;
+              testObj.audioUrl = `idb:${idbKey}`;
+              attachedCount++;
+            } catch (e) {
+              showToast(formatStorageError(e), 'error');
+            }
+          }
+        } else if (mfAudios.length > 1) {
+          for (let pIdx = 0; pIdx < Math.min(testObj.parts.length, mfAudios.length); pIdx++) {
+            const part = testObj.parts[pIdx];
+            if (!part || part.audioUrl) continue;
+            const matched = findMatchingMediaEntry(mfAudios[pIdx].relativePath, jsonDir, testObj.id, audioEntries);
+            if (matched && matched.file) {
+              const idbKey = `zipaud_${testObj.id}_p${pIdx + 1}`;
+              try {
+                await saveAudioBlobToDB(idbKey, matched.file, { folder: 'listening', filename: matched.basename, skipAutoQueue: true });
+                part.audioDbId = idbKey;
+                part.audioUrl = `idb:${idbKey}`;
+                attachedCount++;
+              } catch (e) {
+                showToast(formatStorageError(e), 'error');
+              }
+            }
+          }
+        }
+      }
+
+      // 3. Fallback: local audio files in JSON dir (or entire archive when single listening test)
+      if (attachedCount === 0 && !testObj.audioUrl) {
+        const dirPrefix = jsonDir ? `${jsonDir.toLowerCase()}/` : '';
+        let candidates = dirPrefix
+          ? audioEntries.filter(e => e.normalizedPath.toLowerCase().startsWith(dirPrefix))
+          : [];
+        if (!candidates.length && totalListeningTestsInBatch <= 1) {
+          candidates = audioEntries.slice();
+        }
+        if (candidates.length) {
+          candidates.sort((a, b) => {
+            const ord = s => {
+              const m = s.match(/(?:part|section|sec|p|track)[_\-\s]*0*(\d+)/i);
+              return m ? parseInt(m[1], 10) : 999;
+            };
+            const oa = ord(a.basename), ob = ord(b.basename);
+            return oa !== ob ? oa - ob : a.basename.localeCompare(b.basename, undefined, { numeric: true });
+          });
+          if (candidates.length === 1) {
+            const idbKey = `zipaud_${testObj.id}_full`;
+            try {
+              await saveAudioBlobToDB(idbKey, candidates[0].file, { folder: 'listening', filename: candidates[0].basename, skipAutoQueue: true });
+              testObj.audioDbId = idbKey;
+              testObj.audioUrl = `idb:${idbKey}`;
+            } catch (e) {
+              showToast(formatStorageError(e), 'error');
+            }
+          } else {
+            for (let pIdx = 0; pIdx < Math.min(testObj.parts.length, candidates.length); pIdx++) {
+              const part = testObj.parts[pIdx];
+              if (!part || part.audioUrl) continue;
+              const idbKey = `zipaud_${testObj.id}_p${pIdx + 1}`;
+              try {
+                await saveAudioBlobToDB(idbKey, candidates[pIdx].file, { folder: 'listening', filename: candidates[pIdx].basename, skipAutoQueue: true });
+                part.audioDbId = idbKey;
+                part.audioUrl = `idb:${idbKey}`;
+              } catch (e) {
+                showToast(formatStorageError(e), 'error');
+              }
+            }
+          }
+        }
+      }
     };
+
+    const attachMatchedZipImages = async (testObj, jsonDir) => {
+      if (!mediaEntries.length || !testObj || !Array.isArray(testObj.parts)) return;
+      const imageEntries = mediaEntries.filter(m => m.mediaType === 'image');
+      if (!imageEntries.length) return;
+      const dataUrlCache = new Map();
+      const getImgUrl = async (refPath) => {
+        const matched = findMatchingMediaEntry(refPath, jsonDir, testObj.id, imageEntries);
+        if (!matched || !matched.file) return null;
+        if (dataUrlCache.has(matched.normalizedPath)) return dataUrlCache.get(matched.normalizedPath);
+        const url = await blobToDataUrlSafe(matched.file);
+        if (url) dataUrlCache.set(matched.normalizedPath, url);
+        return url;
+      };
+      for (let pIdx = 0; pIdx < testObj.parts.length; pIdx++) {
+        const part = testObj.parts[pIdx];
+        if (!part) continue;
+        const embeddedPaths = new Set();
+        if (part.passageHtml && /<img\b/i.test(part.passageHtml)) {
+          try {
+            const doc = new DOMParser().parseFromString(part.passageHtml, 'text/html');
+            const imgs = [...doc.querySelectorAll('img[src]')];
+            let changed = false;
+            for (const img of imgs) {
+              const src = img.getAttribute('src') || '';
+              if (!src || /^(data:|https?:|blob:)/i.test(src)) continue;
+              const dataUrl = await getImgUrl(src);
+              if (dataUrl) {
+                img.setAttribute('src', dataUrl);
+                embeddedPaths.add(normalizeMediaPath(src).toLowerCase());
+                embeddedPaths.add((src.split('/').pop() || '').toLowerCase());
+                changed = true;
+              }
+            }
+            if (changed) part.passageHtml = doc.body.innerHTML;
+          } catch (e) {}
+        }
+        if (Array.isArray(part.imagePaths) && part.imagePaths.length) {
+          const resolved = [];
+          for (const imgPath of part.imagePaths) {
+            const norm = normalizeMediaPath(imgPath).toLowerCase();
+            const base = (norm.split('/').pop() || '');
+            if (embeddedPaths.has(norm) || (base && embeddedPaths.has(base))) continue;
+            const dataUrl = await getImgUrl(imgPath);
+            if (dataUrl && !resolved.includes(dataUrl)) resolved.push(dataUrl);
+          }
+          if (resolved.length) part.imageDataUrls = resolved;
+        }
+      }
+    };
+
+    const jsonExamCount = files.filter(x => /\.json$/i.test(x.file.name || '')).length;
 
     for (let i = 0; i < files.length; i++) {
       const { file, rel } = files[i];
       const baseName = file.name.replace(/\.[^.]+$/, '');
       const jsonDir = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : '';
       try {
+        let handledAsFullTestDirect = false;
         if (kind === 'fulltest') {
-          const res = await handleFullTestFileUpload(file, { batchMode: true, strategy });
-          recordResult(file.name, res);
-        } else {
+          const probeText = (await extractRawTextFromFile(file)).trim();
+          let isStrictFullBundle = true;
+          if (probeText.startsWith('{') || probeText.startsWith('[')) {
+            try {
+              const pObj = JSON.parse(probeText);
+              const first = Array.isArray(pObj) ? pObj[0] : pObj;
+              if (first && !(first.listening && first.reading && first.writing) && (first.sections || first.parts || first.passages || Array.isArray(pObj?.tests))) {
+                isStrictFullBundle = false;
+              }
+            } catch (e) {}
+          }
+          if (isStrictFullBundle) {
+            handledAsFullTestDirect = true;
+            const res = await handleFullTestFileUpload(file, { batchMode: true, strategy });
+            recordResult(file.name, res);
+          }
+        }
+        if (!handledAsFullTestDirect) {
           const rawText = (await extractRawTextFromFile(file)).trim();
           let handledAsJson = false;
 
@@ -21225,6 +21995,8 @@ ${numberedScript}`;
               }
               if (isFullTestBundle || adaptedAll.length) {
                 handledAsJson = true;
+                const listeningInFile = adaptedAll.filter(x => String(x.module || '').toLowerCase() === 'listening').length;
+                const estLisCount = Math.max(listeningInFile, jsonExamCount > 2 ? jsonExamCount : 1);
                 for (let j = 0; j < adaptedAll.length; j++) {
                   const obj = adaptedAll[j];
                   const catRow = obj.id && catalogMap[obj.id];
@@ -21241,7 +22013,8 @@ ${numberedScript}`;
                     durationMinutes: obj.durationMinutes || (normMod === 'listening' ? 32 : (normMod === 'speaking' ? 15 : 60)),
                     isBuiltin: false
                   }, obj, { isBuiltin: false });
-                  if (normMod === 'listening') await attachMatchedZipAudio(testToSave, jsonDir);
+                  if (normMod === 'listening') await attachMatchedZipAudio(testToSave, jsonDir, estLisCount);
+                  if (normMod === 'reading' || normMod === 'listening') await attachMatchedZipImages(testToSave, jsonDir);
                   const res = saveSingleBatchTestObj(testToSave, { strategy });
                   recordResult(adaptedAll.length > 1 ? `${file.name} (#${j + 1})` : file.name, res);
                 }
@@ -21709,7 +22482,16 @@ ${numberedScript}`;
           showImportPreview(parsed);
           return;
         }
-        showToast('File JSON thiếu mảng "parts" hợp lệ. Hãy kiểm tra lại định dạng mẫu .JSON.', 'error');
+        const adaptedSingle = typeof adaptExternalIeltsJson === 'function' ? adaptExternalIeltsJson(rawParsed, fallbackTitle) : [];
+        if (adaptedSingle.length > 0) {
+          const item = Object.assign({}, adaptedSingle[0], { isBuiltin: false });
+          const srcInpVal = (document.getElementById('imp-file-source')?.value || '').trim();
+          if (srcInpVal) item.source = srcInpVal;
+          if (state.importedAudioUrl && !item.audioUrl) item.audioUrl = state.importedAudioUrl;
+          showImportPreview(item);
+          return;
+        }
+        showToast('File JSON thiếu mảng "parts" hoặc "sections" hợp lệ. Hãy kiểm tra lại định dạng mẫu .JSON.', 'error');
         return;
       } catch (e) {
         showToast('Lỗi cú pháp JSON: ' + (e.message || 'File JSON không hợp lệ'), 'error');
@@ -23982,6 +24764,23 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     });
 
     rightPane.addEventListener('change', e => {
+      // Single-question multi-select checkboxes (e.g. IELTS-OPEN mcq_multi)
+      const multiSingle = e.target.closest('[data-q-multi-single]');
+      if (multiSingle) {
+        const qId = parseInt(multiSingle.dataset.qMultiSingle, 10);
+        const maxSel = parseInt(multiSingle.dataset.maxSel || '2', 10) || 2;
+        const checkedBoxes = [...rightPane.querySelectorAll(`[data-q-multi-single="${qId}"]:checked`)];
+        if (checkedBoxes.length > maxSel) {
+          multiSingle.checked = false;
+          return;
+        }
+        state.answers[qId] = checkedBoxes.map(b => b.value).sort().join(',');
+        state.activeQuestionId = qId;
+        renderInsperaBottomNav();
+        if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+        return;
+      }
+
       // Multi-select checkboxes (Choose TWO letters)
       const multi = e.target.closest('[data-multi-group]');
       if (multi) {
@@ -26256,6 +27055,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
                       </td>
                       <td class="px-3.5 py-3 text-center whitespace-nowrap">
                         ${stu.targetBand ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300/70 text-amber-800 text-[11px] font-bold">Band ${Number(stu.targetBand).toFixed(1)}</span>` : '<span class="text-[11px] text-slate-400">--</span>'}
+                        ${stu.targetExamDate && formatTargetExamDateInfo(stu.targetExamDate) ? `<div class="text-[10px] text-sky-700 font-semibold mt-0.5">Thi ${formatTargetExamDateInfo(stu.targetExamDate).formatted}</div>` : ''}
                       </td>
                       <td class="px-3.5 py-3 min-w-[135px]">
                         <div class="flex items-center justify-between text-[11px] mb-1">
@@ -30235,6 +31035,27 @@ service cloud.firestore {
       if (saved !== null) showToast(`Đã cập nhật Target Band ${saved.toFixed(1)}!`, 'success');
     });
   });
+  document.getElementById('btn-hist-save-exam-date')?.addEventListener('click', () => {
+    const val = document.getElementById('hist-target-date-input')?.value || '';
+    const saved = setCurrentUserTargetExamDate(val);
+    if (saved === undefined) {
+      showToast('Vui lòng chọn ngày thi hợp lệ.', 'error');
+      return;
+    }
+    document.getElementById('hist-target-editor')?.classList.add('hidden');
+    if (saved) {
+      const info = formatTargetExamDateInfo(saved);
+      showToast(`Đã lưu ngày thi dự kiến ${info.formatted}!`, 'success');
+    } else {
+      showToast('Đã xóa ngày thi dự kiến.', 'info');
+    }
+  });
+  document.getElementById('btn-hist-clear-exam-date')?.addEventListener('click', () => {
+    setCurrentUserTargetExamDate('');
+    const inp = document.getElementById('hist-target-date-input');
+    if (inp) inp.value = '';
+    showToast('Đã xóa ngày thi dự kiến.', 'info');
+  });
   document.getElementById('hist-student-select')?.addEventListener('change', e => {
     state.histStudentFilter = e.target.value || 'all';
     renderHistory();
@@ -33345,6 +34166,7 @@ service cloud.firestore {
 
   function showTeachSubView(sub, pushHist = true) {
     closeAllCornerPanels();
+    try { window.getSelection()?.removeAllRanges(); } catch (e) {}
     if (!state.currentUser || state.currentUser.role !== 'manager') return;
     clearAllTeachExamAnnots();
     state.teachExamMode = false;
@@ -33369,6 +34191,11 @@ service cloud.firestore {
     }
     if (pushHist && typeof pushNavSnapshot === 'function') pushNavSnapshot();
   }
+  document.getElementById('view-teach')?.addEventListener('mousedown', e => {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest('input, textarea, [contenteditable="true"], .td-text-content')) return;
+    try { window.getSelection()?.removeAllRanges(); } catch (err) {}
+  });
 
   function openTeachHome(pushHist = true) { showTeachSubView('home', pushHist); }
   function openTeachExams(pushHist = true) { showTeachSubView('exams', pushHist); }

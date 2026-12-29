@@ -254,6 +254,79 @@ test('adaptExternalIeltsJson converts OpenIeltsTest JSON into IELvo format', () 
   assert.equal(core.checkAnswer('animals', adapted[0].parts[0].blocks[0].questions[1].answer), true);
 });
 
+test('adaptExternalIeltsJson handles snake_case IELTS-OPEN Reading JSON with rich HTML & mixed question types', () => {
+  const raw = {
+    id: 'snake-r1',
+    skill: 'reading',
+    title: 'Reef Fish Study',
+    sections: [{
+      section_number: 1,
+      title: 'Passage 1',
+      instructions: 'Questions 1-3',
+      passage_html: '<h2>Reef Fish</h2><p>Coral reefs shelter fish.</p><table><tr><th>Zone</th><th>Count</th></tr><tr><td>Shallow</td><td>42</td></tr></table><script>evil()</script>',
+      image_paths: ['media/reef-map.png'],
+      questions: [
+        { number: 1, question_type: 'TRUE_FALSE_NOT_GIVEN', prompt: 'Coral reefs shelter fish.', options: [], metadata: { explanation: 'Paragraph 1 confirms.' } },
+        { number: 2, question_type: 'FILL_IN_THE_BLANK', prompt: 'Shallow zone count is ___.', options: [] },
+        { number: 3, question_type: 'MULTIPLE_CHOICE_MANY', prompt: 'Choose TWO factors.', options: ['A. Light', 'B. Depth', 'C. Noise'] }
+      ]
+    }],
+    answers: { '1': 'TRUE', '2': '42', '3': ['A', 'C'] },
+    media_files: [{ local_path: 'media/reef-map.png', media_type: 'image' }]
+  };
+  const adapted = core.adaptExternalIeltsJson(raw, 'fallback');
+  assert.equal(adapted.length, 1);
+  assert.equal(adapted[0].module, 'reading');
+  const part = adapted[0].parts[0];
+  assert.match(part.passageHtml, /<table>/);
+  assert.doesNotMatch(part.passageHtml, /<script>/);
+  assert.equal(part.paragraphs.length, 0, 'Rich HTML should keep paragraphs empty so passageHtml renders directly');
+  assert.deepEqual(part.imagePaths, ['media/reef-map.png']);
+  assert.equal(part.blocks[0].kind, 'standard_list');
+  assert.equal(part.blocks[0].questions[0].prompt, 'Coral reefs shelter fish.');
+  assert.equal(part.blocks[0].questions[0].type, 'tfng');
+  assert.equal(part.blocks[0].questions[2].type, 'multi_select');
+  assert.equal(core.checkAnswer('C,A', part.blocks[0].questions[2].answer, true), true);
+  assert.equal(adapted[0].mediaFiles.length, 1);
+});
+
+test('adaptExternalIeltsJson handles snake_case IELTS-OPEN Listening JSON with audio_path, audio_script & array answers', () => {
+  const raw = {
+    id: 'snake-l1',
+    exam_skill: 'listening',
+    exam_title: 'Harbour Tour Booking',
+    duration_minutes: 30,
+    sections: [{
+      part_number: 1,
+      heading: 'Part 1: Tour Notes',
+      direction: 'Questions 1-2',
+      passage_html: '<p>Harbour tour meets at {{1}}.</p>',
+      audio_path: 'media/part1.wav',
+      audio_script: 'Guide: Welcome to the harbour tour.\nVisitor: Thank you.',
+      questions: [
+        { number: 1, type: 'completion', question: 'Meeting point: ____' },
+        { number: 2, type: 'single_choice', stem: 'Departure time?', options: [{ label: 'A', text: '9am' }, { label: 'B', text: '10am' }] }
+      ]
+    }],
+    answer_key: [
+      { number: 1, answer: 'Pier 4' },
+      { number: 2, correct_answer: 'B' }
+    ]
+  };
+  const adapted = core.adaptExternalIeltsJson(raw, 'fallback');
+  assert.equal(adapted.length, 1);
+  assert.equal(adapted[0].module, 'listening');
+  assert.equal(adapted[0].durationMinutes, 30);
+  const part = adapted[0].parts[0];
+  assert.equal(part.audioPath, 'media/part1.wav');
+  assert.equal(part.transcript.length, 2);
+  assert.equal(part.blocks[0].kind, 'standard_list');
+  assert.equal(part.blocks[0].questions[0].answer, 'Pier 4');
+  assert.equal(part.blocks[0].questions[1].type, 'mcq');
+  assert.equal(part.blocks[0].questions[1].answer, 'B');
+  assert.deepEqual(part.blocks[0].questions[1].options, ['A. 9am', 'B. 10am']);
+});
+
 test('formatStorageError returns Vietnamese guidance for QuotaExceededError', () => {
   const err = Object.assign(new Error('storage quota exceeded'), { name: 'QuotaExceededError' });
   const msg = core.formatStorageError(err);
