@@ -6501,6 +6501,35 @@ Write ONE WORD ONLY for each answer.</div>
     </div>
   </div>
 
+  <!-- WRITING MODE PICKER MODAL (Exam Countdown vs Practice Count-Up) -->
+  <div id="modal-writing-mode" class="hidden fixed inset-0 z-[180] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 class="text-sm font-bold text-slate-900">Chọn chế độ làm bài Writing</h3>
+          <p id="wr-mode-modal-subtitle" class="text-[11px] text-slate-500 mt-0.5 truncate max-w-[300px]">Chọn hình thức luyện viết phù hợp</p>
+        </div>
+        <button type="button" id="btn-close-wr-mode-modal" class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold text-base">×</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 gap-3">
+        <button type="button" id="btn-pick-wr-practice" class="text-left p-4 rounded-xl border-2 border-emerald-200 bg-emerald-50/50 hover:border-emerald-500 hover:bg-emerald-50 transition group cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 group-hover:text-emerald-700">Chế độ Luyện tập</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Không giới hạn</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Không đếm ngược, không tự nộp bài. Đồng hồ sẽ đếm tổng thời gian thực tế bạn dành để viết bài.</p>
+        </button>
+        <button type="button" id="btn-pick-wr-exam" class="text-left p-4 rounded-xl border-2 border-red-200 bg-red-50/40 hover:border-red-500 hover:bg-red-50 transition group cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-slate-900 group-hover:text-red-700">Chế độ Phòng thi</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">Chuẩn thi thật</span>
+          </div>
+          <p id="wr-mode-exam-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">Đồng hồ đếm ngược chuẩn thi thật (60 phút Full / 20 phút Task 1 / 40 phút Task 2), tự động nộp bài khi hết giờ.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- =========================================================
        VIEW 4: DEDICATED EXAM RESULTS SCREEN (ALL 4 SKILLS)
        ========================================================= -->
@@ -7309,6 +7338,33 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
 
         <!-- BOTTOM SCORING SECTION (AT THE VERY END) -->
         <div id="wr-bottom-scoring" class="p-4 sm:p-5 bg-slate-50 space-y-3 shrink-0">
+          <!-- Teacher AI Grading Panel (Manager-only, unlimited) -->
+          <div id="wr-rev-ai-panel" class="manager-only rounded-xl border border-indigo-200 bg-gradient-to-r from-indigo-50/80 via-white to-sky-50/70 p-3.5 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wide">AI Examiner v4.1</span>
+                <span class="font-bold text-slate-900">Chấm chữa AI cho giáo viên (Không giới hạn)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="btn-wr-rev-ai-grade" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition cursor-pointer">Chấm bằng AI</button>
+                <button type="button" id="btn-wr-rev-push-gemini" class="px-3 py-1.5 rounded-lg border border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-800 font-semibold transition cursor-pointer">Đẩy qua Gemini</button>
+                <button type="button" id="btn-wr-rev-apply-ai-scores" class="hidden px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition cursor-pointer">Áp dụng điểm AI</button>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="wr-rev-send-ai-chk" class="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">
+              <span>Gửi kết quả chấm AI cho học viên (bỏ tích nếu chỉ lưu tham khảo nội bộ)</span>
+            </label>
+            <div id="wr-rev-ai-report" class="space-y-2"></div>
+          </div>
+          <!-- Student read-only AI report (shown only when teacher enables sendAiToStudent) -->
+          <div id="wr-rev-student-ai-view" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase">Nhận xét AI</span>
+              <span class="font-bold text-slate-900">Báo cáo chấm AI được giáo viên gửi kèm</span>
+            </div>
+            <div id="wr-rev-student-ai-body" class="space-y-2"></div>
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Chấm điểm 4 tiêu chí &amp; Nhận xét tổng quan</span>
             <span id="wr-rev-overall-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Overall: --</span>
@@ -7425,6 +7481,31 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
           </div>
         </div>
         <div class="lg:col-span-4 space-y-4">
+          <!-- Teacher AI Grading Panel (Manager-only, unlimited) -->
+          <div id="sp-rev-ai-panel" class="manager-only rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-emerald-50/50 p-3.5 space-y-2.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wide">AI Examiner v4.1</span>
+              <span class="text-[11px] font-bold text-slate-800">Không giới hạn lượt</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-sp-rev-ai-grade" class="flex-1 min-w-[110px] px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition cursor-pointer">Chấm bằng AI</button>
+              <button type="button" id="btn-sp-rev-push-gemini" class="flex-1 min-w-[110px] px-3 py-1.5 rounded-lg border border-indigo-300 bg-white hover:bg-indigo-50 text-indigo-800 font-semibold transition cursor-pointer">Đẩy qua Gemini</button>
+            </div>
+            <button type="button" id="btn-sp-rev-apply-ai-scores" class="hidden w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold transition cursor-pointer">Áp dụng điểm AI vào 4 tiêu chí</button>
+            <label class="inline-flex items-start gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="sp-rev-send-ai-chk" class="mt-0.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">
+              <span>Gửi kết quả chấm AI cho học viên</span>
+            </label>
+            <div id="sp-rev-ai-report" class="space-y-2 max-h-64 overflow-y-auto custom-scroll"></div>
+          </div>
+          <!-- Student read-only AI report (shown only when teacher enables sendAiToStudent) -->
+          <div id="sp-rev-student-ai-view" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/40 p-3.5 space-y-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase">Nhận xét AI</span>
+              <span class="font-bold text-slate-900">Báo cáo chấm AI kèm theo</span>
+            </div>
+            <div id="sp-rev-student-ai-body" class="space-y-2 max-h-72 overflow-y-auto custom-scroll"></div>
+          </div>
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Điểm chấm Speaking</span>
@@ -8585,7 +8666,8 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     UI_THEME: 'lexi_mock_ui_theme_v1',
     EXAM_DRAFTS: 'lexi_mock_exam_drafts_v1',
     VOCAB_ASSIGNMENTS: 'lexi_mock_vocab_assigns_v1',
-    VOCAB_PROGRESS: 'lexi_mock_vocab_progress_v1'
+    VOCAB_PROGRESS: 'lexi_mock_vocab_progress_v1',
+    TEST_RENAMES: 'lexi_mock_test_renames_v1'
   };
 
   const CLOUD_COLLECTION = (() => {
@@ -8604,6 +8686,8 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     [STORAGE_KEYS.DELETED_BUILTINS]: 'deleted_builtins',
     [STORAGE_KEYS.DELETED_IDS]: 'deleted_ids',
     [STORAGE_KEYS.HISTORY]: 'history',
+    [STORAGE_KEYS.SETTINGS]: 'ai_settings',
+    [STORAGE_KEYS.TEST_RENAMES]: 'test_renames',
     [STORAGE_KEYS.USERS]: 'users',
     [STORAGE_KEYS.CLASSES]: 'classes',
     [STORAGE_KEYS.ASSIGNMENTS]: 'assignments',
@@ -8846,10 +8930,17 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     } catch (e) {}
   }
 
+  function canPushCloudKey(key) {
+    if (key === STORAGE_KEYS.SETTINGS || key === STORAGE_KEYS.TEST_RENAMES) {
+      return Boolean(state && state.currentUser && state.currentUser.role === 'manager');
+    }
+    return true;
+  }
+
   function safeSet(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
-      if (!_cloudPulling && CLOUD_SYNC_KEY_MAP[key]) {
+      if (!_cloudPulling && CLOUD_SYNC_KEY_MAP[key] && canPushCloudKey(key)) {
         markKeyPendingSync(key);
         if (_cloudConnected && navigator.onLine) {
           scheduleCloudPushKey(key, value);
@@ -9705,6 +9796,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     hubTab: 'home',
     histStudentFilter: 'all',
     classroomGradingFilter: 'pending_ws',
+    classroomGradingClassFilter: 'all',
     moduleFilter: 'all',
     libraryMode: 'full',
     libSearch: '',
@@ -9719,6 +9811,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     strictExamMode: false,
     listeningMode: 'practice', // 'practice' (pause + speed) | 'exam' (no pause, 1.0x)
     speakingMode: 'practice', // 'practice' | 'exam'
+    writingMode: 'exam', // 'exam' (countdown) | 'practice' (count-up stopwatch)
     tabSwitches: 0,
     partSeconds: {},
     speakingFlowMode: false,
@@ -11811,12 +11904,15 @@ ${numberedScript}`;
       (Array.isArray(customTests) ? customTests : []).forEach(t => putTest(t, true));
     }
 
-    const baseTests = Array.from(mergedMap.values()).sort((a, b) => {
+    const baseTestsRaw = Array.from(mergedMap.values()).sort((a, b) => {
       const ba = extractBookSortNumSafe(`${a?.source || ''} ${a?.title || ''} ${a?.id || ''}`);
       const bb = extractBookSortNumSafe(`${b?.source || ''} ${b?.title || ''} ${b?.id || ''}`);
       if (ba !== bb) return bb - ba;
       return compareTestsInBookAsc(a, b);
     });
+
+    const renameMap = getTestRenamesMap();
+    const baseTests = baseTestsRaw.map(t => applyRenamesToTest(t, renameMap));
 
     const activeBuiltinFts = demoOnly ? BUILTIN_FULLTESTS.slice() : [];
     const customFullTests = demoOnly ? [] : safeGet(STORAGE_KEYS.FULLTESTS, []);
@@ -11830,14 +11926,261 @@ ${numberedScript}`;
       return compareTestsInBookAsc(a, b);
     });
     state.tests = [...baseTests, ...extraVirtualTests];
-    state.fullTests = [...autoFts, ...savedFts];
+    state.fullTests = [...autoFts, ...savedFts].map(ft => {
+      const ftNewTitle = renameMap.fulltests && renameMap.fulltests[ft.id];
+      return ftNewTitle ? Object.assign({}, ft, { title: ftNewTitle }) : ft;
+    });
     if (!state.fullTests.some(f => f.id === state.activeFullTestId)) {
       state.activeFullTestId = state.fullTests[0]?.id || '';
     }
   }
 
+  function getTestRenamesMap() {
+    const raw = safeGet(STORAGE_KEYS.TEST_RENAMES, null);
+    if (!raw || typeof raw !== 'object') {
+      return { books: {}, tests: {}, parts: {}, fulltests: {}, updatedAt: 0 };
+    }
+    return {
+      books: (raw.books && typeof raw.books === 'object') ? Object.assign({}, raw.books) : {},
+      tests: (raw.tests && typeof raw.tests === 'object') ? Object.assign({}, raw.tests) : {},
+      parts: (raw.parts && typeof raw.parts === 'object') ? Object.assign({}, raw.parts) : {},
+      fulltests: (raw.fulltests && typeof raw.fulltests === 'object') ? Object.assign({}, raw.fulltests) : {},
+      updatedAt: Number(raw.updatedAt || 0) || 0
+    };
+  }
+
+  function saveTestRenamesMap(map) {
+    const clean = Object.assign({ books: {}, tests: {}, parts: {}, fulltests: {} }, map || {}, { updatedAt: Date.now() });
+    safeSet(STORAGE_KEYS.TEST_RENAMES, clean);
+    return clean;
+  }
+
+  function applyRenamesToTest(rawTest, renameMap) {
+    if (!rawTest || typeof rawTest !== 'object') return rawTest;
+    const map = renameMap || getTestRenamesMap();
+    const origSource = rawTest._origSource !== undefined ? rawTest._origSource : (rawTest.source || '');
+    const origBook = rawTest._origBook !== undefined ? rawTest._origBook : (typeof extractCollectionName === 'function' ? extractCollectionName(origSource) : '');
+    let next = rawTest;
+    const cloneIfNeeded = () => {
+      if (next === rawTest) next = Object.assign({}, rawTest, { _origSource: origSource, _origBook: origBook });
+    };
+    const bookOverride = (map.books && origBook && map.books[origBook]) ? String(map.books[origBook]).trim() : '';
+    if (bookOverride && origSource) {
+      cloneIfNeeded();
+      next._customBook = bookOverride;
+      if (origSource === origBook) {
+        next.source = bookOverride;
+      } else if (origSource.startsWith(origBook)) {
+        next.source = bookOverride + origSource.slice(origBook.length);
+      } else {
+        const dashIdx = origSource.indexOf(' - ');
+        next.source = dashIdx >= 0 ? `${bookOverride}${origSource.slice(dashIdx)}` : bookOverride;
+      }
+    }
+    const testOverride = map.tests && map.tests[rawTest.id] ? String(map.tests[rawTest.id]).trim() : '';
+    if (testOverride) {
+      cloneIfNeeded();
+      next.title = testOverride;
+      if (next.module === 'writing' || next.promptTitle) next.promptTitle = testOverride;
+      next._customTitle = testOverride;
+    }
+    if (Array.isArray(rawTest.parts) && map.parts) {
+      let partChanged = false;
+      const nextParts = rawTest.parts.map((p, idx) => {
+        if (!p) return p;
+        const pKey = `${rawTest.id}::${p.id || idx}`;
+        const pIdxKey = `${rawTest.id}::idx_${idx}`;
+        const pNew = String(map.parts[pKey] || map.parts[pIdxKey] || '').trim();
+        if (!pNew) return p;
+        partChanged = true;
+        return Object.assign({}, p, { _customTitle: pNew, title: pNew, passageTitle: pNew });
+      });
+      if (partChanged) {
+        cloneIfNeeded();
+        next.parts = nextParts;
+      }
+    }
+    return next;
+  }
+
+  function renameTestBook(oldBook, newBook) {
+    const cleanOld = String(oldBook || '').trim();
+    const cleanNew = String(newBook || '').trim();
+    if (!cleanOld || !cleanNew || cleanOld === cleanNew) return false;
+    const map = getTestRenamesMap();
+    // Resolve original key if this book was already renamed once
+    let targetOrigKey = cleanOld;
+    for (const [origK, mappedV] of Object.entries(map.books)) {
+      if (mappedV === cleanOld) { targetOrigKey = origK; break; }
+    }
+    map.books[targetOrigKey] = cleanNew;
+    saveTestRenamesMap(map);
+    // Also update matching custom tests persisted in STORAGE_KEYS.TESTS
+    const customTests = safeGet(STORAGE_KEYS.TESTS, []);
+    if (Array.isArray(customTests)) {
+      let changed = false;
+      customTests.forEach(ct => {
+        const coll = typeof extractCollectionName === 'function' ? extractCollectionName(ct.source || '') : '';
+        if (coll === cleanOld) {
+          ct.source = ct.source === cleanOld ? cleanNew : (ct.source.startsWith(cleanOld) ? cleanNew + ct.source.slice(cleanOld.length) : cleanNew);
+          changed = true;
+        }
+      });
+      if (changed) safeSet(STORAGE_KEYS.TESTS, customTests);
+    }
+    if (state.libActiveBook === cleanOld) state.libActiveBook = cleanNew;
+    if (state.libCollection === cleanOld) state.libCollection = cleanNew;
+    reloadStateTests();
+    renderLibrary(true);
+    showToast(`Đã đổi tên bộ đề thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function renameTestItem(testId, newTitle, partIdx = null) {
+    const cleanNew = String(newTitle || '').trim();
+    if (!testId || !cleanNew) return false;
+    const map = getTestRenamesMap();
+    const testObj = state.tests.find(t => t.id === testId);
+    if (partIdx !== null && partIdx !== undefined && !isNaN(Number(partIdx))) {
+      const pIdx = Number(partIdx);
+      const part = testObj && Array.isArray(testObj.parts) ? testObj.parts[pIdx] : null;
+      const pKey = `${testId}::${(part && part.id) || `idx_${pIdx}`}`;
+      map.parts[pKey] = cleanNew;
+      if (testObj && testObj.parts && testObj.parts.length === 1) map.tests[testId] = cleanNew;
+    } else {
+      map.tests[testId] = cleanNew;
+    }
+    saveTestRenamesMap(map);
+    // Also update custom test directly if present
+    const customTests = safeGet(STORAGE_KEYS.TESTS, []);
+    if (Array.isArray(customTests)) {
+      const ct = customTests.find(x => x.id === testId);
+      if (ct) {
+        if (partIdx !== null && partIdx !== undefined && !isNaN(Number(partIdx)) && Array.isArray(ct.parts) && ct.parts[Number(partIdx)]) {
+          ct.parts[Number(partIdx)].title = cleanNew;
+          ct.parts[Number(partIdx)].passageTitle = cleanNew;
+          ct.parts[Number(partIdx)]._customTitle = cleanNew;
+        } else {
+          ct.title = cleanNew;
+          if (ct.module === 'writing' || ct.promptTitle) ct.promptTitle = cleanNew;
+          ct._customTitle = cleanNew;
+        }
+        safeSet(STORAGE_KEYS.TESTS, customTests);
+      }
+    }
+    reloadStateTests();
+    renderLibrary(true);
+    showToast(`Đã đổi tên đề thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function renameFullTestItem(ftId, newTitle) {
+    const cleanNew = String(newTitle || '').trim();
+    if (!ftId || !cleanNew) return false;
+    const map = getTestRenamesMap();
+    map.fulltests[ftId] = cleanNew;
+    saveTestRenamesMap(map);
+    const customFts = safeGet(STORAGE_KEYS.FULLTESTS, []);
+    if (Array.isArray(customFts)) {
+      const ft = customFts.find(x => x.id === ftId);
+      if (ft) {
+        ft.title = cleanNew;
+        safeSet(STORAGE_KEYS.FULLTESTS, customFts);
+      }
+    }
+    reloadStateTests();
+    renderLibrary(true);
+    showToast(`Đã đổi tên bộ Full Test thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function renameMaterialSet(oldSetName, newSetName) {
+    const cleanOld = String(oldSetName || '').trim();
+    const cleanNew = String(newSetName || '').trim();
+    if (!cleanOld || !cleanNew || cleanOld === cleanNew) return false;
+    const list = getMaterials();
+    let changed = 0;
+    const now = Date.now();
+    list.forEach(m => {
+      if (getMatSetName(m) === cleanOld) {
+        m.setName = cleanNew;
+        m.updatedAt = now;
+        changed++;
+      }
+    });
+    if (!changed) return false;
+    saveMaterials(list);
+    if (_matActiveSet === cleanOld) _matActiveSet = cleanNew;
+    if (typeof _tmState !== 'undefined' && _tmState && _tmState.activeSet === cleanOld) _tmState.activeSet = cleanNew;
+    if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
+    if (typeof renderTeachMaterials === 'function' && !document.getElementById('teach-materials')?.classList.contains('hidden')) renderTeachMaterials();
+    showToast(`Đã đổi tên bộ tài liệu thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function renameMaterialItem(matId, newTitle) {
+    const cleanNew = String(newTitle || '').trim();
+    if (!matId || !cleanNew) return false;
+    const list = getMaterials();
+    const item = list.find(x => x.id === matId);
+    if (!item || item.title === cleanNew) return false;
+    item.title = cleanNew;
+    item.updatedAt = Date.now();
+    saveMaterials(list);
+    if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
+    if (typeof renderTeachMaterials === 'function' && !document.getElementById('teach-materials')?.classList.contains('hidden')) renderTeachMaterials();
+    showToast(`Đã đổi tên tài liệu thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function startInlineRename(targetEl, initialText, onCommit) {
+    if (!targetEl || targetEl.dataset.renaming === '1') return;
+    if (!state.currentUser || state.currentUser.role !== 'manager') return;
+    targetEl.dataset.renaming = '1';
+    const origHtml = targetEl.innerHTML;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.value = String(initialText || '').trim();
+    input.className = 'inline-rename-input w-full px-2 py-0.5 rounded-lg border-2 border-blue-500 bg-white text-slate-900 font-bold text-sm focus:outline-none shadow-sm';
+    let finished = false;
+    const cleanup = () => {
+      delete targetEl.dataset.renaming;
+    };
+    const cancel = () => {
+      if (finished) return;
+      finished = true;
+      targetEl.innerHTML = origHtml;
+      cleanup();
+    };
+    const commit = () => {
+      if (finished) return;
+      finished = true;
+      const val = input.value.trim();
+      cleanup();
+      if (!val || val === String(initialText || '').trim()) {
+        targetEl.innerHTML = origHtml;
+        return;
+      }
+      const ok = onCommit(val);
+      if (!ok) targetEl.innerHTML = origHtml;
+    };
+    ['click', 'dblclick', 'mousedown', 'pointerdown'].forEach(ev => {
+      input.addEventListener(ev, e => e.stopPropagation());
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); commit(); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+    });
+    input.addEventListener('blur', commit);
+    targetEl.innerHTML = '';
+    targetEl.appendChild(input);
+    input.focus();
+    input.select();
+  }
+
   function getSinglePartDisplayTitle(test, part, idx) {
     if (!part) return test.title || '';
+    if (part._customTitle) return String(part._customTitle).trim();
     if (test.module === 'reading') {
       return (part.passageTitle || part.title || `Passage ${idx + 1}`).trim();
     }
@@ -13621,10 +13964,10 @@ ${numberedScript}`;
     }
     const testsForMod = state.tests.filter(t => mod === 'all' || t.module === mod);
 
-    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading' || t.module === 'writing').map(t => extractCollectionName(t.source)))].sort(compareBookNamesDesc);
+    const collections = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading' || t.module === 'writing').map(t => (t._customBook || extractCollectionName(t.source))))].sort(compareBookNamesDesc);
     const lrTypes = [...new Set(testsForMod.filter(t => t.module === 'listening' || t.module === 'reading').flatMap(t => getTestQuestionTypeTags(t)))];
     const wrTypes = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => (t.parts || []).map(p => detectWritingTaskType(p))))];
-    const wrTopics = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => [t.topic, ...(t.parts || []).map(p => inferTopicFromText(p.instructions || ''))]).filter(Boolean))];
+    const wrTopics = [...new Set(testsForMod.filter(t => t.module === 'writing').flatMap(t => (t.parts || []).filter(p => p.taskNum === 2 || p.id === 'wt2' || /\b2\b/.test(p.label || '') || (p.minWords && p.minWords >= 200)).map(p => classifyWritingTask2Topic(p.instructions || '', t.topic))).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     const spTopics = [...new Set(testsForMod.filter(t => t.module === 'speaking').flatMap(t => (t.parts || []).map(p => inferSpeakingPartTopic(p, t.topic))).filter(Boolean))];
 
     let html = `
@@ -13698,11 +14041,156 @@ ${numberedScript}`;
 
   }
 
+  const _wrChartThumbCache = new Map();
+  let _wrChartObserver = null;
+
+  function hydrateLazyWritingCharts(container) {
+    if (!container) return;
+    const placeholders = Array.from(container.querySelectorAll('[data-lazy-wr-chart]'));
+    if (!placeholders.length) return;
+    if (_wrChartObserver) {
+      try { _wrChartObserver.disconnect(); } catch (e) {}
+      _wrChartObserver = null;
+    }
+
+    const queue = [];
+    const queuedSet = new Set();
+    let activeCount = 0;
+    const MAX_CONCURRENT = 4;
+
+    const injectChartIntoEl = (el, src) => {
+      if (!el || !el.isConnected) return;
+      if (!src) {
+        el.remove();
+        return;
+      }
+      if (String(src).trim().startsWith('<svg')) {
+        el.className = 'rounded-lg border border-slate-200 bg-slate-50/70 p-1.5 max-h-36 overflow-hidden flex items-center justify-center [&>svg]:max-h-32 [&>svg]:w-auto';
+        el.innerHTML = src;
+      } else {
+        el.className = 'rounded-lg border border-slate-200 bg-slate-50/70 p-1 max-h-36 overflow-hidden flex items-center justify-center';
+        el.innerHTML = `<img src="${src}" alt="Task 1 chart" loading="lazy" class="max-h-32 w-auto object-contain" />`;
+      }
+      el.removeAttribute('data-lazy-wr-chart');
+    };
+
+    const pump = () => {
+      while (activeCount < MAX_CONCURRENT && queue.length) {
+        const el = queue.shift();
+        if (!el || !el.isConnected) continue;
+        const key = el.dataset.lazyWrChart || '';
+        const packUrl = el.dataset.packUrl || '';
+        const [testId, pIdxStr] = key.split('::');
+        const partIdx = parseInt(pIdxStr, 10) || 0;
+        if (_wrChartThumbCache.has(key)) {
+          injectChartIntoEl(el, _wrChartThumbCache.get(key));
+          continue;
+        }
+        activeCount++;
+        const loadPromise = (async () => {
+          const testObj = state.tests.find(t => t.id === testId);
+          let loadedPart = null;
+          if (packUrl) {
+            const resp = await fetch(packUrl);
+            if (resp.ok) {
+              const json = await resp.json();
+              loadedPart = (json && Array.isArray(json.parts)) ? (json.parts[partIdx] || json.parts[0]) : null;
+            }
+          } else if (testObj && isTestStub(testObj) && typeof ensureFullTestLoaded === 'function') {
+            const full = await ensureFullTestLoaded(testObj, { silent: true });
+            loadedPart = (full && Array.isArray(full.parts)) ? (full.parts[partIdx] || full.parts[0]) : null;
+          }
+          const found = loadedPart ? (loadedPart.chartSvg || loadedPart.diagramSvg || loadedPart.visualSvg || loadedPart.chartImg || loadedPart.imageUrl || loadedPart.chartUrl || loadedPart.diagramImg || '') : '';
+          _wrChartThumbCache.set(key, found || '');
+          if (testObj && Array.isArray(testObj.parts) && testObj.parts[partIdx] && found) {
+            if (String(found).trim().startsWith('<svg')) testObj.parts[partIdx].chartSvg = found;
+            else testObj.parts[partIdx].chartImg = found;
+          }
+          return found;
+        })();
+        loadPromise
+          .then(found => injectChartIntoEl(el, found))
+          .catch(() => injectChartIntoEl(el, ''))
+          .finally(() => {
+            activeCount--;
+            pump();
+          });
+      }
+    };
+
+    const enqueue = el => {
+      const key = el.dataset.lazyWrChart || '';
+      if (!key) return;
+      if (_wrChartThumbCache.has(key)) {
+        injectChartIntoEl(el, _wrChartThumbCache.get(key));
+        return;
+      }
+      if (queuedSet.has(el)) return;
+      queuedSet.add(el);
+      queue.push(el);
+      pump();
+    };
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      _wrChartObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            _wrChartObserver?.unobserve(entry.target);
+            enqueue(entry.target);
+          }
+        });
+      }, { rootMargin: '300px' });
+      placeholders.forEach(el => _wrChartObserver.observe(el));
+    } else {
+      placeholders.forEach(enqueue);
+    }
+  }
+
+  function bindLibraryInlineRenames(container) {
+    if (!container || !state.currentUser || state.currentUser.role !== 'manager') return;
+    container.querySelectorAll('[data-rename-fulltest]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const ftId = el.dataset.renameFulltest;
+        const ft = state.fullTests.find(x => x.id === ftId);
+        if (!ft) return;
+        startInlineRename(el, ft.title || '', newTitle => renameFullTestItem(ftId, newTitle));
+      });
+    });
+    container.querySelectorAll('[data-rename-test]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const tid = el.dataset.renameTest;
+        const t = state.tests.find(x => x.id === tid);
+        if (!t) return;
+        const init = t.module === 'writing' ? getWritingDisplayTitle(t) : (t.title || '');
+        startInlineRename(el, init, newTitle => renameTestItem(tid, newTitle, null));
+      });
+    });
+    container.querySelectorAll('[data-rename-unit]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const [tid, pIdxStr] = (el.dataset.renameUnit || '').split('::');
+        const pIdx = parseInt(pIdxStr, 10);
+        const init = el.textContent.trim();
+        startInlineRename(el, init, newTitle => renameTestItem(tid, newTitle, pIdx));
+      });
+    });
+    container.querySelectorAll('[data-rename-book]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const oldBook = el.dataset.renameBook;
+        startInlineRename(el, oldBook, newBook => renameTestBook(oldBook, newBook));
+      });
+    });
+  }
+
   function renderLibrary(rebuildFilters = true) {
     renderStreakAndGoalBar();
     if (rebuildFilters) renderLibrarySubfilters();
     const container = document.getElementById('test-list-grid');
     const q = (state.libSearch || '').trim().toLowerCase();
+    const isMgr = Boolean(state.currentUser && state.currentUser.role === 'manager');
     const compIdx = getCurrentUserCompletionIndex();
     const badgeStyle = {
       reading: 'bg-blue-100 text-blue-800',
@@ -13752,7 +14240,7 @@ ${numberedScript}`;
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${originStyle[ft.origin] || 'bg-slate-100 text-slate-700'}">${originLabel[ft.origin] || 'Full Test'}</span>
                   </div>
-                  <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ft.title)}</h4>
+                  <h4 ${isMgr ? `data-rename-fulltest="${escapeHtml(ft.id)}" title="Nhấp đúp để đổi tên bộ đề"` : ''} class="font-bold text-slate-900 text-sm ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(ft.title)}</h4>
                   <div class="space-y-1 text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5 border border-slate-100">
                     <div class="truncate"><strong class="text-slate-800">Listening:</strong> ${escapeHtml(lLabel)}</div>
                     <div class="truncate"><strong class="text-slate-800">Reading:</strong> ${escapeHtml(rLabel)}</div>
@@ -13769,6 +14257,7 @@ ${numberedScript}`;
           }).join('')}
         </div>
       `;
+      bindLibraryInlineRenames(container);
       return;
     }
 
@@ -13786,9 +14275,15 @@ ${numberedScript}`;
             </div>
             ${u.source ? `<span class="text-[11px] font-semibold text-slate-500 shrink-0">${escapeHtml(u.source)}</span>` : ''}
           </div>
-          ${u.headline ? `<h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(u.headline)}</h4>` : ''}
-          ${u.chartSvg ? `<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-1.5 max-h-36 overflow-hidden flex items-center justify-center [&>svg]:max-h-32 [&>svg]:w-auto">${u.chartSvg}</div>` : (u.chartImg ? `<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-1 max-h-36 overflow-hidden flex items-center justify-center"><img src="${u.chartImg}" alt="Task 1 chart" class="max-h-32 w-auto object-contain" /></div>` : '')}
-          ${u.preview ? `<p class="text-[11px] text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(u.preview)}</p>` : ''}
+          ${u.headline ? `<h4 ${isMgr ? `data-rename-unit="${escapeHtml(u.testId)}::${u.partIdx}" title="Nhấp đúp để đổi tên đề"` : ''} class="font-bold text-slate-900 text-sm leading-snug ${u.fullPreview ? '' : 'line-clamp-2'} ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(u.headline)}</h4>` : ''}
+          ${u.chartSvg
+            ? `<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-1.5 max-h-36 overflow-hidden flex items-center justify-center [&>svg]:max-h-32 [&>svg]:w-auto">${u.chartSvg}</div>`
+            : (u.chartImg
+              ? `<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-1 max-h-36 overflow-hidden flex items-center justify-center"><img src="${u.chartImg}" alt="Task 1 chart" loading="lazy" class="max-h-32 w-auto object-contain" /></div>`
+              : (u.hasLazyChart
+                ? `<div class="rounded-lg border border-slate-200 bg-slate-50/70 p-2 h-32 flex items-center justify-center text-[11px] text-slate-400" data-lazy-wr-chart="${escapeHtml(u.testId)}::${u.partIdx}" data-pack-url="${escapeHtml(u.packUrl || '')}">Đang tải biểu đồ...</div>`
+                : ''))}
+          ${u.preview ? `<p class="text-[11px] text-slate-600 leading-relaxed ${u.fullPreview ? 'whitespace-pre-line' : 'line-clamp-3'}">${escapeHtml(u.preview)}</p>` : ''}
           ${u.tags.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${u.tags.map(tg => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(tg)}</span>`).join('')}</div>` : ''}
         </div>
         <div class="flex items-center gap-2 pt-2.5 border-t border-slate-100">
@@ -13807,7 +14302,7 @@ ${numberedScript}`;
           const isDone = isUnitDoneByCurrentUser(t, idx, compIdx);
           if (state.libStatus === 'done' && !isDone) return;
           if (state.libStatus === 'todo' && isDone) return;
-          const coll = extractCollectionName(t.source);
+          const coll = (t._customBook || extractCollectionName(t.source));
           if (t.module === 'listening' || t.module === 'reading') {
             const pTags = getPartQuestionTypeTags(p, t.module);
             const pNum = idx + 1;
@@ -13838,13 +14333,26 @@ ${numberedScript}`;
             const isT2 = p.taskNum === 2 || p.id === 'wt2' || /\b2\b/.test(p.label || '') || (p.minWords && p.minWords >= 200);
             const taskNum = isT2 ? '2' : '1';
             const wType = detectWritingTaskType(p);
-            const wTopic = inferTopicFromText(p.instructions || '') || t.topic || '';
+            const wTopic = isT2 ? classifyWritingTask2Topic(p.instructions || '', t.topic) : '';
             if (state.libCollection !== 'all' && coll !== state.libCollection) return;
             if (state.libPart !== 'all' && state.libPart !== taskNum) return;
             if (state.libType !== 'all' && state.libType !== wType) return;
-            if (state.libTopic !== 'all' && state.libTopic !== wTopic && state.libTopic !== t.topic) return;
-            const promptName = (t.parts.length === 1 && t.promptTitle) ? t.promptTitle : suggestWritingTitle(isT2 ? '' : p.instructions, isT2 ? p.instructions : '', t.source, wTopic);
-            const hay = `task ${taskNum} ${coll} ${t.source || ''} ${t.promptTitle || ''} ${promptName} ${wType} ${wTopic} ${p.instructions || ''}`.toLowerCase();
+            if (state.libTopic !== 'all' && (!isT2 || state.libTopic !== wTopic)) return;
+            const cleanedPrompt = isT2 ? cleanWritingTask2Prompt(p.instructions || '') : cleanWritingTask1Prompt(p.instructions || '');
+            const defaultTitle = isT2
+              ? summarizeWritingTask2Title(p.instructions || '', wTopic)
+              : summarizeWritingTask1Title(p.instructions || '', t.source || 'Writing Task 1');
+            const promptName = p._customTitle
+              ? String(p._customTitle).trim()
+              : ((t.parts.length === 1 && t.promptTitle && !/write about the following topic|you should spend/i.test(t.promptTitle))
+                ? t.promptTitle
+                : defaultTitle);
+            const cacheKey = `${t.id}::${idx}`;
+            const cachedVisual = !isT2 ? (_wrChartThumbCache.get(cacheKey) || '') : '';
+            const rawSvg = !isT2 ? (p.chartSvg || p.diagramSvg || p.visualSvg || (cachedVisual.trim().startsWith('<svg') ? cachedVisual : '')) : '';
+            const rawImg = !isT2 ? (p.chartImg || p.imageUrl || p.chartUrl || p.diagramImg || (!cachedVisual.trim().startsWith('<svg') ? cachedVisual : '')) : '';
+            const hasLazyChart = !isT2 && !rawSvg && !rawImg && Boolean(p._hasChartImg || t._packUrl || t._driveFileId);
+            const hay = `task ${taskNum} ${coll} ${t.source || ''} ${t.promptTitle || ''} ${promptName} ${wType} ${wTopic} ${cleanedPrompt}`.toLowerCase();
             if (q && !hay.includes(q)) return;
             units.push({
               groupKey: isT2 ? 'Writing - Task 2' : 'Writing - Task 1',
@@ -13856,9 +14364,12 @@ ${numberedScript}`;
               countBadge: '',
               source: t.source || '',
               headline: promptName,
-              preview: p.instructions || '',
-              chartSvg: !isT2 ? (p.chartSvg || p.diagramSvg || p.visualSvg || '') : '',
-              chartImg: !isT2 ? (p.chartImg || p.imageUrl || p.chartUrl || p.diagramImg || '') : '',
+              preview: cleanedPrompt,
+              fullPreview: isT2,
+              chartSvg: rawSvg,
+              chartImg: rawImg,
+              hasLazyChart,
+              packUrl: t._packUrl || '',
               topic: wTopic,
               tags: [wType],
               btnLabel: isT2 ? 'Viết Task 2' : 'Viết Task 1',
@@ -13881,7 +14392,7 @@ ${numberedScript}`;
               unitBadge: `Part ${pNum}`,
               countBadge: p.cueCard ? 'Cue Card' : `${(p.questionsText || []).length} câu hỏi`,
               source: t.source || '',
-              headline: `Topic: ${spTopic}`,
+              headline: p._customTitle ? String(p._customTitle).trim() : `Topic: ${spTopic}`,
               preview,
               topic: '',
               tags: [],
@@ -13955,7 +14466,7 @@ ${numberedScript}`;
                       </div>
                       ${badge}
                     </div>
-                    <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(t.title)}</h4>
+                    <h4 ${isMgr && kind !== 'auto' ? `data-rename-test="${escapeHtml(t.id)}" title="Nhấp đúp để đổi tên đề"` : ''} class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 ${isMgr && kind !== 'auto' ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(t.title)}</h4>
                     <div class="space-y-1 text-[11px] text-slate-600 bg-slate-50 rounded-lg p-2.5 border border-slate-100">
                       <div class="truncate"><strong class="text-slate-800">Part 1:</strong> ${escapeHtml(p1?.topic || 'Interview')} (${p1Cnt} câu)</div>
                       <div class="truncate"><strong class="text-slate-800">Part 2:</strong> ${escapeHtml(p2?.topic || 'Cue Card')}</div>
@@ -13986,6 +14497,7 @@ ${numberedScript}`;
         });
       });
       document.getElementById('btn-sp-full-open-mixer')?.addEventListener('click', openSpeakingMixerModal);
+      bindLibraryInlineRenames(container);
       return;
     }
 
@@ -14011,6 +14523,8 @@ ${numberedScript}`;
           </div>
         </div>
       `).join('');
+      bindLibraryInlineRenames(container);
+      hydrateLazyWritingCharts(container);
       return;
     }
 
@@ -14019,7 +14533,7 @@ ${numberedScript}`;
       const isDone = isTestDoneByCurrentUser(t, compIdx);
       if (state.libStatus === 'done' && !isDone) return false;
       if (state.libStatus === 'todo' && isDone) return false;
-      const coll = extractCollectionName(t.source);
+      const coll = (t._customBook || extractCollectionName(t.source));
       const tags = getTestQuestionTypeTags(t);
       if ((t.module === 'listening' || t.module === 'reading' || t.module === 'writing') && state.libCollection !== 'all' && coll !== state.libCollection) return false;
       if (state.libType !== 'all' && !tags.includes(state.libType)) return false;
@@ -14038,7 +14552,7 @@ ${numberedScript}`;
     const grouped = new Map();
     filteredFull.forEach(t => {
       const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing')
-        ? extractCollectionName(t.source)
+        ? (t._customBook || extractCollectionName(t.source))
         : 'IELTS Speaking';
       if (!grouped.has(grp)) grouped.set(grp, []);
       grouped.get(grp).push(t);
@@ -14080,7 +14594,7 @@ ${numberedScript}`;
               </div>
               ${t.source ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(t.source)}</span>` : ''}
             </div>
-            <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(cardTitle)}</h4>
+            <h4 ${isMgr ? `data-rename-test="${escapeHtml(t.id)}" title="Nhấp đúp để đổi tên đề"` : ''} class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(cardTitle)}</h4>
             <div class="flex flex-wrap gap-1.5 pt-0.5">
               ${tags.map(tag => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(tag)}</span>`).join('')}
             </div>
@@ -14101,8 +14615,6 @@ ${numberedScript}`;
       return m ? `Test ${m[1]}` : `Đề ${idx + 1}`;
     };
 
-
-
     const effectiveActiveBook = (state.libCollection !== 'all' && grouped.has(state.libCollection))
       ? state.libCollection
       : ((state.libActiveBook && grouped.has(state.libActiveBook)) ? state.libActiveBook : null);
@@ -14110,6 +14622,7 @@ ${numberedScript}`;
     // Direct search or question-type filter: show matching test cards right away
     if (q || state.libType !== 'all') {
       container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${filteredFull.map(renderTestCard).join('')}</div>`;
+      bindLibraryInlineRenames(container);
       return;
     }
 
@@ -14129,12 +14642,14 @@ ${numberedScript}`;
       container.innerHTML = `
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="btn-lib-back-books" class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-800 hover:text-slate-950 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-              <span>Tất cả bộ</span>
+            <div class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-800">
+              <button type="button" id="btn-lib-back-books" class="inline-flex items-center gap-1.5 hover:text-slate-950 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+                <span>Tất cả bộ</span>
+              </button>
               <span class="text-slate-400 font-normal">/</span>
-              <span class="text-slate-900">${escapeHtml(effectiveActiveBook)}</span>
-            </button>
+              <span ${isMgr ? `data-rename-book="${escapeHtml(effectiveActiveBook)}" title="Nhấp đúp để đổi tên bộ đề"` : ''} class="text-slate-900 ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(effectiveActiveBook)}</span>
+            </div>
             <span class="text-xs font-medium text-slate-500">${shownTests.length} đề</span>
           </div>
           ${pillLabels.length > 1 ? `
@@ -14166,6 +14681,7 @@ ${numberedScript}`;
           renderLibrary(false);
         });
       });
+      bindLibraryInlineRenames(container);
       return;
     }
 
@@ -14205,7 +14721,7 @@ ${numberedScript}`;
                   </div>
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 shrink-0">${list.length} đề</span>
                 </div>
-                <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(grpName)}</h4>
+                <h4 ${isMgr ? `data-rename-book="${escapeHtml(grpName)}" title="Nhấp đúp để đổi tên bộ đề"` : ''} class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(grpName)}</h4>
                 <div class="space-y-1 text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5 border border-slate-100">
                   ${previewRows}
                   ${moreRow}
@@ -14219,14 +14735,44 @@ ${numberedScript}`;
         }).join('')}
       </div>
     `;
+    let _bookOpenTimer = null;
     container.querySelectorAll('[data-open-book]').forEach(el => {
       el.addEventListener('click', (e) => {
+        if (e.target && (e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
         e.stopPropagation();
-        state.libActiveBook = el.dataset.openBook;
+        const bName = el.dataset.openBook;
+        if (el.tagName === 'BUTTON') {
+          if (_bookOpenTimer) { clearTimeout(_bookOpenTimer); _bookOpenTimer = null; }
+          state.libActiveBook = bName;
+          state.libBookTestFilter = 'all';
+          renderLibrary(false);
+          return;
+        }
+        if (isMgr && e.target.closest('[data-rename-book]')) {
+          if (_bookOpenTimer) clearTimeout(_bookOpenTimer);
+          _bookOpenTimer = setTimeout(() => {
+            _bookOpenTimer = null;
+            state.libActiveBook = bName;
+            state.libBookTestFilter = 'all';
+            renderLibrary(false);
+          }, 230);
+          return;
+        }
+        state.libActiveBook = bName;
         state.libBookTestFilter = 'all';
         renderLibrary(false);
       });
     });
+    if (isMgr) {
+      container.querySelectorAll('[data-rename-book]').forEach(el => {
+        el.addEventListener('dblclick', e => {
+          e.preventDefault(); e.stopPropagation();
+          if (_bookOpenTimer) { clearTimeout(_bookOpenTimer); _bookOpenTimer = null; }
+          const oldBook = el.dataset.renameBook;
+          startInlineRename(el, oldBook, newBook => renameTestBook(oldBook, newBook));
+        });
+      });
+    }
   }
 
   function getScopedHistoryRecords() {
@@ -14413,7 +14959,10 @@ ${numberedScript}`;
               ${escapeHtml(h.dateStr)} - ${scoreSummary} - ${formatTime(h.elapsedSeconds)}
             </div>
           </div>
-          <button type="button" data-review-history="${origIdx}" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold shrink-0">Xem lại</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-review-history="${origIdx}" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">Xem lại</button>
+            <button type="button" data-delete-history="${escapeHtml(h.id)}" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa</button>
+          </div>
         </div>
       `;
     }).join('');
@@ -14751,6 +15300,35 @@ ${numberedScript}`;
     pendingSpModeCallback = null;
   }
 
+  let pendingWrModeCallback = null;
+  function openWritingModePicker(title, durationMin, onPick) {
+    pendingWrModeCallback = onPick;
+    const modal = document.getElementById('modal-writing-mode');
+    const sub = document.getElementById('wr-mode-modal-subtitle');
+    const desc = document.getElementById('wr-mode-exam-desc');
+    if (sub) sub.textContent = title || 'Chọn hình thức làm bài Writing';
+    if (desc) {
+      const dur = durationMin ? `${durationMin} phút` : '60 phút Full / 20 phút Task 1 / 40 phút Task 2';
+      desc.textContent = `Đồng hồ đếm ngược chuẩn thi thật (${dur}), tự động nộp bài khi hết giờ.`;
+    }
+    if (modal) modal.classList.remove('hidden');
+  }
+  function closeWritingModePicker() {
+    const modal = document.getElementById('modal-writing-mode');
+    if (modal) modal.classList.add('hidden');
+    pendingWrModeCallback = null;
+  }
+  function isWritingPracticeStopwatch() {
+    return Boolean(
+      state.activeTest &&
+      state.activeTest.module === 'writing' &&
+      state.writingMode === 'practice' &&
+      !state.fullTestMode &&
+      !state.strictExamMode &&
+      !state.reviewMode
+    );
+  }
+
   let pendingLisModeCallback = null;
   let pendingLisPracticeTarget = null;
   let pendingLisPracticeOpts = {};
@@ -14889,7 +15467,10 @@ ${numberedScript}`;
     }
     document.getElementById('transcript-drawer').classList.add('hidden');
 
-    document.getElementById('exam-module-tag').textContent = `- ${test.module.toUpperCase()}`;
+    const wrTag = test.module === 'writing' && !state.reviewMode
+      ? (isWritingPracticeStopwatch() ? ' (LUYỆN TẬP)' : ' (PHÒNG THI)')
+      : '';
+    document.getElementById('exam-module-tag').textContent = `- ${test.module.toUpperCase()}${wrTag}`;
 
     configureExamLayout(test.module);
     updateExamModeUI();
@@ -15089,7 +15670,10 @@ ${numberedScript}`;
       const passed = Math.floor((now - lastWallMs) / 1000);
       if (passed < 1) return;
       lastWallMs += passed * 1000;
-      state.secondsLeft = Math.max(0, state.secondsLeft - passed);
+      const isStopwatch = typeof isWritingPracticeStopwatch === 'function' && isWritingPracticeStopwatch();
+      if (!isStopwatch) {
+        state.secondsLeft = Math.max(0, state.secondsLeft - passed);
+      }
       state.elapsedSeconds += passed;
       const pIdx = state.activePartIdx || 0;
       state.partSeconds[pIdx] = (state.partSeconds[pIdx] || 0) + passed;
@@ -15098,7 +15682,7 @@ ${numberedScript}`;
         lastAutosaveSec = state.elapsedSeconds;
         saveActiveExamDraft();
       }
-      if (state.secondsLeft === 0) {
+      if (!isStopwatch && state.secondsLeft === 0) {
         stopTimer();
         showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.', 'info');
         submitExam();
@@ -15115,10 +15699,19 @@ ${numberedScript}`;
 
   function updateTimerDisplay() {
     const el = document.getElementById('exam-timer-display');
+    const isStopwatch = typeof isWritingPracticeStopwatch === 'function' && isWritingPracticeStopwatch();
+    if (isStopwatch) {
+      el.textContent = formatTime(state.elapsedSeconds || 0);
+      el.classList.toggle('opacity-60', Boolean(state.timerPaused));
+      el.title = 'Tổng thời gian làm bài (Chế độ Luyện tập)';
+      el.classList.remove('text-amber-600', 'text-red-600');
+      el.classList.add('text-emerald-700', 'font-bold');
+      return;
+    }
     el.textContent = formatTime(state.secondsLeft);
     el.classList.toggle('opacity-60', Boolean(state.audioLoadingHoldTimer));
     el.title = state.audioLoadingHoldTimer ? 'Đang tạm giữ đồng hồ chờ tải audio...' : 'Thời gian còn lại';
-    el.classList.remove('text-amber-600', 'text-red-600', 'font-bold');
+    el.classList.remove('text-amber-600', 'text-red-600', 'text-emerald-700', 'font-bold');
     if (state.secondsLeft <= 300) {
       el.classList.add('text-red-600', 'font-bold');
     } else if (state.secondsLeft <= 600) {
@@ -18357,7 +18950,8 @@ ${numberedScript}`;
       document.getElementById('btn-modal-ai-grade')?.addEventListener('click', () => {
         document.getElementById('modal-results').classList.add('hidden');
         const activePart = state.activeTest.parts[state.activePartIdx] || state.activeTest.parts[0];
-        if (!state.settings.geminiKey) {
+        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
+        if (!(state.settings.geminiKey || '').trim()) {
           document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
           document.getElementById('inline-gemini-key')?.focus();
           return;
@@ -18704,10 +19298,20 @@ ${numberedScript}`;
         renderWritingAiReportInto(record.aiGrades[pid], document.getElementById(`res-wr-ai-${pid}`));
       }
       btn.addEventListener('click', () => {
-        if (!state.settings.geminiKey) {
-          showToast('Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.', 'info');
-          exitToHub();
-          switchHubTab('settings');
+        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
+          hydrateAiSettingsFromStorage();
+        }
+        if (!(state.settings.geminiKey || '').trim()) {
+          if (state.currentUser && state.currentUser.role === 'student') {
+            const msg = 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.';
+            showToast(msg, 'info');
+            const rep = document.getElementById(`res-wr-ai-${pid}`);
+            if (rep) rep.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
+          } else {
+            showToast('Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.', 'info');
+            exitToHub();
+            switchHubTab('settings');
+          }
           return;
         }
         if (partObj) gradeWritingWithAI(partObj, document.getElementById(`res-wr-ai-${pid}`));
@@ -19062,7 +19666,8 @@ ${numberedScript}`;
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (prevGrade ? renderSpeakingCriteriaReportHtml(prevGrade, 'Band câu này (lần chấm gần nhất)', true) : '');
       return;
     }
-    if (!state.settings.geminiKey) {
+    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
+    if (!(state.settings.geminiKey || '').trim()) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
         ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
         : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
@@ -19147,7 +19752,8 @@ ${numberedScript}`;
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (rec && rec.speakingAiGrade ? renderSpeakingCriteriaReportHtml(rec.speakingAiGrade, 'Band Speaking (lần chấm gần nhất)', false) : '');
       return;
     }
-    if (!state.settings.geminiKey) {
+    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
+    if (!(state.settings.geminiKey || '').trim()) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
         ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
         : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
@@ -21450,23 +22056,144 @@ ${numberedScript}`;
   }
 
   function inferTopicFromText(text) {
-    const t = (text || '').toLowerCase();
-    const explicit = (text || '').match(/(?:topic|chủ đề|theme)\s*[:\-]\s*([^\n]{2,45})/i);
-    if (explicit) return explicit[1].trim();
-    const dict = [
-      ['Environment', /climate|environment|pollution|renewable|forest|wildlife|energy|carbon/],
-      ['Education', /school|university|student|teacher|education|study|learning|degree/],
-      ['Technology', /technology|internet|artificial intelligence|smartphone|digital|online|robot|computer/],
-      ['Transport', /transport|traffic|road|highway|public transit|cycling|car|commute/],
-      ['Health', /health|hospital|diet|exercise|medical|fitness|mental|medicine/],
-      ['Work & Economy', /work|job|salary|career|business|economy|company|employment/],
-      ['Travel & Culture', /travel|tourism|journey|culture|museum|art|heritage|festival|city/],
-      ['Society', /society|government|crime|family|community|housing|population|media/]
-    ];
-    for (const [label, rx] of dict) {
-      if (rx.test(t)) return label;
+    const raw = String(text || '');
+    const explicit = raw.match(/^(?:topic|chủ đề|theme)[ \t]*[:\-][ \t]*([^\n]{2,36})$/im);
+    if (explicit && !/^following\b/i.test(explicit[1].trim())) {
+      return explicit[1].trim();
     }
-    return '';
+    return classifyWritingTask2Topic(raw, '');
+  }
+
+  function cleanWritingTask2Prompt(raw) {
+    let s = String(raw || '').replace(/\r\n/g, '\n').trim();
+    s = s.replace(/^\s*you should spend about\s+\d+\s+minutes?\s+on this task\.?\s*/i, '');
+    s = s.replace(/^\s*(?:ielts\s+)?(?:academic\s+)?(?:writing\s+)?task\s*2\s*[:\-]?\s*/i, '');
+    s = s.replace(/^\s*write about the following topic\s*:?\s*/i, '');
+    s = s.replace(/\s*give reasons for your answer and include any relevant examples from your own knowledge or experience\.?\s*$/i, '');
+    s = s.replace(/\s*write at least\s+\d+\s+words\.?\s*$/i, '');
+    s = s.replace(/\s*give reasons for your answer and include any relevant examples from your own knowledge or experience\.?\s*$/i, '');
+    s = s.replace(/\n{3,}/g, '\n\n').trim();
+    return s;
+  }
+
+  function cleanWritingTask1Prompt(raw) {
+    let s = String(raw || '').replace(/\r\n/g, '\n').trim();
+    s = s.replace(/^\s*you should spend about\s+\d+\s+minutes?\s+on this task\.?\s*/i, '');
+    s = s.replace(/^\s*(?:ielts\s+)?(?:academic\s+)?(?:writing\s+)?task\s*1\s*[:\-]?\s*/i, '');
+    s = s.replace(/\s*summari[sz]e the information by selecting and reporting the main features(?:,?\s*and make comparisons where relevant)?\.?\s*$/i, '');
+    s = s.replace(/\s*write at least\s+\d+\s+words\.?\s*$/i, '');
+    s = s.replace(/\n{3,}/g, '\n\n').trim();
+    return s;
+  }
+
+  function summarizeWritingTask2Title(raw, fallbackTopic) {
+    const cleaned = cleanWritingTask2Prompt(raw).replace(/\s+/g, ' ').trim();
+    if (!cleaned) return fallbackTopic || 'Writing Task 2';
+    const sents = cleaned.split(/(?<=[.?!])\s+/).filter(Boolean);
+    const qRx = /^(?:to what extent|discuss both|do you agree|do you think|why (?:is|are|do|has|have)|what (?:are|do|can|is)|how important|is this|in what ways|do the advantages|what factors|should )/i;
+    let core = sents.find(x => !qRx.test(x)) || sents[0] || cleaned;
+    core = core.replace(/^(?:in many countries(?: nowadays| around the world)?,?\s+|in some countries,?\s+|in some cultures,?\s+|nowadays,?\s+|today,?\s+|in recent years,?\s+)/i, '');
+    if (core.length > 0) core = core.charAt(0).toUpperCase() + core.slice(1);
+    core = core.replace(/\.+$/, '').trim();
+    if (core.length <= 92) return core;
+    const cut = core.slice(0, 90);
+    const sp = cut.lastIndexOf(' ');
+    return (sp > 45 ? cut.slice(0, sp) : cut).trim() + '…';
+  }
+
+  function summarizeWritingTask1Title(raw, fallbackName) {
+    const cleaned = cleanWritingTask1Prompt(raw).replace(/\s+/g, ' ').trim();
+    if (!cleaned) return fallbackName || 'Writing Task 1';
+    const first = cleaned.split(/(?<=[.?!])\s+/)[0] || cleaned;
+    const trimmed = first.replace(/\.+$/, '').trim();
+    if (trimmed.length <= 82) return trimmed;
+    const cut = trimmed.slice(0, 80);
+    const sp = cut.lastIndexOf(' ');
+    return (sp > 40 ? cut.slice(0, sp) : cut).trim() + '…';
+  }
+
+  function classifyWritingTask2Topic(raw, fallbackTopic) {
+    const t = cleanWritingTask2Prompt(raw).toLowerCase();
+    if (!t) {
+      const fb = String(fallbackTopic || '').split('&').pop().trim();
+      return fb || '';
+    }
+    const rules = [
+      ['Education', [
+        [/\b(school|schools|primary school|secondary school|high school|university|universities|college|student|students|undergraduate|teacher|teachers|curriculum|subject|subjects|foreign language|homework|academic|formal learning|degree|graduates|studying abroad)\b/g, 3],
+        [/\b(learn|learning|educat|classroom|study|skills|knowledge|talent)\b/g, 2]
+      ]],
+      ['Environment', [
+        [/\b(climate|environment|environmental|pollution|pollut|renewable|fossil fuel|carbon|emissions|petrol|wildlife|species|endangered|forest|recycling|recycled|plastic|waste|water|clean water|energy|eco|natural resource)\b/g, 3],
+        [/\b(planet|nature|green|sustainable|conservation|planet earth)\b/g, 2]
+      ]],
+      ['Technology', [
+        [/\b(technology|technological|internet|smartphone|smartphones|digital|online|robot|robots|ai\b|artificial intelligence|computer|computers|social media|video game|driverless|automation|mobile phone|software|device)\b/g, 3],
+        [/\b(screen|app|modern tech|electronic|machine|virtual)\b/g, 2]
+      ]],
+      ['Health', [
+        [/\b(health|healthy|hospital|diet|exercise|fitness|obesity|weight|sugar|sugary|medicine|medicines|medical|alternative medicine|doctor|doctors|mental|disease|illness|smoking|public health|sports facilities|wellbeing)\b/g, 3],
+        [/\b(food|eat|eating|nutrition|sick|care|treatment|stress)\b/g, 1]
+      ]],
+      ['Transport', [
+        [/\b(transport|transportation|traffic|road|roads|highway|public transit|cycling|bicycle|car|cars|bus|buses|truck|trucks|commute|flight|flying|air travel|vehicle|vehicles|train|railway|railways)\b/g, 3],
+        [/\b(travel|drive|driver|journey|airport|congestion)\b/g, 2]
+      ]],
+      ['Work & Career', [
+        [/\b(work|worker|workers|working week|workplace|job|jobs|salary|career|employment|unemployment|employer|employee|company|companies|business|businesses|professional|professionals|retirement|retire|weekend|job satisfaction|work-life|self-employed|telecommut)\b/g, 3],
+        [/\b(earn|office|staff|income|industry|boss|manager)\b/g, 1]
+      ]],
+      ['Economy & Money', [
+        [/\b(economy|economic|money|save money|saving|tax|taxes|expensive|cost|price|prices|afford|poverty|wealth|rich|poor|salary|financial|consumer|consumer goods|spending|buy|shopping|supermarket|product|products|market|trade|budget|economic progress|economic growth)\b/g, 3],
+        [/\b(profit|fund|pay|paid|earn|income|bank|debt|invest)\b/g, 2]
+      ]],
+      ['Urban & Housing', [
+        [/\b(city|cities|urban|town|rural|countryside|apartment|apartments|tall building|skyscraper|housing|home|homes|house|houses|renting|building|buildings|historic building|architecture|neighbourhood|population|overpopulation|living in cities)\b/g, 3],
+        [/\b(suburb|village|infrastructure|resident|move to)\b/g, 2]
+      ]],
+      ['Crime & Law', [
+        [/\b(crime|crimes|criminal|criminals|punishment|punishments|prison|jail|law|laws|legal|police|court|judge|penalty|offender|illegal|justice|violence|violent)\b/g, 4]
+      ]],
+      ['Media & Advertising', [
+        [/\b(advertis\w*|advertisement|ads\b|media|news|newspaper|newspapers|television|tv|cinema|cinemas|theatre|theatres|movie|film|films|celebrity|celebrities|famous|journalist|press|broadcast|magazine|entertainment|fashion|dress|clothing)\b/g, 4],
+        [/\b(watch|audience|influence|trend|brand|show|shows)\b/g, 1]
+      ]],
+      ['Family & Youth', [
+        [/\b(parent|parents|parenting|child|children|kid|kids|family|families|teenager|teenagers|young people|youth|elderly|older people|ageing|aging|generation|grandparent|household|childhood)\b/g, 3],
+        [/\b(raise|upbring|adult|grown|living longer|longevity)\b/g, 2]
+      ]],
+      ['Sports & Leisure', [
+        [/\b(sport|sports|athlete|athletes|olympic|football|soccer|leisure|hobby|hobbies|free time|recreation|game|games|tourism|tourist|tourists|museum|museums|art|arts|music|artist|painting|books|reading)\b/g, 3]
+      ]],
+      ['Government & Policy', [
+        [/\b(government|governments|policy|policies|public service|taxpayer|welfare|funding|fund|ban|compulsory|state|authorities|country should|citizen|citizens|community service|charity|basic human right)\b/g, 3]
+      ]],
+      ['Science & Research', [
+        [/\b(science|scientific|scientist|scientists|research|experiment|space|astronomy|discovery|discoveries|laboratory|genetics|innovation|invention|agriculture)\b/g, 4]
+      ]],
+      ['Culture & Globalisation', [
+        [/\b(culture|cultures|cultural|customs|tradition|traditional|language|languages|die out|global|globalisation|globalization|international|foreign|visitor|visitors|heritage|history|historical|local customs|diversity|all over the world)\b/g, 3]
+      ]],
+      ['Society', [
+        [/\b(society|social|community|cooperation|cooperate|competition|compete|risk|risks|change|lifestyle|happiness|success|talent|freedom|equality|interact|relationship|human|hungry|choices)\b/g, 2]
+      ]]
+    ];
+    let best = '';
+    let bestScore = 0;
+    for (const [label, patterns] of rules) {
+      let score = 0;
+      for (const [rx, w] of patterns) {
+        const m = t.match(rx);
+        if (m) score += m.length * w;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = label;
+      }
+    }
+    if (best && bestScore >= 2) return best;
+    const cleanFb = String(fallbackTopic || '').split('&').pop().trim();
+    return cleanFb || 'Society';
   }
 
   function inferMimeFromPath(filePath) {
@@ -22822,7 +23549,8 @@ ${numberedScript}`;
         renderWritingAiReport(rec.aiGrades[part.id]);
       }
       document.getElementById('btn-ai-grade-writing')?.addEventListener('click', () => {
-        if (!state.settings.geminiKey) {
+        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
+        if (!(state.settings.geminiKey || '').trim()) {
           document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
           document.getElementById('inline-gemini-key')?.focus();
           return;
@@ -22844,6 +23572,7 @@ ${numberedScript}`;
         const k = (document.getElementById('inline-gemini-key')?.value || '').trim();
         if (!k) { showToast('Vui lòng nhập Gemini API Key.', 'error'); return; }
         state.settings.geminiKey = k;
+        state.settings.updatedAt = Date.now();
         safeSet(STORAGE_KEYS.SETTINGS, state.settings);
         const setInp = document.getElementById('gemini-key-input');
         if (setInp) setInp.value = k;
@@ -22962,8 +23691,12 @@ ${numberedScript}`;
   }
 
   async function callGeminiApi(promptText, genConfig = {}, opts = {}) {
-    const key = (state.settings.geminiKey || '').trim();
-    if (!key) throw new Error(state.currentUser && state.currentUser.role === 'student' ? 'Giáo viên chưa cấu hình khóa AI. Vui lòng liên hệ giáo viên.' : 'Chưa nhập Gemini API Key trong Cài đặt AI.');
+    let key = (state.settings.geminiKey || '').trim();
+    if (!key && typeof hydrateAiSettingsFromStorage === 'function') {
+      hydrateAiSettingsFromStorage();
+      key = (state.settings.geminiKey || '').trim();
+    }
+    if (!key) throw new Error(state.currentUser && state.currentUser.role === 'student' ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.' : 'Chưa nhập Gemini API Key trong Cài đặt AI.');
     const useThinking = Boolean(opts.useThinking);
     const sysInst = (opts && opts.systemInstruction) ? String(opts.systemInstruction) : '';
     const prependSystemToParts = (raw, sys) => {
@@ -23513,8 +24246,19 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
   }
 
   async function gradeWritingWithAI(part, targetEl = null) {
-    if (state.currentUser && state.currentUser.role !== 'manager') { showToast('Tính năng chấm AI chỉ dành cho tài khoản Manager.', 'info'); return; }
+    const isManager = Boolean(state.currentUser && state.currentUser.role === 'manager');
     const reportEl = targetEl || document.getElementById('writing-ai-report');
+    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
+      hydrateAiSettingsFromStorage();
+    }
+    if (!(state.settings.geminiKey || '').trim()) {
+      const msg = (state.currentUser && state.currentUser.role === 'student')
+        ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
+        : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
+      showToast(msg, 'info');
+      if (reportEl) reportEl.innerHTML = `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${escapeHtml(msg)}</div>`;
+      return;
+    }
     const essay = (state.answers[part.id] || '').trim();
     const wc = countWords(essay);
     if (wc < 15) {
@@ -23526,7 +24270,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const wrLimitMap = safeGet(wrLimitKey, {});
     const wrScope = `${(state.currentUser && state.currentUser.id) || 'anon'}::${(state.activeTest && state.activeTest.id) || 'unknown'}::${part.id}`;
     const lastGradedAt = wrLimitMap[wrScope] || 0;
-    if (lastGradedAt && (Date.now() - lastGradedAt) < WR_WEEK_MS) {
+    if (!isManager && lastGradedAt && (Date.now() - lastGradedAt) < WR_WEEK_MS) {
       const nextDate = new Date(lastGradedAt + WR_WEEK_MS).toLocaleDateString('vi-VN');
       const msg = `Chế độ chấm chữa Writing giới hạn 1 lần/tuần cho mỗi đề. Bạn có thể chấm lại đề này từ ngày ${nextDate}.`;
       showToast(msg, 'info');
@@ -23565,8 +24309,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         maxOutputTokens: 16384
       }, { useThinking: true, systemInstruction });
       const parsed = extractJsonBlock(text);
-      wrLimitMap[wrScope] = Date.now();
-      safeSet(wrLimitKey, wrLimitMap);
+      if (!isManager) {
+        wrLimitMap[wrScope] = Date.now();
+        safeSet(wrLimitKey, wrLimitMap);
+      }
       const finalGrade = finalizeWritingGradeV41(parsed, part, essay, pre, model);
 
       const rec = state.history.find(h => h.id === state.activeRecordId);
@@ -24150,7 +24896,15 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
             state.speakingFlowMode = (mode === 'exam');
             startSinglePartExam(tid, pIdx);
           });
+        } else if (target && target.module === 'writing' && !state.strictExamMode) {
+          const partObj = (target.parts || [])[pIdx];
+          const isT2 = partObj && (partObj.taskNum === 2 || partObj.id === 'wt2' || /\b2\b/.test(partObj.label || '') || (partObj.minWords && partObj.minWords >= 200));
+          openWritingModePicker(`${target.source || target.title || 'Writing'} - ${isT2 ? 'Task 2' : 'Task 1'}`, isT2 ? 40 : 20, mode => {
+            state.writingMode = mode;
+            startSinglePartExam(tid, pIdx);
+          });
         } else {
+          if (target && target.module === 'writing') state.writingMode = 'exam';
           startSinglePartExam(tid, pIdx);
         }
         return;
@@ -24171,7 +24925,13 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
             state.speakingFlowMode = (mode === 'exam');
             startExam(tid);
           });
+        } else if (target && target.module === 'writing' && !state.strictExamMode) {
+          openWritingModePicker(target.source || target.title || 'IELTS Writing', target.durationMinutes || 60, mode => {
+            state.writingMode = mode;
+            startExam(tid);
+          });
         } else {
+          if (target && target.module === 'writing') state.writingMode = 'exam';
           startExam(tid);
         }
         return;
@@ -24215,6 +24975,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.querySelectorAll('[data-lobby-start]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (btn.disabled) return;
+        state.writingMode = 'exam';
         startExam(btn.dataset.lobbyStart, null, true);
       });
     });
@@ -24528,6 +25289,19 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
 
     // History & Settings
     document.getElementById('history-list').addEventListener('click', e => {
+      const delBtn = e.target.closest('[data-delete-history]');
+      if (delBtn) {
+        const hid = delBtn.dataset.deleteHistory;
+        openConfirm('Xóa lượt làm bài này?', 'Lượt làm bài này sẽ bị xóa khỏi lịch sử.', () => {
+          recordDeletedId(hid);
+          state.history = (state.history || []).filter(h => h.id !== hid);
+          safeSet(STORAGE_KEYS.HISTORY, state.history);
+          showToast('Đã xóa lượt làm bài khỏi lịch sử.', 'info');
+          renderHistory();
+          renderLibrary(false);
+        });
+        return;
+      }
       const btn = e.target.closest('[data-review-history]');
       if (btn) {
         const att = state.history[parseInt(btn.dataset.reviewHistory, 10)];
@@ -24555,6 +25329,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       state.settings.geminiKey = document.getElementById('gemini-key-input').value.trim();
       state.settings.geminiModel = document.getElementById('gemini-model-select')?.value || 'auto';
       state.settings.thinkingLevel = document.getElementById('gemini-thinking-select')?.value || 'HIGH';
+      state.settings.updatedAt = Date.now();
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
       showToast('Đã lưu cài đặt AI.', 'success');
     });
@@ -24563,6 +25338,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       state.settings.geminiKey = document.getElementById('gemini-key-input').value.trim();
       state.settings.geminiModel = document.getElementById('gemini-model-select')?.value || 'auto';
       state.settings.thinkingLevel = document.getElementById('gemini-thinking-select')?.value || 'HIGH';
+      state.settings.updatedAt = Date.now();
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
       st.classList.remove('hidden');
       st.className = 'text-xs text-blue-700 font-medium';
@@ -24579,6 +25355,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     });
     document.getElementById('btn-clear-key').addEventListener('click', () => {
       state.settings.geminiKey = '';
+      state.settings.updatedAt = Date.now();
       document.getElementById('gemini-key-input').value = '';
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
       showToast('Đã xóa API key.', 'info');
@@ -24703,6 +25480,22 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       state.speakingMode = 'exam';
       const cb = pendingSpModeCallback;
       closeSpeakingModePicker();
+      if (cb) cb('exam');
+    });
+    document.getElementById('btn-close-wr-mode-modal')?.addEventListener('click', closeWritingModePicker);
+    document.getElementById('modal-writing-mode')?.addEventListener('click', e => {
+      if (e.target.id === 'modal-writing-mode') closeWritingModePicker();
+    });
+    document.getElementById('btn-pick-wr-practice')?.addEventListener('click', () => {
+      state.writingMode = 'practice';
+      const cb = pendingWrModeCallback;
+      closeWritingModePicker();
+      if (cb) cb('practice');
+    });
+    document.getElementById('btn-pick-wr-exam')?.addEventListener('click', () => {
+      state.writingMode = 'exam';
+      const cb = pendingWrModeCallback;
+      closeWritingModePicker();
       if (cb) cb('exam');
     });
     document.getElementById('btn-close-lis-mode-modal')?.addEventListener('click', closeListeningModePicker);
@@ -27175,7 +27968,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     } else if (subTab === 'assignments') {
       tabBody = `
         <div class="space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Danh sách bài tập đã giao (${state.assignments.length})</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Danh sách bài tập đã giao (${state.assignments.length})</div>
+            ${state.assignments.length ? `<button type="button" id="btn-cls-clear-assigns" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">Xóa tất cả bài giao</button>` : ''}
+          </div>
           ${state.assignments.length ? state.assignments.map(a => {
             const subs = state.submissions.filter(s => s.assignmentId === a.id);
             const targetStuCount = a.targetType === 'all' ? students.length
@@ -27200,15 +27996,30 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       `;
     } else if (subTab === 'grading') {
       const gf = state.classroomGradingFilter || 'pending_ws';
-      const allExamSubs = state.submissions || [];
+      const cf = state.classroomGradingClassFilter || 'all';
+      const matchClass = (studentId, directClassId) => {
+        if (cf === 'all') return true;
+        const stu = (state.users || []).find(u => u.id === studentId);
+        const cid = directClassId || (stu ? stu.classId : '') || '';
+        if (cf === '__none__') return !cid;
+        return cid === cf;
+      };
+      const allExamSubs = (state.submissions || []).filter(s => matchClass(s.studentId, s.classId));
       const wsSubs = allExamSubs.filter(s => s.module === 'writing' || s.module === 'speaking');
-      const matSubs = typeof getMaterialSubs === 'function' ? getMaterialSubs() : [];
+      const matSubs = (typeof getMaterialSubs === 'function' ? getMaterialSubs() : []).filter(ms => matchClass(ms.studentId, ms.studentClassId));
       const allMats = typeof getMaterials === 'function' ? getMaterials() : [];
+      const activeListCount = gf === 'materials' ? matSubs.length : (gf === 'all_exams' ? allExamSubs.length : wsSubs.length);
       const filterBar = `
         <div class="flex flex-wrap items-center gap-1.5 pb-1">
           <button type="button" data-cls-gf="pending_ws" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${gf === 'pending_ws' ? 'btn-cobalt' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">Chấm W/S (${wsSubs.length})</button>
           <button type="button" data-cls-gf="all_exams" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${gf === 'all_exams' ? 'btn-cobalt' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">Tất cả bài nộp L/R/W/S (${allExamSubs.length})</button>
           <button type="button" data-cls-gf="materials" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${gf === 'materials' ? 'btn-cobalt' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}">Bài nộp Tài liệu (${matSubs.length})</button>
+          <select id="cls-grading-class-filter" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700">
+            <option value="all"${cf === 'all' ? ' selected' : ''}>Tất cả lớp</option>
+            <option value="__none__"${cf === '__none__' ? ' selected' : ''}>Chưa phân lớp</option>
+            ${state.classes.map(c => `<option value="${escapeHtml(c.id)}"${cf === c.id ? ' selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+          </select>
+          ${activeListCount > 0 ? `<button type="button" id="btn-cls-clear-filtered-subs" class="px-3 py-1.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">Xóa đang lọc (${activeListCount})</button>` : ''}
         </div>
       `;
       if (gf === 'materials') {
@@ -27229,7 +28040,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
                     </div>
                     <div class="text-xs text-theme-muted">Nộp lúc: ${new Date(ms.submittedAt || Date.now()).toLocaleString('vi-VN')}${ms.isLate ? ' · Nộp trễ' : ''}</div>
                   </div>
-                  ${mObj ? `<button type="button" data-cls-open-mat-grade="${escapeHtml(mObj.id)}" class="px-3.5 py-2 rounded-xl btn-cobalt text-xs font-semibold">Xem chi tiết</button>` : ''}
+                  <div class="flex items-center gap-2">
+                    ${mObj ? `<button type="button" data-cls-open-mat-grade="${escapeHtml(mObj.id)}" class="px-3.5 py-2 rounded-xl btn-cobalt text-xs font-semibold">Xem chi tiết</button>` : ''}
+                    <button type="button" data-del-mat-sub="${escapeHtml(ms.id)}" class="px-3 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">Xóa</button>
+                  </div>
                 </div>
               `;
             }).join('') : '<div class="study-card p-6 text-center text-xs text-theme-muted">Chưa có bài nộp Tài liệu nào.</div>'}
@@ -27258,9 +28072,12 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
                     </div>
                     <div class="text-xs text-theme-muted">Nộp lúc: ${escapeHtml(s.submittedStr || '')} ${s.assignmentId ? ' | Bài tập được giao' : ' | Tự luyện'}</div>
                   </div>
-                  ${isWS
-                    ? `<button type="button" data-open-review="${s.id}" class="px-3.5 py-2 rounded-xl btn-cobalt text-xs font-semibold">${s.status === 'graded' ? 'Xem / Sửa bài chấm' : (s.module === 'writing' ? 'Chấm chữa Writing' : 'Chấm chữa Speaking')}</button>`
-                    : `<button type="button" data-open-stu-report="${s.studentId}" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-semibold">Xem báo cáo HV</button>`}
+                  <div class="flex items-center gap-2">
+                    ${isWS
+                      ? `<button type="button" data-open-review="${s.id}" class="px-3.5 py-2 rounded-xl btn-cobalt text-xs font-semibold">${s.status === 'graded' ? 'Xem / Sửa bài chấm' : (s.module === 'writing' ? 'Chấm chữa Writing' : 'Chấm chữa Speaking')}</button>`
+                      : `<button type="button" data-open-stu-report="${s.studentId}" class="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-semibold">Xem báo cáo HV</button>`}
+                    <button type="button" data-del-sub="${escapeHtml(s.id)}" class="px-3 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">Xóa</button>
+                  </div>
                 </div>
               `;
             }).join('') : '<div class="study-card p-6 text-center text-xs text-theme-muted">Chưa có bài nộp nào trong mục này.</div>'}
@@ -27352,10 +28169,85 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       });
     });
 
+    document.getElementById('btn-cls-clear-assigns')?.addEventListener('click', () => {
+      if (!state.assignments.length) return;
+      openConfirm('Xóa tất cả bài tập đã giao?', `Sẽ xóa toàn bộ ${state.assignments.length} bài tập đã giao.`, () => {
+        state.assignments.forEach(a => recordDeletedId(a.id));
+        state.assignments = [];
+        safeSet(STORAGE_KEYS.ASSIGNMENTS, state.assignments);
+        showToast('Đã xóa tất cả bài tập đã giao.', 'info');
+        renderClassroom();
+      });
+    });
+
     container.querySelectorAll('[data-cls-gf]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.classroomGradingFilter = btn.dataset.clsGf;
         renderClassroom();
+      });
+    });
+    document.getElementById('cls-grading-class-filter')?.addEventListener('change', e => {
+      state.classroomGradingClassFilter = e.target.value || 'all';
+      renderClassroom();
+    });
+    document.getElementById('btn-cls-clear-filtered-subs')?.addEventListener('click', () => {
+      const gf = state.classroomGradingFilter || 'pending_ws';
+      const cf = state.classroomGradingClassFilter || 'all';
+      const matchClass = (studentId, directClassId) => {
+        if (cf === 'all') return true;
+        const stu = (state.users || []).find(u => u.id === studentId);
+        const cid = directClassId || (stu ? stu.classId : '') || '';
+        if (cf === '__none__') return !cid;
+        return cid === cf;
+      };
+      if (gf === 'materials') {
+        const list = getMaterialSubs().filter(ms => matchClass(ms.studentId, ms.studentClassId));
+        if (!list.length) return;
+        openConfirm('Xóa các bài nộp tài liệu đang lọc?', `Sẽ xóa ${list.length} bài nộp tài liệu khỏi danh sách.`, () => {
+          const delSet = new Set(list.map(x => x.id));
+          list.forEach(x => recordDeletedId(x.id));
+          saveMaterialSubs(getMaterialSubs().filter(x => !delSet.has(x.id)));
+          showToast(`Đã xóa ${list.length} bài nộp tài liệu.`, 'info');
+          renderClassroom();
+        });
+      } else {
+        const list = (state.submissions || [])
+          .filter(s => matchClass(s.studentId, s.classId))
+          .filter(s => gf === 'all_exams' ? true : (s.module === 'writing' || s.module === 'speaking'));
+        if (!list.length) return;
+        openConfirm('Xóa các bài nộp đang lọc?', `Sẽ xóa ${list.length} bài nộp khỏi danh sách chấm chữa.`, () => {
+          const delSet = new Set(list.map(x => x.id));
+          list.forEach(x => recordDeletedId(x.id));
+          state.submissions = (state.submissions || []).filter(x => !delSet.has(x.id));
+          safeSet(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+          showToast(`Đã xóa ${list.length} bài nộp.`, 'info');
+          renderClassroom();
+        });
+      }
+    });
+    container.querySelectorAll('[data-del-sub]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const sid = btn.dataset.delSub;
+        openConfirm('Xóa bài nộp này?', 'Bài nộp sẽ bị xóa khỏi danh sách chấm chữa.', () => {
+          recordDeletedId(sid);
+          state.submissions = (state.submissions || []).filter(s => s.id !== sid);
+          safeSet(STORAGE_KEYS.SUBMISSIONS, state.submissions);
+          showToast('Đã xóa bài nộp.', 'info');
+          renderClassroom();
+        });
+      });
+    });
+    container.querySelectorAll('[data-del-mat-sub]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const msid = btn.dataset.delMatSub;
+        openConfirm('Xóa bài nộp tài liệu này?', 'Bài nộp sẽ bị xóa khỏi danh sách.', () => {
+          recordDeletedId(msid);
+          saveMaterialSubs(getMaterialSubs().filter(s => s.id !== msid));
+          showToast('Đã xóa bài nộp tài liệu.', 'info');
+          renderClassroom();
+        });
       });
     });
     container.querySelectorAll('[data-cls-open-mat-grade]').forEach(btn => {
@@ -27745,6 +28637,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       activePartId: parts[0]?.id || '',
       taskHtmlMap,
       comments: Array.isArray(savedReview.comments) ? savedReview.comments.map(c => Object.assign({}, c)) : [],
+      aiGrades: Object.assign({}, savedReview.aiGrades || {}),
+      sendAiToStudent: Boolean(savedReview.sendAiToStudent),
       savedRange: null,
       mode: isManager ? 'suggest' : 'view',
       cleanView: false,
@@ -27758,6 +28652,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('wr-mode-switcher').classList.toggle('hidden', !isManager);
     document.getElementById('btn-wr-rev-save').classList.toggle('hidden', !isManager);
     document.getElementById('wr-inline-input-bar').classList.add('hidden');
+    document.getElementById('wr-rev-ai-panel')?.classList.toggle('hidden', !isManager);
+    const sendAiChk = document.getElementById('wr-rev-send-ai-chk');
+    if (sendAiChk) sendAiChk.checked = Boolean(wrReviewCtx.sendAiToStudent);
 
     const c = savedReview.criteria || {};
     ['ta', 'cc', 'lr', 'gra'].forEach(k => {
@@ -27931,7 +28828,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const part = wrReviewCtx.parts.find(p => p.id === wrReviewCtx.activePartId) || wrReviewCtx.parts[0];
     const promptBox = document.getElementById('wr-rev-prompt-box');
     if (promptBox) {
-      const imgSrc = part?.imageData || part?.imageUrl || '';
+      const imgSrc = part?.imageData || part?.chartImg || part?.imageUrl || part?.diagramImg || '';
       const chartHtml = part?.chartSvg || part?.visualHtml || '';
       promptBox.innerHTML = `
         <div class="space-y-1">
@@ -27951,6 +28848,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     }
     updateWrWordCount();
     renderWrCommentsList();
+    if (typeof renderWrReviewAiSection === 'function') renderWrReviewAiSection();
   }
 
   let activePopCommentId = null;
@@ -28273,6 +29171,143 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     }
   }
 
+  function renderWrReviewAiSection() {
+    if (!wrReviewCtx) return;
+    const pid = wrReviewCtx.activePartId;
+    const g = (wrReviewCtx.aiGrades && wrReviewCtx.aiGrades[pid]) || null;
+    const mgrPanel = document.getElementById('wr-rev-ai-panel');
+    const mgrRep = document.getElementById('wr-rev-ai-report');
+    const applyBtn = document.getElementById('btn-wr-rev-apply-ai-scores');
+    const stuView = document.getElementById('wr-rev-student-ai-view');
+    const stuBody = document.getElementById('wr-rev-student-ai-body');
+    if (wrReviewCtx.isManager) {
+      mgrPanel?.classList.remove('hidden');
+      stuView?.classList.add('hidden');
+      if (applyBtn) applyBtn.classList.toggle('hidden', !g);
+      if (mgrRep) {
+        if (g && typeof renderWritingAiReportInto === 'function') {
+          renderWritingAiReportInto(g, mgrRep);
+        } else {
+          mgrRep.innerHTML = '';
+        }
+      }
+    } else {
+      mgrPanel?.classList.add('hidden');
+      const showStu = Boolean(wrReviewCtx.sendAiToStudent && g);
+      stuView?.classList.toggle('hidden', !showStu);
+      if (stuBody) {
+        if (showStu && typeof renderWritingAiReportInto === 'function') {
+          renderWritingAiReportInto(g, stuBody);
+        } else {
+          stuBody.innerHTML = '';
+        }
+      }
+    }
+  }
+
+  function applyTeacherWritingAiScores() {
+    if (!wrReviewCtx || !wrReviewCtx.isManager) return;
+    const g = wrReviewCtx.aiGrades && wrReviewCtx.aiGrades[wrReviewCtx.activePartId];
+    if (!g || !g.criteria) return;
+    const c = g.criteria;
+    const setVal = (id, v) => {
+      const raw = (v && typeof v === 'object') ? (v.band !== undefined ? v.band : v.score) : v;
+      const el = document.getElementById(id);
+      if (el && raw !== undefined && raw !== null && !isNaN(Number(raw))) el.value = Math.round(Number(raw));
+    };
+    setVal('wr-score-ta', c.TA !== undefined ? c.TA : c.TR);
+    setVal('wr-score-cc', c.CC);
+    setVal('wr-score-lr', c.LR);
+    setVal('wr-score-gra', c.GRA);
+    updateWrOverallPreview();
+    showToast('Đã áp dụng điểm 4 tiêu chí từ AI.', 'success');
+  }
+
+  async function pushTeacherWritingToGemini() {
+    if (!wrReviewCtx || !wrReviewCtx.isManager) return;
+    const part = wrReviewCtx.parts.find(p => p.id === wrReviewCtx.activePartId) || wrReviewCtx.parts[0];
+    if (!part) return;
+    saveCurrentWrCanvasToCtx();
+    const essay = (wrReviewCtx.sub.answers && wrReviewCtx.sub.answers[part.id]) || extractCleanTextFromHtml(wrReviewCtx.taskHtmlMap[part.id] || '');
+    const pre = analyzeWritingForExaminerV41(part, essay);
+    const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, false);
+    const fullPrompt = `${systemInstruction}\n\n---\n\n${userPrompt}`;
+    try {
+      await navigator.clipboard.writeText(fullPrompt);
+      showToast('Đã sao chép prompt chấm Writing Examiner v4.1 — đang mở Gemini...', 'success');
+    } catch (e) {
+      showToast('Không copy tự động được, vui lòng thử lại hoặc dùng Chấm bằng AI.', 'info');
+    }
+    try { window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer'); } catch (e) {}
+  }
+
+  async function gradeTeacherWritingSubmissionWithAI() {
+    if (!wrReviewCtx || !wrReviewCtx.isManager) return;
+    const part = wrReviewCtx.parts.find(p => p.id === wrReviewCtx.activePartId) || wrReviewCtx.parts[0];
+    if (!part) return;
+    const reportEl = document.getElementById('wr-rev-ai-report');
+    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
+      hydrateAiSettingsFromStorage();
+    }
+    if (!(state.settings.geminiKey || '').trim()) {
+      const msg = 'Chưa cấu hình Gemini API Key. Hãy nhập key trong mục Cài đặt AI hoặc dùng nút "Đẩy qua Gemini".';
+      showToast(msg, 'info');
+      if (reportEl) reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
+      return;
+    }
+    saveCurrentWrCanvasToCtx();
+    const essay = ((wrReviewCtx.sub.answers && wrReviewCtx.sub.answers[part.id]) || extractCleanTextFromHtml(wrReviewCtx.taskHtmlMap[part.id] || '')).trim();
+    if (countWords(essay) < 15) {
+      showToast('Bài viết cần tối thiểu 15 từ để AI chấm.', 'info');
+      return;
+    }
+    const pre = analyzeWritingForExaminerV41(part, essay);
+    const isT2 = pre.isT2;
+    const rawChartImg = !isT2 ? (part.chartImg || part.imageData || part.imageUrl || part.chartUrl || part.diagramImg || '') : '';
+    const imgMatch = String(rawChartImg).match(/^data:(image\/(?:png|jpe?g|webp));base64,(.+)$/i);
+    const hasChartImage = Boolean(imgMatch);
+    const btn = document.getElementById('btn-wr-rev-ai-grade');
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang chấm AI...'; }
+    if (reportEl) {
+      if (window.IelvoAiUi) {
+        window.IelvoAiUi.mountThinkingLoader(reportEl, {
+          phases: ['Phân tích đề bài & bài viết học viên', 'Chấm 4 tiêu chí Examiner v4.1 (Không giới hạn)', 'Soạn nhận xét & đề xuất sửa lỗi'],
+          meta: `${pre.routeLabel}${hasChartImage ? ' + ảnh biểu đồ' : ''}`
+        });
+      } else {
+        reportEl.innerHTML = `<div class="text-indigo-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1...</div>`;
+      }
+    }
+    try {
+      const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, hasChartImage);
+      const contentParts = [{ text: userPrompt }];
+      if (hasChartImage) {
+        contentParts.push({ inlineData: { mimeType: imgMatch[1], data: imgMatch[2] } });
+      }
+      const { text, model } = await callGeminiApi(contentParts, {
+        responseMimeType: 'application/json',
+        temperature: 0.25,
+        maxOutputTokens: 16384
+      }, { useThinking: true, systemInstruction });
+      const parsed = extractJsonBlock(text);
+      const finalGrade = finalizeWritingGradeV41(parsed, part, essay, pre, model);
+      wrReviewCtx.aiGrades = wrReviewCtx.aiGrades || {};
+      wrReviewCtx.aiGrades[part.id] = finalGrade;
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      renderWrReviewAiSection();
+      showToast(`AI đã chấm xong ${isT2 ? 'Task 2' : 'Task 1'} - Band ${finalGrade.overall}. Bấm "Áp dụng điểm AI" nếu muốn điền điểm.`, 'success');
+    } catch (err) {
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      if (reportEl) {
+        reportEl.innerHTML = window.IelvoAiUi
+          ? window.IelvoAiUi.renderErrorCard('Chưa chấm được bài Writing', err.message || 'Lỗi kết nối')
+          : `<div class="text-red-700 font-medium">Chưa chấm được bài: ${escapeHtml(err.message || 'Lỗi kết nối')}</div>`;
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Chấm bằng AI'; }
+    }
+  }
+
   function saveWritingReview() {
     if (!wrReviewCtx || !wrReviewCtx.isManager) return;
     saveCurrentWrCanvasToCtx();
@@ -28283,6 +29318,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const clamp = v => Math.min(9, Math.max(1, v));
     const criteria = { TA: clamp(ta), CC: clamp(cc), LR: clamp(lr), GRA: clamp(gra) };
     const overall = floorToHalfBand((criteria.TA + criteria.CC + criteria.LR + criteria.GRA) / 4).toFixed(1);
+    const sendAiToStudent = Boolean(document.getElementById('wr-rev-send-ai-chk')?.checked);
 
     const sub = wrReviewCtx.sub;
     sub.status = 'graded';
@@ -28294,6 +29330,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       generalFeedback: (document.getElementById('wr-rev-general-fb')?.value || '').trim(),
       taskHtmlMap: wrReviewCtx.taskHtmlMap,
       comments: wrReviewCtx.comments,
+      aiGrades: Object.assign({}, wrReviewCtx.aiGrades || {}),
+      sendAiToStudent,
       gradedAt: Date.now(),
       gradedStr: new Date().toLocaleString('vi-VN')
     };
@@ -28761,6 +29799,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       isManager,
       recordings: (sub.recordingKeys || []).map(r => Object.assign({}, r)),
       modelAudios: Array.isArray(saved.modelAudios) ? saved.modelAudios.map(m => Object.assign({}, m)) : [],
+      aiGrade: saved.aiGrade || null,
+      sendAiToStudent: Boolean(saved.sendAiToStudent),
       trUndo: {},
       trRedo: {}
     };
@@ -28770,6 +29810,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('sp-rev-ipa-bar').classList.toggle('hidden', !isManager);
     document.getElementById('sp-model-rec-controls').classList.toggle('hidden', !isManager);
     document.getElementById('btn-sp-rev-save').classList.toggle('hidden', !isManager);
+    document.getElementById('sp-rev-ai-panel')?.classList.toggle('hidden', !isManager);
+    const spSendChk = document.getElementById('sp-rev-send-ai-chk');
+    if (spSendChk) spSendChk.checked = Boolean(spReviewCtx.sendAiToStudent);
+    if (typeof renderSpReviewAiSection === 'function') renderSpReviewAiSection();
 
     const c = saved.criteria || {};
     ['fc', 'lr', 'gra', 'pr'].forEach(k => {
@@ -28974,6 +30018,159 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     }
   }
 
+  function renderSpReviewAiSection() {
+    if (!spReviewCtx) return;
+    const g = spReviewCtx.aiGrade || null;
+    const mgrPanel = document.getElementById('sp-rev-ai-panel');
+    const mgrRep = document.getElementById('sp-rev-ai-report');
+    const applyBtn = document.getElementById('btn-sp-rev-apply-ai-scores');
+    const stuView = document.getElementById('sp-rev-student-ai-view');
+    const stuBody = document.getElementById('sp-rev-student-ai-body');
+    if (spReviewCtx.isManager) {
+      mgrPanel?.classList.remove('hidden');
+      stuView?.classList.add('hidden');
+      if (applyBtn) applyBtn.classList.toggle('hidden', !g);
+      if (mgrRep) {
+        if (g && typeof renderSpeakingCriteriaReportHtml === 'function') {
+          mgrRep.innerHTML = renderSpeakingCriteriaReportHtml(g, 'AI Speaking (tham khảo GV)', false);
+        } else {
+          mgrRep.innerHTML = '';
+        }
+      }
+    } else {
+      mgrPanel?.classList.add('hidden');
+      const showStu = Boolean(spReviewCtx.sendAiToStudent && g);
+      stuView?.classList.toggle('hidden', !showStu);
+      if (stuBody) {
+        if (showStu && typeof renderSpeakingCriteriaReportHtml === 'function') {
+          stuBody.innerHTML = renderSpeakingCriteriaReportHtml(g, 'Band Speaking AI (GV gửi kèm)', false);
+        } else {
+          stuBody.innerHTML = '';
+        }
+      }
+    }
+  }
+
+  function applyTeacherSpeakingAiScores() {
+    if (!spReviewCtx || !spReviewCtx.isManager) return;
+    const g = spReviewCtx.aiGrade;
+    if (!g || !g.criteria) return;
+    const c = g.criteria;
+    const setVal = (id, v) => {
+      const raw = (v && typeof v === 'object') ? (v.band !== undefined ? v.band : v.score) : v;
+      const el = document.getElementById(id);
+      if (el && raw !== undefined && raw !== null && !isNaN(Number(raw)) && Number(raw) >= 1) el.value = Math.round(Number(raw));
+    };
+    setVal('sp-score-fc', c.FC);
+    setVal('sp-score-lr', c.LR);
+    setVal('sp-score-gra', c.GRA);
+    setVal('sp-score-pr', c.PR);
+    updateSpOverallPreview();
+    showToast('Đã áp dụng điểm 4 tiêu chí Speaking từ AI.', 'success');
+  }
+
+  function buildTeacherSpeakingTranscriptSummary() {
+    if (!spReviewCtx) return '';
+    document.querySelectorAll('#sp-rev-recordings-list [data-sp-tr-editor]').forEach(ed => syncSpTrEditorToCtx(ed));
+    const lines = [];
+    (spReviewCtx.recordings || []).forEach((r, i) => {
+      const tr = (r.transcript || '').trim();
+      lines.push(`[${r.partLabel || `Câu ${i + 1}`}] ${r.questionText || ''}\nTrả lời: ${tr || '(chưa có transcript)'}`);
+    });
+    return lines.join('\n\n').trim();
+  }
+
+  async function pushTeacherSpeakingToGemini() {
+    if (!spReviewCtx || !spReviewCtx.isManager) return;
+    const notesAll = buildTeacherSpeakingTranscriptSummary();
+    const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
+      mode: 'overall',
+      hasAudio: false,
+      notesText: notesAll || '(Học viên chỉ có file ghi âm — dán audio hoặc transcript vào Gemini để chấm)'
+    });
+    const fullPrompt = `${systemInstruction}\n\n---\n\n${userPrompt}`;
+    try {
+      await navigator.clipboard.writeText(fullPrompt);
+      showToast('Đã sao chép prompt chấm Speaking Examiner v4.1 — đang mở Gemini...', 'success');
+    } catch (e) {
+      showToast('Không copy tự động được, vui lòng thử lại hoặc dùng Chấm bằng AI.', 'info');
+    }
+    try { window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer'); } catch (e) {}
+  }
+
+  async function gradeTeacherSpeakingSubmissionWithAI() {
+    if (!spReviewCtx || !spReviewCtx.isManager) return;
+    const reportEl = document.getElementById('sp-rev-ai-report');
+    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
+      hydrateAiSettingsFromStorage();
+    }
+    if (!(state.settings.geminiKey || '').trim()) {
+      const msg = 'Chưa cấu hình Gemini API Key. Hãy nhập key trong mục Cài đặt AI hoặc dùng nút "Đẩy qua Gemini".';
+      showToast(msg, 'info');
+      if (reportEl) reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
+      return;
+    }
+    document.querySelectorAll('#sp-rev-recordings-list [data-sp-tr-editor]').forEach(ed => syncSpTrEditorToCtx(ed));
+    const btn = document.getElementById('btn-sp-rev-ai-grade');
+    if (btn) { btn.disabled = true; btn.textContent = 'Đang chấm AI...'; }
+    try {
+      const audioParts = [];
+      let attachedAudioCount = 0;
+      for (const r of (spReviewCtx.recordings || []).slice(0, 8)) {
+        try {
+          const blob = await resolveRecordingBlob(r);
+          if (blob && blob.size < 6 * 1024 * 1024) {
+            const b64 = await blobToBase64(blob);
+            audioParts.push({ text: `[Audio - ${r.partLabel || ''} - ${r.questionText || ''}]` });
+            audioParts.push({ inlineData: { mimeType: (blob.type || 'audio/webm').split(';')[0], data: b64 } });
+            attachedAudioCount++;
+          }
+        } catch (e) {}
+      }
+      const notesAll = buildTeacherSpeakingTranscriptSummary();
+      const hasAudio = attachedAudioCount > 0;
+      if (!hasAudio && !notesAll) {
+        showToast('Cần ít nhất 1 file ghi âm cục bộ hoặc transcript để chấm AI.', 'info');
+        return;
+      }
+      if (reportEl) {
+        if (window.IelvoAiUi) {
+          window.IelvoAiUi.mountThinkingLoader(reportEl, {
+            phases: ['Đọc audio / transcript học viên', 'Chấm 4 tiêu chí Examiner v4.1 (Không giới hạn)', 'Tổng hợp điểm & nhận xét chi tiết'],
+            meta: hasAudio ? `${attachedAudioCount} file audio` : 'Transcript-Only (PR = N/A)'
+          });
+        } else {
+          reportEl.innerHTML = `<div class="text-indigo-700 font-semibold">Đang chấm Speaking bằng AI...</div>`;
+        }
+      }
+      const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
+        mode: 'overall',
+        hasAudio,
+        notesText: notesAll
+      });
+      const { text, model } = await callGeminiApi([{ text: userPrompt }, ...audioParts], {
+        responseMimeType: 'application/json',
+        temperature: 0.25,
+        maxOutputTokens: 16384
+      }, { useThinking: true, systemInstruction });
+      const parsed = extractJsonBlock(text);
+      const finalGrade = finalizeSpeakingGradeV41(parsed, { mode: 'overall', hasAudio, model });
+      spReviewCtx.aiGrade = finalGrade;
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      renderSpReviewAiSection();
+      showToast(`AI đã chấm xong Speaking - Band ${finalGrade.overall}. Bấm "Áp dụng điểm AI" nếu muốn điền điểm.`, 'success');
+    } catch (err) {
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      if (reportEl) {
+        reportEl.innerHTML = window.IelvoAiUi
+          ? window.IelvoAiUi.renderErrorCard('Chưa chấm được Speaking', err.message || 'Lỗi kết nối')
+          : `<div class="text-red-700 font-medium">Chưa chấm được Speaking: ${escapeHtml(err.message || 'Lỗi kết nối')}</div>`;
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Chấm bằng AI'; }
+    }
+  }
+
   function saveSpeakingReview() {
     if (!spReviewCtx || !spReviewCtx.isManager) return;
     stopManagerModelRecording();
@@ -28986,6 +30183,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const clamp = v => Math.min(9, Math.max(1, v));
     const criteria = { FC: clamp(fc), LR: clamp(lr), GRA: clamp(gra), PR: clamp(pr) };
     const overall = floorToHalfBand((criteria.FC + criteria.LR + criteria.GRA + criteria.PR) / 4).toFixed(1);
+    const sendAiToStudent = Boolean(document.getElementById('sp-rev-send-ai-chk')?.checked);
 
     const sub = spReviewCtx.sub;
     sub.status = 'graded';
@@ -28996,6 +30194,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       criteria,
       generalFeedback: (document.getElementById('sp-rev-general-fb')?.value || '').trim(),
       modelAudios: spReviewCtx.modelAudios,
+      aiGrade: spReviewCtx.aiGrade || null,
+      sendAiToStudent,
       gradedAt: Date.now(),
       gradedStr: new Date().toLocaleString('vi-VN')
     };
@@ -29082,6 +30282,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-wr-rev-close')?.addEventListener('click', () => document.getElementById('modal-wr-review').classList.add('hidden'));
     document.getElementById('btn-wr-rev-cancel')?.addEventListener('click', () => document.getElementById('modal-wr-review').classList.add('hidden'));
     document.getElementById('btn-wr-rev-save')?.addEventListener('click', saveWritingReview);
+    document.getElementById('btn-wr-rev-ai-grade')?.addEventListener('click', gradeTeacherWritingSubmissionWithAI);
+    document.getElementById('btn-wr-rev-push-gemini')?.addEventListener('click', pushTeacherWritingToGemini);
+    document.getElementById('btn-wr-rev-apply-ai-scores')?.addEventListener('click', applyTeacherWritingAiScores);
     ['ta', 'cc', 'lr', 'gra'].forEach(k => document.getElementById(`wr-score-${k}`)?.addEventListener('input', updateWrOverallPreview));
 
     document.querySelectorAll('[data-wr-cmd]').forEach(btn => {
@@ -29149,6 +30352,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-sp-rev-close')?.addEventListener('click', () => { stopManagerModelRecording(); document.getElementById('modal-sp-review').classList.add('hidden'); });
     document.getElementById('btn-sp-rev-cancel')?.addEventListener('click', () => { stopManagerModelRecording(); document.getElementById('modal-sp-review').classList.add('hidden'); });
     document.getElementById('btn-sp-rev-save')?.addEventListener('click', saveSpeakingReview);
+    document.getElementById('btn-sp-rev-ai-grade')?.addEventListener('click', gradeTeacherSpeakingSubmissionWithAI);
+    document.getElementById('btn-sp-rev-push-gemini')?.addEventListener('click', pushTeacherSpeakingToGemini);
+    document.getElementById('btn-sp-rev-apply-ai-scores')?.addEventListener('click', applyTeacherSpeakingAiScores);
     ['fc', 'lr', 'gra', 'pr'].forEach(k => document.getElementById(`sp-score-${k}`)?.addEventListener('input', updateSpOverallPreview));
     document.getElementById('btn-sp-model-rec-start')?.addEventListener('click', startManagerModelRecording);
     document.getElementById('btn-sp-model-rec-stop')?.addEventListener('click', stopManagerModelRecording);
@@ -30396,6 +31602,27 @@ service cloud.firestore {
   function smartMergeCloudPayload(storageKey, localVal, remoteVal) {
     if (remoteVal === undefined || remoteVal === null) return localVal;
     if (localVal === undefined || localVal === null) return remoteVal;
+    if (storageKey === STORAGE_KEYS.SETTINGS && typeof localVal === 'object' && typeof remoteVal === 'object') {
+      const lTs = Number(localVal.updatedAt || 0) || 0;
+      const rTs = Number(remoteVal.updatedAt || 0) || 0;
+      const lKey = String(localVal.geminiKey || '').trim();
+      const rKey = String(remoteVal.geminiKey || '').trim();
+      if (rKey && !lKey && lTs <= rTs) return Object.assign({}, localVal, remoteVal);
+      if (lKey && !rKey && rTs <= lTs) return Object.assign({}, remoteVal, localVal);
+      if (rTs > lTs) return Object.assign({}, localVal, remoteVal);
+      if (lTs > rTs) return Object.assign({}, remoteVal, localVal);
+      return rKey ? Object.assign({}, localVal, remoteVal) : Object.assign({}, remoteVal, localVal);
+    }
+    if (storageKey === STORAGE_KEYS.TEST_RENAMES && typeof localVal === 'object' && typeof remoteVal === 'object') {
+      const merged = {
+        books: Object.assign({}, remoteVal.books || {}, localVal.books || {}),
+        tests: Object.assign({}, remoteVal.tests || {}, localVal.tests || {}),
+        parts: Object.assign({}, remoteVal.parts || {}, localVal.parts || {}),
+        fulltests: Object.assign({}, remoteVal.fulltests || {}, localVal.fulltests || {}),
+        updatedAt: Math.max(Number(localVal.updatedAt || 0) || 0, Number(remoteVal.updatedAt || 0) || 0)
+      };
+      return merged;
+    }
     if (storageKey === STORAGE_KEYS.MEDIA_URL_MAP && typeof localVal === 'object' && typeof remoteVal === 'object') {
       return Object.assign({}, remoteVal, localVal);
     }
@@ -30430,7 +31657,25 @@ service cloud.firestore {
     return localVal;
   }
 
+  function hydrateAiSettingsFromStorage() {
+    const saved = safeGet(STORAGE_KEYS.SETTINGS, null);
+    if (saved && typeof saved === 'object') {
+      state.settings = Object.assign({ geminiKey: '', geminiModel: 'auto', thinkingLevel: 'HIGH' }, state.settings || {}, saved);
+      const keyInp = document.getElementById('gemini-key-input');
+      if (keyInp && document.activeElement !== keyInp) keyInp.value = state.settings.geminiKey || '';
+      const modSel = document.getElementById('gemini-model-select');
+      if (modSel && document.activeElement !== modSel && state.settings.geminiModel) {
+        if (Array.from(modSel.options).some(o => o.value === state.settings.geminiModel)) modSel.value = state.settings.geminiModel;
+      }
+      const thSel = document.getElementById('gemini-thinking-select');
+      if (thSel && document.activeElement !== thSel && state.settings.thinkingLevel) {
+        if (Array.from(thSel.options).some(o => o.value === state.settings.thinkingLevel)) thSel.value = state.settings.thinkingLevel;
+      }
+    }
+  }
+
   function refreshAppStateAfterCloudSync() {
+    hydrateAiSettingsFromStorage();
     reloadStateTests();
     state.history = safeGet(STORAGE_KEYS.HISTORY, state.history);
     state.users = safeGet(STORAGE_KEYS.USERS, state.users);
@@ -30579,7 +31824,7 @@ service cloud.firestore {
     let synced = 0;
     for (const sKey of pendingKeys.slice()) {
       const docId = CLOUD_SYNC_KEY_MAP[sKey];
-      if (!docId) { clearKeyPendingSync(sKey); continue; }
+      if (!docId || !canPushCloudKey(sKey)) { clearKeyPendingSync(sKey); continue; }
       try {
         const localVal = safeGet(sKey, null);
         if (localVal === null) { clearKeyPendingSync(sKey); continue; }
@@ -30650,7 +31895,7 @@ service cloud.firestore {
 
   function scheduleCloudPushKey(storageKey, value) {
     const docId = CLOUD_SYNC_KEY_MAP[storageKey];
-    if (!docId || !_cloudDb || !_cloudConnected || !navigator.onLine) return;
+    if (!docId || !canPushCloudKey(storageKey) || !_cloudDb || !_cloudConnected || !navigator.onLine) return;
     clearTimeout(_cloudPushTimers[docId]);
     _cloudPushTimers[docId] = setTimeout(async () => {
       try {
@@ -30764,6 +32009,7 @@ service cloud.firestore {
     let pushed = 0;
     try {
       for (const [storageKey, docId] of Object.entries(CLOUD_SYNC_KEY_MAP)) {
+        if (!canPushCloudKey(storageKey)) continue;
         const val = safeGet(storageKey, null);
         if (val === null) continue;
         await writeCloudDoc(docId, val, state.currentUser ? state.currentUser.username : 'manager');
@@ -32060,7 +33306,7 @@ service cloud.firestore {
           <div class="mat-set-card bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 cursor-pointer" data-open-mat-set="${escapeHtml(sn)}">
             <div class="space-y-2">
               <div class="flex items-start justify-between gap-2">
-                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(sn)}</h3>
+                <h3 ${isMgr ? `data-rename-mat-set="${escapeHtml(sn)}" title="Nhấp đúp để đổi tên bộ tài liệu"` : ''} class="text-base font-extrabold text-slate-900 leading-snug ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(sn)}</h3>
                 ${isMgr ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${enabledCount > 0 ? (isAllOpen ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200') : 'bg-slate-100 text-slate-500 border border-slate-200'}">${enabledCount}/${items.length} mở</span>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
@@ -32085,7 +33331,7 @@ service cloud.firestore {
           <div class="flex flex-wrap items-center gap-2.5 min-w-0">
             <button type="button" id="btn-mat-back-sets" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0">← Tất cả bộ tài liệu</button>
             <div class="min-w-0">
-              <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate">${escapeHtml(_matActiveSet)}</div>
+              <div ${isMgr ? `data-rename-mat-set="${escapeHtml(_matActiveSet)}" title="Nhấp đúp để đổi tên bộ tài liệu"` : ''} class="text-sm sm:text-base font-extrabold text-slate-900 truncate ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(_matActiveSet)}</div>
               <div class="text-[11px] text-slate-500">${listItems.length} tài liệu trong bộ này</div>
             </div>
           </div>
@@ -32122,7 +33368,7 @@ service cloud.firestore {
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
                   ${hasEx ? `<span class="px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0">${exList.length} câu BT</span>` : ''}
-                  <h3 class="text-sm font-bold text-slate-900 truncate" title="${escapeHtml(m.title || '')}">${escapeHtml(m.title || 'Tài liệu')}</h3>
+                  <h3 ${isMgr ? `data-rename-mat-id="${escapeHtml(m.id)}"` : ''} class="text-sm font-bold text-slate-900 truncate ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}" title="${escapeHtml(isMgr ? `${m.title || ''} (Nhấp đúp để đổi tên)` : (m.title || ''))}">${escapeHtml(m.title || 'Tài liệu')}</h3>
                 </div>
                 ${isMgr ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${isEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500 border border-slate-200'}">${isEnabled ? 'Đang mở' : 'Đang khóa'}</span>` : ''}
               </div>
@@ -32185,13 +33431,51 @@ service cloud.firestore {
         openMaterialSetAccessModal(btn.dataset.matSetPerm);
       });
     });
+    let _matOpenTimer = null;
     container.querySelectorAll('[data-open-mat-set]').forEach(el => {
       el.addEventListener('click', e => {
-        if (e.target && e.target.closest('[data-mat-set-perm]')) return;
-        _matActiveSet = el.dataset.openMatSet;
+        if (e.target && (e.target.closest('[data-mat-set-perm]') || e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
+        const setName = el.dataset.openMatSet;
+        if (el.tagName === 'BUTTON') {
+          if (_matOpenTimer) { clearTimeout(_matOpenTimer); _matOpenTimer = null; }
+          _matActiveSet = setName;
+          renderMaterials();
+          return;
+        }
+        if (isMgr && e.target.closest('[data-rename-mat-set]')) {
+          if (_matOpenTimer) clearTimeout(_matOpenTimer);
+          _matOpenTimer = setTimeout(() => {
+            _matOpenTimer = null;
+            _matActiveSet = setName;
+            renderMaterials();
+          }, 230);
+          return;
+        }
+        _matActiveSet = setName;
         renderMaterials();
       });
     });
+    if (isMgr) {
+      container.querySelectorAll('[data-rename-mat-set]').forEach(el => {
+        el.addEventListener('dblclick', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (_matOpenTimer) { clearTimeout(_matOpenTimer); _matOpenTimer = null; }
+          const oldName = el.dataset.renameMatSet;
+          startInlineRename(el, oldName, newName => renameMaterialSet(oldName, newName));
+        });
+      });
+      container.querySelectorAll('[data-rename-mat-id]').forEach(el => {
+        el.addEventListener('dblclick', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const mid = el.dataset.renameMatId;
+          const m = getMaterials().find(x => x.id === mid);
+          if (!m) return;
+          startInlineRename(el, m.title || '', newTitle => renameMaterialItem(mid, newTitle));
+        });
+      });
+    }
     container.querySelectorAll('[data-mat-open]').forEach(btn => btn.addEventListener('click', () => openMaterialViewer(btn.dataset.matOpen)));
     container.querySelectorAll('[data-mat-hw]').forEach(btn => btn.addEventListener('click', () => openMaterialHomework(btn.dataset.matHw)));
     container.querySelectorAll('[data-mat-grade]').forEach(btn => btn.addEventListener('click', () => openMaterialGradeList(btn.dataset.matGrade)));
@@ -33155,16 +34439,19 @@ service cloud.firestore {
         </div>
         <div class="space-y-1.5">
           ${list.map(s => `
-            <button type="button" data-open-sub-id="${escapeHtml(s.id)}" class="w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm transition flex flex-wrap items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(s.studentName || 'Học viên')}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">Nộp lúc: ${formatMatDate(s.submittedAt)}</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                ${renderStatusAndScoreBadge(s)}
-                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-              </div>
-            </button>
+            <div class="p-3 rounded-xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm transition flex flex-wrap items-center justify-between gap-2">
+              <button type="button" data-open-sub-id="${escapeHtml(s.id)}" class="flex-1 min-w-0 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(s.studentName || 'Học viên')}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Nộp lúc: ${formatMatDate(s.submittedAt)}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${renderStatusAndScoreBadge(s)}
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                </div>
+              </button>
+              <button type="button" data-mat-grade-del-sub="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-semibold shrink-0 cursor-pointer">Xóa</button>
+            </div>
           `).join('')}
         </div>
       </div>
@@ -33190,6 +34477,20 @@ service cloud.firestore {
       btn.addEventListener('click', () => {
         _matGradeSelectedSubId = btn.dataset.openSubId || null;
         renderMaterialGradeView();
+      });
+    });
+
+    body.querySelectorAll('[data-mat-grade-del-sub]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const sid = btn.dataset.matGradeDelSub;
+        openConfirm('Xóa bài nộp tài liệu này?', 'Bài nộp của học viên sẽ bị xóa vĩnh viễn.', () => {
+          recordDeletedId(sid);
+          saveMaterialSubs(getMaterialSubs().filter(x => x.id !== sid));
+          showToast('Đã xóa bài nộp tài liệu.', 'info');
+          renderMaterialGradeView();
+          if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
+        });
       });
     });
   }
@@ -35054,7 +36355,7 @@ service cloud.firestore {
     const filteredFull = tests.filter(t => {
       if ((t.module === 'reading' || t.module === 'listening' || t.module === 'writing') && (t.isSinglePart || (t.parts || []).length <= 1)) return false;
       if (!q) return true;
-      const coll = extractCollectionName(t.source);
+      const coll = (t._customBook || extractCollectionName(t.source));
       const tags = getTestQuestionTypeTags(t);
       return `${t.title} ${t.source || ''} ${coll} ${t.promptTitle || ''} ${t.topic || ''} ${tags.join(' ')}`.toLowerCase().includes(q);
     });
@@ -35070,7 +36371,7 @@ service cloud.firestore {
 
     const grouped = new Map();
     filteredFull.forEach(t => {
-      const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing') ? extractCollectionName(t.source) : 'IELTS Speaking';
+      const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing') ? (t._customBook || extractCollectionName(t.source)) : 'IELTS Speaking';
       if (!grouped.has(grp)) grouped.set(grp, []);
       grouped.get(grp).push(t);
     });
@@ -36074,7 +37375,7 @@ service cloud.firestore {
         return `
           <div class="mat-set-card bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3 cursor-pointer" data-tm-open-set="${escapeHtml(sn)}">
             <div class="space-y-2">
-              <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHtml(sn)}</h3>
+              <h3 data-tm-rename-set="${escapeHtml(sn)}" title="Nhấp đúp để đổi tên bộ tài liệu" class="text-base font-extrabold text-slate-900 leading-snug cursor-text hover:underline decoration-dotted">${escapeHtml(sn)}</h3>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
                 <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${items.length} tài liệu</span>
                 ${fileTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700">${fileTotal} file</span>` : ''}
@@ -36087,10 +37388,32 @@ service cloud.firestore {
           </div>
         `;
       }).join('')}</div>`;
+      let _tmOpenTimer = null;
       grid.querySelectorAll('[data-tm-open-set]').forEach(el => {
-        el.addEventListener('click', () => {
-          _tmState.activeSet = el.dataset.tmOpenSet;
+        el.addEventListener('click', e => {
+          if (e.target && (e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
+          const sn = el.dataset.tmOpenSet;
+          if (el.tagName === 'BUTTON') {
+            if (_tmOpenTimer) { clearTimeout(_tmOpenTimer); _tmOpenTimer = null; }
+            _tmState.activeSet = sn;
+            renderTeachMaterials();
+            return;
+          }
+          if (e.target && e.target.closest('[data-tm-rename-set]')) {
+            if (_tmOpenTimer) clearTimeout(_tmOpenTimer);
+            _tmOpenTimer = setTimeout(() => { _tmOpenTimer = null; _tmState.activeSet = sn; renderTeachMaterials(); }, 230);
+            return;
+          }
+          _tmState.activeSet = sn;
           renderTeachMaterials();
+        });
+      });
+      grid.querySelectorAll('[data-tm-rename-set]').forEach(el => {
+        el.addEventListener('dblclick', e => {
+          e.preventDefault(); e.stopPropagation();
+          if (_tmOpenTimer) { clearTimeout(_tmOpenTimer); _tmOpenTimer = null; }
+          const oldName = el.dataset.tmRenameSet;
+          startInlineRename(el, oldName, newName => renameMaterialSet(oldName, newName));
         });
       });
       return;
@@ -36101,7 +37424,7 @@ service cloud.firestore {
       <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <button type="button" id="btn-tm-back-sets" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0 cursor-pointer">&larr; Tất cả bộ tài liệu</button>
-          <span class="font-extrabold text-slate-900 truncate">${escapeHtml(_tmState.activeSet)}</span>
+          <span data-tm-rename-set="${escapeHtml(_tmState.activeSet)}" title="Nhấp đúp để đổi tên bộ tài liệu" class="font-extrabold text-slate-900 truncate cursor-text hover:underline decoration-dotted">${escapeHtml(_tmState.activeSet)}</span>
         </div>
         <span class="text-xs text-slate-500">${listItems.length} tài liệu</span>
       </div>
@@ -36113,7 +37436,7 @@ service cloud.firestore {
       return `
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
           <div class="min-w-0 space-y-1">
-            <div class="font-bold text-sm text-slate-900 truncate">${escapeHtml(m.title || 'Tài liệu')}</div>
+            <div data-tm-rename-id="${escapeHtml(m.id)}" title="Nhấp đúp để đổi tên tài liệu" class="font-bold text-sm text-slate-900 truncate cursor-text hover:underline decoration-dotted">${escapeHtml(m.title || 'Tài liệu')}</div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
               ${hasSearch ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">${escapeHtml(getMatSetName(m))}</span>` : ''}
               ${m.category ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(m.category)}</span>` : ''}
@@ -36125,6 +37448,23 @@ service cloud.firestore {
         </div>
       `;
     }).join('')}</div>`;
+
+    grid.querySelectorAll('[data-tm-rename-set]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const oldName = el.dataset.tmRenameSet;
+        startInlineRename(el, oldName, newName => renameMaterialSet(oldName, newName));
+      });
+    });
+    grid.querySelectorAll('[data-tm-rename-id]').forEach(el => {
+      el.addEventListener('dblclick', e => {
+        e.preventDefault(); e.stopPropagation();
+        const mid = el.dataset.tmRenameId;
+        const m = getMaterials().find(x => x.id === mid);
+        if (!m) return;
+        startInlineRename(el, m.title || '', newTitle => renameMaterialItem(mid, newTitle));
+      });
+    });
 
     document.getElementById('btn-tm-back-sets')?.addEventListener('click', () => {
       _tmState.activeSet = null;

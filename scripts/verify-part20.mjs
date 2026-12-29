@@ -359,4 +359,71 @@ test('renderListeningPart handles Cam 6-11 schema variants safely', () => {
   assert.ok(html.includes("console.error('[renderBlock]'"), 'Missing per-block try/catch in renderListeningPart');
 });
 
+test('Gemini AI settings sync via cloud map and hydrate before student/teacher grading', () => {
+  assert.ok(html.includes("[STORAGE_KEYS.SETTINGS]: 'ai_settings'"), 'SETTINGS must be in CLOUD_SYNC_KEY_MAP');
+  assert.ok(html.includes('function canPushCloudKey('), 'Missing manager-only push guard canPushCloudKey');
+  assert.ok(html.includes('function hydrateAiSettingsFromStorage('), 'Missing hydrateAiSettingsFromStorage');
+  const refreshIdx = html.indexOf('function refreshAppStateAfterCloudSync()');
+  assert.ok(refreshIdx > 0, 'Missing refreshAppStateAfterCloudSync');
+  assert.ok(html.slice(refreshIdx, refreshIdx + 400).includes('hydrateAiSettingsFromStorage()'), 'refreshAppStateAfterCloudSync must hydrate AI settings');
+});
+
+test('Teacher Writing/Speaking review modals have unlimited AI grading, Push to Gemini, and send toggle', () => {
+  for (const id of [
+    'id="wr-rev-ai-panel"', 'id="btn-wr-rev-ai-grade"', 'id="btn-wr-rev-push-gemini"',
+    'id="btn-wr-rev-apply-ai-scores"', 'id="wr-rev-send-ai-chk"', 'id="wr-rev-student-ai-view"',
+    'id="sp-rev-ai-panel"', 'id="btn-sp-rev-ai-grade"', 'id="btn-sp-rev-push-gemini"',
+    'id="btn-sp-rev-apply-ai-scores"', 'id="sp-rev-send-ai-chk"', 'id="sp-rev-student-ai-view"'
+  ]) {
+    assert.ok(html.includes(id), `Missing ${id}`);
+  }
+  assert.ok(html.includes('sendAiToStudent'), 'Missing sendAiToStudent flag persistence');
+});
+
+test('Deletable activity/history controls exist across Classroom, Materials, and History', () => {
+  for (const marker of [
+    'id="cls-grading-class-filter"',
+    'id="btn-cls-clear-filtered-subs"',
+    'id="btn-cls-clear-assigns"',
+    'data-del-sub=',
+    'data-del-mat-sub=',
+    'data-mat-grade-del-sub=',
+    'data-delete-history='
+  ]) {
+    assert.ok(html.includes(marker), `Missing ${marker}`);
+  }
+});
+
+test('Double-click inline rename supports material sets, materials, books, tests, and cloud sync', () => {
+  assert.ok(html.includes("TEST_RENAMES: 'lexi_mock_test_renames_v1'"), 'Missing TEST_RENAMES storage key');
+  assert.ok(html.includes("[STORAGE_KEYS.TEST_RENAMES]: 'test_renames'"), 'TEST_RENAMES must be in CLOUD_SYNC_KEY_MAP');
+  for (const fn of ['startInlineRename', 'renameTestBook', 'renameTestItem', 'renameFullTestItem', 'renameMaterialSet', 'renameMaterialItem']) {
+    assert.ok(html.includes(`function ${fn}(`), `Missing ${fn}`);
+  }
+  assert.ok(html.includes('data-rename-mat-set='), 'Missing material set rename attribute');
+  assert.ok(html.includes('data-rename-mat-id='), 'Missing material rename attribute');
+  assert.ok(html.includes('data-rename-book='), 'Missing test book rename attribute');
+  assert.ok(html.includes('data-rename-test='), 'Missing test rename attribute');
+  assert.ok(html.includes('data-rename-unit='), 'Missing unit rename attribute');
+});
+
+test('Writing 2-mode picker and count-up practice stopwatch are wired', () => {
+  assert.ok(html.includes('id="modal-writing-mode"'), 'Missing #modal-writing-mode');
+  assert.ok(html.includes('id="btn-pick-wr-practice"'), 'Missing #btn-pick-wr-practice');
+  assert.ok(html.includes('id="btn-pick-wr-exam"'), 'Missing #btn-pick-wr-exam');
+  assert.ok(html.includes('function isWritingPracticeStopwatch('), 'Missing isWritingPracticeStopwatch');
+  assert.ok(html.includes("writingMode: 'exam'"), 'Missing state.writingMode');
+});
+
+test('Writing Task 1 lazy charts, clean Task 2 cards, and accurate topic classifier exist', () => {
+  assert.ok(html.includes('function hydrateLazyWritingCharts('), 'Missing hydrateLazyWritingCharts');
+  assert.ok(html.includes('data-lazy-wr-chart='), 'Missing lazy Task 1 chart placeholder');
+  assert.ok(html.includes('function cleanWritingTask2Prompt('), 'Missing cleanWritingTask2Prompt');
+  assert.ok(html.includes('function summarizeWritingTask2Title('), 'Missing summarizeWritingTask2Title');
+  assert.ok(html.includes('function classifyWritingTask2Topic('), 'Missing classifyWritingTask2Topic');
+  assert.ok(html.includes("fullPreview: isT2"), 'Task 2 cards must render fullPreview without line-clamp-3');
+  assert.ok(html.includes("const wTopic = isT2 ? classifyWritingTask2Topic("), 'Task 1 must not show Task 2 topic badge');
+  assert.ok(!html.includes("const explicit = (text || '').match(/(?:topic|chủ đề|theme)\\s*[:\\-]\\s*([^\\n]{2,45})/i);"), 'Broken topic regex must be gone');
+});
+
 console.log(`\nSummary: ${passed} passed${process.exitCode ? ' (WITH FAILURES)' : ', 0 failed'}.`);
