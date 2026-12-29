@@ -1,6 +1,9 @@
-const CACHE_NAME = 'ielvo-v2-shell-v8';
+const CACHE_NAME = 'ielvo-v2-shell-v11';
 const CAM_DATA_CACHE = 'ielvo-v2-cam-data-v2';
 const APP_SHELL = ['./', './index.html', './lexivo.html', './manifest.webmanifest', './icon-192.svg'];
+const OPTIONAL_CDN_SHELL = [
+  'https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js'
+];
 
 const BYPASS_HOSTS = [
   'firestore.googleapis.com',
@@ -17,7 +20,11 @@ const BYPASS_HOSTS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL).catch(() => {}))
+      .then(cache =>
+        cache.addAll(APP_SHELL)
+          .catch(() => {})
+          .then(() => Promise.allSettled(OPTIONAL_CDN_SHELL.map(u => cache.add(u).catch(() => {}))))
+      )
       .then(() => self.skipWaiting())
   );
 });

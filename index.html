@@ -10,8 +10,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js" crossorigin="anonymous" defer></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
     :root {
       --exam-bg: #ffffff;
@@ -3889,6 +3890,568 @@ html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; 
 #teach-materials:not(.hidden) {
   animation: ielvoPanelReveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* === AFFECTUI + ANIME.JS MOTION LAYER === */
+:root {
+  --aui-surface: #ffffff;
+  --aui-surface-muted: #f8fafc;
+  --aui-border: #e2e8f0;
+  --aui-text: #0f172a;
+  --aui-text-muted: #64748b;
+  --aui-accent: #2563eb;
+  --aui-success: #059669;
+  --aui-danger: #dc2626;
+  --aui-shimmer-base: #334155;
+  --aui-shimmer-hi: #93c5fd;
+  --aui-error-bg: #fef2f2;
+  --aui-error-border: #fecaca;
+  --aui-error-text: #991b1b;
+}
+html.dark-theme {
+  --aui-surface: rgba(15, 23, 42, 0.92);
+  --aui-surface-muted: rgba(30, 41, 59, 0.72);
+  --aui-border: rgba(148, 163, 184, 0.24);
+  --aui-text: #f1f5f9;
+  --aui-text-muted: #94a3b8;
+  --aui-accent: #60a5fa;
+  --aui-success: #34d399;
+  --aui-danger: #f87171;
+  --aui-shimmer-base: #cbd5e1;
+  --aui-shimmer-hi: #ffffff;
+  --aui-error-bg: rgba(127, 29, 29, 0.28);
+  --aui-error-border: rgba(248, 113, 113, 0.38);
+  --aui-error-text: #fecaca;
+}
+
+.aui-thinking-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  background: var(--aui-surface);
+  border: 1px solid var(--aui-border);
+  color: var(--aui-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.aui-rays-spinner {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--aui-accent);
+}
+.aui-rays-spinner line {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.2;
+  animation: auiRayFade 0.96s linear infinite;
+}
+@keyframes auiRayFade {
+  0%, 100% { opacity: 0.16; }
+  12% { opacity: 1; }
+  55% { opacity: 0.28; }
+}
+.aui-thinking-phase {
+  font-weight: 600;
+  color: var(--aui-shimmer-base);
+  background: linear-gradient(90deg, var(--aui-shimmer-base) 0%, var(--aui-shimmer-base) 38%, var(--aui-shimmer-hi) 50%, var(--aui-shimmer-base) 62%, var(--aui-shimmer-base) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: auiShimmer 2s linear infinite;
+}
+@keyframes auiShimmer {
+  0% { background-position: 120% 0; }
+  100% { background-position: -120% 0; }
+}
+.aui-thinking-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--aui-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.aui-thinking-sep {
+  opacity: 0.5;
+}
+.aui-thinking-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--aui-error-bg);
+  border: 1px solid var(--aui-error-border);
+  color: var(--aui-error-text);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.aui-thinking-error-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  width: 15px;
+  height: 15px;
+}
+
+.aui-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--aui-border);
+}
+.aui-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--aui-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.aui-act-btn:hover {
+  background: var(--aui-surface-muted);
+  color: var(--aui-text);
+  border-color: var(--aui-border);
+}
+.aui-act-btn:focus-visible {
+  outline: 2px solid var(--aui-accent);
+  outline-offset: 1px;
+}
+.aui-act-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+.aui-act-btn.is-copied {
+  color: var(--aui-success);
+  background: var(--aui-surface-muted);
+  border-color: var(--aui-border);
+}
+.aui-act-btn.is-speaking {
+  color: var(--aui-accent);
+  background: var(--aui-surface-muted);
+  border-color: var(--aui-border);
+}
+.aui-act-btn.is-active[data-aui-act="up"] {
+  color: var(--aui-success);
+  background: var(--aui-surface-muted);
+  border-color: var(--aui-border);
+}
+.aui-act-btn.is-active[data-aui-act="down"] {
+  color: var(--aui-danger);
+  background: var(--aui-surface-muted);
+  border-color: var(--aui-border);
+}
+.aui-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+}
+.aui-eq i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: auiEqBar 0.72s ease-in-out infinite alternate;
+}
+.aui-eq i:nth-child(2) { animation-delay: 0.18s; }
+.aui-eq i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes auiEqBar {
+  from { height: 3px; }
+  to { height: 11px; }
+}
+.aui-fb-note {
+  margin-left: 4px;
+  font-size: 10.5px;
+  color: var(--aui-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aui-rays-spinner line,
+  .aui-thinking-phase,
+  .aui-eq i {
+    animation: none !important;
+  }
+  .aui-rays-spinner line { opacity: 0.65 !important; }
+  .aui-thinking-phase {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--aui-text) !important;
+  }
+  .aui-eq i { height: 7px !important; }
+}
+
+/* === FULL UI ELEVATION (002-full-ui-elevation) === */
+#view-auth h1,
+#view-auth h2,
+#view-hub h1,
+#view-hub h2,
+#view-hub h3,
+#view-results h1,
+#view-results h2 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Frosted cosmic glass header + Anime.js sliding nav pill */
+#view-hub > header {
+  background: rgba(10, 15, 36, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 8px 28px rgba(4, 7, 20, 0.24);
+}
+#view-hub header nav {
+  position: relative;
+}
+#hub-nav-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(246, 211, 123, 0.48);
+  box-shadow: 0 0 18px rgba(246, 211, 123, 0.14);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width;
+}
+#view-hub header .hub-tab-btn {
+  position: relative;
+  z-index: 1;
+}
+#view-hub header nav.has-sliding-pill .hub-tab-btn.is-active-tab {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Elevated unified surfaces & subtle Dark Mode top sheen */
+html.light-theme .study-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+}
+html.dark-theme .study-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(4, 7, 20, 0.36);
+}
+.cosmic-glass {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+}
+#view-hub .cosmic-bg button.cosmic-glass:hover {
+  border-color: rgba(246, 211, 123, 0.36);
+  transform: translateY(-2px);
+}
+.home-skill-tile:hover {
+  transform: translateY(-2px);
+}
+.home-skill-tile .home-skill-arrow {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+.home-skill-tile:hover .home-skill-arrow {
+  transform: translateX(3px);
+  color: var(--aui-accent);
+}
+
+/* Crisp form focus rings & dropzone hover states (outside #view-exam) */
+#view-hub input:not([type="checkbox"]):not([type="radio"]):focus,
+#view-hub select:focus,
+#view-hub textarea:focus,
+#view-results input:focus,
+#view-results textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+  outline: none;
+}
+html.dark-theme #view-hub input:not([type="checkbox"]):not([type="radio"]):focus,
+html.dark-theme #view-hub select:focus,
+html.dark-theme #view-hub textarea:focus,
+html.dark-theme #view-results input:focus,
+html.dark-theme #view-results textarea:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.24) !important;
+}
+#dropzone:hover,
+#ft-dropzone:hover,
+#wr-dropzone:hover,
+#sp-dropzone:hover {
+  border-color: #3b82f6;
+  background-color: rgba(37, 99, 235, 0.04);
+}
+html.dark-theme #dropzone,
+html.dark-theme #ft-dropzone,
+html.dark-theme #wr-dropzone,
+html.dark-theme #sp-dropzone {
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+html.dark-theme #dropzone:hover,
+html.dark-theme #ft-dropzone:hover,
+html.dark-theme #wr-dropzone:hover,
+html.dark-theme #sp-dropzone:hover {
+  border-color: #60a5fa !important;
+  background-color: rgba(96, 165, 250, 0.1) !important;
+}
+
+/* Dark Mode contrast fixes spotted in visual audit */
+html.dark-theme #history-weakness-radar .bg-slate-200 {
+  background-color: rgba(148, 163, 184, 0.18) !important;
+}
+html.dark-theme #history-weakness-radar .bg-slate-50 {
+  background-color: rgba(24, 32, 64, 0.78) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html.dark-theme #history-weakness-radar button[data-practice-weak-type].bg-white {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #e2e8f0 !important;
+}
+html.dark-theme #history-weakness-radar button[data-practice-weak-type].bg-white:hover {
+  background-color: rgba(37, 99, 235, 0.28) !important;
+  color: #bfdbfe !important;
+}
+html.dark-theme #history-overview-cards > div:not(:first-child) {
+  background-color: var(--surface-bg) !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--card-shadow);
+}
+html.dark-theme #lib-mode-toggle-wrap {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+/* Slim scrollbars (affectUI scroll-area polish) */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+html.dark-theme .custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
+html.dark-theme .custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.46);
+}
+
+/* Command Palette (affectUI Free command-menu pattern) */
+.aui-cmd-backdrop {
+  background: rgba(7, 11, 26, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.aui-cmd-dialog {
+  background: var(--aui-surface);
+  color: var(--aui-text);
+  border: 1px solid var(--aui-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px -12px rgba(4, 7, 20, 0.45);
+}
+.aui-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--aui-border);
+}
+.aui-cmd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--aui-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  outline: none;
+}
+.aui-cmd-input::placeholder {
+  color: var(--aui-text-muted);
+}
+.aui-cmd-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.aui-cmd-group {
+  padding: 8px 10px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aui-text-muted);
+}
+.aui-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.aui-cmd-item:hover,
+.aui-cmd-item.is-selected {
+  background: var(--aui-surface-muted);
+  border-color: var(--aui-border);
+}
+.aui-cmd-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--aui-surface-muted);
+  border: 1px solid var(--aui-border);
+  color: var(--aui-text-muted);
+}
+.aui-cmd-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--aui-border);
+  font-size: 10.5px;
+  color: var(--aui-text-muted);
+  background: var(--aui-surface-muted);
+}
+.aui-cmd-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--aui-surface);
+  border: 1px solid var(--aui-border);
+  color: var(--aui-text-muted);
+}
+
+/* === COMPLETE UI POLISH: CLASSROOM, MATERIALS, RESULTS, LOBBY, MODALS (003) === */
+:is(#classroom-container, #materials-container, #history-list, #results-page-body) .bg-white.rounded-xl.border,
+#view-lobby .bg-white.rounded-xl.border {
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -6px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+html.dark-theme :is(#classroom-container, #materials-container, #history-list, #results-page-body) .bg-white.rounded-xl.border,
+html.dark-theme #view-lobby .bg-white.rounded-xl.border {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px rgba(4, 7, 20, 0.34);
+}
+.history-item-row:hover,
+[data-open-mat-set]:hover,
+#classroom-container .grid > div[data-open-class-detail]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.42) !important;
+}
+
+/* Modal backdrop & panel cohesion (excludes full-screen viewers/reviewers) */
+[id^="modal-"]:not(#modal-material-viewer):not(#modal-listening-practice):not(#modal-material-homework):not(#modal-wr-img-zoom) {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+[id^="modal-"] h2,
+[id^="modal-"] h3 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: -0.015em;
+}
+html.dark-theme [id^="modal-"]:not(#modal-material-viewer):not(#modal-wr-review):not(#modal-sp-review) > div {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(4, 7, 20, 0.55);
+}
+
+/* Dark Mode glare & contrast fixes across Drive, Notifications, Modals */
+html.dark-theme #drive-lib-status-badge {
+  background-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+html.dark-theme :is(#view-hub main, #view-results main, #notif-dropdown, [id^="modal-"]:not(#modal-material-viewer):not(#modal-wr-review):not(#modal-sp-review)) .bg-slate-200 {
+  background-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0;
+}
+html.dark-theme #notif-dropdown {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 20px 50px rgba(4, 7, 20, 0.55) !important;
+}
+html.dark-theme #notif-dropdown .bg-blue-50\/50,
+html.dark-theme #notif-dropdown .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+html.dark-theme #modal-offline-pack .bg-blue-50\/70,
+html.dark-theme #modal-offline-pack .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.18) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+html.dark-theme #modal-offline-pack .bg-purple-50\/70,
+html.dark-theme #modal-offline-pack .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.18) !important;
+  border-color: rgba(167, 139, 250, 0.32) !important;
+}
+html.dark-theme #modal-vocab-book .bg-blue-50,
+html.dark-theme #modal-vocab-book .text-blue-700 {
+  background-color: rgba(37, 99, 235, 0.2) !important;
+  color: #93c5fd !important;
+}
+html.dark-theme #modal-vocab-book .text-red-600 {
+  color: #fca5a5 !important;
+}
+html.dark-theme #modal-account input {
+  background-color: var(--surface-input) !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Subtle empty-state dashed borders */
+#classroom-container .text-center.border-slate-200,
+#test-list-grid .text-center.border-slate-200,
+#history-list .text-center {
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-glass,
+  .home-skill-tile,
+  .home-skill-tile .home-skill-arrow,
+  #hub-nav-pill {
+    transition: none !important;
+  }
+  #view-hub .cosmic-bg button.cosmic-glass:hover,
+  .home-skill-tile:hover,
+  .home-skill-tile:hover .home-skill-arrow {
+    transform: none !important;
+  }
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col role-manager">
@@ -4159,6 +4722,7 @@ html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; 
           </div>
         </button>
         <nav class="order-3 w-full md:order-none md:w-auto flex items-center gap-1 overflow-x-auto no-scrollbar pt-0.5 md:pt-0">
+          <span id="hub-nav-pill" aria-hidden="true"></span>
           <button type="button" data-hub-tab="library" class="hub-tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition">Kho đề thi</button>
           <button type="button" data-hub-tab="classroom" class="hub-tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition">Lớp học</button>
           <button type="button" data-hub-tab="materials" class="hub-tab-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition">Tài liệu</button>
@@ -4175,6 +4739,10 @@ html.dark-theme #teach-materials .text-emerald-700 { color: #6ee7b7 !important; 
             <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
             <span class="hidden xl:inline text-[11px] font-semibold whitespace-nowrap">Offline</span>
             <span id="offline-pack-count-badge" class="hidden min-w-[16px] h-[16px] px-1 rounded-full bg-emerald-400 text-[#0a0f24] text-[9px] font-extrabold items-center justify-center">0</span>
+          </button>
+          <button type="button" id="btn-cmd-palette" class="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 text-indigo-100 transition cursor-pointer shrink-0" title="Tìm nhanh & điều hướng (Ctrl+K)" aria-label="Mở bảng lệnh nhanh">
+            <svg class="w-3.5 h-3.5 text-indigo-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <kbd class="hidden lg:inline text-[10px] font-mono font-semibold text-indigo-200/80 px-1 rounded bg-white/10 border border-white/15">⌘K</kbd>
           </button>
           <button type="button" id="btn-header-theme-toggle" class="w-8 h-8 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 flex items-center justify-center text-amber-200 transition cursor-pointer" title="Chuyển nhanh Light Study / Dark Mode" aria-label="Chuyển chế độ hiển thị">
             <svg id="hdr-theme-icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"></path></svg>
@@ -4739,7 +5307,7 @@ What are the drawbacks of mass tourism?"></textarea>
         </div>
 
         <!-- Cumulative Question-Type Weakness Map -->
-        <div id="history-weakness-radar" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div id="history-weakness-radar" class="study-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Bản đồ điểm yếu theo dạng câu hỏi</span>
           <span class="text-[11px] text-slate-400">Tự động cập nhật sau khi làm Reading / Listening</span>
@@ -4797,7 +5365,7 @@ What are the drawbacks of mass tourism?"></textarea>
             <button type="button" data-set-ui-theme="dark" class="ui-theme-btn py-2.5 px-3 rounded-xl border border-slate-200 text-xs font-semibold transition cursor-pointer">🌙 Dark Mode</button>
           </div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="study-card rounded-2xl p-5 space-y-4">
           <div>
             <h2 class="text-base font-bold text-slate-900">Giải thích đáp án tự động bằng AI (tùy chọn)</h2>
             <p class="text-xs text-slate-600 mt-1">Các đề mẫu và đề có sẵn trường giải thích luôn hiển thị ngay mà không cần API key. Với đề mới tải lên chưa có lời giải, ứng dụng sẽ định vị dẫn chứng cục bộ hoặc gọi Gemini AI khi bạn nhập API key.</p>
@@ -4830,7 +5398,7 @@ What are the drawbacks of mass tourism?"></textarea>
           <div id="gemini-test-status" class="text-xs text-slate-600 hidden"></div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="study-card rounded-2xl p-5 space-y-3">
           <h2 class="text-base font-bold text-slate-900">Mã kích hoạt tài khoản Giáo viên (Manager)</h2>
           <p class="text-xs text-slate-600">Chỉ người có mã bí mật này mới tạo được tài khoản Giáo viên/Manager ở trang đăng ký. Mặc định: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono">IELVO-ADMIN-2026</code></p>
           <div class="flex flex-wrap items-center gap-2">
@@ -4839,7 +5407,7 @@ What are the drawbacks of mass tourism?"></textarea>
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="study-card rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold text-slate-900">Đồng bộ Cloud tự động (Firestore + Cloudflare R2)</h2>
@@ -4852,7 +5420,7 @@ What are the drawbacks of mass tourism?"></textarea>
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <div class="study-card rounded-2xl p-5 space-y-3">
           <h2 class="text-base font-bold text-slate-900">Đồng bộ từ vựng với LexiIELTS</h2>
           <p class="text-xs text-slate-600">Tra từ trên bài đọc hoặc transcript và bấm "Lưu vào LexiIELTS" sẽ ghi trực tiếp vào <code class="bg-slate-100 px-1 py-0.5 rounded">ielts_vocab_corpus_v1</code> mà không ảnh hưởng dữ liệu cũ.</p>
           <div id="lexi-sync-stats" class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">Hiện có <strong>6</strong> từ vựng và <strong>3</strong> bộ thẻ trong bộ nhớ LexiIELTS trên trình duyệt này.</div>
@@ -7541,12 +8109,17 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     });
   }
 
+  let _localThemeToggledInSession = false;
+
   function setUiTheme(mode, persistUser = true) {
     const clean = mode === 'dark' ? 'dark' : 'light';
     const root = document.documentElement;
     root.classList.toggle('dark-theme', clean === 'dark');
     root.classList.toggle('light-theme', clean !== 'dark');
     try { localStorage.setItem(STORAGE_KEYS.UI_THEME, JSON.stringify(clean)); } catch (e) {}
+    if (persistUser) {
+      _localThemeToggledInSession = true;
+    }
     if (persistUser && typeof state !== 'undefined' && state.currentUser) {
       state.currentUser.uiTheme = clean;
       state.currentUser.updatedAt = Date.now();
@@ -8998,7 +9571,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
           <div class="flex items-center justify-between gap-2.5 text-xs bg-slate-50 rounded-lg px-3 py-2 border border-slate-100">
             <span class="font-medium text-slate-800 truncate flex-1" title="${escapeHtml(it.type)}">${escapeHtml(it.type)}</span>
             <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
-              <div class="h-full ${it.pct >= 80 ? 'bg-emerald-500' : (it.pct >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${it.pct}%"></div>
+              <div data-weak-bar="${it.pct}" class="h-full ${it.pct >= 80 ? 'bg-emerald-500' : (it.pct >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${it.pct}%"></div>
             </div>
             <span class="font-bold tabular-nums w-16 text-right ${it.pct < 60 ? 'text-red-700' : 'text-slate-800'}">${it.pct}% (${it.correct}/${it.total})</span>
             <button type="button" data-practice-weak-type="${escapeHtml(it.type)}" class="px-2 py-0.5 rounded border border-slate-300 bg-white hover:bg-blue-50 hover:text-blue-700 text-[10px] font-semibold shrink-0">Luyện</button>
@@ -10682,6 +11255,921 @@ ${numberedScript}`;
   }
 
   // =========================================================================
+  // MOTION (Anime.js v5 MIT) & AI FEEDBACK UI (affectUI Free Patterns)
+  // =========================================================================
+  const IelvoMotion = (function() {
+    let _modalObs = null;
+
+    function prefersReduced() {
+      try {
+        return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isCalmExamActive() {
+      const examEl = document.getElementById('view-exam');
+      return Boolean(examEl && !examEl.classList.contains('hidden'));
+    }
+
+    function canAnimate(allowDuringExam = false) {
+      return Boolean(
+        window.anime &&
+        typeof window.anime.animate === 'function' &&
+        !prefersReduced() &&
+        (allowDuringExam || !isCalmExamActive())
+      );
+    }
+
+    function toastIn(el) {
+      if (!el || !canAnimate(true)) return;
+      try {
+        const { animate, createSpring } = window.anime;
+        animate(el, {
+          y: [14, 0],
+          scale: [0.96, 1],
+          opacity: [0, 1],
+          duration: 320,
+          ease: createSpring({ stiffness: 360, damping: 26, mass: 0.8 })
+        });
+      } catch (e) {}
+    }
+
+    function toastOut(el, done) {
+      if (!el) { if (done) done(); return; }
+      if (!canAnimate(true)) {
+        el.style.opacity = '0';
+        setTimeout(() => { if (done) done(); }, 280);
+        return;
+      }
+      let finished = false;
+      const finish = () => { if (!finished) { finished = true; if (done) done(); } };
+      try {
+        window.anime.animate(el, {
+          y: [0, -8],
+          opacity: [1, 0],
+          duration: 220,
+          ease: 'inQuad',
+          onComplete: finish
+        });
+        setTimeout(finish, 360);
+      } catch (e) {
+        el.style.opacity = '0';
+        setTimeout(finish, 260);
+      }
+    }
+
+    function tabReveal(panelEl) {
+      if (!panelEl || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        animate(panelEl, {
+          y: [10, 0],
+          opacity: [0, 1],
+          duration: 260,
+          ease: 'outExpo'
+        });
+        const cards = Array.from(panelEl.querySelectorAll('.study-card, .hub-card'))
+          .filter(c => c.offsetParent !== null)
+          .slice(0, 10);
+        if (cards.length > 0) {
+          animate(cards, {
+            y: [12, 0],
+            opacity: [0, 1],
+            delay: stagger(30),
+            duration: 320,
+            ease: 'outQuart'
+          });
+        }
+      } catch (e) {}
+    }
+
+    function resultsHeroReveal(heroEl, targetBand, targetDash) {
+      if (!heroEl || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const ringEl = heroEl.querySelector('#res-band-ring-circle');
+        if (ringEl && Number.isFinite(targetDash)) {
+          ringEl.setAttribute('stroke-dashoffset', '314');
+          animate(ringEl, {
+            strokeDashoffset: [314, targetDash],
+            duration: 900,
+            ease: 'outQuart'
+          });
+        }
+        const scoreEl = heroEl.querySelector('#res-band-score-num');
+        if (scoreEl && typeof targetBand === 'number' && !Number.isNaN(targetBand)) {
+          const finalLabel = scoreEl.dataset.bandLabel || targetBand.toFixed(1);
+          const counter = { val: 0 };
+          animate(counter, {
+            val: targetBand,
+            duration: 850,
+            ease: 'outExpo',
+            onUpdate: () => { scoreEl.textContent = counter.val.toFixed(1); },
+            onComplete: () => { scoreEl.textContent = finalLabel; }
+          });
+        }
+        const bodyCards = Array.from(document.querySelectorAll('#results-page-body > div')).slice(0, 8);
+        if (bodyCards.length > 0) {
+          animate(bodyCards, {
+            y: [14, 0],
+            opacity: [0, 1],
+            delay: stagger(45),
+            duration: 380,
+            ease: 'outQuart'
+          });
+        }
+      } catch (e) {}
+    }
+
+    function aiReportReveal(containerEl) {
+      if (!containerEl || !canAnimate(true)) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const items = Array.from(containerEl.querySelectorAll('.v41-header-card, .v41-crit-card, .aui-actions-bar')).slice(0, 12);
+        if (items.length > 0) {
+          animate(items, {
+            y: [10, 0],
+            opacity: [0, 1],
+            delay: stagger(35),
+            duration: 320,
+            ease: 'outQuart'
+          });
+        }
+      } catch (e) {}
+    }
+
+    function modalPanelReveal(modalEl) {
+      if (!modalEl || !canAnimate()) return;
+      const panel = modalEl.firstElementChild;
+      if (!panel) return;
+      try {
+        const { animate, createSpring } = window.anime;
+        animate(panel, {
+          scale: [0.96, 1],
+          y: [8, 0],
+          opacity: [0, 1],
+          duration: 280,
+          ease: createSpring({ stiffness: 380, damping: 28, mass: 0.85 })
+        });
+      } catch (e) {}
+    }
+
+    function initModalObserver() {
+      if (_modalObs || typeof MutationObserver === 'undefined') return;
+      const EXCLUDE = new Set([
+        'modal-listening-practice',
+        'modal-material-viewer',
+        'modal-material-homework',
+        'modal-wr-img-zoom'
+      ]);
+      const targets = Array.from(document.querySelectorAll('[id^="modal-"]')).filter(el => !EXCLUDE.has(el.id));
+      if (!targets.length) return;
+      const prevHidden = new WeakMap();
+      targets.forEach(el => prevHidden.set(el, el.classList.contains('hidden')));
+      _modalObs = new MutationObserver(mutations => {
+        for (const m of mutations) {
+          const el = m.target;
+          if (!el || !el.classList) continue;
+          const wasHidden = prevHidden.get(el);
+          const isHidden = el.classList.contains('hidden');
+          prevHidden.set(el, isHidden);
+          if (wasHidden && !isHidden) modalPanelReveal(el);
+        }
+      });
+      targets.forEach(el => _modalObs.observe(el, { attributes: true, attributeFilter: ['class'] }));
+    }
+
+    let _navResizeTimer = null;
+    let _pillInitialized = false;
+
+    function updateHubNavPill(activeBtn, immediate = false) {
+      const nav = document.querySelector('#view-hub header nav');
+      const pill = document.getElementById('hub-nav-pill');
+      if (!nav || !pill) return;
+      if (!activeBtn) {
+        activeBtn = nav.querySelector('.hub-tab-btn.is-active-tab');
+      }
+      if (!activeBtn || activeBtn.offsetWidth <= 0) {
+        pill.style.opacity = '0';
+        nav.classList.remove('has-sliding-pill');
+        return;
+      }
+      const x = activeBtn.offsetLeft;
+      const w = activeBtn.offsetWidth;
+      nav.classList.add('has-sliding-pill');
+      if (immediate || !_pillInitialized || !canAnimate()) {
+        pill.style.transform = `translateX(${x}px)`;
+        pill.style.width = `${w}px`;
+        pill.style.opacity = '1';
+        _pillInitialized = true;
+        return;
+      }
+      try {
+        const { animate, createSpring } = window.anime;
+        animate(pill, {
+          x,
+          width: w,
+          opacity: 1,
+          duration: 340,
+          ease: createSpring({ stiffness: 420, damping: 32, mass: 0.8 })
+        });
+      } catch (e) {
+        pill.style.transform = `translateX(${x}px)`;
+        pill.style.width = `${w}px`;
+        pill.style.opacity = '1';
+      }
+    }
+
+    function initNavPill() {
+      if (_navResizeTimer !== null) return;
+      _navResizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(_navResizeTimer);
+        _navResizeTimer = setTimeout(() => updateHubNavPill(null, true), 90);
+      });
+      setTimeout(() => updateHubNavPill(null, true), 60);
+    }
+
+    function animateHomeHero(wrapEl) {
+      if (!wrapEl || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const heroCards = Array.from(wrapEl.querySelectorAll('.cosmic-glass, .home-skill-tile')).slice(0, 12);
+        if (heroCards.length > 0) {
+          animate(heroCards, {
+            y: [14, 0],
+            opacity: [0, 1],
+            delay: stagger(38),
+            duration: 360,
+            ease: 'outQuart'
+          });
+        }
+        wrapEl.querySelectorAll('[data-kpi-count]').forEach(el => {
+          const target = parseInt(el.dataset.kpiCount, 10);
+          if (!Number.isFinite(target) || target <= 0) return;
+          const counter = { val: 0 };
+          animate(counter, {
+            val: target,
+            duration: 650,
+            ease: 'outExpo',
+            onUpdate: () => { el.textContent = String(Math.round(counter.val)); },
+            onComplete: () => { el.textContent = String(target); }
+          });
+        });
+      } catch (e) {}
+    }
+
+    function animateLibraryGrid(gridEl) {
+      if (!gridEl || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const cards = Array.from(gridEl.querySelectorAll('.grid > div')).slice(0, 12);
+        if (!cards.length) return;
+        cards.forEach(c => { c.style.animation = 'none'; });
+        animate(cards, {
+          y: [12, 0],
+          opacity: [0, 1],
+          delay: stagger(28),
+          duration: 300,
+          ease: 'outQuart'
+        });
+      } catch (e) {}
+    }
+
+    function animateHistoryOverview() {
+      if (!canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const kpis = Array.from(document.querySelectorAll('#history-overview-cards > div'));
+        if (kpis.length > 0) {
+          animate(kpis, {
+            y: [10, 0],
+            opacity: [0, 1],
+            delay: stagger(35),
+            duration: 320,
+            ease: 'outQuart'
+          });
+        }
+        const bars = Array.from(document.querySelectorAll('#history-weakness-radar [data-weak-bar]'));
+        bars.forEach(bar => {
+          const pct = Math.max(0, Math.min(100, parseFloat(bar.dataset.weakBar) || 0));
+          animate(bar, {
+            width: ['0%', `${pct}%`],
+            duration: 550,
+            ease: 'outQuart'
+          });
+        });
+      } catch (e) {}
+    }
+
+    function animateAuthEntrance() {
+      const authEl = document.getElementById('view-auth');
+      if (!authEl || authEl.classList.contains('hidden') || !canAnimate(true)) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const nodes = Array.from(authEl.querySelectorAll('h1, .cosmic-glass')).slice(0, 6);
+        if (nodes.length > 0) {
+          animate(nodes, {
+            y: [16, 0],
+            opacity: [0, 1],
+            delay: stagger(65),
+            duration: 460,
+            ease: 'outQuart'
+          });
+        }
+      } catch (e) {}
+    }
+
+    function animateSectionCards(containerEl, selector = '.rounded-xl, .study-card') {
+      if (!containerEl || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const nodes = Array.from(containerEl.querySelectorAll(selector))
+          .filter(el => el.offsetParent !== null && !el.parentElement?.closest(selector))
+          .slice(0, 12);
+        if (!nodes.length) return;
+        animate(nodes, {
+          y: [10, 0],
+          opacity: [0, 1],
+          delay: stagger(30),
+          duration: 300,
+          ease: 'outQuart'
+        });
+      } catch (e) {}
+    }
+
+    return {
+      prefersReduced,
+      isCalmExamActive,
+      canAnimate,
+      toastIn,
+      toastOut,
+      tabReveal,
+      resultsHeroReveal,
+      aiReportReveal,
+      modalPanelReveal,
+      initModalObserver,
+      updateHubNavPill,
+      initNavPill,
+      animateHomeHero,
+      animateLibraryGrid,
+      animateHistoryOverview,
+      animateAuthEntrance,
+      animateSectionCards
+    };
+  })();
+  window.IelvoMotion = IelvoMotion;
+
+  const IelvoAiUi = (function() {
+    const _thinkingTimers = new WeakMap();
+    const _FB_KEY = 'lexi_ai_feedback_v1';
+    const _MAX_REPORTS = 50;
+    let _delegated = false;
+    let _activeSpeakBtn = null;
+    let _seq = 0;
+
+    if (!window.__ielvoAiReportStore) {
+      window.__ielvoAiReportStore = new Map();
+    }
+
+    function stopThinkingLoader(el) {
+      if (!el) return;
+      const rec = _thinkingTimers.get(el);
+      if (rec) {
+        if (rec.phaseTimer) clearInterval(rec.phaseTimer);
+        if (rec.clockTimer) clearInterval(rec.clockTimer);
+        _thinkingTimers.delete(el);
+      }
+    }
+
+    function _spinnerSvg() {
+      const rays = [];
+      for (let i = 0; i < 8; i++) {
+        const angle = i * 45;
+        const delay = (i * 0.12).toFixed(2);
+        rays.push(`<line x1="12" y1="3.2" x2="12" y2="6.8" transform="rotate(${angle} 12 12)" style="animation-delay:${delay}s"/>`);
+      }
+      return `<svg class="aui-rays-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">${rays.join('')}</svg>`;
+    }
+
+    function mountThinkingLoader(el, opts = {}) {
+      if (!el) return;
+      stopThinkingLoader(el);
+      const phases = Array.isArray(opts.phases) && opts.phases.length
+        ? opts.phases
+        : ['Đang phân tích bài làm', 'Đối chiếu tiêu chí IELTS', 'Tổng hợp nhận xét'];
+      const meta = opts.meta ? String(opts.meta) : '';
+      const intervalMs = typeof opts.intervalMs === 'number' ? opts.intervalMs : 2400;
+      const startedAt = Date.now();
+      let phaseIdx = 0;
+
+      el.innerHTML = `
+        <div class="aui-thinking-pill" role="status" aria-live="polite">
+          ${_spinnerSvg()}
+          <span class="aui-thinking-phase" data-aui-phase>${escapeHtml(phases[0])}</span>
+          <span class="aui-thinking-meta">
+            <span data-aui-elapsed>0s</span>
+            ${meta ? `<span class="aui-thinking-sep">·</span><span>${escapeHtml(meta)}</span>` : ''}
+          </span>
+        </div>
+      `;
+
+      const phaseEl = el.querySelector('[data-aui-phase]');
+      const elapsedEl = el.querySelector('[data-aui-elapsed]');
+
+      const phaseTimer = phases.length > 1 ? setInterval(() => {
+        if (!el.isConnected || !phaseEl || !phaseEl.isConnected) { stopThinkingLoader(el); return; }
+        if (phaseIdx < phases.length - 1) {
+          phaseIdx++;
+          phaseEl.textContent = phases[phaseIdx];
+        } else {
+          clearInterval(phaseTimer);
+        }
+      }, intervalMs) : null;
+
+      const clockTimer = setInterval(() => {
+        if (!el.isConnected || !elapsedEl || !elapsedEl.isConnected) { stopThinkingLoader(el); return; }
+        const sec = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+        elapsedEl.textContent = `${sec}s`;
+      }, 1000);
+
+      _thinkingTimers.set(el, { phaseTimer, clockTimer });
+    }
+
+    function renderErrorCard(title, detail) {
+      return `
+        <div class="aui-thinking-error" role="alert">
+          <svg class="aui-thinking-error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>
+            <div class="font-bold">${escapeHtml(title || 'Đã xảy ra lỗi')}</div>
+            ${detail ? `<div class="mt-0.5 opacity-90">${escapeHtml(detail)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function _buildReportPlainText(g, kind) {
+      if (!g) return '';
+      const lines = [];
+      lines.push(`IELvo Examiner AI (${kind === 'speaking' ? 'Speaking' : 'Writing'}) — Band ${g.overall ?? '--'}`);
+      const c = g.criteria || {};
+      const order = kind === 'speaking' ? ['FC', 'LR', 'GRA', 'PR'] : ['TA', 'TR', 'CC', 'LR', 'GRA'];
+      const critParts = order.filter(k => c[k]).map(k => `${k}: ${c[k].na || c[k].band === null ? 'N/A' : c[k].band}`);
+      if (critParts.length) lines.push(critParts.join(' | '));
+      if (g.examinerVerdict) lines.push(`Nhận xét: ${g.examinerVerdict}`);
+      if (Array.isArray(g.fixes) && g.fixes.length) {
+        lines.push('Sửa lỗi cốt lõi:');
+        g.fixes.slice(0, 6).forEach(f => lines.push(`- "${f.original}" -> "${f.better}"${f.reason ? ` (${f.reason})` : ''}`));
+      }
+      if (Array.isArray(g.upgrades) && g.upgrades.length) {
+        lines.push('Gợi ý nâng cấp:');
+        g.upgrades.slice(0, 5).forEach(u => lines.push(`- ${u}`));
+      }
+      return lines.join('\n');
+    }
+
+    function _buildSpeakText(g, kind) {
+      if (!g) return '';
+      const parts = [];
+      if (g.overall !== undefined && g.overall !== null) {
+        parts.push(`Band ${kind === 'speaking' ? 'Speaking' : 'Writing'}: ${g.overall}.`);
+      }
+      if (g.examinerVerdict) parts.push(g.examinerVerdict);
+      if (Array.isArray(g.upgrades) && g.upgrades.length) {
+        parts.push(g.upgrades.slice(0, 2).join('. '));
+      }
+      return parts.join(' ').trim();
+    }
+
+    function _loadFeedbackMap() {
+      try {
+        const raw = localStorage.getItem(_FB_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function _saveFeedbackVote(key, vote) {
+      try {
+        const map = _loadFeedbackMap();
+        if (vote) map[key] = { vote, at: Date.now() };
+        else delete map[key];
+        localStorage.setItem(_FB_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function registerReportActions(g, kind = 'writing') {
+      if (!g) return null;
+      const store = window.__ielvoAiReportStore;
+      const id = `r${++_seq}_${Date.now().toString(36)}`;
+      const key = `${kind}:${g.overall ?? ''}:${(g.modelUsed || '').slice(0, 24)}:${(g.examinerVerdict || '').slice(0, 48)}`;
+      store.set(id, {
+        text: _buildReportPlainText(g, kind),
+        speakText: _buildSpeakText(g, kind),
+        key,
+        overall: g.overall
+      });
+      while (store.size > _MAX_REPORTS) {
+        const oldestKey = store.keys().next().value;
+        store.delete(oldestKey);
+      }
+      return { id, key };
+    }
+
+    function renderActionsBar(g, kind = 'writing') {
+      const reg = registerReportActions(g, kind);
+      if (!reg) return '';
+      const fb = _loadFeedbackMap()[reg.key];
+      const vote = fb ? fb.vote : null;
+      const copySvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+      const speakSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+      const upSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`;
+      const downSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>`;
+      const noteText = vote === 'up' ? 'Cảm ơn phản hồi!' : (vote === 'down' ? 'Đã ghi nhận góp ý.' : '');
+      return `
+        <div class="aui-actions-bar" data-aui-report-id="${escapeHtml(reg.id)}" role="toolbar" aria-label="Thao tác nhận xét AI">
+          <button type="button" class="aui-act-btn" data-aui-act="copy" aria-label="Sao chép nhận xét AI">
+            ${copySvg}<span>Sao chép</span>
+          </button>
+          <button type="button" class="aui-act-btn" data-aui-act="speak" aria-pressed="false" aria-label="Đọc to nhận xét AI">
+            ${speakSvg}<span>Đọc to</span>
+          </button>
+          <button type="button" class="aui-act-btn${vote === 'up' ? ' is-active' : ''}" data-aui-act="up" aria-pressed="${vote === 'up' ? 'true' : 'false'}" title="Nhận xét hữu ích" aria-label="Nhận xét hữu ích">
+            ${upSvg}
+          </button>
+          <button type="button" class="aui-act-btn${vote === 'down' ? ' is-active' : ''}" data-aui-act="down" aria-pressed="${vote === 'down' ? 'true' : 'false'}" title="Nhận xét chưa ổn" aria-label="Nhận xét chưa ổn">
+            ${downSvg}
+          </button>
+          <span class="aui-fb-note" data-aui-fb-note>${escapeHtml(noteText)}</span>
+        </div>
+      `;
+    }
+
+    function _resetSpeakButton(btn) {
+      if (!btn) return;
+      btn.classList.remove('is-speaking');
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Đọc to</span>`;
+      if (_activeSpeakBtn === btn) _activeSpeakBtn = null;
+    }
+
+    function _copyText(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => _fallbackCopy(text));
+      }
+      return _fallbackCopy(text);
+    }
+
+    function _fallbackCopy(text) {
+      return new Promise((resolve, reject) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          resolve();
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function initActionDelegation() {
+      if (_delegated) return;
+      _delegated = true;
+      document.addEventListener('click', e => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-aui-act]') : null;
+        if (!btn) return;
+        const bar = btn.closest('[data-aui-report-id]');
+        if (!bar) return;
+        const id = bar.dataset.auiReportId;
+        const data = window.__ielvoAiReportStore && window.__ielvoAiReportStore.get(id);
+        if (!data) return;
+        const act = btn.dataset.auiAct;
+
+        if (act === 'copy') {
+          _copyText(data.text).then(() => {
+            btn.classList.add('is-copied');
+            const prevHtml = btn.innerHTML;
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Đã sao chép</span>`;
+            setTimeout(() => {
+              btn.classList.remove('is-copied');
+              btn.innerHTML = prevHtml;
+            }, 2000);
+          }).catch(() => showToast('Không thể sao chép tự động.', 'error'));
+          return;
+        }
+
+        if (act === 'speak') {
+          if (!('speechSynthesis' in window) || !data.speakText) {
+            showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'info');
+            return;
+          }
+          if (_activeSpeakBtn === btn) {
+            window.speechSynthesis.cancel();
+            _resetSpeakButton(btn);
+            return;
+          }
+          window.speechSynthesis.cancel();
+          if (_activeSpeakBtn) _resetSpeakButton(_activeSpeakBtn);
+
+          const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(data.speakText);
+          const utter = new SpeechSynthesisUtterance(data.speakText);
+          utter.lang = hasVi ? 'vi-VN' : 'en-US';
+          utter.rate = 0.98;
+          _activeSpeakBtn = btn;
+          btn.classList.add('is-speaking');
+          btn.setAttribute('aria-pressed', 'true');
+          btn.innerHTML = `<span class="aui-eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Dừng</span>`;
+          utter.onend = () => _resetSpeakButton(btn);
+          utter.onerror = () => _resetSpeakButton(btn);
+          window.speechSynthesis.speak(utter);
+          return;
+        }
+
+        if (act === 'up' || act === 'down') {
+          const isAlready = btn.classList.contains('is-active');
+          const nextVote = isAlready ? null : act;
+          _saveFeedbackVote(data.key, nextVote);
+          const upBtn = bar.querySelector('[data-aui-act="up"]');
+          const downBtn = bar.querySelector('[data-aui-act="down"]');
+          const noteEl = bar.querySelector('[data-aui-fb-note]');
+          if (upBtn) {
+            upBtn.classList.toggle('is-active', nextVote === 'up');
+            upBtn.setAttribute('aria-pressed', nextVote === 'up' ? 'true' : 'false');
+          }
+          if (downBtn) {
+            downBtn.classList.toggle('is-active', nextVote === 'down');
+            downBtn.setAttribute('aria-pressed', nextVote === 'down' ? 'true' : 'false');
+          }
+          if (noteEl) {
+            noteEl.textContent = nextVote === 'up' ? 'Cảm ơn phản hồi!' : (nextVote === 'down' ? 'Đã ghi nhận góp ý.' : '');
+          }
+        }
+      });
+    }
+
+    return {
+      mountThinkingLoader,
+      stopThinkingLoader,
+      renderErrorCard,
+      registerReportActions,
+      renderActionsBar,
+      initActionDelegation
+    };
+  })();
+  window.IelvoAiUi = IelvoAiUi;
+
+  // =========================================================================
+  // COMMAND PALETTE (Ctrl+K / ⌘K — affectUI Free command-menu pattern)
+  // =========================================================================
+  const IelvoCommandPalette = (function() {
+    let _inited = false;
+    let _items = [];
+    let _selectedIdx = 0;
+
+    function _modal() { return document.getElementById('modal-cmd-palette'); }
+    function _input() { return document.getElementById('cmd-palette-input'); }
+    function _list() { return document.getElementById('cmd-palette-list'); }
+
+    function isOpen() {
+      const m = _modal();
+      return Boolean(m && !m.classList.contains('hidden'));
+    }
+
+    function _isBlocked() {
+      if (window.IelvoMotion?.isCalmExamActive()) return true;
+      const auth = document.getElementById('view-auth');
+      if (auth && !auth.classList.contains('hidden')) return true;
+      const hub = document.getElementById('view-hub');
+      const res = document.getElementById('view-results');
+      if ((hub && hub.classList.contains('hidden')) && (!res || res.classList.contains('hidden'))) return true;
+      return false;
+    }
+
+    function _jumpToTab(tabId) {
+      const res = document.getElementById('view-results');
+      if (res && !res.classList.contains('hidden') && typeof exitToHub === 'function') {
+        exitToHub(tabId === 'home' ? 'library' : tabId);
+        if (tabId === 'home') switchHubTab('home');
+        return;
+      }
+      if (typeof switchHubTab === 'function') switchHubTab(tabId);
+    }
+
+    function _buildItems(rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase();
+      const isMgr = Boolean(state.currentUser && state.currentUser.role === 'manager');
+      const out = [];
+
+      const navDefs = [
+        { id: 'nav-home', group: 'Điều hướng', title: 'Trang chủ (Homepage)', sub: 'Tổng quan & truy cập nhanh 4 kỹ năng', badge: 'Home', run: () => _jumpToTab('home') },
+        { id: 'nav-library', group: 'Điều hướng', title: 'Kho đề thi', sub: 'Full Test, Listening, Reading, Writing, Speaking', badge: 'Tab', run: () => _jumpToTab('library') },
+        { id: 'nav-classroom', group: 'Điều hướng', title: 'Lớp học & Giao bài', sub: 'Quản lý lớp, giao bài tập và chấm chữa', badge: 'Tab', run: () => _jumpToTab('classroom') },
+        { id: 'nav-materials', group: 'Điều hướng', title: 'Tài liệu học tập', sub: 'Bài giảng & bài tập về nhà', badge: 'Tab', run: () => _jumpToTab('materials') },
+        { id: 'nav-history', group: 'Điều hướng', title: 'Kết quả & Tiến độ', sub: 'Biểu đồ Band, Radar & điểm yếu', badge: 'Tab', run: () => _jumpToTab('history') }
+      ];
+      if (isMgr) {
+        navDefs.push(
+          { id: 'nav-import', group: 'Điều hướng', title: 'Nhập đề & Kho Google Drive', sub: 'Nạp JSON/DOCX/PDF hoặc quét Drive', badge: 'Manager', run: () => _jumpToTab('import') },
+          { id: 'nav-settings', group: 'Điều hướng', title: 'Cài đặt & Đồng bộ Cloud', sub: 'Theme, Gemini AI key, Firebase', badge: 'Manager', run: () => _jumpToTab('settings') }
+        );
+      }
+
+      const actionDefs = [
+        {
+          id: 'act-theme', group: 'Thao tác nhanh',
+          title: document.documentElement.classList.contains('dark-theme') ? 'Chuyển sang Light Study' : 'Chuyển sang Dark Mode',
+          sub: 'Đổi giao diện Sáng / Tối tức thì', badge: 'Theme',
+          run: () => document.getElementById('btn-header-theme-toggle')?.click()
+        },
+        {
+          id: 'act-offline', group: 'Thao tác nhanh',
+          title: 'Gói Offline & Cài App (PWA)',
+          sub: 'Kiểm tra dung lượng cache và tải Audio MP3', badge: 'PWA',
+          run: () => document.getElementById('btn-offline-pack')?.click()
+        },
+        {
+          id: 'act-vocab', group: 'Thao tác nhanh',
+          title: 'Sổ từ vựng đã lưu',
+          sub: 'Xem và ôn lại từ vựng từ bài đọc / nghe', badge: 'Vocab',
+          run: () => document.getElementById('btn-open-vocab-book')?.click()
+        }
+      ];
+      if (isMgr && typeof openCloudSyncModal === 'function') {
+        actionDefs.push({
+          id: 'act-cloud', group: 'Thao tác nhanh',
+          title: 'Đồng bộ Cloud (Firestore / Drive)',
+          sub: 'Mở bảng kiểm tra & đẩy dữ liệu', badge: 'Cloud',
+          run: () => openCloudSyncModal()
+        });
+      }
+
+      const matches = item => !q || `${item.title} ${item.sub} ${item.badge}`.toLowerCase().includes(q);
+      navDefs.filter(matches).forEach(it => out.push(it));
+      actionDefs.filter(matches).forEach(it => out.push(it));
+
+      const tests = Array.isArray(state.tests) ? state.tests : [];
+      const testHits = tests.filter(t => {
+        if (!t) return false;
+        if (!q) return true;
+        const hay = `${t.title || ''} ${t.source || ''} ${t.module || ''} ${t.topic || ''}`.toLowerCase();
+        return hay.includes(q);
+      }).slice(0, q ? 8 : 4);
+
+      testHits.forEach(t => {
+        const mod = String(t.module || 'test').toUpperCase();
+        out.push({
+          id: `test-${t.id}`,
+          group: 'Đề thi',
+          title: t.title || 'Đề thi không tên',
+          sub: [t.source, t.topic].filter(Boolean).join(' · ') || 'Mở trong Kho đề thi',
+          badge: mod,
+          run: () => {
+            state.moduleFilter = 'all';
+            state.libraryMode = 'full';
+            state.libSearch = t.title || '';
+            _jumpToTab('library');
+            if (typeof renderLibrary === 'function') renderLibrary(true);
+            const inp = document.getElementById('lib-search-input');
+            if (inp) inp.value = t.title || '';
+          }
+        });
+      });
+
+      return out;
+    }
+
+    function _renderList() {
+      const listEl = _list();
+      if (!listEl) return;
+      if (!_items.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs" style="color:var(--aui-text-muted)">Không tìm thấy kết quả phù hợp.</div>`;
+        return;
+      }
+      if (_selectedIdx >= _items.length) _selectedIdx = 0;
+      if (_selectedIdx < 0) _selectedIdx = _items.length - 1;
+
+      let lastGroup = '';
+      const html = [];
+      _items.forEach((it, idx) => {
+        if (it.group !== lastGroup) {
+          lastGroup = it.group;
+          html.push(`<div class="aui-cmd-group">${escapeHtml(it.group)}</div>`);
+        }
+        const sel = idx === _selectedIdx;
+        html.push(`
+          <button type="button" role="option" aria-selected="${sel ? 'true' : 'false'}" data-cmd-idx="${idx}" class="aui-cmd-item${sel ? ' is-selected' : ''}">
+            <span class="min-w-0">
+              <div class="font-semibold truncate" style="color:var(--aui-text)">${escapeHtml(it.title)}</div>
+              ${it.sub ? `<div class="text-[11px] truncate" style="color:var(--aui-text-muted)">${escapeHtml(it.sub)}</div>` : ''}
+            </span>
+            <span class="aui-cmd-badge">${escapeHtml(it.badge || '')}</span>
+          </button>
+        `);
+      });
+      listEl.innerHTML = html.join('');
+      const activeEl = listEl.querySelector('.aui-cmd-item.is-selected');
+      if (activeEl && activeEl.scrollIntoView) activeEl.scrollIntoView({ block: 'nearest' });
+    }
+
+    let _modalBound = false;
+
+    function _bindModalElements() {
+      if (_modalBound) return;
+      const m = _modal();
+      const inp = _input();
+      if (!m || !inp) return;
+      _modalBound = true;
+      m.addEventListener('click', e => {
+        if (e.target === m) { close(); return; }
+        const btn = e.target && e.target.closest ? e.target.closest('[data-cmd-idx]') : null;
+        if (btn) _runSelected(Number(btn.dataset.cmdIdx));
+      });
+      inp.addEventListener('input', () => {
+        _selectedIdx = 0;
+        _items = _buildItems(inp.value);
+        _renderList();
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          _selectedIdx = (_selectedIdx + 1) % Math.max(1, _items.length);
+          _renderList();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          _selectedIdx = (_selectedIdx - 1 + Math.max(1, _items.length)) % Math.max(1, _items.length);
+          _renderList();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          _runSelected(_selectedIdx);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          close();
+        }
+      });
+    }
+
+    function open() {
+      if (_isBlocked()) return;
+      _bindModalElements();
+      const m = _modal();
+      const inp = _input();
+      if (!m || !inp) return;
+      m.classList.remove('hidden');
+      inp.value = '';
+      _selectedIdx = 0;
+      _items = _buildItems('');
+      _renderList();
+      setTimeout(() => inp.focus(), 20);
+    }
+
+    function close() {
+      const m = _modal();
+      if (m) m.classList.add('hidden');
+    }
+
+    function _runSelected(idx) {
+      const item = _items[idx];
+      if (!item) return;
+      close();
+      try { item.run(); } catch (e) {}
+    }
+
+    function init() {
+      if (_inited) return;
+      _inited = true;
+      document.getElementById('btn-cmd-palette')?.addEventListener('click', () => open());
+      _bindModalElements();
+      if (!_modalBound) {
+        document.addEventListener('DOMContentLoaded', _bindModalElements, { once: true });
+      }
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
+          if (_isBlocked()) return;
+          e.preventDefault();
+          if (isOpen()) close(); else open();
+        } else if (e.key === 'Escape' && isOpen()) {
+          e.preventDefault();
+          close();
+        }
+      });
+    }
+
+    return { open, close, isOpen, init };
+  })();
+  window.IelvoCommandPalette = IelvoCommandPalette;
+
+  // =========================================================================
   // TOAST & CONFIRM
   // =========================================================================
   function showToast(msg, type = 'info') {
@@ -10695,9 +12183,14 @@ ${numberedScript}`;
     el.className = `pointer-events-auto px-4 py-2.5 rounded-lg shadow-lg border text-xs font-semibold transition-opacity duration-300 ${colors[type] || colors.info}`;
     el.textContent = msg;
     container.appendChild(el);
+    window.IelvoMotion?.toastIn(el);
     setTimeout(() => {
-      el.style.opacity = '0';
-      setTimeout(() => el.remove(), 300);
+      if (window.IelvoMotion) {
+        window.IelvoMotion.toastOut(el, () => el.remove());
+      } else {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }
     }, 3200);
   }
 
@@ -10871,17 +12364,17 @@ ${numberedScript}`;
           <div class="lg:col-span-6 grid grid-cols-2 gap-3">
             <button type="button" data-home-nav="classroom" class="cosmic-glass rounded-2xl p-4 text-left hover:bg-white/15 transition cursor-pointer">
               <div class="text-xs text-indigo-200/80">Lớp học đang quản lý</div>
-              <div class="text-3xl font-black text-white mt-1 tabular-nums">${state.classes.length}</div>
+              <div class="text-3xl font-black text-white mt-1 tabular-nums" data-kpi-count="${state.classes.length}">${state.classes.length}</div>
               <div class="text-[11px] text-amber-200 mt-1">${allStudents.length} học viên →</div>
             </button>
             <button type="button" data-home-nav="classroom-grading" class="cosmic-glass rounded-2xl p-4 text-left hover:bg-white/15 transition cursor-pointer">
               <div class="text-xs text-indigo-200/80">Bài chờ chấm W/S</div>
-              <div class="text-3xl font-black ${pendingWS ? 'text-amber-300' : 'text-emerald-300'} mt-1 tabular-nums">${pendingWS}</div>
+              <div class="text-3xl font-black ${pendingWS ? 'text-amber-300' : 'text-emerald-300'} mt-1 tabular-nums" data-kpi-count="${pendingWS}">${pendingWS}</div>
               <div class="text-[11px] text-indigo-200/80 mt-1">${matSubsCount} lượt nộp Tài liệu →</div>
             </button>
             <button type="button" data-home-nav="library" class="cosmic-glass rounded-2xl p-4 text-left hover:bg-white/15 transition cursor-pointer">
               <div class="text-xs text-indigo-200/80">Tổng đề trong kho</div>
-              <div class="text-3xl font-black text-white mt-1 tabular-nums">${totalTests}</div>
+              <div class="text-3xl font-black text-white mt-1 tabular-nums" data-kpi-count="${totalTests}">${totalTests}</div>
               <div class="text-[11px] text-indigo-200/80 mt-1">Đầy đủ 4 kỹ năng &amp; Full Test</div>
             </button>
             <button type="button" id="btn-home-open-cloud" class="cosmic-glass rounded-2xl p-4 text-left hover:bg-white/15 transition cursor-pointer">
@@ -11026,42 +12519,54 @@ ${numberedScript}`;
       <div class="max-w-5xl mx-auto px-4 py-10 sm:py-12 text-center">
         <h2 class="text-xl sm:text-2xl font-extrabold text-theme-main tracking-tight">Steps away from reaching your target band!</h2>
         <p class="text-xs sm:text-sm text-theme-muted mt-1">Chọn nhanh 1 kỹ năng để mở Kho đề thi tương ứng</p>
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto">
-          <button type="button" data-home-skill="listening" class="skill-halo-btn flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer">
-            <div class="skill-halo w-14 h-14 flex items-center justify-center shrink-0">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-5xl mx-auto">
+          <button type="button" data-home-skill="listening" class="study-card home-skill-tile skill-halo-btn p-4 flex items-center justify-between gap-3 text-left cursor-pointer group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="skill-label text-sm sm:text-base font-bold text-theme-main">Listening</div>
+                <div class="text-xs text-theme-muted">${cntL} bộ đề</div>
+              </div>
             </div>
-            <div class="text-left">
-              <div class="skill-label text-base font-bold text-theme-main">Listening</div>
-              <div class="text-xs text-theme-muted">${cntL} bộ đề</div>
-            </div>
+            <span class="home-skill-arrow text-theme-muted text-sm font-bold shrink-0" aria-hidden="true">→</span>
           </button>
-          <button type="button" data-home-skill="reading" class="skill-halo-btn flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer">
-            <div class="skill-halo w-14 h-14 flex items-center justify-center shrink-0">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h5a4 4 0 0 1 3 1.5A4 4 0 0 1 15 3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 2 3 3 0 0 0-3-2H4a2 2 0 0 1-2-2V5z"/><path d="M12 4.5V20"/></svg>
+          <button type="button" data-home-skill="reading" class="study-card home-skill-tile skill-halo-btn p-4 flex items-center justify-between gap-3 text-left cursor-pointer group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h5a4 4 0 0 1 3 1.5A4 4 0 0 1 15 3h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5a3 3 0 0 0-3 2 3 3 0 0 0-3-2H4a2 2 0 0 1-2-2V5z"/><path d="M12 4.5V20"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="skill-label text-sm sm:text-base font-bold text-theme-main">Reading</div>
+                <div class="text-xs text-theme-muted">${cntR} bộ đề</div>
+              </div>
             </div>
-            <div class="text-left">
-              <div class="skill-label text-base font-bold text-theme-main">Reading</div>
-              <div class="text-xs text-theme-muted">${cntR} bộ đề</div>
-            </div>
+            <span class="home-skill-arrow text-theme-muted text-sm font-bold shrink-0" aria-hidden="true">→</span>
           </button>
-          <button type="button" data-home-skill="writing" class="skill-halo-btn flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer">
-            <div class="skill-halo w-14 h-14 flex items-center justify-center shrink-0">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18l5-5-2-2-5 5v2h2z"/></svg>
+          <button type="button" data-home-skill="writing" class="study-card home-skill-tile skill-halo-btn p-4 flex items-center justify-between gap-3 text-left cursor-pointer group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18l5-5-2-2-5 5v2h2z"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="skill-label text-sm sm:text-base font-bold text-theme-main">Writing</div>
+                <div class="text-xs text-theme-muted">${cntW} bộ đề</div>
+              </div>
             </div>
-            <div class="text-left">
-              <div class="skill-label text-base font-bold text-theme-main">Writing</div>
-              <div class="text-xs text-theme-muted">${cntW} bộ đề</div>
-            </div>
+            <span class="home-skill-arrow text-theme-muted text-sm font-bold shrink-0" aria-hidden="true">→</span>
           </button>
-          <button type="button" data-home-skill="speaking" class="skill-halo-btn flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer">
-            <div class="skill-halo w-14 h-14 flex items-center justify-center shrink-0">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+          <button type="button" data-home-skill="speaking" class="study-card home-skill-tile skill-halo-btn p-4 flex items-center justify-between gap-3 text-left cursor-pointer group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+              </div>
+              <div class="text-left min-w-0">
+                <div class="skill-label text-sm sm:text-base font-bold text-theme-main">Speaking</div>
+                <div class="text-xs text-theme-muted">${cntS} bộ đề</div>
+              </div>
             </div>
-            <div class="text-left">
-              <div class="skill-label text-base font-bold text-theme-main">Speaking</div>
-              <div class="text-xs text-theme-muted">${cntS} bộ đề</div>
-            </div>
+            <span class="home-skill-arrow text-theme-muted text-sm font-bold shrink-0" aria-hidden="true">→</span>
           </button>
         </div>
         <p class="mt-9 text-sm italic text-theme-muted">“Every lesson is a step forward in your IELTS evolution with IELvo.”</p>
@@ -11125,6 +12630,7 @@ ${numberedScript}`;
     document.getElementById('btn-home-open-cloud')?.addEventListener('click', () => {
       if (typeof openCloudSyncModal === 'function') openCloudSyncModal();
     });
+    window.IelvoMotion?.animateHomeHero(wrap);
   }
 
   function switchHubTab(tabName) {
@@ -11133,16 +12639,22 @@ ${numberedScript}`;
       tabName = 'home';
     }
     state.hubTab = tabName;
+    let activeTabBtn = null;
     document.querySelectorAll('.hub-tab-btn').forEach(btn => {
       const active = btn.dataset.hubTab === tabName;
       btn.classList.toggle('is-active-tab', active);
+      if (active) activeTabBtn = btn;
     });
     ['home', 'library', 'classroom', 'materials', 'import', 'history', 'settings'].forEach(id => {
       const el = document.getElementById(`hub-tab-${id}`);
       if (el) el.classList.toggle('hidden', id !== tabName);
     });
+    window.IelvoMotion?.updateHubNavPill(activeTabBtn);
     if (tabName === 'home') renderHomepage();
-    if (tabName === 'library') renderLibrary(false);
+    if (tabName === 'library') {
+      renderLibrary(false);
+      window.IelvoMotion?.animateLibraryGrid(document.getElementById('test-list-grid'));
+    }
     if (tabName === 'classroom') renderClassroom();
     if (tabName === 'materials') renderMaterials();
     if (tabName === 'history') renderHistory();
@@ -11150,6 +12662,7 @@ ${numberedScript}`;
       updateLexiSyncStats();
       syncUiThemeButtons();
     }
+    window.IelvoMotion?.tabReveal(document.getElementById(`hub-tab-${tabName}`));
   }
 
   function getWritingDisplayTitle(test) {
@@ -12194,6 +13707,7 @@ ${numberedScript}`;
         </div>
       `;
     }).join('');
+    window.IelvoMotion?.animateHistoryOverview();
   }
 
   function renderSkillsRadarChart(recordsOverride, targetBandOverride) {
@@ -15523,12 +17037,12 @@ ${numberedScript}`;
                 <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
                   <svg class="w-24 h-24 -rotate-90" viewBox="0 0 120 120">
                     <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10"/>
-                    <circle cx="60" cy="60" r="50" fill="none" stroke="url(#resRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${ringDash}"/>
+                    <circle id="res-band-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="url(#resRingGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="${ringDash}"/>
                     <defs><linearGradient id="resRingGrad" x1="0" y1="0" x2="120" y2="120"><stop stop-color="#FFF3C4"/><stop offset="0.5" stop-color="#F6D37B"/><stop offset="1" stop-color="#6D4AFF"/></linearGradient></defs>
                   </svg>
                   <div class="absolute inset-0 flex flex-col items-center justify-center">
                     <span class="text-[10px] text-indigo-200 uppercase font-semibold">Band</span>
-                    <span class="text-2xl font-black text-gold leading-none mt-0.5">${hasBand ? escapeHtml(String(record.band)) : '--'}</span>
+                    <span id="res-band-score-num" data-band-label="${hasBand ? escapeHtml(String(record.band)) : '--'}" class="text-2xl font-black text-gold leading-none mt-0.5 tabular-nums">${hasBand ? escapeHtml(String(record.band)) : '--'}</span>
                   </div>
                 </div>
                 <div class="text-xs space-y-1">
@@ -15592,6 +17106,7 @@ ${numberedScript}`;
       gradeSpeakingWithAI();
     });
     bindSpeakingResultSlotEvents(body, record);
+    window.IelvoMotion?.resultsHeroReveal(resHero, hasBand ? numericBand : null, ringDash);
   }
 
   const SP_AI_QUOTA_KEY = 'lexi_mock_sp_ai_quota_v1';
@@ -15760,6 +17275,7 @@ ${numberedScript}`;
           ${g.upgrades.map(u => `<div class="text-[11px] text-slate-700">- ${escapeHtml(u)}</div>`).join('')}
         </div>
       ` : ''}
+      ${window.IelvoAiUi ? window.IelvoAiUi.renderActionsBar(g, 'speaking') : ''}
     `;
   }
 
@@ -15949,7 +17465,18 @@ ${numberedScript}`;
     }
 
     const hasAudio = Boolean(r && r.blob && r.blob.size < 6 * 1024 * 1024);
-    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? 'Audio-Only' : 'Transcript-Only, PR = N/A'})...</div>`;
+    if (window.IelvoAiUi) {
+      window.IelvoAiUi.mountThinkingLoader(reportEl, {
+        phases: [
+          'Phân tích câu trả lời & ngữ cảnh',
+          'Chấm 4 tiêu chí Examiner v4.1',
+          'Soạn câu trả lời mẫu Band 8.0+'
+        ],
+        meta: hasAudio ? 'Audio-Only' : 'Transcript-Only (PR = N/A)'
+      });
+    } else {
+      reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? 'Audio-Only' : 'Transcript-Only, PR = N/A'})...</div>`;
+    }
     const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
       mode: 'single',
       hasAudio,
@@ -15982,10 +17509,14 @@ ${numberedScript}`;
         }
       }
       safeSet(STORAGE_KEYS.HISTORY, state.history);
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
       refreshSpeakingResultSlotCard(recKey, rec);
       showToast(`Đã chấm AI ${slot.partLabel} - Band ${qGrade.overall}`, 'success');
     } catch (err) {
-      reportEl.innerHTML = `<div class="text-red-700 font-medium">Chưa chấm được câu này: ${escapeHtml(err.message || 'Lỗi kết nối')}.</div>`;
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      reportEl.innerHTML = window.IelvoAiUi
+        ? window.IelvoAiUi.renderErrorCard('Chưa chấm được câu này', err.message || 'Lỗi kết nối')
+        : `<div class="text-red-700 font-medium">Chưa chấm được câu này: ${escapeHtml(err.message || 'Lỗi kết nối')}.</div>`;
     }
   }
 
@@ -16028,7 +17559,19 @@ ${numberedScript}`;
         }
       }
       const hasAudio = attachedAudioCount > 0;
-      reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? `${attachedAudioCount} file audio` : 'Transcript-Only, PR = N/A'})${escapeHtml(partialTag)}...</div>`;
+      if (window.IelvoAiUi) {
+        window.IelvoAiUi.mountThinkingLoader(reportEl, {
+          phases: [
+            'Đọc dữ liệu audio / transcript',
+            'Đối chiếu Band Descriptors (FC · LR · GRA · PR)',
+            'Kiểm định Jagged Profile & lỗi Việt Nam',
+            'Chốt Band Speaking chuẩn 0.5'
+          ],
+          meta: (hasAudio ? `${attachedAudioCount} file audio` : 'Transcript-Only (PR = N/A)') + partialTag
+        });
+      } else {
+        reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${hasAudio ? `${attachedAudioCount} file audio` : 'Transcript-Only, PR = N/A'})${escapeHtml(partialTag)}...</div>`;
+      }
       const { systemInstruction, userPrompt } = buildSpeakingExaminerSkillV41({
         mode: 'overall',
         hasAudio,
@@ -16059,10 +17602,14 @@ ${numberedScript}`;
         qPill.textContent = nq.remaining > 0 ? `Còn ${nq.remaining}/${nq.max} lượt/tuần` : 'Hết lượt tuần này';
         if (nq.remaining === 0) qPill.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold';
       }
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
       renderSpeakingAiReport(finalGrade);
       showToast(`Đã chấm xong Speaking - Band ${finalGrade.overall}`, 'success');
     } catch (err) {
-      reportEl.innerHTML = `<div class="text-red-700 font-medium">Chưa chấm được Speaking: ${escapeHtml(err.message || 'Lỗi kết nối')}.</div>`;
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      reportEl.innerHTML = window.IelvoAiUi
+        ? window.IelvoAiUi.renderErrorCard('Chưa chấm được Speaking', err.message || 'Lỗi kết nối')
+        : `<div class="text-red-700 font-medium">Chưa chấm được Speaking: ${escapeHtml(err.message || 'Lỗi kết nối')}.</div>`;
     }
   }
 
@@ -16070,6 +17617,7 @@ ${numberedScript}`;
     const el = document.getElementById('res-sp-ai-report');
     if (!el || !g) return;
     el.innerHTML = renderSpeakingCriteriaReportHtml(g, 'Band Speaking (chuẩn IELTS 0.5)', false);
+    window.IelvoMotion?.aiReportReveal(el);
   }
 
   // =========================================================================
@@ -19555,7 +21103,19 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const rawChartImg = !isT2 ? (part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg || '') : '';
     const imgMatch = String(rawChartImg).match(/^data:(image\/(?:png|jpe?g|webp));base64,(.+)$/i);
     const hasChartImage = Boolean(imgMatch);
-    reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${escapeHtml(pre.routeLabel)}${hasChartImage ? ' + ảnh biểu đồ' : ''})...</div>`;
+    if (window.IelvoAiUi) {
+      window.IelvoAiUi.mountThinkingLoader(reportEl, {
+        phases: [
+          'Phân tích đề bài & cấu trúc lập luận',
+          'Đối chiếu May 2023 Band Descriptors',
+          'Kiểm định 18 trần điểm & Anti-AI-Bias',
+          'Hoàn thiện nhận xét & bản nâng cấp Band 8.0+'
+        ],
+        meta: `${pre.routeLabel}${hasChartImage ? ' + ảnh biểu đồ' : ''}`
+      });
+    } else {
+      reportEl.innerHTML = `<div class="text-blue-700 font-semibold">Đang chấm bằng IELvo Examiner AI v4.1 (${escapeHtml(pre.routeLabel)}${hasChartImage ? ' + ảnh biểu đồ' : ''})...</div>`;
+    }
 
     const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, hasChartImage);
     const contentParts = [{ text: userPrompt }];
@@ -19589,12 +21149,17 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         safeSet(STORAGE_KEYS.HISTORY, state.history);
       }
 
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
       renderWritingAiReportInto(finalGrade, reportEl);
       const bandTop = document.getElementById('res-page-wr-band');
       if (bandTop && rec && rec.band) bandTop.textContent = rec.band;
       showToast(`Đã chấm xong ${isT2 ? 'Task 2' : 'Task 1'} - Band ${finalGrade.overall}`, 'success');
     } catch (err) {
-      reportEl.innerHTML = `<div class="text-red-700 font-medium">Chưa chấm được bài: ${escapeHtml(err.message || 'Lỗi kết nối')}. Hãy kiểm tra lại Gemini API Key trong Cài đặt AI hoặc bấm "Copy sang Gem" để chấm nhanh.</div>`;
+      window.IelvoAiUi?.stopThinkingLoader(reportEl);
+      const detail = `${err.message || 'Lỗi kết nối'}. Hãy kiểm tra lại Gemini API Key trong Cài đặt AI hoặc bấm "Copy sang Gem" để chấm nhanh.`;
+      reportEl.innerHTML = window.IelvoAiUi
+        ? window.IelvoAiUi.renderErrorCard('Chưa chấm được bài Writing', detail)
+        : `<div class="text-red-700 font-medium">Chưa chấm được bài: ${escapeHtml(detail)}</div>`;
     }
   }
 
@@ -19682,6 +21247,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
           </div>
         </div>
       ` : ''}
+      ${window.IelvoAiUi ? window.IelvoAiUi.renderActionsBar(g, 'writing') : ''}
     `;
     el.querySelectorAll('[data-diff-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -19695,6 +21261,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         wrap.querySelector('[data-diff-view="split"]')?.classList.toggle('hidden', mode !== 'split');
       });
     });
+    window.IelvoMotion?.aiReportReveal(el);
   }
 
   function bindGlobalEvents() {
@@ -22801,6 +24368,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     } else {
       renderStudentClassroom(container);
     }
+    window.IelvoMotion?.animateSectionCards(container, '.rounded-xl, .study-card');
   }
 
   function renderManagerClassroom(container) {
@@ -26170,7 +27738,9 @@ service cloud.firestore {
       const syncedMe = state.users.find(x => x.id === state.currentUser.id || (x.username || '').toLowerCase() === (state.currentUser.username || '').toLowerCase());
       if (syncedMe) {
         state.currentUser = syncedMe;
-        if (syncedMe.uiTheme === 'dark' || syncedMe.uiTheme === 'light') {
+        if (_localThemeToggledInSession) {
+          syncedMe.uiTheme = document.documentElement.classList.contains('dark-theme') ? 'dark' : 'light';
+        } else if (syncedMe.uiTheme === 'dark' || syncedMe.uiTheme === 'light') {
           setUiTheme(syncedMe.uiTheme, false);
         }
       }
@@ -27926,6 +29496,7 @@ service cloud.firestore {
         showToast('Đã xóa tài liệu.', 'success');
       });
     });
+    window.IelvoMotion?.animateSectionCards(container, '.rounded-xl, .study-card');
   }
 
   // --- Exercise Builder ---
@@ -34030,12 +35601,34 @@ service cloud.firestore {
 
   // Hydrate IndexedDB tests & cached Drive catalog on startup
   initDriveOfflineStorage();
+  window.IelvoMotion?.initModalObserver();
+  window.IelvoMotion?.initNavPill();
+  window.IelvoAiUi?.initActionDelegation();
+  window.IelvoCommandPalette?.init();
+  window.IelvoMotion?.animateAuthEntrance();
 
 })();
 </script>
 
 
 
+
+  <!-- COMMAND PALETTE (Ctrl+K / ⌘K — affectUI command-menu pattern) -->
+  <div id="modal-cmd-palette" class="hidden fixed inset-0 z-[195] aui-cmd-backdrop flex items-start justify-center pt-[10vh] px-4" role="dialog" aria-modal="true" aria-label="Bảng lệnh nhanh IELvo">
+    <div class="aui-cmd-dialog w-full max-w-lg overflow-hidden">
+      <div class="aui-cmd-head">
+        <svg class="w-4 h-4 shrink-0" style="color:var(--aui-text-muted)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+        <input id="cmd-palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Tìm đề thi, chuyển trang hoặc chạy thao tác..." class="aui-cmd-input" aria-label="Tìm lệnh nhanh">
+        <kbd class="aui-cmd-kbd">ESC</kbd>
+      </div>
+      <div id="cmd-palette-list" class="aui-cmd-list custom-scroll" role="listbox" aria-label="Kết quả lệnh nhanh"></div>
+      <div class="aui-cmd-foot">
+        <span><kbd class="aui-cmd-kbd">↑↓</kbd> Di chuyển</span>
+        <span><kbd class="aui-cmd-kbd">Enter</kbd> Chọn</span>
+        <span><kbd class="aui-cmd-kbd">Ctrl+K</kbd> Đóng / Mở</span>
+      </div>
+    </div>
+  </div>
 
   <!-- LIGHTBOX: PHÓNG TO HÌNH ĐỀ WRITING TASK 1 -->
   <div id="modal-wr-img-zoom" class="fixed inset-0 z-[120] bg-slate-950/85 flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true">

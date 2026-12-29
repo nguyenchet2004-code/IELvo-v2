@@ -11,6 +11,7 @@
   <link id="pwaFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d2a57'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='78' fill='%23ffffff'%3EL%3C/text%3E%3Ctext x='90' y='145' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='26' letter-spacing='3' fill='%23bfdbfe'%3EIELTS%3C/text%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <title>Lexivo - Luyện từ vựng IELTS</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -4114,6 +4115,34 @@
     body.role-student .lv-btn-local-edit {
       display: inline-flex !important;
     }
+
+    /* === IELvo v2 Visual Alignment (003-complete-ui-polish-audit) === */
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: -0.018em;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6 !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+    }
+    html.dark-theme input:not([type="checkbox"]):not([type="radio"]):focus,
+    html.dark-theme select:focus,
+    html.dark-theme textarea:focus,
+    html[data-ui-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):focus,
+    html[data-ui-theme="dark"] select:focus,
+    html[data-ui-theme="dark"] textarea:focus {
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.24) !important;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.45); }
+    html.dark-theme ::-webkit-scrollbar-thumb,
+    html[data-ui-theme="dark"] ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); }
   </style>
 </head>
 <body>
