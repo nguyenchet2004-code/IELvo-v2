@@ -39,8 +39,9 @@ test('all inline <script> blocks in index.html parse cleanly', () => {
 });
 
 console.log('\n2) DOM, CSS, CDN & Hygiene Checks');
-test('sw.js cache version bumped to v12 with optional CDN shell', () => {
-  assert.match(sw, /CACHE_NAME\s*=\s*'ielvo-v2-shell-v12'/);
+test('sw.js cache version bumped to >= v12 with optional CDN shell', () => {
+  const m = sw.match(/CACHE_NAME\s*=\s*'ielvo-v2-shell-v(\d+)'/);
+  assert.ok(m && Number(m[1]) >= 12, `Expected sw.js CACHE_NAME >= v12, got ${m ? m[0] : 'none'}`);
   assert.match(sw, /animejs@5\.1\.0/);
   assert.match(sw, /dompurify\/3\.2\.5/);
   assert.match(sw, /jszip\/3\.10\.1/);

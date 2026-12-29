@@ -4600,7 +4600,162 @@ html.dark-theme #modal-account input {
   border-style: dashed;
 }
 
+/* === TEACH STUDIO HOMEPAGE REDESIGN (004) === */
+body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-timer,
+body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-picker,
+body:has(#view-teach:not(.hidden) #teach-home:not(.hidden)) #teach-corner-dock #btn-corner-playlist {
+  display: none !important;
+}
+#teach-home > header.th-header {
+  background: rgba(10, 15, 36, 0.86);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 8px 28px rgba(4, 7, 20, 0.24);
+}
+#teach-home h1,
+#teach-home h2,
+#teach-home h3 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+#teach-home .th-hero-metric {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+}
+#teach-home .th-hero-metric:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 211, 123, 0.42);
+  background: rgba(255, 255, 255, 0.13);
+}
+#teach-home .th-studio-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -8px rgba(15, 23, 42, 0.08);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
+}
+#teach-home .th-studio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  opacity: 0.92;
+}
+#teach-home .th-studio-card.th-accent-blue::before {
+  background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 55%, rgba(59, 130, 246, 0.25) 100%);
+}
+#teach-home .th-studio-card.th-accent-purple::before {
+  background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 55%, rgba(139, 92, 246, 0.25) 100%);
+}
+#teach-home .th-studio-card.th-accent-emerald::before {
+  background: linear-gradient(90deg, #10b981 0%, #34d399 55%, rgba(16, 185, 129, 0.25) 100%);
+}
+#teach-home .th-studio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 18px 36px -14px rgba(37, 99, 235, 0.22), 0 8px 20px -10px rgba(15, 23, 42, 0.1);
+}
+html.dark-theme #teach-home .th-studio-card,
+#view-teach[data-td-theme="dark"] #teach-home .th-studio-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 30px rgba(4, 7, 20, 0.4);
+}
+html.dark-theme #teach-home .th-studio-card:hover,
+#view-teach[data-td-theme="dark"] #teach-home .th-studio-card:hover {
+  border-color: rgba(196, 181, 253, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 38px rgba(4, 7, 20, 0.56);
+}
+#teach-home .th-card-foot {
+  border-top-color: var(--border-subtle);
+}
+#teach-home .th-card-arrow {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#teach-home .th-studio-card:hover .th-card-arrow {
+  transform: translateX(4px);
+}
+html.dark-theme #teach-home .th-card-arrow.text-blue-600 { color: #93c5fd !important; }
+html.dark-theme #teach-home .th-card-arrow.text-purple-600 { color: #c4b5fd !important; }
+html.dark-theme #teach-home .th-card-arrow.text-emerald-600 { color: #6ee7b7 !important; }
+
+#teach-home .th-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-text);
+  border: 1px solid var(--border-subtle);
+}
+
+#teach-home .th-tool-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 1rem;
+  background: var(--surface-bg);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+#teach-home .th-tool-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.42);
+  box-shadow: var(--card-hover-shadow);
+}
+html.dark-theme #teach-home .th-tool-tile,
+#view-teach[data-td-theme="dark"] #teach-home .th-tool-tile {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(4, 7, 20, 0.34);
+}
+#teach-home .th-tool-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.th-icon-amber { background: #fef3c7; color: #b45309; }
+.th-icon-indigo { background: #e0e7ff; color: #4338ca; }
+.th-icon-violet { background: #ede9fe; color: #6d28d9; }
+.th-icon-teal { background: #ccfbf1; color: #0f766e; }
+.th-icon-desk { background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%); color: #1d4ed8; }
+html.dark-theme .th-icon-amber, #view-teach[data-td-theme="dark"] .th-icon-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+html.dark-theme .th-icon-indigo, #view-teach[data-td-theme="dark"] .th-icon-indigo { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; }
+html.dark-theme .th-icon-violet, #view-teach[data-td-theme="dark"] .th-icon-violet { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+html.dark-theme .th-icon-teal, #view-teach[data-td-theme="dark"] .th-icon-teal { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+html.dark-theme .th-icon-desk, #view-teach[data-td-theme="dark"] .th-icon-desk { background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(109, 74, 255, 0.28)); color: #93c5fd; }
+
+#th-desk-banner {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9) 0%, rgba(245, 243, 255, 0.92) 100%);
+  border-color: rgba(99, 102, 241, 0.24);
+}
+html.dark-theme #th-desk-banner,
+#view-teach[data-td-theme="dark"] #th-desk-banner {
+  background: linear-gradient(135deg, rgba(23, 37, 84, 0.6) 0%, rgba(46, 16, 101, 0.45) 100%);
+  border-color: rgba(129, 140, 248, 0.28);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  #teach-home .th-hero-metric,
+  #teach-home .th-studio-card,
+  #teach-home .th-tool-tile,
+  #teach-home .th-card-arrow {
+    transition: none !important;
+  }
+  #teach-home .th-hero-metric:hover,
+  #teach-home .th-studio-card:hover,
+  #teach-home .th-tool-tile:hover,
+  #teach-home .th-studio-card:hover .th-card-arrow {
+    transform: none !important;
+  }
   .cosmic-glass,
   .home-skill-tile,
   .home-skill-tile .home-skill-arrow,
@@ -7702,29 +7857,72 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
        VIEW: TEACHER TEACHING MODE (VIBRANT HERO + EXAMS + PDF DESK)
        ========================================================= -->
   <div id="view-teach" class="hidden flex flex-col overflow-hidden select-none">
-    <!-- SUB-VIEW 1: TEACHING HOME (Cosmic Studio Hero + Wave + 3 Aurora Halo Cards) -->
-    <div id="teach-home" class="flex-1 flex flex-col overflow-y-auto study-surface">
-      <header class="relative z-20 bg-[#0a0f24] text-white border-b border-white/10 shrink-0">
-        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+    <!-- SUB-VIEW 1: TEACHING HOME (Cosmic Studio Command Center) -->
+    <div id="teach-home" class="flex-1 flex flex-col overflow-y-auto custom-scroll study-surface">
+      <header class="th-header relative z-20 text-white border-b border-white/10 shrink-0 sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 h-15 py-2.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <button type="button" data-teach-logo-home class="inline-flex items-center gap-2 font-extrabold text-lg tracking-tight hover:opacity-90 transition cursor-pointer" title="Về Trang chủ Giảng dạy"><svg width="26" height="26" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0"><defs><linearGradient id="goldGradTeach1" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF3C4"/><stop offset="0.55" stop-color="#F6D37B"/><stop offset="1" stop-color="#D99B26"/></linearGradient></defs><path d="M7 18.5C7 17.4 7.9 16.5 9 16.5C13.5 16.5 18 18 22 21C26 18 30.5 16.5 35 16.5C36.1 16.5 37 17.4 37 18.5V31.5C37 32.6 36.1 33.5 35 33.5C30.5 33.5 26 34.8 22 37C18 34.8 13.5 33.5 9 33.5C7.9 33.5 7 32.6 7 31.5V18.5Z" stroke="url(#goldGradTeach1)" stroke-width="2" fill="rgba(246,211,123,0.14)"/><path d="M22 21V37" stroke="url(#goldGradTeach1)" stroke-width="1.8"/><path d="M22 4L23.9 10.6L30.5 12.5L23.9 14.4L22 21L20.1 14.4L13.5 12.5L20.1 10.6L22 4Z" fill="url(#goldGradTeach1)"/></svg><span><span class="text-white">IEL</span><span class="text-gold">vo</span></span></button>
-            <span class="cosmic-glass-gold px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-200">Teaching Studio</span>
+            <span class="cosmic-glass-gold px-2.5 py-0.5 rounded-full text-[10px] font-bold text-amber-200 tracking-wide">Teaching Studio</span>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0"><span class="text-[11px] text-indigo-200/75 hidden md:inline">Bấm nút Quản lý góc dưới để quay về Dashboard</span><button type="button" class="teach-theme-toggle-btn" title="Đổi Light Study / Dark Mode"><svg class="teach-theme-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg><svg class="teach-theme-sun w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span class="teach-theme-label">Tối</span></button></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-th-action="manage" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-semibold text-indigo-100 hover:text-white transition cursor-pointer" title="Quay về bảng Quản lý">
+              <span aria-hidden="true">&larr;</span>
+              <span class="hidden sm:inline">Quản lý</span>
+            </button>
+            <button type="button" class="teach-theme-toggle-btn" title="Đổi Light Study / Dark Mode"><svg class="teach-theme-moon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path></svg><svg class="teach-theme-sun w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><span class="teach-theme-label">Tối</span></button>
+          </div>
         </div>
       </header>
 
-      <div class="cosmic-bg text-white pt-10 pb-20 sm:pb-24 relative shrink-0">
-        <div class="star w-1.5 h-1.5 top-8 left-[12%]" style="--dur:3.2s;--op:0.8"></div>
-        <div class="star w-1 h-1 top-16 left-[34%]" style="--dur:4.1s;--op:0.75"></div>
-        <div class="star w-1.5 h-1.5 top-12 right-[16%]" style="--dur:2.9s;--op:0.85"></div>
-        <div class="shooting-star w-28 top-14 right-[28%]"></div>
-        <div class="max-w-5xl mx-auto px-4 text-center relative z-10 space-y-3">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full cosmic-glass-gold text-[11px] font-semibold text-amber-200">✦ IELvo Live Classroom</div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">Không gian <span class="text-gold">Giảng dạy</span> trực tiếp</h1>
+      <div class="cosmic-bg text-white pt-5 pb-10 sm:pt-6 sm:pb-11 relative shrink-0">
+        <div class="star w-1.5 h-1.5 top-8 left-[10%]" style="--dur:3.2s;--op:0.8"></div>
+        <div class="star w-1 h-1 top-18 left-[36%]" style="--dur:4.1s;--op:0.75"></div>
+        <div class="star w-1.5 h-1.5 top-10 right-[14%]" style="--dur:2.9s;--op:0.85"></div>
+        <div class="star w-1 h-1 bottom-20 right-[30%]" style="--dur:3.5s;--op:0.7"></div>
+        <div class="shooting-star w-32 top-14 right-[26%]"></div>
+        <div class="max-w-6xl mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full cosmic-glass-gold text-[11px] font-semibold text-amber-200">
+              <span>✦</span> IELvo Live Classroom
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
+              Không gian <span class="text-gold">Giảng dạy</span><br class="hidden sm:block"> trực tiếp
+            </h1>
+            <p class="text-sm sm:text-[15px] text-indigo-100/85 leading-relaxed max-w-xl">
+              Trình chiếu học liệu, chữa đề IELTS trên màn hình lớn, chia 2 khung song song và điều phối lớp học chỉ với 1 chạm.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" data-th-action="present" class="btn-cobalt px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">Trình chiếu tài liệu &rarr;</button>
+              <button type="button" data-th-action="exam" class="cosmic-glass-gold px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-amber-100 hover:bg-amber-300/20 transition cursor-pointer">Chữa đề IELTS</button>
+              <button type="button" data-th-action="playlist" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">Bộ bài giảng</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-2.5">
+            <button type="button" data-th-action="present" class="cosmic-glass th-hero-metric rounded-2xl p-3.5 text-left cursor-pointer">
+              <div class="text-[11px] text-indigo-200/80 font-medium">Học liệu sẵn sàng</div>
+              <div id="th-stat-materials" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums" data-kpi-count="0">0</div>
+              <div class="text-[11px] text-sky-300 mt-0.5 font-medium">PDF · DOCX · Ảnh &rarr;</div>
+            </button>
+            <button type="button" data-th-action="exam" class="cosmic-glass th-hero-metric rounded-2xl p-3.5 text-left cursor-pointer">
+              <div class="text-[11px] text-indigo-200/80 font-medium">Kho đề chữa lớp</div>
+              <div id="th-stat-tests" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums" data-kpi-count="0">0</div>
+              <div class="text-[11px] text-emerald-300 mt-0.5 font-medium">4 kỹ năng &amp; Full Test &rarr;</div>
+            </button>
+            <button type="button" data-th-action="playlist" class="cosmic-glass th-hero-metric rounded-2xl p-3.5 text-left cursor-pointer">
+              <div class="text-[11px] text-indigo-200/80 font-medium">Bộ bài giảng</div>
+              <div id="th-stat-playlists" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums" data-kpi-count="0">0</div>
+              <div class="text-[11px] text-purple-300 mt-0.5 font-medium">Session Playlist &rarr;</div>
+            </button>
+            <button type="button" data-th-action="picker" class="cosmic-glass th-hero-metric rounded-2xl p-3.5 text-left cursor-pointer">
+              <div class="text-[11px] text-indigo-200/80 font-medium">Lớp học đang dạy</div>
+              <div id="th-stat-classes" class="text-2xl sm:text-3xl font-black text-white mt-0.5 tabular-nums" data-kpi-count="0">0</div>
+              <div class="text-[11px] text-amber-200 mt-0.5 font-medium"><span id="th-stat-students">0 học viên</span> &rarr;</div>
+            </button>
+          </div>
         </div>
         <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
-          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-12 sm:h-16 block">
+          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-9 sm:h-11 block">
             <path class="wave-back" d="M0,26 C280,82 520,4 820,42 C1090,74 1280,16 1440,38 L1440,80 L0,80 Z"/>
             <path class="wave-mid" d="M0,40 C300,88 560,12 860,50 C1120,82 1300,26 1440,48 L1440,80 L0,80 Z"/>
             <path class="wave-front" d="M0,54 C320,94 590,20 890,58 C1150,86 1320,38 1440,58 L1440,80 L0,80 Z"/>
@@ -7732,44 +7930,146 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
         </div>
       </div>
 
-      <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 py-10 pb-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <button type="button" data-th-action="present" class="th-studio-card text-left flex flex-col gap-4 cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
-              <span class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-100 text-blue-800">PDF · Word · Ảnh</span>
-            </div>
-            <div>
-              <h3 class="font-bold text-theme-main text-base">Trình chiếu tài liệu</h3>
-            </div>
-          </button>
+      <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 pt-3 pb-16 space-y-4">
+        <!-- Section A: 3 Signature Studio Cards -->
+        <section aria-label="Chế độ giảng dạy chính">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" data-th-action="present" class="th-studio-card th-accent-blue text-left flex flex-col justify-between gap-3 cursor-pointer group">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="skill-halo w-11 h-11 flex items-center justify-center shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-100 text-blue-800">PDF · Word · Ảnh</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-theme-main text-base">Trình chiếu tài liệu</h3>
+                  <p class="text-xs text-theme-muted leading-relaxed mt-1">Phóng to rõ nét trên máy chiếu, viết ghi chú, tô sáng trực tiếp và lưu chỉnh sửa DOCX ngay trên lớp.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="th-chip">Bút vẽ</span>
+                  <span class="th-chip">Laser</span>
+                  <span class="th-chip">Chia 2 khung</span>
+                </div>
+              </div>
+              <div class="th-card-foot flex items-center justify-between pt-2.5 border-t text-xs font-semibold">
+                <span id="th-card-mat-count" class="text-theme-muted">0 học liệu</span>
+                <span class="th-card-arrow text-blue-600">Mở thư viện &rarr;</span>
+              </div>
+            </button>
 
-          <button type="button" data-th-action="media" class="th-studio-card text-left flex flex-col gap-4 cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
-              <span class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-purple-100 text-purple-800">MP4 · WebM · Mini</span>
-            </div>
-            <div>
-              <h3 class="font-bold text-theme-main text-base">Chiếu Video lớp học</h3>
-            </div>
-          </button>
+            <button type="button" data-th-action="media" class="th-studio-card th-accent-purple text-left flex flex-col justify-between gap-3 cursor-pointer group">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="skill-halo w-11 h-11 flex items-center justify-center shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-purple-100 text-purple-800">MP4 · WebM · Mini</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-theme-main text-base">Chiếu Video lớp học</h3>
+                  <p class="text-xs text-theme-muted leading-relaxed mt-1">Phát video minh họa trực tiếp trong khung bài giảng hoặc thu nhỏ góc màn hình khi giảng tài liệu.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="th-chip">PiP Mini</span>
+                  <span class="th-chip">Điều tốc</span>
+                  <span class="th-chip">Không upload</span>
+                </div>
+              </div>
+              <div class="th-card-foot flex items-center justify-between pt-2.5 border-t text-xs font-semibold">
+                <span class="text-theme-muted">Phát tức thì từ máy</span>
+                <span class="th-card-arrow text-purple-600">Chọn video &rarr;</span>
+              </div>
+            </button>
 
-          <button type="button" data-th-action="exam" class="th-studio-card text-left flex flex-col gap-4 cursor-pointer">
-            <div class="flex items-center justify-between gap-2">
-              <span class="skill-halo w-12 h-12 flex items-center justify-center shrink-0">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <button type="button" data-th-action="exam" class="th-studio-card th-accent-emerald text-left flex flex-col justify-between gap-3 cursor-pointer group">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="skill-halo w-11 h-11 flex items-center justify-center shrink-0">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">Chữa trực tiếp</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-theme-main text-base">Chữa đề từ Kho đề thi</h3>
+                  <p class="text-xs text-theme-muted leading-relaxed mt-1">Mở đề thi IELTS nguyên bản, bật/tắt đáp án tại chỗ, khoanh dẫn chứng và giải thích trực quan.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="th-chip">Đáp án tại chỗ</span>
+                  <span class="th-chip">Highlight</span>
+                  <span class="th-chip">Chữ viết tay</span>
+                </div>
+              </div>
+              <div class="th-card-foot flex items-center justify-between pt-2.5 border-t text-xs font-semibold">
+                <span id="th-card-test-count" class="text-theme-muted">0 bộ đề</span>
+                <span class="th-card-arrow text-emerald-600">Chọn đề chữa &rarr;</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section B: Live Classroom Toolkit Strip -->
+        <section class="space-y-2.5" aria-label="Công cụ điều phối lớp học">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-theme-muted">Công cụ điều phối lớp học</h2>
+            <span class="text-[11px] text-theme-muted hidden sm:inline">Truy cập nhanh 1 chạm ngay khi đang dạy</span>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" data-th-action="timer" class="th-tool-tile text-left cursor-pointer group">
+              <span class="th-tool-icon th-icon-amber shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path stroke-linecap="round" d="M12 9v4l2.5 1.5M9 2h6"/></svg>
               </span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">Chữa trực tiếp</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-bold text-theme-main">Đồng hồ lớp học</div>
+                <div class="text-[11px] text-theme-muted leading-snug mt-0.5">Đếm ngược thời gian làm bài trên màn chiếu</div>
+              </div>
+            </button>
+
+            <button type="button" data-th-action="picker" class="th-tool-tile text-left cursor-pointer group">
+              <span class="th-tool-icon th-icon-indigo shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-bold text-theme-main">Gọi tên ngẫu nhiên</div>
+                <div class="text-[11px] text-theme-muted leading-snug mt-0.5">Vòng quay gọi học viên theo danh sách lớp</div>
+              </div>
+            </button>
+
+            <button type="button" data-th-action="playlist" class="th-tool-tile text-left cursor-pointer group">
+              <span class="th-tool-icon th-icon-violet shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l4 2.5-4 2.5v-5z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-bold text-theme-main">Bộ bài giảng</div>
+                <div class="text-[11px] text-theme-muted leading-snug mt-0.5">Sắp xếp &amp; chuyển slide/đề liên mạch</div>
+              </div>
+            </button>
+
+            <button type="button" data-th-action="lexivo" class="th-tool-tile text-left cursor-pointer group">
+              <span class="th-tool-icon th-icon-teal shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-bold text-theme-main">Từ vựng Lexivo</div>
+                <div class="text-[11px] text-theme-muted leading-snug mt-0.5">Mở bảng từ vựng tương tác trên lớp</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section C: Split Desk Quick Resume Banner -->
+        <section id="th-desk-banner" class="study-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="th-tool-icon th-icon-desk shrink-0" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-sm sm:text-base font-bold text-theme-main">Bàn giảng 2 khung song song (Split Desk)</div>
+              <div id="th-desk-status" class="text-xs text-theme-muted truncate mt-0.5">Mở nhanh bảng trắng, chia đôi màn hình tài liệu &amp; đáp án trực tiếp.</div>
             </div>
-            <div>
-              <h3 class="font-bold text-theme-main text-base">Chữa đề từ Kho đề thi</h3>
-            </div>
-          </button>
-        </div>
+          </div>
+          <button type="button" data-th-action="desk" class="btn-cobalt px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer">Vào Bàn giảng &rarr;</button>
+        </section>
       </main>
     </div>
 
@@ -11837,6 +12137,36 @@ ${numberedScript}`;
       } catch (e) {}
     }
 
+    function animateTeachHome() {
+      const root = document.getElementById('teach-home');
+      if (!root || root.classList.contains('hidden') || !canAnimate()) return;
+      try {
+        const { animate, stagger } = window.anime;
+        const nodes = Array.from(root.querySelectorAll('.th-hero-metric, .th-studio-card, .th-tool-tile, #th-desk-banner')).slice(0, 14);
+        if (nodes.length > 0) {
+          animate(nodes, {
+            y: [14, 0],
+            opacity: [0, 1],
+            delay: stagger(35),
+            duration: 360,
+            ease: 'outQuart'
+          });
+        }
+        root.querySelectorAll('[data-kpi-count]').forEach(el => {
+          const target = parseInt(el.dataset.kpiCount, 10);
+          if (!Number.isFinite(target) || target <= 0) return;
+          const counter = { val: 0 };
+          animate(counter, {
+            val: target,
+            duration: 620,
+            ease: 'outExpo',
+            onUpdate: () => { el.textContent = String(Math.round(counter.val)); },
+            onComplete: () => { el.textContent = String(target); }
+          });
+        });
+      } catch (e) {}
+    }
+
     return {
       prefersReduced,
       isCalmExamActive,
@@ -11854,7 +12184,8 @@ ${numberedScript}`;
       animateLibraryGrid,
       animateHistoryOverview,
       animateAuthEntrance,
-      animateSectionCards
+      animateSectionCards,
+      animateTeachHome
     };
   })();
   window.IelvoMotion = IelvoMotion;
@@ -32972,6 +33303,46 @@ service cloud.firestore {
     safeSet(TEACH_DOCX_EDITS_KEY, m);
   }
 
+  function renderTeachHome() {
+    const matCount = (typeof getMaterials === 'function' ? getMaterials() : []).length;
+    const testCount = Array.isArray(state.tests) ? state.tests.length : 0;
+    const plCount = (typeof getTeachPlaylists === 'function' ? getTeachPlaylists() : []).length;
+    const classList = Array.isArray(state.classes) ? state.classes : [];
+    const stuSet = new Set();
+    classList.forEach(c => {
+      if (Array.isArray(c.studentIds)) c.studentIds.forEach(id => stuSet.add(id));
+    });
+    const stuCount = stuSet.size || (Array.isArray(state.users) ? state.users.filter(u => u.role === 'student').length : 0);
+
+    const setStat = (id, val) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = String(val);
+      el.dataset.kpiCount = String(val);
+    };
+    setStat('th-stat-materials', matCount);
+    setStat('th-stat-tests', testCount);
+    setStat('th-stat-playlists', plCount);
+    setStat('th-stat-classes', classList.length);
+
+    const stuEl = document.getElementById('th-stat-students');
+    if (stuEl) stuEl.textContent = `${stuCount} học viên`;
+    const cardMatEl = document.getElementById('th-card-mat-count');
+    if (cardMatEl) cardMatEl.textContent = `${matCount} học liệu`;
+    const cardTestEl = document.getElementById('th-card-test-count');
+    if (cardTestEl) cardTestEl.textContent = `${testCount} bộ đề`;
+
+    const statusEl = document.getElementById('th-desk-status');
+    if (statusEl) {
+      const openTitles = ['a', 'b']
+        .map(k => (_teachPanes && _teachPanes[k] && _teachPanes[k].type !== 'empty' && _teachPanes[k].title) ? _teachPanes[k].title : '')
+        .filter(Boolean);
+      statusEl.textContent = openTitles.length
+        ? `Đang mở sẵn: ${openTitles.join(' · ')}`
+        : 'Mở nhanh bảng trắng, chia đôi màn hình tài liệu & đáp án trực tiếp.';
+    }
+  }
+
   function showTeachSubView(sub, pushHist = true) {
     closeAllCornerPanels();
     if (!state.currentUser || state.currentUser.role !== 'manager') return;
@@ -32985,6 +33356,10 @@ service cloud.firestore {
     document.getElementById('teach-materials')?.classList.toggle('hidden', sub !== 'materials');
     document.getElementById('teach-desk')?.classList.toggle('hidden', sub !== 'desk');
     syncCornerModeLabel(true);
+    if (sub === 'home') {
+      renderTeachHome();
+      window.IelvoMotion?.animateTeachHome();
+    }
     if (sub === 'exams') renderTeachExams();
     if (sub === 'materials') renderTeachMaterials();
     if (sub === 'desk') {
@@ -35599,9 +35974,9 @@ service cloud.firestore {
     );
   }, true);
 
-  // Teaching Home 3 Compact Feature Cards
+  // Teaching Home Actions (Hero CTAs, Telemetry, Studio Cards, Toolkit, Split Desk, Header)
   document.querySelectorAll('[data-th-action]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', e => {
       const act = btn.dataset.thAction;
       if (act === 'present') openTeachPickerModal('library', 'a');
       else if (act === 'media') {
@@ -35612,6 +35987,12 @@ service cloud.firestore {
         if (inp) { inp.value = ''; inp.click(); }
       }
       else if (act === 'exam') openTeachExams(true);
+      else if (act === 'desk') openTeachDesk(true);
+      else if (act === 'timer') { e.stopPropagation(); document.getElementById('btn-corner-timer')?.click(); }
+      else if (act === 'picker') { e.stopPropagation(); document.getElementById('btn-corner-picker')?.click(); }
+      else if (act === 'playlist') { e.stopPropagation(); document.getElementById('btn-corner-playlist')?.click(); }
+      else if (act === 'lexivo') { e.stopPropagation(); document.querySelector('#corner-mode-popover [data-switch-workspace="lexivo"]')?.click(); }
+      else if (act === 'manage') exitTeachingModeToManage(true);
     });
   });
 
