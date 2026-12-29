@@ -1,8 +1,10 @@
-const CACHE_NAME = 'ielvo-v2-shell-v11';
+const CACHE_NAME = 'ielvo-v2-shell-v12';
 const CAM_DATA_CACHE = 'ielvo-v2-cam-data-v2';
 const APP_SHELL = ['./', './index.html', './lexivo.html', './manifest.webmanifest', './icon-192.svg'];
 const OPTIONAL_CDN_SHELL = [
-  'https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js'
+  'https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.5/purify.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
 ];
 
 const BYPASS_HOSTS = [

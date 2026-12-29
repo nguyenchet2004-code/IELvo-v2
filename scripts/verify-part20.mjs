@@ -1,0 +1,263 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+
+let passed = 0;
+function test(name, fn) {
+  try {
+    fn();
+    passed++;
+    console.log(`  PASS  ${name}`);
+  } catch (err) {
+    console.error(`  FAIL  ${name}\n        ${err.stack || err.message}`);
+    process.exitCode = 1;
+  }
+}
+
+console.log('1) Syntax Verification');
+test('sw.js parses cleanly', () => {
+  new vm.Script(sw, { filename: 'sw.js' });
+});
+
+test('all inline <script> blocks in index.html parse cleanly', () => {
+  const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let m;
+  let count = 0;
+  while ((m = re.exec(html)) !== null) {
+    const attrs = m[1] || '';
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    count++;
+    new vm.Script(m[2], { filename: `index.html#inline-${count}` });
+  }
+  assert.ok(count >= 2, `Expected at least 2 inline script blocks, got ${count}`);
+  console.log(`        (compiled ${count} inline script blocks)`);
+});
+
+console.log('\n2) DOM, CSS, CDN & Hygiene Checks');
+test('sw.js cache version bumped to v12 with optional CDN shell', () => {
+  assert.match(sw, /CACHE_NAME\s*=\s*'ielvo-v2-shell-v12'/);
+  assert.match(sw, /animejs@5\.1\.0/);
+  assert.match(sw, /dompurify\/3\.2\.5/);
+  assert.match(sw, /jszip\/3\.10\.1/);
+});
+
+test('CDN libraries DOMPurify & JSZip included with crossorigin="anonymous"', () => {
+  assert.match(html, /dompurify\/3\.2\.5\/purify\.min\.js[^>]*crossorigin="anonymous"/i);
+  assert.match(html, /jszip\/3\.10\.1\/jszip\.min\.js[^>]*crossorigin="anonymous"/i);
+});
+
+test('all required Part 20 IDs exist in index.html', () => {
+  const requiredIds = [
+    'global-drop-overlay',
+    'modal-resume-draft',
+    'btn-draft-resume',
+    'btn-draft-restart',
+    'btn-passage-sans',
+    'btn-passage-serif',
+    'imp-dup-strategy',
+    'folder-input',
+    'ft-folder-input',
+    'btn-imp-pick-files',
+    'btn-imp-pick-folder',
+    'btn-ft-pick-files',
+    'btn-ft-pick-folder',
+    'mat-dropzone',
+    'mat-form-folder',
+    'mat-dup-strategy',
+    'mat-staged-list',
+    'btn-mat-pick-files',
+    'btn-mat-pick-folder',
+    'btn-mat-clear-staged'
+  ];
+  for (const id of requiredIds) {
+    assert.ok(html.includes(`id="${id}"`), `Missing id="${id}"`);
+  }
+});
+
+test('all required Part 20 CSS selectors exist in index.html', () => {
+  for (const sel of ['body.contrast-sepia', 'body.exam-passage-serif', 'mark.ielts-hl', 'mark.ielts-hl-has-note', '.inspera-table-wrap', '.exam-missing-img-note']) {
+    assert.ok(html.includes(sel), `Missing CSS selector ${sel}`);
+  }
+});
+
+test('only one function normalizeAns declaration exists (no shadowing)', () => {
+  const matches = html.match(/function\s+normalizeAns\s*\(/g) || [];
+  assert.equal(matches.length, 1, `Expected exactly 1 function normalizeAns declaration, found ${matches.length}`);
+});
+
+test('no duplicate HTML id attributes introduced among Part 20 IDs', () => {
+  const checkIds = ['global-drop-overlay', 'modal-resume-draft', 'mat-dropzone', 'mat-form-folder', 'mat-dup-strategy', 'imp-dup-strategy', 'btn-passage-sans', 'btn-passage-serif', 'folder-input', 'ft-folder-input'];
+  for (const id of checkIds) {
+    const count = (html.match(new RegExp(`id="${id}"`, 'g')) || []).length;
+    assert.equal(count, 1, `Expected id="${id}" to appear once, found ${count}`);
+  }
+});
+
+console.log('\n3) Pure Core Engine Unit Tests (__IELVO_CORE__)');
+const startIdx = html.indexOf('/* IELVO_CORE_START */');
+const endIdx = html.indexOf('/* IELVO_CORE_END */');
+assert.ok(startIdx > 0 && endIdx > startIdx, 'Could not find IELVO_CORE markers in index.html');
+const coreSource = html.slice(startIdx, endIdx);
+const sandbox = { window: {} };
+sandbox.window = sandbox;
+vm.runInNewContext(coreSource, sandbox, { filename: 'ielvo-core.js' });
+const core = sandbox.window.__IELVO_CORE__;
+assert.ok(core, '__IELVO_CORE__ was not exported');
+
+test('normalizeAnswerToken handles curly quotes, spacing, and edge punctuation', () => {
+  assert.equal(core.normalizeAnswerToken('  \u201cHello,   World!\u201d  '), 'hello, world');
+  assert.equal(core.normalizeAnswerToken('it\u2019s fine.'), "it's fine");
+});
+
+test('expandAcceptedAnswers handles parentheses, pipes, dates, and "or more"', () => {
+  assert.deepEqual(new Set(core.expandAcceptedAnswers('(the) ground crew')), new Set(['the ground crew', 'ground crew']));
+  assert.deepEqual(new Set(core.expandAcceptedAnswers('animal(s)')), new Set(['animal', 'animals']));
+  assert.deepEqual(new Set(core.expandAcceptedAnswers('29(th)')), new Set(['29', '29th']));
+  assert.deepEqual(new Set(core.expandAcceptedAnswers('colo(u)r')), new Set(['color', 'colour']));
+  assert.ok(core.expandAcceptedAnswers('parking | car park').includes('parking'));
+  assert.ok(core.expandAcceptedAnswers('parking | car park').includes('car park'));
+  assert.deepEqual(Array.from(core.expandAcceptedAnswers('23/07/1970')), ['23/07/1970']);
+  assert.deepEqual(Array.from(core.expandAcceptedAnswers('10 or more')), ['10 or more']);
+});
+
+test('checkAnswer supports parentheticals, TFNG/YNNG shorthand, leading letters, multi-select, and protects dates', () => {
+  assert.equal(core.checkAnswer('ground crew', '(the) ground crew'), true);
+  assert.equal(core.checkAnswer('the ground crew', '(the) ground crew'), true);
+  assert.equal(core.checkAnswer('animals', 'animal(s)'), true);
+  assert.equal(core.checkAnswer('animal', 'animal(s)'), true);
+  assert.equal(core.checkAnswer('29th', '29(th)'), true);
+  assert.equal(core.checkAnswer('29', '29(th)'), true);
+  assert.equal(core.checkAnswer('colour', 'colo(u)r'), true);
+  assert.equal(core.checkAnswer('car park', 'parking | car park'), true);
+  assert.equal(core.checkAnswer('23', '23/07/1970'), false);
+  assert.equal(core.checkAnswer('1970', '23/07/1970'), false);
+  assert.equal(core.checkAnswer('23/07/1970', '23/07/1970'), true);
+  assert.equal(core.checkAnswer('10', '10 or more'), false);
+  assert.equal(core.checkAnswer('10 or more', '10 or more'), true);
+  assert.equal(core.checkAnswer('B. Solar power', 'B'), true);
+  assert.equal(core.checkAnswer('T', 'TRUE'), true);
+  assert.equal(core.checkAnswer('NG', 'NOT GIVEN'), true);
+  assert.equal(core.checkAnswer('Y', 'YES'), true);
+  assert.equal(core.checkAnswer(['c', 'a'], ['A', 'C'], true), true);
+  assert.equal(core.checkAnswer(['a', 'b'], ['A', 'C'], true), false);
+});
+
+test('resolvePaintSegments flattens overlaps (newer wins) and coalesces adjacent spans', () => {
+  const segs = core.resolvePaintSegments([
+    { id: 'h1', startOffset: 0, endOffset: 10, color: 'yellow', createdAt: '2026-01-01T00:00:01Z' },
+    { id: 'h2', startOffset: 4, endOffset: 8, color: 'pink', note: 'key', createdAt: '2026-01-01T00:00:02Z' },
+    { id: 'h3', startOffset: 20, endOffset: 15, color: 'green', createdAt: '2026-01-01T00:00:03Z' } // invalid
+  ]);
+  assert.equal(segs.length, 3);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(segs.map(s => [s.startOffset, s.endOffset, s.highlightId, s.color]))),
+    [
+      [0, 4, 'h1', 'yellow'],
+      [4, 8, 'h2', 'pink'],
+      [8, 10, 'h1', 'yellow']
+    ]
+  );
+  assert.equal(segs[1].note, 'key');
+});
+
+test('stripLocatorMarks removes clean and damaged locator markers', () => {
+  assert.equal(core.stripLocatorMarks('The {[climate changed rapidly][7]} in 1990.'), 'The climate changed rapidly in 1990.');
+  assert.equal(core.stripLocatorMarks('Also {[damaged marker][12}} here.'), 'Also damaged marker here.');
+});
+
+test('sanitizeExamHtml fallback strips scripts, iframes, and inline event handlers', () => {
+  const dirty = '<p onclick="evil()">Safe</p><script>alert(1)</script><iframe src="https://bad"></iframe><img src="x" onerror="boom()">';
+  const clean = core.sanitizeExamHtml(dirty);
+  assert.ok(!/<script/i.test(clean));
+  assert.ok(!/<iframe/i.test(clean));
+  assert.ok(!/onclick|onerror/i.test(clean));
+  assert.ok(clean.includes('Safe'));
+});
+
+test('computeContentHash is deterministic, case/space-insensitive, and collision-resistant on sample inputs', () => {
+  const a = core.computeContentHash(['Reading Test', 'Hello   World']);
+  const b = core.computeContentHash(['reading test', 'hello world']);
+  const c = core.computeContentHash(['reading test', 'hello mars']);
+  assert.equal(a, b);
+  assert.notEqual(a, c);
+  assert.match(a, /^[0-9a-f]{16}$/);
+});
+
+test('isIgnoredSystemFile filters macOS and Windows metadata junk', () => {
+  assert.equal(core.isIgnoredSystemFile('__MACOSX/test/._a.mp3'), true);
+  assert.equal(core.isIgnoredSystemFile('cam19/.DS_Store'), true);
+  assert.equal(core.isIgnoredSystemFile('cam19/Thumbs.db'), true);
+  assert.equal(core.isIgnoredSystemFile('cam19/part1.mp3'), false);
+});
+
+test('findMatchingMediaEntry resolves all 6 fallback tiers', () => {
+  const entries = [
+    { normalizedPath: 'pack/test1/media/part1.mp3', basename: 'part1.mp3' },
+    { normalizedPath: 'bundle/output/media/special/part2.mp3', basename: 'part2.mp3' },
+    { normalizedPath: 'pack/test-abc/audio/clip.mp3', basename: 'clip.mp3' },
+    { normalizedPath: 'sub/only.mp3', basename: 'only.mp3' },
+    { normalizedPath: 'deep/unique_global.mp3', basename: 'unique_global.mp3' }
+  ];
+  // 1. Exact
+  assert.equal(core.findMatchingMediaEntry('pack/test1/media/part1.mp3', '', '', entries).basename, 'part1.mp3');
+  // 2. Relative to JSON dir
+  assert.equal(core.findMatchingMediaEntry('media/part1.mp3', 'pack/test1', '', entries).normalizedPath, 'pack/test1/media/part1.mp3');
+  // 3. Suffix
+  assert.equal(core.findMatchingMediaEntry('output/media/special/part2.mp3', '', '', entries).basename, 'part2.mp3');
+  // 4. testId + basename
+  assert.equal(core.findMatchingMediaEntry('elsewhere/clip.mp3', '', 'test-abc', entries).basename, 'clip.mp3');
+  // 5. Subtree unique basename
+  assert.equal(core.findMatchingMediaEntry('other/only.mp3', 'sub', '', entries).basename, 'only.mp3');
+  // 6. Global unique basename
+  assert.equal(core.findMatchingMediaEntry('missing/unique_global.mp3', 'nope', 'nope', entries).basename, 'unique_global.mp3');
+});
+
+test('parseCatalogFile parses CSV and JSON catalogs', () => {
+  const csvMap = core.parseCatalogFile('catalog.csv', 'id,clean_title,collection\nt1,"Cam 19, Test 1",Cambridge 19');
+  assert.equal(csvMap.t1.clean_title, 'Cam 19, Test 1');
+  const jsonMap = core.parseCatalogFile('catalog.json', JSON.stringify({ tests: [{ original_id: 't2', title: 'Vol 4 Test 2' }] }));
+  assert.equal(jsonMap.t2.title, 'Vol 4 Test 2');
+});
+
+test('adaptExternalIeltsJson converts OpenIeltsTest JSON into IELvo format', () => {
+  const openTest = {
+    id: 'open-r1',
+    skill: 'reading',
+    title: 'Sample {[Passage][1]}',
+    durationMinutes: 60,
+    sections: [{
+      sectionNumber: 1,
+      title: 'Part 1',
+      instructions: 'Answer questions 1-2',
+      passageText: 'A  First paragraph {[evidence][1]}.\n\nB  Second paragraph.',
+      questions: [
+        { key: '1', displayNumber: '1', kind: 'tfng', prompt: 'Sky is blue.', options: ['TRUE','FALSE','NOT GIVEN'], explanation: 'See {[para 1][1]}.' },
+        { key: '2', displayNumber: '2', kind: 'fill_blank', prompt: 'Write one word: ____', options: [] }
+      ]
+    }],
+    answers: { '1': 'TRUE', '2': 'animal(s)' }
+  };
+  const adapted = core.adaptExternalIeltsJson(openTest, 'fallback');
+  assert.equal(adapted.length, 1);
+  assert.equal(adapted[0].module, 'reading');
+  assert.equal(adapted[0].title, 'Sample Passage');
+  assert.equal(adapted[0].parts[0].paragraphs.length, 2);
+  assert.equal(adapted[0].parts[0].paragraphs[0].label, 'A');
+  assert.equal(adapted[0].parts[0].paragraphs[0].text, 'First paragraph evidence.');
+  assert.equal(adapted[0].parts[0].blocks[0].questions[1].answer, 'animal(s)');
+  assert.equal(core.checkAnswer('animals', adapted[0].parts[0].blocks[0].questions[1].answer), true);
+});
+
+test('formatStorageError returns Vietnamese guidance for QuotaExceededError', () => {
+  const err = Object.assign(new Error('storage quota exceeded'), { name: 'QuotaExceededError' });
+  const msg = core.formatStorageError(err);
+  assert.match(msg, /Offline/i);
+  assert.match(msg, /đầy/i);
+});
+
+console.log(`\nSummary: ${passed} passed${process.exitCode ? ' (WITH FAILURES)' : ', 0 failed'}.`);

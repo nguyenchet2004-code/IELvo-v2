@@ -11,6 +11,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.umd.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.5/purify.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
@@ -25,6 +27,12 @@
       --exam-input-border: #64748b;
       --exam-accent: #2563eb;
       --exam-font-size: 15px;
+      --exam-hl-yellow: #fff08a;
+      --exam-hl-yellow-fg: #182330;
+      --exam-hl-green: #b9f1ce;
+      --exam-hl-green-fg: #142b1e;
+      --exam-hl-pink: #ffd1df;
+      --exam-hl-pink-fg: #331822;
     }
 
     body.contrast-dark {
@@ -37,6 +45,12 @@
       --exam-border: #374151;
       --exam-input-border: #64748b;
       --exam-accent: #60a5fa;
+      --exam-hl-yellow: rgba(250, 204, 21, 0.34);
+      --exam-hl-yellow-fg: #fef9c3;
+      --exam-hl-green: rgba(74, 222, 128, 0.28);
+      --exam-hl-green-fg: #dcfce7;
+      --exam-hl-pink: rgba(251, 113, 133, 0.32);
+      --exam-hl-pink-fg: #ffe4e6;
     }
 
     body.contrast-yellow {
@@ -49,6 +63,31 @@
       --exam-border: #525229;
       --exam-input-border: #ca8a04;
       --exam-accent: #facc15;
+      --exam-hl-yellow: #ffe600;
+      --exam-hl-yellow-fg: #000000;
+      --exam-hl-green: #7dffb0;
+      --exam-hl-green-fg: #000000;
+      --exam-hl-pink: #ff9ec9;
+      --exam-hl-pink-fg: #000000;
+    }
+
+    /* Part 20: Sepia Eye-Comfort Theme (warm e-reader paper, inspired by IELTS-OPEN MIT) */
+    body.contrast-sepia {
+      --exam-bg: #ebe4d5;
+      --exam-surface: #f8f4ea;
+      --exam-banner-bg: #f0eadc;
+      --exam-banner-border: #d8ceb8;
+      --exam-text: #2a241b;
+      --exam-muted: #655b4b;
+      --exam-border: #dcd2bd;
+      --exam-input-border: #8c7f63;
+      --exam-accent: #1f4f7a;
+      --exam-hl-yellow: #f7e07e;
+      --exam-hl-yellow-fg: #262016;
+      --exam-hl-green: #b7e4c2;
+      --exam-hl-green-fg: #1a2c1f;
+      --exam-hl-pink: #f4c4cf;
+      --exam-hl-pink-fg: #311a20;
     }
 
     body {
@@ -470,6 +509,64 @@
     .hl-yellow { background-color: #fef08a; color: #0f172a; border-radius: 2px; padding: 0 2px; }
     .hl-green { background-color: #bbf7d0; color: #0f172a; border-radius: 2px; padding: 0 2px; }
     .hl-pink { background-color: #fbcfe8; color: #0f172a; border-radius: 2px; padding: 0 2px; }
+
+    /* Part 20: Zero-shift offset highlights & dotted note indicator (inspired by IELTS-OPEN MIT) */
+    mark.ielts-hl {
+      font: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      margin: 0;
+      padding: 0.04em 0;
+      border-radius: 2px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      cursor: pointer;
+      transition: filter 120ms ease;
+    }
+    mark.ielts-hl:hover { filter: brightness(0.94); }
+    mark.ielts-hl-yellow { background-color: var(--exam-hl-yellow); color: var(--exam-hl-yellow-fg); }
+    mark.ielts-hl-green { background-color: var(--exam-hl-green); color: var(--exam-hl-green-fg); }
+    mark.ielts-hl-pink { background-color: var(--exam-hl-pink); color: var(--exam-hl-pink-fg); }
+    mark.ielts-hl-has-note {
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: #b9382c;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    body.contrast-yellow mark.ielts-hl-has-note { text-decoration-color: #000000; }
+
+    /* Part 20: Comfortable Reading typography & Serif toggle */
+    #passage-content,
+    .exam-reading-prose {
+      max-width: 68ch;
+      line-height: 1.8;
+    }
+    body.exam-passage-serif #passage-content,
+    body.exam-passage-serif #passage-content p,
+    body.exam-passage-serif .exam-reading-prose {
+      font-family: Georgia, 'Times New Roman', Cambria, serif;
+    }
+    .inspera-table-wrap,
+    .exam-table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    .inspera-table td { overflow-wrap: anywhere; }
+    .exam-missing-img-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px dashed #d97706;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      margin: 6px 0;
+    }
 
     .hl-evidence {
       background-color: #fde047;
@@ -2123,6 +2220,70 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     background-color: #111108 !important;
     color: #fef08a !important;
     border-color: #854d0e !important;
+  }
+
+  body.contrast-sepia #view-exam,
+  body.contrast-sepia #view-exam .exam-theme-bg {
+    background-color: #ebe4d5 !important;
+    color: #2a241b !important;
+  }
+  body.contrast-sepia #view-exam .exam-theme-surface,
+  body.contrast-sepia #view-exam .bg-white,
+  body.contrast-sepia #view-exam .bg-slate-50,
+  body.contrast-sepia #view-exam .bg-slate-100 {
+    background-color: #f8f4ea !important;
+    color: #2a241b !important;
+    border-color: #dcd2bd !important;
+  }
+  body.contrast-sepia #view-exam .exam-theme-banner {
+    background-color: #f0eadc !important;
+    border-color: #d8ceb8 !important;
+    color: #2a241b !important;
+  }
+  body.contrast-sepia #view-exam .text-slate-900,
+  body.contrast-sepia #view-exam .text-slate-800,
+  body.contrast-sepia #view-exam .text-slate-700,
+  body.contrast-sepia #view-exam h1,
+  body.contrast-sepia #view-exam h2,
+  body.contrast-sepia #view-exam h3,
+  body.contrast-sepia #view-exam h4,
+  body.contrast-sepia #view-exam p,
+  body.contrast-sepia #view-exam li,
+  body.contrast-sepia #view-exam label {
+    color: #2a241b !important;
+  }
+  body.contrast-sepia #view-exam .text-slate-600,
+  body.contrast-sepia #view-exam .text-slate-500,
+  body.contrast-sepia #view-exam .exam-theme-muted {
+    color: #655b4b !important;
+  }
+  body.contrast-sepia #view-exam .border-slate-200,
+  body.contrast-sepia #view-exam .border-slate-300,
+  body.contrast-sepia #view-exam .border-slate-100 {
+    border-color: #dcd2bd !important;
+  }
+  body.contrast-sepia #view-exam input[type="text"],
+  body.contrast-sepia #view-exam select,
+  body.contrast-sepia #view-exam textarea {
+    background-color: #fdfbf5 !important;
+    color: #2a241b !important;
+    border-color: #8c7f63 !important;
+  }
+  body.contrast-sepia #view-exam #exam-settings-popover {
+    background-color: #f8f4ea !important;
+    color: #2a241b !important;
+    border-color: #c9bca3 !important;
+  }
+  body.contrast-sepia .inspera-table th,
+  body.contrast-sepia .inspera-table td {
+    border-color: #d8ceb8 !important;
+  }
+  body.contrast-sepia .inspera-opt-row:hover {
+    background-color: rgba(31, 79, 122, 0.08) !important;
+  }
+  body.contrast-sepia .inspera-opt-row:has(input:checked) {
+    background-color: rgba(31, 79, 122, 0.14) !important;
+    border-color: #1f4f7a !important;
   }
 
   /* Fix Text Size scaling overriding Tailwind text-xs / text-sm / text-base inside exam panes */
@@ -4459,6 +4620,36 @@ html.dark-theme #modal-account input {
   <!-- TOAST CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] flex flex-col items-center gap-2 pointer-events-none"></div>
 
+  <!-- PART 20: CONTEXT-AWARE GLOBAL DRAG & DROP OVERLAY (Exam Import & Materials Upload only) -->
+  <div id="global-drop-overlay" class="hidden fixed inset-0 z-[130] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-6 pointer-events-none" aria-hidden="true">
+    <div class="max-w-lg w-full rounded-3xl border-2 border-dashed border-sky-300 bg-slate-900/90 text-white p-10 text-center shadow-2xl space-y-3">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-200">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+      </div>
+      <div id="global-drop-title" class="text-lg font-extrabold tracking-tight">Thả file / thư mục / gói .zip vào đây</div>
+      <div id="global-drop-sub" class="text-xs text-slate-300">Tự giải nén .zip, duyệt đệ quy thư mục và bỏ qua file rác hệ thống (.DS_Store, __MACOSX).</div>
+    </div>
+  </div>
+
+  <!-- PART 20: RESUME DRAFT MODAL (replaces silent overwrite & window.confirm) -->
+  <div id="modal-resume-draft" class="hidden fixed inset-0 z-[115] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resume-draft-heading">
+    <div class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="space-y-1 min-w-0">
+          <h3 id="resume-draft-heading" class="text-base font-bold text-slate-900">Phát hiện bài làm dang dở</h3>
+          <p id="resume-draft-summary" class="text-xs text-slate-600 leading-relaxed">Bạn muốn tiếp tục từ vị trí đã lưu hay làm lại từ đầu?</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" id="btn-draft-restart" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-red-50 hover:border-red-300 hover:text-red-700 text-slate-700 text-xs font-semibold transition cursor-pointer">Làm lại từ đầu</button>
+        <button type="button" id="btn-draft-resume" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">Tiếp tục bài làm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FLOATING TEXT SELECTION TOOLBAR -->
   <div id="selection-toolbar" class="fixed z-[75] bg-slate-900 text-white rounded-lg shadow-xl border border-slate-700 px-2 py-1.5 flex items-center gap-1.5 text-xs hidden" style="top: 482.787px; left: 473.013px;">
     <button type="button" data-hl="hl-yellow" class="w-5 h-5 rounded-full bg-yellow-300 border border-slate-400 hover:scale-110 transition" title="Highlight vàng"></button>
@@ -4932,6 +5123,17 @@ html.dark-theme #modal-account input {
             </div>
           </div>
 
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <span class="font-semibold text-slate-700">Hỗ trợ nạp gói <code class="px-1 py-0.5 rounded bg-white border border-slate-200">.zip / .ielts</code>, kéo-thả cả thư mục (tự ghép audio/ảnh &amp; lọc file rác).</span>
+            <label class="inline-flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-semibold text-slate-600">Khi trùng đề:</span>
+              <select id="imp-dup-strategy" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="skip">Bỏ qua đề trùng (mặc định)</option>
+                <option value="overwrite">Ghi đè đề trùng (giữ audio cũ)</option>
+              </select>
+            </label>
+          </div>
+
           <!-- PANEL 0: FULL TEST IMPORTER (FILE FULL + AUTO-ASSEMBLE) -->
           <div id="imp-panel-fulltest" class="hidden space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -4948,10 +5150,15 @@ html.dark-theme #modal-account input {
               </div>
             </div>
 
-            <div id="ft-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer">
-              <input type="file" id="ft-file-input" class="hidden" multiple="" accept=".json,.txt,.md,.docx,.pdf">
-              <p class="text-sm font-semibold text-slate-800">Chọn hoặc kéo thả 1 hoặc nhiều file Full Test (.json, .txt, .md, .docx, .pdf)</p>
-              <p class="text-xs text-slate-500 mt-1">Hỗ trợ nạp hàng loạt nhiều bộ cùng lúc - tự động bỏ qua bộ trùng lặp</p>
+            <div id="ft-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer space-y-2">
+              <input type="file" id="ft-file-input" class="hidden" multiple="" accept=".zip,.ielts,.json,.txt,.md,.docx,.pdf,.csv">
+              <input type="file" id="ft-folder-input" class="hidden" webkitdirectory="" directory="" multiple="">
+              <p class="text-sm font-semibold text-slate-800">Chọn hoặc kéo thả file Full Test / gói .zip / cả thư mục (.zip, .ielts, .json, .txt, .md, .docx, .pdf)</p>
+              <p class="text-xs text-slate-500">Hỗ trợ nạp hàng loạt nhiều bộ cùng lúc - tự nhận diện trùng lặp bằng content-hash &amp; tự ghép audio</p>
+              <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="btn-ft-pick-files" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chọn file / .zip</button>
+                <button type="button" id="btn-ft-pick-folder" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold transition">Chọn cả thư mục</button>
+              </div>
             </div>
 
             <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
@@ -4987,10 +5194,15 @@ html.dark-theme #modal-account input {
               </div>
             </div>
 
-            <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer">
-              <input type="file" id="file-input" class="hidden" multiple="" accept=".json,.txt,.md,.docx,.pdf">
-              <p class="text-sm font-semibold text-slate-800">Chọn hoặc kéo thả 1 hoặc nhiều tệp đề cùng lúc (.json, .txt, .md, .docx, .pdf)</p>
-              <p class="text-xs text-slate-500 mt-1">Chọn nhiều file JSON/TXT/DOCX/PDF để nạp hàng loạt (tự nhận diện kỹ năng và tự lọc đề trùng)</p>
+            <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer space-y-2">
+              <input type="file" id="file-input" class="hidden" multiple="" accept=".zip,.ielts,.json,.txt,.md,.docx,.pdf,.csv">
+              <input type="file" id="folder-input" class="hidden" webkitdirectory="" directory="" multiple="">
+              <p class="text-sm font-semibold text-slate-800">Chọn hoặc kéo thả tệp đề / gói .zip / cả thư mục (.zip, .ielts, .json, .txt, .md, .docx, .pdf)</p>
+              <p class="text-xs text-slate-500">Hỗ trợ đề chuẩn IELvo và gói IELTS-OPEN (kèm catalog.csv/json, tự ghép audio &amp; ảnh)</p>
+              <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="btn-imp-pick-files" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chọn file / .zip</button>
+                <button type="button" id="btn-imp-pick-folder" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold transition">Chọn cả thư mục</button>
+              </div>
             </div>
 
             <!-- Audio upload (only shown for Listening) -->
@@ -5017,8 +5229,8 @@ html.dark-theme #modal-account input {
           <!-- PANEL B: WRITING (FILE UPLOAD + MANUAL ENTRY) -->
           <div id="imp-panel-writing" class="hidden space-y-4">
             <div id="wr-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer">
-              <input type="file" id="wr-file-input" class="hidden" multiple="" accept=".json,.txt,.md,.docx,.pdf">
-              <p class="text-xs font-semibold text-slate-800">Chọn hoặc kéo thả 1 hoặc nhiều file Writing (.txt, .docx, .pdf, .json) - nạp hàng loạt &amp; tự tách Task 1, Task 2</p>
+              <input type="file" id="wr-file-input" class="hidden" multiple="" accept=".zip,.ielts,.json,.txt,.md,.docx,.pdf">
+              <p class="text-xs font-semibold text-slate-800">Chọn hoặc kéo thả file Writing / gói .zip (.zip, .txt, .docx, .pdf, .json) - nạp hàng loạt &amp; tự tách Task 1, Task 2</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -5063,8 +5275,8 @@ html.dark-theme #modal-account input {
           <!-- PANEL C: SPEAKING (FILE UPLOAD + MANUAL ENTRY) -->
           <div id="imp-panel-speaking" class="hidden space-y-4">
             <div id="sp-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-blue-500 hover:bg-blue-50/30 transition cursor-pointer">
-              <input type="file" id="sp-file-input" class="hidden" multiple="" accept=".json,.txt,.md,.docx,.pdf">
-              <p class="text-xs font-semibold text-slate-800">Chọn hoặc kéo thả 1 hoặc nhiều file Speaking (.txt, .docx, .pdf, .json) - nạp hàng loạt &amp; tự tách Part 1, 2, 3</p>
+              <input type="file" id="sp-file-input" class="hidden" multiple="" accept=".zip,.ielts,.json,.txt,.md,.docx,.pdf">
+              <p class="text-xs font-semibold text-slate-800">Chọn hoặc kéo thả file Speaking / gói .zip (.zip, .txt, .docx, .pdf, .json) - nạp hàng loạt &amp; tự tách Part 1, 2, 3</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -5685,6 +5897,7 @@ What are the drawbacks of mass tourism?"></textarea>
         <label for="exam-contrast-select" class="block font-semibold text-slate-700">Chế độ tương phản (Contrast)</label>
         <select id="exam-contrast-select" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white text-slate-900">
           <option value="light">Black on white (Mặc định)</option>
+          <option value="sepia">Sepia (Giấy ấm đỡ mỏi mắt)</option>
           <option value="dark">White on black</option>
           <option value="yellow">Yellow on black</option>
         </select>
@@ -5695,6 +5908,13 @@ What are the drawbacks of mass tourism?"></textarea>
           <button type="button" data-font="15" class="font-size-btn py-1.5 rounded border border-blue-600 bg-blue-50 text-blue-800 font-bold">Chuẩn</button>
           <button type="button" data-font="18" class="font-size-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100">Lớn</button>
           <button type="button" data-font="21" class="font-size-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100">Rất lớn</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-semibold text-slate-700">Phông chữ bài đọc (Passage Font)</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="btn-passage-sans" class="passage-font-btn py-1.5 rounded border border-blue-600 bg-blue-50 text-blue-800 font-bold cursor-pointer">Clean Sans</button>
+          <button type="button" id="btn-passage-serif" class="passage-font-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100 cursor-pointer" style="font-family: Georgia, 'Times New Roman', serif;">Book Serif</button>
         </div>
       </div>
       <div id="setting-tts-rate-wrap" class="space-y-1.5">
@@ -7257,11 +7477,28 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
 
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-800">File đính kèm (hỗ trợ chọn nhiều file Word .docx, PDF hoặc Ảnh cùng lúc)</span>
-            <span class="text-[11px] text-slate-500">Tên mỗi tài liệu sẽ tự lấy theo tên file</span>
+            <span class="text-xs font-bold text-slate-800">File đính kèm (nhiều file Word .docx, PDF, Ảnh, gói .zip hoặc cả thư mục)</span>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 shrink-0">
+              <span>Khi trùng:</span>
+              <select id="mat-dup-strategy" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                <option value="skip">Bỏ qua file trùng</option>
+                <option value="overwrite">Ghi đè (giữ phân quyền)</option>
+              </select>
+            </label>
           </div>
-          <input type="file" id="mat-form-file" multiple accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,image/png,image/jpeg,image/webp" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer">
+          <div id="mat-dropzone" class="border-2 border-dashed border-slate-300 rounded-xl bg-white p-4 text-center hover:border-blue-500 hover:bg-blue-50/40 transition cursor-pointer space-y-2">
+            <input type="file" id="mat-form-file" multiple accept=".docx,.pdf,.zip,.json,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf,application/zip,image/png,image/jpeg,image/webp" class="hidden">
+            <input type="file" id="mat-form-folder" webkitdirectory directory multiple class="hidden">
+            <div class="text-xs font-semibold text-slate-800">Kéo thả tài liệu, gói <code class="px-1 py-0.5 rounded bg-slate-100 border border-slate-200">.zip</code> hoặc cả thư mục vào đây</div>
+            <div class="text-[11px] text-slate-500">Tự giải nén .zip, tự đặt tên Bộ tài liệu theo thư mục/zip &amp; tự ghép file bài tập .json trùng tên</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+              <button type="button" id="btn-mat-pick-files" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-semibold transition cursor-pointer">Chọn file / .zip</button>
+              <button type="button" id="btn-mat-pick-folder" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-[11px] font-semibold transition cursor-pointer">Chọn cả thư mục</button>
+              <button type="button" id="btn-mat-clear-staged" class="hidden px-2.5 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold transition cursor-pointer">Xóa danh sách chờ</button>
+            </div>
+          </div>
           <div id="mat-form-file-info" class="text-[11px] text-slate-500 space-y-1"></div>
+          <div id="mat-staged-list" class="hidden max-h-40 overflow-y-auto space-y-1 custom-scroll"></div>
           <input type="url" id="mat-form-url" placeholder="Hoặc dán link file trực tiếp (GitHub Pages materials/)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-slate-900">
         </div>
 
@@ -13378,6 +13615,17 @@ ${numberedScript}`;
           ? `${totalQ} câu`
           : (t.module === 'speaking' ? (t.parts[0]?.cueCard ? 'Cue Card' : `${(t.parts[0]?.questionsText || []).length} câu hỏi`) : ''))
         : (t.module === 'writing' ? 'Full 2 Task' : '');
+      let auditPill = '';
+      if (!isTestStub(t) && Array.isArray(t.parts) && t.parts.length) {
+        if (t.module === 'reading') {
+          const hasPassage = t.parts.some(p => (Array.isArray(p.paragraphs) && p.paragraphs.length > 0) || (p.passageHtml && String(p.passageHtml).trim().length > 20) || (p.passage && String(p.passage).trim().length > 20));
+          if (!hasPassage) auditPill = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">Thiếu bài đọc</span>';
+        } else if (t.module === 'listening') {
+          const hasAudio = typeof getTestListeningPlaylist === 'function' ? getTestListeningPlaylist(t).length > 0 : Boolean(t.audioUrl);
+          const hasTr = t.parts.some(p => Array.isArray(p.transcript) && p.transcript.length > 0);
+          if (!hasAudio && !hasTr) auditPill = '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">Thiếu audio</span>';
+        }
+      }
       return `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3.5 hover:border-slate-400 hover:shadow-md transition">
           <div class="space-y-2">
@@ -13386,6 +13634,7 @@ ${numberedScript}`;
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase ${badgeStyle[t.module] || 'bg-slate-100 text-slate-700'}">${t.module}</span>
                 ${isDone ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Đã làm</span>' : ''}
                 ${countPill ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">${escapeHtml(countPill)}</span>` : ''}
+                ${auditPill}
               </div>
               ${t.source ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(t.source)}</span>` : ''}
             </div>
@@ -14146,11 +14395,11 @@ ${numberedScript}`;
     state.reviewMode = Boolean(reviewAttempt);
     state.activeRecordId = reviewAttempt ? reviewAttempt.id : null;
     state.answers = reviewAttempt ? Object.assign({}, reviewAttempt.answers) : {};
-    if (!reviewAttempt && test && test.module !== 'speaking' && typeof restoreExamDraftIfAny === 'function') {
-      restoreExamDraftIfAny(test);
-    }
     state.flags = {};
-    state.notes = [];
+    state.notes = (reviewAttempt && Array.isArray(reviewAttempt.notes)) ? reviewAttempt.notes.slice() : [];
+    state.highlights = (reviewAttempt && Array.isArray(reviewAttempt.highlights)) ? reviewAttempt.highlights.slice() : [];
+    state._pendingResumeAudioPos = null;
+    if (typeof applySavedExamDisplayPrefs === 'function') applySavedExamDisplayPrefs();
     stopSpeakingPhaseAndRecorder(false);
     state.speakingQIdx = 0;
     state.speakingRecordings = {};
@@ -14161,6 +14410,10 @@ ${numberedScript}`;
     state.tabSwitches = reviewAttempt ? (reviewAttempt.tabSwitches || 0) : 0;
     state.partSeconds = {};
     (test.parts || []).forEach((_, idx) => { state.partSeconds[idx] = 0; });
+
+    if (!reviewAttempt && test && test.module !== 'speaking' && typeof promptResumeExamDraftIfAny === 'function') {
+      promptResumeExamDraftIfAny(test);
+    }
 
     const firstQ = getAllQuestions(test)[0];
     state.activeQuestionId = firstQ ? firstQ.id : null;
@@ -14364,19 +14617,32 @@ ${numberedScript}`;
   function startTimer() {
     stopTimer();
     updateTimerDisplay();
+    let lastWallMs = Date.now();
+    let lastAutosaveSec = state.elapsedSeconds || 0;
     state.timerInterval = setInterval(() => {
-      if (state.timerPaused || state.audioLoadingHoldTimer || state.reviewMode) return;
-      state.secondsLeft = Math.max(0, state.secondsLeft - 1);
-      state.elapsedSeconds++;
+      if (state.timerPaused || state.audioLoadingHoldTimer || state.reviewMode) {
+        lastWallMs = Date.now();
+        return;
+      }
+      const now = Date.now();
+      const passed = Math.floor((now - lastWallMs) / 1000);
+      if (passed < 1) return;
+      lastWallMs += passed * 1000;
+      state.secondsLeft = Math.max(0, state.secondsLeft - passed);
+      state.elapsedSeconds += passed;
       const pIdx = state.activePartIdx || 0;
-      state.partSeconds[pIdx] = (state.partSeconds[pIdx] || 0) + 1;
+      state.partSeconds[pIdx] = (state.partSeconds[pIdx] || 0) + passed;
       updateTimerDisplay();
+      if (state.elapsedSeconds - lastAutosaveSec >= 5 && typeof saveActiveExamDraft === 'function') {
+        lastAutosaveSec = state.elapsedSeconds;
+        saveActiveExamDraft();
+      }
       if (state.secondsLeft === 0) {
         stopTimer();
         showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.', 'info');
         submitExam();
       }
-    }, 1000);
+    }, 250);
   }
 
   function stopTimer() {
@@ -14670,27 +14936,32 @@ ${numberedScript}`;
       } else {
         renderListeningPart(part, rightPane);
       }
+      if (typeof repaintActiveExamHighlights === 'function') repaintActiveExamHighlights();
       if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
       return;
     }
 
     if (test.module === 'reading') {
+      const passageBodyHtml = (Array.isArray(part.paragraphs) && part.paragraphs.length)
+        ? part.paragraphs.map((para, idx) => `
+            <p data-para-idx="${idx}" class="leading-[1.8]">
+              ${para.label ? `<span class="inspera-q-num mr-2.5 align-baseline">${escapeHtml(para.label)}</span>` : ''}${escapeHtml(stripLocatorMarks(para.text || ''))}
+            </p>
+          `).join('')
+        : (part.passageHtml ? `<div class="exam-reading-prose exam-table-scroll">${sanitizeExamHtml(cleanExamHtmlText(part.passageHtml))}</div>` : '<div class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3">Đề này chưa có nội dung bài đọc.</div>');
       leftPane.innerHTML = `
         <article class="space-y-5 w-full max-w-none pb-14">
           <div class="space-y-1.5 pb-3 border-b exam-theme-border">
-            <h2 class="text-xl font-bold leading-snug tracking-tight">${escapeHtml(part.title)}</h2>
-            ${part.subtitle ? `<p class="text-sm exam-theme-muted italic">${escapeHtml(part.subtitle)}</p>` : ''}
+            <h2 class="text-xl font-bold leading-snug tracking-tight">${escapeHtml(stripLocatorMarks(part.title || ''))}</h2>
+            ${part.subtitle ? `<p class="text-sm exam-theme-muted italic">${escapeHtml(stripLocatorMarks(part.subtitle))}</p>` : ''}
           </div>
           <div id="passage-content" class="space-y-4">
-            ${(part.paragraphs || []).map((para, idx) => `
-              <p data-para-idx="${idx}" class="leading-[1.75]">
-                ${para.label ? `<span class="inspera-q-num mr-2.5 align-baseline">${escapeHtml(para.label)}</span>` : ''}${escapeHtml(para.text)}
-              </p>
-            `).join('')}
+            ${passageBodyHtml}
           </div>
         </article>
       `;
       renderListeningPart(part, rightPane);
+      if (typeof repaintActiveExamHighlights === 'function') repaintActiveExamHighlights();
       if (state.teachExamMode && typeof mountTeachExamPaneAnnotations === 'function') requestAnimationFrame(mountTeachExamPaneAnnotations);
       return;
     }
@@ -14698,10 +14969,13 @@ ${numberedScript}`;
     if (test.module === 'writing') {
       const isT2 = part.taskNum === 2 || part.id === 'wt2' || /\b2\b/.test(part.label || '') || (part.minWords && part.minWords >= 200);
       const taskLabel = isT2 ? 'Task 2' : 'Task 1';
+      const rawSvg = part.chartSvg || part.diagramSvg || part.visualSvg || '';
+      const safeSvg = rawSvg ? sanitizeExamHtml(rawSvg, { allowSvg: true }) : '';
+      const imgSrc = part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg || '';
       leftPane.innerHTML = `
         <div class="space-y-5 pb-10">
           <p class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(part.instructions)}</p>
-          ${(part.chartSvg || part.diagramSvg || part.visualSvg) ? `<div class="pt-1 wr-task-visual-svg-wrap">${part.chartSvg || part.diagramSvg || part.visualSvg}</div>` : ''}${(part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg) ? `<div class="pt-1 text-center"><img src="${part.chartImg || part.imageUrl || part.chartUrl || part.diagramImg}" alt="Task 1 visual" title="Bấm để phóng to hình" class="wr-task-visual-img" /></div>` : ''}
+          ${safeSvg ? `<div class="pt-1 wr-task-visual-svg-wrap">${safeSvg}</div>` : ''}${imgSrc ? `<div class="pt-1 text-center"><img src="${escapeHtml(imgSrc)}" alt="Task 1 visual" title="Bấm để phóng to hình" class="wr-task-visual-img" /></div>` : ''}
           ${state.reviewMode ? `
             <div class="space-y-3 pt-2 border-t border-slate-200">
               ${part.guide ? `<div class="p-3.5 rounded bg-emerald-50 border border-emerald-200 text-slate-900 text-xs space-y-1"><div class="font-bold uppercase text-emerald-800">Gợi ý dàn ý</div><p class="leading-relaxed">${escapeHtml(part.guide)}</p></div>` : ''}
@@ -15680,7 +15954,7 @@ ${numberedScript}`;
   window.addEventListener('resize', () => requestAnimationFrame(updateFloatingFocusFlag), { passive: true });
 
   function formatExplanationText(raw) {
-    return String(raw || '').replace(/\{\{\s*(\d+)\s*\}\}/g, '____ ($1)');
+    return stripLocatorMarks(String(raw || '')).replace(/\{\{\s*(\d+)\s*\}\}/g, '____ ($1)');
   }
 
   function renderBlockExplanations(questions) {
@@ -15876,8 +16150,9 @@ ${numberedScript}`;
     const body = document.getElementById('transcript-body');
     const lines = part.transcript || part.paragraphs || [];
     body.innerHTML = lines.length
-      ? lines.map((l, i) => `<p data-para-idx="${i}">${l.label ? `<strong>${escapeHtml(l.label)}:</strong> ` : ''}${escapeHtml(l.text)}</p>`).join('')
+      ? lines.map((l, i) => `<p data-para-idx="${i}">${l.label ? `<strong>${escapeHtml(l.label)}:</strong> ` : ''}${escapeHtml(stripLocatorMarks(l.text || ''))}</p>`).join('')
       : '<p class="text-slate-500">Đề này không có transcript đính kèm.</p>';
+    if (typeof repaintActiveExamHighlights === 'function') repaintActiveExamHighlights();
   }
 
   function locateEvidenceInPassage(qId) {
@@ -16101,18 +16376,448 @@ ${numberedScript}`;
   }
 
   // =========================================================================
-  // SCORING & SUBMIT
+  // PART 20 CORE ENGINE (Pure helpers; algorithmic inspiration from minhiungan2608/IELTS-OPEN, MIT License)
   // =========================================================================
-  function normalizeAns(str) {
-    return (str || '').toString().trim().toLowerCase().replace(/[.,;:!?]+$/g, '').replace(/\s+/g, ' ');
+  /* IELVO_CORE_START */
+  function normalizeAnswerToken(raw) {
+    return String(raw == null ? '' : raw)
+      .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^[\s.,;:!?"'()[\]-]+|[\s.,;:!?"'()[\]-]+$/g, '')
+      .trim();
   }
 
-  function checkAnswer(userAns, correctAns) {
-    if (!correctAns) return false;
-    const u = normalizeAns(userAns);
-    if (!u) return false;
-    return correctAns.split('/').map(s => normalizeAns(s)).includes(u);
+  function normalizeAns(str) {
+    return normalizeAnswerToken(str);
   }
+
+  function expandAcceptedAnswers(expected) {
+    const rawList = Array.isArray(expected) ? expected : [String(expected == null ? '' : expected)];
+    const variants = new Set();
+    const add = (text) => {
+      const norm = normalizeAnswerToken(text);
+      if (norm) variants.add(norm);
+    };
+
+    const flatItems = [];
+    rawList.forEach(raw => {
+      String(raw == null ? '' : raw).split('|').forEach(seg => flatItems.push(seg));
+    });
+
+    flatItems.forEach(item => {
+      const isDate = /^\s*\d{1,4}\/\d{1,2}\/\d{1,4}\s*$/.test(item);
+      if (isDate) {
+        add(item);
+        return;
+      }
+      const hasMultiDelim = /\/|;|\bor\b(?!\s+(?:more|less)\b)/i.test(item);
+      if (!hasMultiDelim && !/\([^)]+\)/.test(item)) add(item);
+      const parts = item.split(/\s*(?:\/|;|\bor\b(?!\s+(?:more|less)\b))\s*/i);
+      parts.forEach(part => {
+        if (!part.trim()) return;
+        const hasParen = /\([^)]+\)/.test(part);
+        if (!hasParen) {
+          add(part);
+          return;
+        }
+        // Only add space-stripped form for leading/standalone parenthetical words like "(the) crew"
+        if (!/\S\([^)\s]+\)/.test(part)) {
+          add(part.replace(/[()]/g, ' '));
+        }
+        // Optional words/letters omitted: "(the) crew" -> "crew", "colo(u)r" -> "color", "animal(s)" -> "animal"
+        const dropped = part
+          .replace(/([a-zA-Z\u00C0-\u024F])\([^)\s]*\)(?=[a-zA-Z\u00C0-\u024F])/g, '$1')
+          .replace(/\([^)]*\)/g, ' ');
+        add(dropped);
+        // Attached suffix/infix joined: "animal(s)" -> "animals", "29(th)" -> "29th", "colo(u)r" -> "colour"
+        const joined = part
+          .replace(/(\S)\(([^)\s]+)\)/g, '$1$2')
+          .replace(/[()]/g, ' ');
+        add(joined);
+      });
+    });
+
+    return Array.from(variants);
+  }
+
+  function checkAnswer(userAns, correctAns, isMultiSelect = false) {
+    if (correctAns === undefined || correctAns === null || correctAns === '') return false;
+    if (userAns === undefined || userAns === null) return false;
+
+    if (isMultiSelect || (Array.isArray(correctAns) && Array.isArray(userAns))) {
+      const expArr = Array.isArray(correctAns) ? correctAns : String(correctAns).split(/[,/|\s]+/);
+      const usrArr = Array.isArray(userAns) ? userAns : String(userAns).split(/[,/|\s]+/);
+      const expSet = new Set(expArr.map(normalizeAnswerToken).filter(Boolean));
+      const usrSet = new Set(usrArr.map(normalizeAnswerToken).filter(Boolean));
+      if (!expSet.size || expSet.size !== usrSet.size) return false;
+      for (const tok of expSet) {
+        if (!usrSet.has(tok)) return false;
+      }
+      return true;
+    }
+
+    const userStr = Array.isArray(userAns) ? userAns.join(' ') : String(userAns);
+    const userNorm = normalizeAnswerToken(userStr);
+    if (!userNorm) return false;
+
+    const leadMatch = userNorm.match(/^([a-z]|[ivx]+)\.\s+/);
+    const userLeadLetter = leadMatch ? leadMatch[1] : null;
+    const accepted = expandAcceptedAnswers(correctAns);
+    return accepted.some(acc => {
+      if (acc === userNorm) return true;
+      if (userLeadLetter && acc === userLeadLetter) return true;
+      if ((acc === 'true' && userNorm === 't') || (acc === 't' && userNorm === 'true')) return true;
+      if ((acc === 'false' && userNorm === 'f') || (acc === 'f' && userNorm === 'false')) return true;
+      if ((acc === 'not given' && userNorm === 'ng') || (acc === 'ng' && userNorm === 'not given')) return true;
+      if ((acc === 'yes' && userNorm === 'y') || (acc === 'y' && userNorm === 'yes')) return true;
+      if ((acc === 'no' && userNorm === 'n') || (acc === 'n' && userNorm === 'no')) return true;
+      return false;
+    });
+  }
+
+  function resolvePaintSegments(highlights) {
+    const valid = (Array.isArray(highlights) ? highlights : [])
+      .filter(h => h && Number.isFinite(h.startOffset) && Number.isFinite(h.endOffset) && h.endOffset > h.startOffset && h.startOffset >= 0)
+      .slice()
+      .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    if (!valid.length) return [];
+
+    const ptsSet = new Set();
+    valid.forEach(h => { ptsSet.add(h.startOffset); ptsSet.add(h.endOffset); });
+    const points = Array.from(ptsSet).sort((a, b) => a - b);
+
+    const out = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const segStart = points[i];
+      const segEnd = points[i + 1];
+      if (segEnd <= segStart) continue;
+      let winner = null;
+      for (let j = valid.length - 1; j >= 0; j--) {
+        const h = valid[j];
+        if (h.startOffset <= segStart && h.endOffset >= segEnd) {
+          winner = h;
+          break;
+        }
+      }
+      if (!winner) continue;
+      const prev = out[out.length - 1];
+      if (prev && prev.endOffset === segStart && prev.highlightId === winner.id) {
+        prev.endOffset = segEnd;
+      } else {
+        out.push({
+          startOffset: segStart,
+          endOffset: segEnd,
+          highlightId: winner.id,
+          color: winner.color || 'yellow',
+          note: winner.note || ''
+        });
+      }
+    }
+    return out;
+  }
+
+  function stripLocatorMarks(text) {
+    const s = String(text == null ? '' : text);
+    const closer = /\]\s*\[[\d\s,.\u2013-]*[\]}]\s*[\]}]/g;
+    if (!s.includes('{[') && !s.includes('[[') && s.search(closer) < 0) return s;
+    return s.replace(/\{\[|\[\[/g, '').replace(closer, '');
+  }
+
+  function sanitizeExamHtml(rawHtml, opts = {}) {
+    const raw = String(rawHtml == null ? '' : rawHtml);
+    if (!raw) return '';
+    const allowSvg = Boolean(opts && opts.allowSvg);
+    const cleaned = stripLocatorMarks(raw);
+    if (typeof window !== 'undefined' && window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+      const baseTags = [
+        'p','div','span','br','hr','h1','h2','h3','h4','h5','h6','strong','b','em','i','u','sub','sup',
+        'mark','blockquote','ul','ol','li','table','thead','tbody','tfoot','tr','th','td','caption',
+        'img','figure','figcaption','dl','dt','dd','code','pre'
+      ];
+      const svgTags = ['svg','g','path','line','polyline','polygon','rect','circle','ellipse','text','tspan','defs','linearGradient','stop','title','desc'];
+      const baseAttr = ['src','alt','title','colspan','rowspan','width','height','align','start','type','class'];
+      const svgAttr = ['viewBox','preserveAspectRatio','x','y','x1','y1','x2','y2','cx','cy','r','rx','ry','d','points','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','font-size','font-weight','text-anchor','dominant-baseline','transform','opacity','offset','stop-color','stop-opacity','id','gradientUnits'];
+      return window.DOMPurify.sanitize(cleaned, {
+        ALLOWED_TAGS: allowSvg ? baseTags.concat(svgTags) : baseTags,
+        ALLOWED_ATTR: allowSvg ? baseAttr.concat(svgAttr) : baseAttr,
+        ALLOW_DATA_ATTR: false,
+        FORBID_TAGS: ['script','style','iframe','object','embed','form','input','button','textarea','select'],
+        FORBID_ATTR: ['onerror','onload','onclick','onmouseover','onfocus','onanimationstart']
+      });
+    }
+    // Safe fallback when offline before DOMPurify is cached
+    return cleaned
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<(iframe|object|embed|style)[\s\S]*?<\/\1>/gi, '')
+      .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/javascript\s*:/gi, '');
+  }
+
+  function cleanExamHtmlText(rawHtml) {
+    let s = stripLocatorMarks(rawHtml);
+    if (!s) return '';
+    // Fix glued spaces around inline emphasis tags ("The<strong>belief</strong>that")
+    s = s.replace(/([A-Za-z,;:])(<(?:strong|em|b|i)>[^<]{2,}<\/(?:strong|em|b|i)>)/g, '$1 $2');
+    s = s.replace(/(<\/(?:strong|em|b|i)>)([A-Za-z]{2})/g, '$1 $2');
+    // Remove leaked Answer:/Explain blocks inside raw passage dumps
+    s = s.replace(/<div[^>]*>\s*Answer\s*:[\s\S]*?Explain[\s\S]*?<\/div>/gi, '');
+    return s;
+  }
+
+  function computeContentHash(parts) {
+    const arr = Array.isArray(parts) ? parts : [String(parts == null ? '' : parts)];
+    const normalized = arr.join('\n').toLowerCase().replace(/\s+/g, ' ').trim();
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < normalized.length; i++) {
+      const ch = normalized.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= ch + ((i * 31) & 0xff);
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function normalizeMediaPath(rawPath) {
+    return String(rawPath == null ? '' : rawPath).trim().replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '');
+  }
+
+  function isIgnoredSystemFile(path) {
+    const norm = normalizeMediaPath(path);
+    const base = norm.split('/').pop() || norm;
+    return norm.startsWith('__MACOSX/') || norm.includes('/__MACOSX/') || base.startsWith('._') || base === '.DS_Store' || base === 'Thumbs.db' || base === 'desktop.ini';
+  }
+
+  function findMatchingMediaEntry(refPath, jsonDir, testId, mediaEntries) {
+    const list = Array.isArray(mediaEntries) ? mediaEntries : [];
+    if (!refPath || !list.length) return null;
+    const normRef = normalizeMediaPath(refPath);
+    const lowerRef = normRef.toLowerCase();
+    const refBase = (normRef.split('/').pop() || normRef).toLowerCase();
+    const normDir = normalizeMediaPath(jsonDir || '');
+
+    // 1. Exact path match
+    const exact = list.find(e => normalizeMediaPath(e.normalizedPath).toLowerCase() === lowerRef);
+    if (exact) return exact;
+    // 2. Relative to JSON file's parent directory
+    if (normDir) {
+      const joined = `${normDir}/${normRef}`.toLowerCase();
+      const rel = list.find(e => normalizeMediaPath(e.normalizedPath).toLowerCase() === joined);
+      if (rel) return rel;
+    }
+    // 3. Suffix match
+    const suffix = list.find(e => normalizeMediaPath(e.normalizedPath).toLowerCase().endsWith('/' + lowerRef));
+    if (suffix) return suffix;
+    // 4. Same testId folder + basename
+    const lowerTid = String(testId || '').toLowerCase();
+    if (lowerTid) {
+      const byTid = list.find(e => {
+        const p = normalizeMediaPath(e.normalizedPath).toLowerCase();
+        const b = (e.basename || p.split('/').pop() || '').toLowerCase();
+        return b === refBase && p.includes(lowerTid);
+      });
+      if (byTid) return byTid;
+    }
+    // 5. Same directory subtree unique basename
+    if (normDir) {
+      const prefix = normDir.toLowerCase() + '/';
+      const sub = list.filter(e => {
+        const p = normalizeMediaPath(e.normalizedPath).toLowerCase();
+        const b = (e.basename || p.split('/').pop() || '').toLowerCase();
+        return p.startsWith(prefix) && b === refBase;
+      });
+      if (sub.length === 1) return sub[0];
+    }
+    // 6. Global unique basename match
+    const globalMatches = list.filter(e => {
+      const p = normalizeMediaPath(e.normalizedPath).toLowerCase();
+      const b = (e.basename || p.split('/').pop() || '').toLowerCase();
+      return b === refBase;
+    });
+    return globalMatches.length === 1 ? globalMatches[0] : null;
+  }
+
+  function parseCsvRows(text) {
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    const s = String(text || '').replace(/^\uFEFF/, '');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (quoted) {
+        if (ch !== '"') cell += ch;
+        else if (s[i + 1] === '"') { cell += '"'; i++; }
+        else quoted = false;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function parseCatalogFile(fileName, text) {
+    const body = String(text || '').replace(/^\uFEFF/, '');
+    const map = {};
+    try {
+      let records = [];
+      if (/\.csv$/i.test(fileName || '')) {
+        const rows = parseCsvRows(body);
+        const header = (rows[0] || []).map(h => h.trim());
+        for (let i = 1; i < rows.length; i++) {
+          const obj = {};
+          header.forEach((h, idx) => { obj[h] = rows[i][idx] != null ? rows[i][idx] : ''; });
+          records.push(obj);
+        }
+      } else {
+        const json = JSON.parse(body);
+        records = Array.isArray(json) ? json : (Array.isArray(json && json.tests) ? json.tests : []);
+      }
+      records.forEach(rec => {
+        const id = rec && (rec.original_id || rec.id);
+        if (id) map[String(id)] = rec;
+      });
+    } catch (e) {}
+    return map;
+  }
+
+  function adaptExternalIeltsJson(parsed, fallbackTitle = 'Imported Test') {
+    if (!parsed || typeof parsed !== 'object') return [];
+    // Support wrapper arrays or { tests: [...] }
+    const candidates = Array.isArray(parsed)
+      ? parsed
+      : (Array.isArray(parsed.tests) ? parsed.tests : [parsed]);
+    const out = [];
+
+    candidates.forEach((item, idx) => {
+      if (!item || typeof item !== 'object') return;
+      // Already native IELvo format
+      if (Array.isArray(item.parts) && item.module) {
+        out.push(item);
+        return;
+      }
+      // OpenIeltsTest format (IELTS-OPEN v1.0.x): { skill, sections, answers }
+      const rawSkill = String(item.skill || item.module || '').toLowerCase();
+      if ((rawSkill === 'reading' || rawSkill === 'listening') && Array.isArray(item.sections)) {
+        const answersMap = (item.answers && typeof item.answers === 'object') ? item.answers : {};
+        const parts = item.sections.map((sec, sIdx) => {
+          const secNum = sec.sectionNumber || (sIdx + 1);
+          const rawHtml = cleanExamHtmlText(sec.passageHtml || '');
+          const rawText = stripLocatorMarks(sec.passageText || '').trim();
+          const paragraphs = [];
+          if (rawText) {
+            rawText.split(/\n{2,}/).forEach(chunk => {
+              const t = chunk.trim();
+              if (!t) return;
+              const lm = t.match(/^([A-Z])\s{2,}([\s\S]+)/);
+              if (lm) paragraphs.push({ label: lm[1], text: lm[2].trim() });
+              else paragraphs.push({ label: '', text: t });
+            });
+          } else if (rawHtml) {
+            const plain = rawHtml.replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+            plain.split(/\n{2,}/).forEach(chunk => {
+              const t = chunk.replace(/\s+/g, ' ').trim();
+              if (t) paragraphs.push({ label: '', text: t });
+            });
+          }
+
+          const questions = (Array.isArray(sec.questions) ? sec.questions : []).map((q, qIdx) => {
+            const qKey = String(q.key != null ? q.key : (q.displayNumber != null ? q.displayNumber : (qIdx + 1)));
+            const dispNum = String(q.displayNumber != null ? q.displayNumber : qKey);
+            const rawAns = answersMap[qKey] != null ? answersMap[qKey] : (q.answer != null ? q.answer : '');
+            const ansStr = Array.isArray(rawAns) ? rawAns.join(' | ') : String(rawAns);
+            const kind = String(q.kind || 'fill_blank').toLowerCase();
+            let qType = 'short_answer';
+            if (kind === 'mcq_single' || kind === 'tfng' || kind === 'ynng') qType = 'mcq';
+            else if (kind === 'mcq_multi') qType = 'multi_select';
+            else if (kind === 'matching') qType = 'dropdown';
+            return {
+              id: parseInt(dispNum, 10) || (qIdx + 1),
+              displayNumber: dispNum,
+              key: qKey,
+              type: qType,
+              ieltsType: kind,
+              text: stripLocatorMarks(q.prompt || '').trim(),
+              options: Array.isArray(q.options) ? q.options.slice() : (kind === 'tfng' ? ['TRUE','FALSE','NOT GIVEN'] : (kind === 'ynng' ? ['YES','NO','NOT GIVEN'] : [])),
+              answer: ansStr,
+              explanation: stripLocatorMarks(q.explanation || '').trim(),
+              marks: q.marks || 1
+            };
+          });
+
+          const transcriptLines = sec.transcript
+            ? stripLocatorMarks(sec.transcript).split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+            : [];
+
+          const partObj = {
+            id: `p${secNum}`,
+            label: `Part ${secNum}`,
+            rangeLabel: sec.instructions ? stripLocatorMarks(sec.instructions).slice(0, 140) : '',
+            title: stripLocatorMarks(sec.title || `Part ${secNum}`),
+            passageHtml: sanitizeExamHtml(rawHtml),
+            paragraphs,
+            transcript: transcriptLines,
+            audioPath: sec.audioPath || null,
+            imagePaths: Array.isArray(sec.imagePaths) ? sec.imagePaths.slice() : [],
+            blocks: [{
+              type: 'standard',
+              heading: sec.title || `Part ${secNum}`,
+              instructions: stripLocatorMarks(sec.instructions || ''),
+              questions
+            }]
+          };
+          return partObj;
+        });
+
+        const title = stripLocatorMarks(item.title || fallbackTitle || `Imported ${rawSkill} ${idx + 1}`);
+        const hashParts = [rawSkill, title].concat(parts.map(p => (p.paragraphs || []).map(x => x.text).join(' ') + (p.blocks[0]?.questions || []).map(q => q.text).join(' ')));
+        out.push({
+          id: item.id || `imp-${rawSkill}-${computeContentHash(hashParts)}`,
+          title,
+          source: item.subtitle || (item.metadata && item.metadata.collection) || 'IELTS-OPEN Pack',
+          module: rawSkill,
+          durationMinutes: item.durationMinutes || (rawSkill === 'listening' ? 32 : 60),
+          contentHash: item.contentHash || computeContentHash(hashParts),
+          parts
+        });
+      }
+    });
+    return out;
+  }
+
+  function formatStorageError(err) {
+    const msg = String((err && (err.name + ' ' + err.message)) || err || '');
+    if (/quota/i.test(msg)) {
+      return 'Bộ nhớ trình duyệt đã đầy. Hãy mở mục "Offline" trên thanh đầu trang để xóa bớt cache Audio hoặc xóa đề cũ rồi thử lại.';
+    }
+    return (err && err.message) ? err.message : 'Không lưu được dữ liệu vào trình duyệt.';
+  }
+
+  if (typeof window !== 'undefined') {
+    window.__IELVO_CORE__ = {
+      normalizeAnswerToken,
+      normalizeAns,
+      expandAcceptedAnswers,
+      checkAnswer,
+      resolvePaintSegments,
+      stripLocatorMarks,
+      sanitizeExamHtml,
+      cleanExamHtmlText,
+      computeContentHash,
+      normalizeMediaPath,
+      isIgnoredSystemFile,
+      findMatchingMediaEntry,
+      parseCsvRows,
+      parseCatalogFile,
+      adaptExternalIeltsJson,
+      formatStorageError
+    };
+  }
+  /* IELVO_CORE_END */
 
   function rawToIeltsBand(correct, total, moduleType) {
     if (!total || correct <= 0) return '0.0';
@@ -16206,6 +16911,9 @@ ${numberedScript}`;
       else _idbDriveTestsCache.unshift(testObj);
       return true;
     } catch (e) {
+      if (typeof showToast === 'function' && /quota/i.test(String(e))) {
+        showToast(formatStorageError(e), 'error');
+      }
       return false;
     }
   }
@@ -16342,7 +17050,12 @@ ${numberedScript}`;
         tx.oncomplete = () => resolve();
         tx.onerror = () => reject(tx.error);
       });
-    } catch (e) {}
+    } catch (e) {
+      if (typeof showToast === 'function' && /quota/i.test(String(e))) {
+        showToast(formatStorageError(e), 'error');
+      }
+      if (/quota/i.test(String(e))) throw new Error(formatStorageError(e));
+    }
     // Auto-upload Speaking / Model / Listening audio to Cloudflare R2 or Google Drive
     if (blob && !(meta && meta.skipAutoQueue)) {
       const folder = (meta && meta.folder) || ((meta && meta.role === 'manager_model') ? 'model' : 'speaking');
@@ -16723,7 +17436,9 @@ ${numberedScript}`;
       strictMode: Boolean(state.strictExamMode),
       timestamp: Date.now(),
       dateStr: new Date().toLocaleString('vi-VN'),
-      answers: Object.assign({}, state.answers)
+      answers: Object.assign({}, state.answers),
+      highlights: Array.isArray(state.highlights) ? state.highlights.slice() : [],
+      notes: Array.isArray(state.notes) ? state.notes.slice() : []
     };
 
     record.isFullTest = state.fullTestMode;
@@ -18288,6 +19003,15 @@ ${numberedScript}`;
     try { window.speechSynthesis.cancel(); } catch (e) {}
     const utter = new SpeechSynthesisUtterance(textToSpeak);
     utter.lang = 'en-GB';
+    try {
+      const allVoices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const gbVoices = allVoices.filter(v => /^en[-_]GB/i.test(v.lang || ''));
+      const enVoices = gbVoices.length ? gbVoices : allVoices.filter(v => /^en/i.test(v.lang || ''));
+      if (enVoices.length) {
+        const spIdx = Math.max(0, Number(item.speakerIdx) || 0);
+        utter.voice = enVoices[spIdx % enVoices.length];
+      }
+    } catch (e) {}
     utter.volume = state.audioVolume;
     const selRate = state.audioPlaybackRate || parseFloat(document.getElementById('audio-inline-speed')?.value || '1') || 1;
     utter.rate = isListeningControlsLocked() ? 1.0 : selRate;
@@ -18307,6 +19031,7 @@ ${numberedScript}`;
       state.audioQueueTimeout = setTimeout(() => playCurrentListeningTtsStep(0), item.pauseMs || 450);
     };
     utter.onerror = () => {};
+    state._activeTtsUtterance = utter; // Prevent Chrome GC from dropping onend
     state.ttsSpeakDelayTimer = setTimeout(() => {
       if (state.ttsRunToken !== myToken || !state.audioQueueActive || state.audioPaused) return;
       try { window.speechSynthesis.speak(utter); } catch (e) {}
@@ -18364,7 +19089,16 @@ ${numberedScript}`;
   function buildListeningTtsQueue(test) {
     const queue = [];
     (test.parts || []).forEach((p, pIdx) => {
+      const speakers = new Map();
       (p.transcript || []).forEach((line, lIdx) => {
+        const lineStr = String(line || '').trim();
+        let speakerIdx = 0;
+        const spMatch = lineStr.match(/^([A-Za-z][A-Za-z0-9\s.'-]{0,24}):\s+/);
+        if (spMatch) {
+          const spKey = spMatch[1].trim().toLowerCase();
+          if (!speakers.has(spKey)) speakers.set(spKey, speakers.size);
+          speakerIdx = speakers.get(spKey);
+        }
         const raw = stripSpeakerPrefix(line);
         if (!raw) return;
         const re = /[^.!?]+[.!?]*/g;
@@ -18376,10 +19110,10 @@ ${numberedScript}`;
           if (!clean) continue;
           matched = true;
           const leadWs = seg.length - seg.trimStart().length;
-          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: m.index + leadWs, fullLen: raw.length, label: `Đang phát ${p.label}`, text: clean, pauseMs: 380 });
+          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: m.index + leadWs, fullLen: raw.length, label: `Đang phát ${p.label}`, text: clean, pauseMs: 380, speakerIdx });
         }
         if (!matched) {
-          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: 0, fullLen: raw.length, label: `Đang phát ${p.label}`, text: raw, pauseMs: 380 });
+          queue.push({ partIdx: pIdx, paraIdx: lIdx, chunkStart: 0, fullLen: raw.length, label: `Đang phát ${p.label}`, text: raw, pauseMs: 380, speakerIdx });
         }
       });
     });
@@ -18477,9 +19211,168 @@ ${numberedScript}`;
   }
 
   // =========================================================================
-  // SELECTION, HIGHLIGHT, NOTES & LEXIIELTS DICTIONARY
+  // SELECTION, OFFSET-BASED HIGHLIGHT ENGINE, NOTES & LEXIIELTS DICTIONARY
   // =========================================================================
   let _lastVocabDblClickAt = 0;
+
+  function getExamPaneMeta(node) {
+    if (!node) return null;
+    const pIdx = (state && typeof state.activePartIdx === 'number') ? state.activePartIdx : 0;
+    const testId = (state && state.activeTest && state.activeTest.id) ? state.activeTest.id : 'exam';
+    const passageEl = document.getElementById('passage-content');
+    const leftPane = document.getElementById('left-pane');
+    const rightPane = document.getElementById('right-pane');
+    const transBody = document.getElementById('transcript-body');
+    const resBody = document.getElementById('results-page-body');
+
+    if (passageEl && passageEl.contains(node)) {
+      return { paneId: `${testId}:reading-passage-p${pIdx}`, container: passageEl, persistent: true };
+    }
+    if (leftPane && leftPane.contains(node)) {
+      const mod = (state && state.activeTest && state.activeTest.module) || 'exam';
+      return { paneId: `${testId}:${mod}-left-p${pIdx}`, container: leftPane, persistent: true };
+    }
+    if (rightPane && rightPane.contains(node)) {
+      return { paneId: `${testId}:exam-questions-p${pIdx}`, container: rightPane, persistent: true };
+    }
+    if (transBody && transBody.contains(node)) {
+      return { paneId: `${testId}:listening-transcript-p${pIdx}`, container: transBody, persistent: true };
+    }
+    if (resBody && resBody.contains(node)) {
+      return { paneId: `${testId}:results-page`, container: resBody, persistent: false };
+    }
+    return null;
+  }
+
+  function getSelectionOffsets(container, selectionRange) {
+    if (!container || !selectionRange) return null;
+    try {
+      if (!selectionRange.intersectsNode(container)) return null;
+      const range = selectionRange.cloneRange();
+      if (!container.contains(range.startContainer)) range.setStart(container, 0);
+      if (!container.contains(range.endContainer)) range.setEnd(container, container.childNodes.length);
+      const quote = range.toString();
+      if (!quote.trim()) return null;
+      const before = document.createRange();
+      before.setStart(container, 0);
+      before.setEnd(range.startContainer, range.startOffset);
+      const startOffset = before.toString().length;
+      return { startOffset, endOffset: startOffset + quote.length, quote };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function unwrapHighlightMarks(container) {
+    if (!container) return;
+    const marks = container.querySelectorAll('mark.ielts-hl');
+    if (!marks.length) return;
+    marks.forEach(mark => {
+      const parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+    });
+    container.normalize();
+  }
+
+  function applyHighlightsToDom(container, paneHighlights) {
+    if (!container) return;
+    unwrapHighlightMarks(container);
+    const segments = resolvePaintSegments(paneHighlights);
+    if (!segments.length) return;
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let cursor = 0;
+    let cur = walker.nextNode();
+    while (cur) {
+      const parentTag = cur.parentElement ? cur.parentElement.tagName : '';
+      if (parentTag !== 'SCRIPT' && parentTag !== 'STYLE' && parentTag !== 'TEXTAREA' && parentTag !== 'SELECT') {
+        const len = cur.length;
+        textNodes.push({ node: cur, start: cursor, end: cursor + len });
+        cursor += len;
+      }
+      cur = walker.nextNode();
+    }
+
+    const nodeIdxMap = new Map();
+    textNodes.forEach((tn, idx) => nodeIdxMap.set(tn.node, idx));
+
+    const ops = [];
+    segments.forEach(seg => {
+      for (let i = 0; i < textNodes.length; i++) {
+        const tn = textNodes[i];
+        if (tn.end <= seg.startOffset) continue;
+        if (tn.start >= seg.endOffset) break;
+        const sliceStart = Math.max(0, seg.startOffset - tn.start);
+        const sliceEnd = Math.min(tn.node.length, seg.endOffset - tn.start);
+        if (sliceEnd > sliceStart) ops.push({ node: tn.node, sliceStart, sliceEnd, seg });
+      }
+    });
+
+    ops.sort((a, b) => {
+      const diff = (nodeIdxMap.get(b.node) || 0) - (nodeIdxMap.get(a.node) || 0);
+      return diff !== 0 ? diff : b.sliceStart - a.sliceStart;
+    });
+
+    ops.forEach(op => {
+      const textSlice = op.node.nodeValue ? op.node.nodeValue.slice(op.sliceStart, op.sliceEnd) : '';
+      if (!textSlice.trim() && textSlice.includes('\n')) return;
+      try {
+        const r = document.createRange();
+        r.setStart(op.node, op.sliceStart);
+        r.setEnd(op.node, op.sliceEnd);
+        const mark = document.createElement('mark');
+        const colorKey = ['yellow', 'green', 'pink'].includes(op.seg.color) ? op.seg.color : 'yellow';
+        mark.className = `ielts-hl ielts-hl-${colorKey}${op.seg.note ? ' ielts-hl-has-note' : ''}`;
+        mark.dataset.hlId = op.seg.highlightId;
+        if (op.seg.note) mark.title = `Ghi chú: ${op.seg.note}`;
+        r.surroundContents(mark);
+      } catch (e) {}
+    });
+  }
+
+  function repaintExamPaneById(paneId) {
+    if (!paneId || !state || !Array.isArray(state.highlights)) return;
+    const pIdx = typeof state.activePartIdx === 'number' ? state.activePartIdx : 0;
+    const testId = (state.activeTest && state.activeTest.id) ? state.activeTest.id : 'exam';
+    let container = null;
+    if (paneId === `${testId}:reading-passage-p${pIdx}`) container = document.getElementById('passage-content');
+    else if (paneId === `${testId}:exam-questions-p${pIdx}`) container = document.getElementById('right-pane');
+    else if (paneId === `${testId}:listening-transcript-p${pIdx}`) container = document.getElementById('transcript-body');
+    else if (paneId.endsWith(`-left-p${pIdx}`)) container = document.getElementById('left-pane');
+    if (!container) return;
+    const subset = state.highlights.filter(h => h && h.paneId === paneId);
+    applyHighlightsToDom(container, subset);
+  }
+
+  function repaintActiveExamHighlights() {
+    if (!state || !state.activeTest) return;
+    const allHl = Array.isArray(state.highlights) ? state.highlights : [];
+    const pIdx = typeof state.activePartIdx === 'number' ? state.activePartIdx : 0;
+    const testId = state.activeTest.id || 'exam';
+    const mod = state.activeTest.module || 'exam';
+    const targets = [
+      { id: `${testId}:reading-passage-p${pIdx}`, el: document.getElementById('passage-content') },
+      { id: `${testId}:${mod}-left-p${pIdx}`, el: mod === 'reading' ? null : document.getElementById('left-pane') },
+      { id: `${testId}:exam-questions-p${pIdx}`, el: document.getElementById('right-pane') },
+      { id: `${testId}:listening-transcript-p${pIdx}`, el: document.getElementById('transcript-body') }
+    ];
+    targets.forEach(t => {
+      if (!t.el) return;
+      applyHighlightsToDom(t.el, allHl.filter(h => h && h.paneId === t.id));
+    });
+  }
+
+  function positionSelectionToolbar(rect) {
+    const toolbar = document.getElementById('selection-toolbar');
+    if (!toolbar || !rect) return;
+    const topPos = rect.top < 56 ? Math.min(window.innerHeight - 54, rect.bottom + 8) : Math.max(10, rect.top - 44);
+    toolbar.style.top = topPos + 'px';
+    toolbar.style.left = Math.min(window.innerWidth - 270, Math.max(10, rect.left + rect.width / 2 - 125)) + 'px';
+    toolbar.classList.remove('hidden');
+  }
 
   function handleTextSelection() {
     const toolbar = document.getElementById('selection-toolbar');
@@ -18493,16 +19386,9 @@ ${numberedScript}`;
       toolbar.classList.add('hidden');
       return;
     }
-    const leftPane = document.getElementById('left-pane');
-    const rightPane = document.getElementById('right-pane');
-    const transBody = document.getElementById('transcript-body');
-    const resBody = document.getElementById('results-page-body');
     const anchor = sel.anchorNode;
-    const inAllowed = (leftPane && leftPane.contains(anchor))
-      || (rightPane && rightPane.contains(anchor))
-      || (transBody && transBody.contains(anchor))
-      || (resBody && resBody.contains(anchor));
-    if (!inAllowed) {
+    const meta = getExamPaneMeta(anchor);
+    if (!meta) {
       toolbar.classList.add('hidden');
       return;
     }
@@ -18513,36 +19399,149 @@ ${numberedScript}`;
 
     const range = sel.getRangeAt(0);
     const rect = range.getBoundingClientRect();
-    state.pendingSelection = { text: sel.toString().trim(), range: range.cloneRange(), rect };
+    const offsets = getSelectionOffsets(meta.container, range);
+    state.pendingSelection = {
+      text: sel.toString().trim(),
+      range: range.cloneRange(),
+      rect,
+      paneId: meta.paneId,
+      container: meta.container,
+      persistent: meta.persistent,
+      startOffset: offsets ? offsets.startOffset : null,
+      endOffset: offsets ? offsets.endOffset : null,
+      highlightId: null
+    };
     const dictBtn = document.getElementById('btn-sel-dict');
     if (dictBtn) dictBtn.classList.toggle('hidden', !isVocabLookupAllowed());
-    toolbar.style.top = Math.max(10, rect.top - 44) + 'px';
-    toolbar.style.left = Math.min(window.innerWidth - 260, Math.max(10, rect.left + rect.width / 2 - 120)) + 'px';
-    toolbar.classList.remove('hidden');
+    positionSelectionToolbar(rect);
   }
 
-  function applyHighlight(className) {
-    if (!state.pendingSelection) return;
+  function openHighlightEditToolbar(markEl) {
+    if (!markEl || !markEl.dataset || !markEl.dataset.hlId) return false;
+    const hlId = markEl.dataset.hlId;
+    const found = (state.highlights || []).find(h => h && h.id === hlId);
+    if (!found) return false;
+    if (state.reviewMode) {
+      if (found.note) showToast(`Ghi chú: ${found.note}`, 'info');
+      return true;
+    }
+    const rect = markEl.getBoundingClientRect();
+    state.pendingSelection = {
+      text: found.quote || markEl.textContent || '',
+      range: null,
+      rect,
+      paneId: found.paneId,
+      container: null,
+      persistent: true,
+      startOffset: found.startOffset,
+      endOffset: found.endOffset,
+      highlightId: found.id
+    };
+    const dictBtn = document.getElementById('btn-sel-dict');
+    if (dictBtn) dictBtn.classList.toggle('hidden', !isVocabLookupAllowed());
+    positionSelectionToolbar(rect);
+    return true;
+  }
+
+  function applyHighlight(className, noteText) {
+    const ps = state.pendingSelection;
+    if (!ps) return;
+    const color = className === 'hl-green' ? 'green' : (className === 'hl-pink' ? 'pink' : 'yellow');
+    if (!Array.isArray(state.highlights)) state.highlights = [];
+
+    // Edit existing highlight by ID
+    if (ps.highlightId) {
+      const idx = state.highlights.findIndex(h => h && h.id === ps.highlightId);
+      if (idx >= 0) {
+        state.highlights[idx].color = color;
+        if (noteText !== undefined) state.highlights[idx].note = String(noteText || '').trim();
+        repaintExamPaneById(state.highlights[idx].paneId);
+        if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+        document.getElementById('selection-toolbar').classList.add('hidden');
+        return state.highlights[idx].id;
+      }
+    }
+
+    // Create offset-based persistent highlight (handles multi-paragraph & overlaps cleanly)
+    if (ps.persistent && Number.isFinite(ps.startOffset) && Number.isFinite(ps.endOffset) && ps.endOffset > ps.startOffset) {
+      const newHl = {
+        id: `hl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        paneId: ps.paneId,
+        quote: ps.text.slice(0, 300),
+        startOffset: ps.startOffset,
+        endOffset: ps.endOffset,
+        color,
+        note: noteText ? String(noteText).trim() : '',
+        createdAt: new Date().toISOString()
+      };
+      state.highlights.push(newHl);
+      repaintExamPaneById(ps.paneId);
+      try { window.getSelection().removeAllRanges(); } catch (e) {}
+      if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+      document.getElementById('selection-toolbar').classList.add('hidden');
+      return newHl.id;
+    }
+
+    // Fallback for non-persistent surfaces (e.g. results page)
     try {
       const span = document.createElement('span');
       span.className = className;
-      state.pendingSelection.range.surroundContents(span);
+      ps.range.surroundContents(span);
       window.getSelection().removeAllRanges();
     } catch (e) {
       showToast('Hãy bôi đen trong cùng một đoạn để highlight.', 'info');
     }
     document.getElementById('selection-toolbar').classList.add('hidden');
+    return null;
   }
 
   function clearHighlightAtSelection() {
+    const ps = state.pendingSelection;
+    if (ps && ps.highlightId && Array.isArray(state.highlights)) {
+      const target = state.highlights.find(h => h && h.id === ps.highlightId);
+      state.highlights = state.highlights.filter(h => h && h.id !== ps.highlightId);
+      state.notes = (state.notes || []).filter(n => n.highlightId !== ps.highlightId);
+      if (target) repaintExamPaneById(target.paneId);
+      renderNotesDrawer();
+      if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+      state.pendingSelection = null;
+      document.getElementById('selection-toolbar').classList.add('hidden');
+      return;
+    }
     const sel = window.getSelection();
-    if (!sel || !sel.anchorNode) return;
-    const parent = sel.anchorNode.parentElement;
-    if (parent && (parent.classList.contains('hl-yellow') || parent.classList.contains('hl-green') || parent.classList.contains('hl-pink'))) {
-      parent.replaceWith(document.createTextNode(parent.textContent));
+    if (sel && sel.anchorNode) {
+      const markEl = sel.anchorNode.parentElement ? sel.anchorNode.parentElement.closest('mark[data-hl-id]') : null;
+      if (markEl && markEl.dataset.hlId) {
+        const hlId = markEl.dataset.hlId;
+        const target = (state.highlights || []).find(h => h && h.id === hlId);
+        state.highlights = (state.highlights || []).filter(h => h && h.id !== hlId);
+        state.notes = (state.notes || []).filter(n => n.highlightId !== hlId);
+        if (target) repaintExamPaneById(target.paneId);
+        renderNotesDrawer();
+        if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
+        document.getElementById('selection-toolbar').classList.add('hidden');
+        return;
+      }
+      const parent = sel.anchorNode.parentElement;
+      if (parent && (parent.classList.contains('hl-yellow') || parent.classList.contains('hl-green') || parent.classList.contains('hl-pink'))) {
+        parent.replaceWith(document.createTextNode(parent.textContent));
+      }
     }
     document.getElementById('selection-toolbar').classList.add('hidden');
   }
+
+  // Graceful missing-image placeholder for broken exam/passage images
+  document.addEventListener('error', (ev) => {
+    const img = ev.target;
+    if (!img || img.tagName !== 'IMG') return;
+    if (!img.closest('#view-exam')) return;
+    if (img.dataset.ielvoBrokenHandled) return;
+    img.dataset.ielvoBrokenHandled = '1';
+    const note = document.createElement('div');
+    note.className = 'exam-missing-img-note';
+    note.textContent = '⚠ Thiếu ảnh minh họa trong gói đề này.';
+    img.replaceWith(note);
+  }, true);
 
   function renderNotesDrawer() {
     const list = document.getElementById('notes-list');
@@ -19530,14 +20529,166 @@ ${numberedScript}`;
     return '';
   }
 
-  function saveSingleBatchTestObj(testObj) {
+  function inferMimeFromPath(filePath) {
+    const ext = String(filePath || '').split('.').pop().toLowerCase();
+    const map = {
+      mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', aac: 'audio/aac', flac: 'audio/flac', webm: 'audio/webm',
+      png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', gif: 'image/gif', svg: 'image/svg+xml',
+      pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      json: 'application/json', csv: 'text/csv', txt: 'text/plain', md: 'text/markdown'
+    };
+    return map[ext] || 'application/octet-stream';
+  }
+
+  async function readEntryRecursively(entry, prefix = '') {
+    if (!entry) return [];
+    if (entry.isFile && typeof entry.file === 'function') {
+      return new Promise(resolve => {
+        entry.file(file => {
+          const relPath = prefix ? `${prefix}/${file.name}` : file.name;
+          if (isIgnoredSystemFile(relPath)) return resolve([]);
+          try {
+            Object.defineProperty(file, '_ielvoRelPath', { value: relPath, configurable: true });
+          } catch (e) {}
+          resolve([file]);
+        }, () => resolve([]));
+      });
+    }
+    if (entry.isDirectory && typeof entry.createReader === 'function') {
+      const reader = entry.createReader();
+      const all = [];
+      const readBatch = () => new Promise(res => reader.readEntries(b => res(b || []), () => res([])));
+      while (true) {
+        const batch = await readBatch();
+        if (!batch.length) break;
+        all.push(...batch);
+      }
+      const nextPrefix = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const nested = await Promise.all(all.map(ch => readEntryRecursively(ch, nextPrefix)));
+      return nested.flat();
+    }
+    return [];
+  }
+
+  async function extractFilesFromDataTransfer(dt) {
+    if (!dt) return [];
+    const items = Array.from(dt.items || []);
+    const entries = items
+      .map(it => (typeof it.webkitGetAsEntry === 'function' ? it.webkitGetAsEntry() : null))
+      .filter(Boolean);
+    if (entries.length && entries.some(en => en.isDirectory)) {
+      const nested = await Promise.all(entries.map(en => readEntryRecursively(en)));
+      return nested.flat().filter(Boolean);
+    }
+    return Array.from(dt.files || []).filter(f => !isIgnoredSystemFile(f.webkitRelativePath || f.name));
+  }
+
+  async function expandArchivesAndFolders(rawFiles, onProgress) {
+    const out = [];
+    const folderHints = [];
+    const list = Array.from(rawFiles || []).filter(Boolean);
+    for (let i = 0; i < list.length; i++) {
+      const f = list[i];
+      const rawRel = normalizeMediaPath(f._ielvoRelPath || f.webkitRelativePath || f.name);
+      if (isIgnoredSystemFile(rawRel)) continue;
+      if (rawRel.includes('/')) {
+        const topDir = rawRel.split('/')[0];
+        if (topDir && !folderHints.includes(topDir)) folderHints.push(topDir);
+      }
+      if (/\.(zip|ielts)$/i.test(f.name || '')) {
+        if (typeof window.JSZip === 'undefined') {
+          throw new Error('Cần kết nối mạng (lần đầu) để tải bộ giải nén JSZip trước khi mở file .zip / .ielts.');
+        }
+        const zipBase = String(f.name || 'archive').replace(/\.(zip|ielts)$/i, '').trim();
+        if (zipBase && !folderHints.includes(zipBase)) folderHints.push(zipBase);
+        if (typeof onProgress === 'function') onProgress(`Đang giải nén ${f.name}...`);
+        const zip = await window.JSZip.loadAsync(f);
+        const entryPaths = Object.keys(zip.files).filter(p => !zip.files[p].dir && !isIgnoredSystemFile(p));
+        for (let k = 0; k < entryPaths.length; k++) {
+          const innerPath = normalizeMediaPath(entryPaths[k]);
+          const baseName = innerPath.split('/').pop() || innerPath;
+          const rawBlob = await zip.files[entryPaths[k]].async('blob');
+          const mime = inferMimeFromPath(innerPath);
+          const typedBlob = (rawBlob.type && rawBlob.type !== 'application/octet-stream') ? rawBlob : new Blob([rawBlob], { type: mime });
+          const innerFile = new File([typedBlob], baseName, { type: mime });
+          const fullRel = `${zipBase}/${innerPath}`;
+          try { Object.defineProperty(innerFile, '_ielvoRelPath', { value: fullRel, configurable: true }); } catch (e) {}
+          out.push(innerFile);
+        }
+      } else {
+        out.push(f);
+      }
+    }
+    return { files: out, folderHints };
+  }
+
+  function getTestContentHashForDedupe(testObj) {
+    if (!testObj) return '';
+    if (testObj.contentHash) return String(testObj.contentHash);
+    const parts = [String(testObj.module || ''), String(testObj.title || '')];
+    (testObj.parts || []).forEach(p => {
+      if (Array.isArray(p.paragraphs)) parts.push(p.paragraphs.map(x => x.text || '').join(' '));
+      else if (p.passageHtml) parts.push(String(p.passageHtml).replace(/<[^>]+>/g, ' '));
+      if (Array.isArray(p.blocks)) {
+        p.blocks.forEach(b => (b.questions || []).forEach(q => parts.push(String(q.text || '') + ' ' + String(q.answer || ''))));
+      }
+    });
+    return computeContentHash(parts);
+  }
+
+  function mergePreservedAudioOnOverwrite(existingTest, incomingTest) {
+    const merged = Object.assign({}, incomingTest, { id: existingTest.id });
+    if (!merged.audioUrl && existingTest.audioUrl) merged.audioUrl = existingTest.audioUrl;
+    if (!merged.audioDbId && existingTest.audioDbId) merged.audioDbId = existingTest.audioDbId;
+    if (Array.isArray(merged.parts) && Array.isArray(existingTest.parts)) {
+      merged.parts = merged.parts.map((np, idx) => {
+        const op = existingTest.parts[idx];
+        if (!op) return np;
+        const copy = Object.assign({}, np);
+        if (!copy.audioUrl && op.audioUrl) copy.audioUrl = op.audioUrl;
+        if (!copy.audioDbId && op.audioDbId) copy.audioDbId = op.audioDbId;
+        return copy;
+      });
+    }
+    return merged;
+  }
+
+  function saveSingleBatchTestObj(testObj, opts = {}) {
     if (!testObj || typeof testObj !== 'object' || !Array.isArray(testObj.parts) || !testObj.parts.length) {
       return { status: 'error', reason: 'Thiếu dữ liệu đề hợp lệ (parts rỗng)' };
     }
-    const dup = findDuplicateTest(testObj, state.tests);
-    if (dup) {
-      return { status: 'duplicate', label: dup.promptTitle || dup.source || dup.title };
+    const strategy = opts.strategy || (document.getElementById('imp-dup-strategy')?.value) || 'skip';
+    const incomingHash = getTestContentHashForDedupe(testObj);
+    testObj.contentHash = incomingHash;
+    let dup = findDuplicateTest(testObj, state.tests);
+    if (!dup && incomingHash) {
+      dup = (state.tests || []).find(ex => ex && ex.id !== testObj.id && String(ex.module || '') === String(testObj.module || '') && !ex.isBuiltin && ex.contentHash === incomingHash) || null;
     }
+
+    if (dup) {
+      if (strategy !== 'overwrite') {
+        return {
+          status: 'duplicate',
+          label: dup.promptTitle || dup.source || dup.title,
+          existingId: dup.id,
+          incomingTest: testObj
+        };
+      }
+      const merged = mergePreservedAudioOnOverwrite(dup, testObj);
+      merged.updatedAt = Date.now();
+      merged.isBuiltin = false;
+      const custom = safeGet(STORAGE_KEYS.TESTS, []);
+      const list = Array.isArray(custom) ? custom : [];
+      const exIdx = list.findIndex(x => x && x.id === dup.id);
+      if (exIdx >= 0) list[exIdx] = merged;
+      else list.unshift(merged);
+      safeSet(STORAGE_KEYS.TESTS, list);
+      if (typeof saveTestToOfflineIDB === 'function') saveTestToOfflineIDB(merged);
+      if (typeof pushTestJsonToDrive === 'function') pushTestJsonToDrive(merged, { silent: true });
+      reloadStateTests();
+      return { status: 'overwritten', label: `${merged.promptTitle || merged.source || merged.title} (đã giữ audio cũ)` };
+    }
+
     const custom = safeGet(STORAGE_KEYS.TESTS, []);
     const list = Array.isArray(custom) ? custom : [];
     list.unshift(testObj);
@@ -19545,19 +20696,23 @@ ${numberedScript}`;
     const ok = safeSet(STORAGE_KEYS.TESTS, list);
     if (typeof saveTestToOfflineIDB === 'function') saveTestToOfflineIDB(testObj);
     if (typeof pushTestJsonToDrive === 'function') pushTestJsonToDrive(testObj, { silent: true });
-    if (!ok && typeof saveTestToOfflineIDB !== 'function') return { status: 'error', reason: 'Bộ nhớ trình duyệt đầy (localStorage quota)' };
+    if (!ok && typeof saveTestToOfflineIDB !== 'function') return { status: 'error', reason: formatStorageError('QuotaExceededError') };
     reloadStateTests();
     return { status: 'added', label: testObj.promptTitle || testObj.source || testObj.title };
   }
 
+  let _batchDupIncomingMap = {};
+
   async function handleBatchFileUpload(fileList, kind = 'lr') {
-    const files = Array.from(fileList || []).filter(Boolean);
-    if (!files.length) return;
-    if (files.length === 1) {
-      if (kind === 'fulltest') return handleFullTestFileUpload(files[0]);
-      if (kind === 'writing') return handleWritingFileUpload(files[0]);
-      if (kind === 'speaking') return handleSpeakingFileUpload(files[0]);
-      return handleFileUpload(files[0]);
+    const rawFiles = Array.from(fileList || []).filter(Boolean);
+    if (!rawFiles.length) return;
+
+    const hasArchiveOrFolder = rawFiles.some(f => /\.(zip|ielts)$/i.test(f.name || '') || normalizeMediaPath(f._ielvoRelPath || f.webkitRelativePath || '').includes('/'));
+    if (rawFiles.length === 1 && !hasArchiveOrFolder) {
+      if (kind === 'fulltest') return handleFullTestFileUpload(rawFiles[0]);
+      if (kind === 'writing') return handleWritingFileUpload(rawFiles[0]);
+      if (kind === 'speaking') return handleSpeakingFileUpload(rawFiles[0]);
+      return handleFileUpload(rawFiles[0]);
     }
 
     const card = document.getElementById('batch-import-report');
@@ -19569,35 +20724,102 @@ ${numberedScript}`;
     document.getElementById('import-preview-card')?.classList.add('hidden');
     card?.classList.remove('hidden');
     gotoBtn?.classList.add('hidden');
+    _batchDupIncomingMap = {};
+
+    const strategy = document.getElementById('imp-dup-strategy')?.value || 'skip';
+    let expanded;
+    try {
+      if (heading) heading.textContent = 'Đang quét & giải nén tệp...';
+      expanded = await expandArchivesAndFolders(rawFiles, msg => { if (heading) heading.textContent = msg; });
+    } catch (err) {
+      if (heading) heading.textContent = 'Không mở được gói đề';
+      if (listEl) listEl.innerHTML = `<div class="p-3 text-xs text-red-700 font-semibold">${escapeHtml(err.message || String(err))}</div>`;
+      showToast(err.message || 'Lỗi giải nén gói đề.', 'error');
+      return;
+    }
+
+    const catalogMap = {};
+    const mediaEntries = [];
+    const examFiles = [];
+    expanded.files.forEach(f => {
+      const rel = normalizeMediaPath(f._ielvoRelPath || f.webkitRelativePath || f.name);
+      const base = rel.split('/').pop() || f.name;
+      if (/(\.csv$|(^|\/)(catalog|library)\.json$)/i.test(rel)) {
+        examFiles.push({ file: f, rel, isCatalog: true });
+      } else if (/\.(mp3|m4a|ogg|wav|aac|flac|webm)$/i.test(base)) {
+        mediaEntries.push({ normalizedPath: rel, basename: base, mediaType: 'audio', file: f });
+      } else if (/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(base)) {
+        mediaEntries.push({ normalizedPath: rel, basename: base, mediaType: 'image', file: f });
+      } else if (/\.(json|txt|md|docx|pdf)$/i.test(base)) {
+        if (/^(manifest|qa_summary|package)\.json$/i.test(base)) return;
+        examFiles.push({ file: f, rel, isCatalog: false });
+      }
+    });
+
+    for (const ef of examFiles.filter(x => x.isCatalog)) {
+      try {
+        const txt = await ef.file.text();
+        Object.assign(catalogMap, parseCatalogFile(ef.rel, txt));
+      } catch (e) {}
+    }
+
+    const files = examFiles.filter(x => !x.isCatalog);
+    if (!files.length) {
+      if (heading) heading.textContent = 'Không tìm thấy tệp đề (.json, .txt, .docx, .pdf)';
+      if (listEl) listEl.innerHTML = `<div class="p-3 text-xs text-amber-800 bg-amber-50 font-medium">Tìm thấy ${mediaEntries.length} file media nhưng không có file đề .json/.txt/.docx/.pdf đi kèm.</div>`;
+      return;
+    }
 
     const rows = [];
-    let added = 0, dupes = 0, errors = 0;
+    let added = 0, overwritten = 0, dupes = 0, errors = 0;
 
     const renderProgress = (doneCnt) => {
       const pct = Math.round((doneCnt / Math.max(1, files.length)) * 100);
       if (bar) bar.style.width = `${pct}%`;
       if (heading) heading.textContent = doneCnt < files.length
-        ? `Đang nạp ${doneCnt} / ${files.length} tệp...`
+        ? `Đang nạp ${doneCnt} / ${files.length} tệp đề...`
         : `Hoàn tất nạp hàng loạt (${files.length} tệp)`;
       if (statsEl) {
         statsEl.innerHTML = `
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Đã thêm: ${added}</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Trùng lặp (bỏ qua): ${dupes}</span>
+          ${overwritten ? `<span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">Đã ghi đè: ${overwritten}</span>` : ''}
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Trùng lặp: ${dupes}</span>
           ${errors ? `<span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">Lỗi: ${errors}</span>` : ''}
         `;
       }
       if (listEl) {
-        listEl.innerHTML = rows.map(r => `
+        listEl.innerHTML = rows.map((r, rIdx) => `
           <div class="px-3 py-2 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="font-semibold text-slate-800 truncate">${escapeHtml(r.fileName)}</div>
               ${r.detail ? `<div class="text-[11px] text-slate-500 truncate">${escapeHtml(r.detail)}</div>` : ''}
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.status === 'added' ? 'bg-emerald-100 text-emerald-800' : (r.status === 'duplicate' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700')}">
-              ${r.status === 'added' ? 'Đã thêm' : (r.status === 'duplicate' ? 'Trùng lặp' : 'Lỗi')}
-            </span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${r.status === 'duplicate' && r.dupKey ? `<button type="button" data-batch-overwrite="${r.dupKey}" data-row-idx="${rIdx}" class="px-2 py-0.5 rounded bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold cursor-pointer">Ghi đè</button>` : ''}
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'added' ? 'bg-emerald-100 text-emerald-800' : (r.status === 'overwritten' ? 'bg-blue-100 text-blue-800' : (r.status === 'duplicate' ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-700'))}">
+                ${r.status === 'added' ? 'Đã thêm' : (r.status === 'overwritten' ? 'Đã ghi đè' : (r.status === 'duplicate' ? 'Trùng lặp' : 'Lỗi'))}
+              </span>
+            </div>
           </div>
         `).join('');
+        listEl.querySelectorAll('[data-batch-overwrite]').forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.batchOverwrite;
+            const idx = parseInt(btn.dataset.rowIdx, 10);
+            const testObj = _batchDupIncomingMap[key];
+            if (!testObj) return;
+            const res = saveSingleBatchTestObj(testObj, { strategy: 'overwrite' });
+            if (res.status === 'overwritten') {
+              dupes = Math.max(0, dupes - 1);
+              overwritten++;
+              rows[idx] = { fileName: rows[idx].fileName, status: 'overwritten', detail: res.label || '' };
+              delete _batchDupIncomingMap[key];
+              renderLibrary(true);
+              renderProgress(files.length);
+              showToast('Đã ghi đè đề thành công (giữ nguyên audio cũ nếu có).', 'success');
+            }
+          };
+        });
       }
     };
 
@@ -19605,16 +20827,49 @@ ${numberedScript}`;
     const prevToastSuppress = state._suppressBatchToast;
     state._suppressBatchToast = true;
 
+    const recordResult = (fileName, res) => {
+      let dupKey = '';
+      if (res.status === 'added') added++;
+      else if (res.status === 'overwritten') overwritten++;
+      else if (res.status === 'duplicate') {
+        dupes++;
+        if (res.incomingTest) {
+          dupKey = `dk_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          _batchDupIncomingMap[dupKey] = res.incomingTest;
+        }
+      } else errors++;
+      rows.push({ fileName, status: res.status, detail: res.label || res.reason || '', dupKey });
+    };
+
+    const attachMatchedZipAudio = async (testObj, jsonDir) => {
+      if (!mediaEntries.length || !testObj || !Array.isArray(testObj.parts)) return;
+      const audioEntries = mediaEntries.filter(m => m.mediaType === 'audio');
+      if (!audioEntries.length) return;
+      for (let pIdx = 0; pIdx < testObj.parts.length; pIdx++) {
+        const part = testObj.parts[pIdx];
+        if (!part || !part.audioPath || part.audioUrl) continue;
+        const matched = findMatchingMediaEntry(part.audioPath, jsonDir, testObj.id, audioEntries);
+        if (matched && matched.file) {
+          const idbKey = `zipaud_${testObj.id}_p${pIdx + 1}`;
+          try {
+            await saveAudioBlobToDB(idbKey, matched.file, { folder: 'listening', filename: matched.basename, skipAutoQueue: true });
+            part.audioDbId = idbKey;
+            part.audioUrl = `idb:${idbKey}`;
+          } catch (e) {
+            showToast(formatStorageError(e), 'error');
+          }
+        }
+      }
+    };
+
     for (let i = 0; i < files.length; i++) {
-      const file = files[i];
+      const { file, rel } = files[i];
       const baseName = file.name.replace(/\.[^.]+$/, '');
+      const jsonDir = rel.includes('/') ? rel.slice(0, rel.lastIndexOf('/')) : '';
       try {
         if (kind === 'fulltest') {
-          const res = await handleFullTestFileUpload(file, { batchMode: true });
-          if (res.status === 'added') added++;
-          else if (res.status === 'duplicate') dupes++;
-          else errors++;
-          rows.push({ fileName: file.name, status: res.status, detail: res.label || res.reason || '' });
+          const res = await handleFullTestFileUpload(file, { batchMode: true, strategy });
+          recordResult(file.name, res);
         } else {
           const rawText = (await extractRawTextFromFile(file)).trim();
           let handledAsJson = false;
@@ -19622,34 +20877,42 @@ ${numberedScript}`;
           if (rawText.startsWith('{') || rawText.startsWith('[')) {
             try {
               const parsed = JSON.parse(rawText);
-              const items = Array.isArray(parsed) ? parsed : [parsed];
-              handledAsJson = true;
-              for (let j = 0; j < items.length; j++) {
-                const obj = items[j];
+              const rawItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.tests) ? parsed.tests : [parsed]);
+              const adaptedAll = [];
+              let isFullTestBundle = false;
+              for (let j = 0; j < rawItems.length; j++) {
+                const obj = rawItems[j];
                 if (obj && obj.listening && obj.reading && obj.writing) {
+                  isFullTestBundle = true;
                   const blobFile = new File([JSON.stringify(obj)], file.name, { type: 'application/json' });
-                  const res = await handleFullTestFileUpload(blobFile, { batchMode: true });
-                  if (res.status === 'added') added++;
-                  else if (res.status === 'duplicate') dupes++;
-                  else errors++;
-                  rows.push({ fileName: items.length > 1 ? `${file.name} (#${j + 1})` : file.name, status: res.status, detail: res.label || res.reason || '' });
-                } else if (obj && Array.isArray(obj.parts) && obj.parts.length) {
+                  const res = await handleFullTestFileUpload(blobFile, { batchMode: true, strategy });
+                  recordResult(rawItems.length > 1 ? `${file.name} (#${j + 1})` : file.name, res);
+                } else {
+                  const adapted = adaptExternalIeltsJson(obj, baseName);
+                  adapted.forEach(a => adaptedAll.push(a));
+                }
+              }
+              if (isFullTestBundle || adaptedAll.length) {
+                handledAsJson = true;
+                for (let j = 0; j < adaptedAll.length; j++) {
+                  const obj = adaptedAll[j];
+                  const catRow = obj.id && catalogMap[obj.id];
+                  if (catRow) {
+                    obj.title = catRow.clean_title || catRow.title || obj.title;
+                    obj.source = catRow.collection || catRow.source || obj.source;
+                  }
                   const normMod = String(obj.module || (kind === 'writing' ? 'writing' : (kind === 'speaking' ? 'speaking' : state.importSkill || 'reading'))).toLowerCase();
                   const testToSave = Object.assign({
-                    id: `batch-${normMod}-${Date.now()}-${i}-${j}`,
+                    id: obj.id || `batch-${normMod}-${Date.now()}-${i}-${j}`,
                     title: obj.title || baseName,
                     source: obj.source || baseName,
                     module: normMod,
                     durationMinutes: obj.durationMinutes || (normMod === 'listening' ? 32 : (normMod === 'speaking' ? 15 : 60)),
                     isBuiltin: false
-                  }, obj, { id: `batch-${normMod}-${Date.now()}-${i}-${j}`, isBuiltin: false });
-                  const res = saveSingleBatchTestObj(testToSave);
-                  if (res.status === 'added') added++;
-                  else if (res.status === 'duplicate') dupes++;
-                  else errors++;
-                  rows.push({ fileName: items.length > 1 ? `${file.name} (#${j + 1})` : file.name, status: res.status, detail: res.label || res.reason || '' });
-                } else {
-                  handledAsJson = false;
+                  }, obj, { isBuiltin: false });
+                  if (normMod === 'listening') await attachMatchedZipAudio(testToSave, jsonDir);
+                  const res = saveSingleBatchTestObj(testToSave, { strategy });
+                  recordResult(adaptedAll.length > 1 ? `${file.name} (#${j + 1})` : file.name, res);
                 }
               }
             } catch (e) {
@@ -19668,11 +20931,8 @@ ${numberedScript}`;
               const parts = [];
               if (t1) parts.push({ id: 'wt1', taskNum: 1, label: 'Part 1', rangeLabel: 'You should spend about 20 minutes on this task. Write at least 150 words.', title: 'Task 1', minWords: 150, instructions: t1 });
               if (t2) parts.push({ id: 'wt2', taskNum: 2, label: 'Part 2', rangeLabel: 'You should spend about 40 minutes on this task. Write at least 250 words.', title: 'Task 2', minWords: 250, instructions: t2 });
-              const res = saveSingleBatchTestObj({ id: `batch-wr-${Date.now()}-${i}`, title: 'IELTS Academic Writing', promptTitle, source: srcLabel, topic: topicLabel, module: 'writing', durationMinutes: t1 && t2 ? 60 : (t2 ? 40 : 20), isBuiltin: false, parts });
-              if (res.status === 'added') added++;
-              else if (res.status === 'duplicate') dupes++;
-              else errors++;
-              rows.push({ fileName: file.name, status: res.status, detail: res.label || res.reason || '' });
+              const res = saveSingleBatchTestObj({ id: `batch-wr-${Date.now()}-${i}`, title: 'IELTS Academic Writing', promptTitle, source: srcLabel, topic: topicLabel, module: 'writing', durationMinutes: t1 && t2 ? 60 : (t2 ? 40 : 20), isBuiltin: false, parts }, { strategy });
+              recordResult(file.name, res);
             } else if (kind === 'speaking') {
               await handleSpeakingFileUpload(file);
               const p1Raw = (document.getElementById('sp-man-p1').value || '').trim();
@@ -19687,11 +20947,8 @@ ${numberedScript}`;
               if (p1Raw) parts.push({ id: 'sp1', taskNum: 1, label: 'Part 1', topic: p1Topic, rangeLabel: 'Introduction & Interview (4-5 minutes)', questionsText: p1Raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) });
               if (p2Raw) parts.push({ id: 'sp2', taskNum: 2, label: 'Part 2', topic: p2Topic, rangeLabel: 'Individual Long Turn (1 min prep + 2 min speaking)', cueCard: p2Raw });
               if (p3Raw) parts.push({ id: 'sp3', taskNum: 3, label: 'Part 3', topic: p3Topic, rangeLabel: 'Two-way Discussion (4-5 minutes)', questionsText: p3Raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) });
-              const res = saveSingleBatchTestObj({ id: `batch-sp-${Date.now()}-${i}`, title: 'IELTS Speaking', source: srcLabel, topic: topicLabel, module: 'speaking', durationMinutes: 15, isBuiltin: false, parts });
-              if (res.status === 'added') added++;
-              else if (res.status === 'duplicate') dupes++;
-              else errors++;
-              rows.push({ fileName: file.name, status: res.status, detail: res.label || res.reason || '' });
+              const res = saveSingleBatchTestObj({ id: `batch-sp-${Date.now()}-${i}`, title: 'IELTS Speaking', source: srcLabel, topic: topicLabel, module: 'speaking', durationMinutes: 15, isBuiltin: false, parts }, { strategy });
+              recordResult(file.name, res);
             } else {
               state.importedDraft = null;
               parseRawInput(rawText, baseName);
@@ -19699,21 +20956,17 @@ ${numberedScript}`;
               document.getElementById('import-preview-card')?.classList.add('hidden');
               if (draft) {
                 draft.id = `batch-${draft.module || 'lr'}-${Date.now()}-${i}`;
-                const res = saveSingleBatchTestObj(draft);
-                if (res.status === 'added') added++;
-                else if (res.status === 'duplicate') dupes++;
-                else errors++;
-                rows.push({ fileName: file.name, status: res.status, detail: res.label || res.reason || '' });
+                if (draft.module === 'listening') await attachMatchedZipAudio(draft, jsonDir);
+                const res = saveSingleBatchTestObj(draft, { strategy });
+                recordResult(file.name, res);
               } else {
-                errors++;
-                rows.push({ fileName: file.name, status: 'error', detail: 'Không nhận diện được cấu trúc đề thi trong tệp' });
+                recordResult(file.name, { status: 'error', reason: 'Không nhận diện được cấu trúc đề thi trong tệp' });
               }
             }
           }
         }
       } catch (err) {
-        errors++;
-        rows.push({ fileName: file.name, status: 'error', detail: err.message || 'Lỗi đọc tệp' });
+        recordResult(file.name, { status: 'error', reason: err.message || 'Lỗi đọc tệp' });
       }
       renderProgress(i + 1);
     }
@@ -19723,7 +20976,7 @@ ${numberedScript}`;
     reloadStateTests();
     renderLibrary(true);
     gotoBtn?.classList.remove('hidden');
-    showToast(`Nạp hàng loạt xong: +${added} đề mới, bỏ qua ${dupes} đề trùng${errors ? `, ${errors} lỗi` : ''}.`, added > 0 ? 'success' : 'info');
+    showToast(`Nạp xong: +${added} mới${overwritten ? `, ghi đè ${overwritten}` : ''}, trùng ${dupes}${errors ? `, ${errors} lỗi` : ''}.`, (added + overwritten) > 0 ? 'success' : 'info');
   }
 
   async function handleFileUpload(file) {
@@ -21507,7 +22760,24 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         state.audioLoadingHoldTimer = Boolean(hasPl);
         updateTimerDisplay();
         startTimer();
+        const resumePos = state._pendingResumeAudioPos;
+        state._pendingResumeAudioPos = null;
         startContinuousListeningAudio(state.activeTest);
+        if (resumePos) {
+          setTimeout(() => {
+            try {
+              if (state.audioUsingFile && Array.isArray(state.audioPlaylist) && state.audioPlaylist.length) {
+                const targetIdx = Math.max(0, Math.min(state.audioPlaylist.length - 1, resumePos.playlistIdx || 0));
+                if (typeof playListeningPlaylistAt === 'function') {
+                  playListeningPlaylistAt(targetIdx, Math.max(0, Number(resumePos.currentTime) || 0));
+                }
+              } else if (state.audioQueueActive && Number.isFinite(resumePos.ttsStepIdx)) {
+                state.audioCurrentStepIdx = Math.max(0, Math.min((state.audioQueue || []).length - 1, resumePos.ttsStepIdx));
+                if (typeof playCurrentListeningTtsStep === 'function') playCurrentListeningTtsStep(0);
+              }
+            } catch (e) {}
+          }, 250);
+        }
       }
     });
     document.getElementById('btn-audio-rewind-5')?.addEventListener('click', () => seekListeningDelta(-5));
@@ -21794,12 +23064,22 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     // File Importer
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('file-input');
+    const folderInput = document.getElementById('folder-input');
     fileInput.addEventListener('click', e => e.stopPropagation());
-    dropzone.addEventListener('click', e => { if (e.target !== fileInput) fileInput.click(); });
+    folderInput?.addEventListener('click', e => e.stopPropagation());
+    document.getElementById('btn-imp-pick-files')?.addEventListener('click', e => { e.stopPropagation(); fileInput.click(); });
+    document.getElementById('btn-imp-pick-folder')?.addEventListener('click', e => { e.stopPropagation(); folderInput?.click(); });
+    dropzone.addEventListener('click', e => { if (e.target !== fileInput && !e.target.closest('button')) fileInput.click(); });
     dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('border-blue-500'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('border-blue-500'));
-    dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('border-blue-500'); if (e.dataTransfer.files.length) handleBatchFileUpload(e.dataTransfer.files, 'lr'); });
+    dropzone.addEventListener('drop', async e => {
+      e.preventDefault();
+      dropzone.classList.remove('border-blue-500');
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (dropped.length) handleBatchFileUpload(dropped, 'lr');
+    });
     fileInput.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'lr'); fileInput.value = ''; });
+    folderInput?.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'lr'); folderInput.value = ''; });
     document.getElementById('btn-batch-close')?.addEventListener('click', () => document.getElementById('batch-import-report')?.classList.add('hidden'));
     document.getElementById('btn-batch-goto-lib')?.addEventListener('click', () => {
       document.getElementById('batch-import-report')?.classList.add('hidden');
@@ -21927,12 +23207,22 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
 
     const ftDz = document.getElementById('ft-dropzone');
     const ftFi = document.getElementById('ft-file-input');
+    const ftFolder = document.getElementById('ft-folder-input');
     ftFi.addEventListener('click', e => e.stopPropagation());
-    ftDz.addEventListener('click', e => { if (e.target !== ftFi) ftFi.click(); });
+    ftFolder?.addEventListener('click', e => e.stopPropagation());
+    document.getElementById('btn-ft-pick-files')?.addEventListener('click', e => { e.stopPropagation(); ftFi.click(); });
+    document.getElementById('btn-ft-pick-folder')?.addEventListener('click', e => { e.stopPropagation(); ftFolder?.click(); });
+    ftDz.addEventListener('click', e => { if (e.target !== ftFi && !e.target.closest('button')) ftFi.click(); });
     ftDz.addEventListener('dragover', e => { e.preventDefault(); ftDz.classList.add('border-blue-500'); });
     ftDz.addEventListener('dragleave', () => ftDz.classList.remove('border-blue-500'));
-    ftDz.addEventListener('drop', e => { e.preventDefault(); ftDz.classList.remove('border-blue-500'); if (e.dataTransfer.files.length) handleBatchFileUpload(e.dataTransfer.files, 'fulltest'); });
+    ftDz.addEventListener('drop', async e => {
+      e.preventDefault();
+      ftDz.classList.remove('border-blue-500');
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (dropped.length) handleBatchFileUpload(dropped, 'fulltest');
+    });
     ftFi.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'fulltest'); ftFi.value = ''; });
+    ftFolder?.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'fulltest'); ftFolder.value = ''; });
     document.getElementById('ft-audio-input').addEventListener('change', async e => {
       const files = sortAudioFilesNaturally(e.target.files);
       if (!files.length) return;
@@ -21966,7 +23256,12 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     wrDz.addEventListener('click', e => { if (e.target !== wrFi) wrFi.click(); });
     wrDz.addEventListener('dragover', e => { e.preventDefault(); wrDz.classList.add('border-blue-500'); });
     wrDz.addEventListener('dragleave', () => wrDz.classList.remove('border-blue-500'));
-    wrDz.addEventListener('drop', e => { e.preventDefault(); wrDz.classList.remove('border-blue-500'); if (e.dataTransfer.files.length) handleBatchFileUpload(e.dataTransfer.files, 'writing'); });
+    wrDz.addEventListener('drop', async e => {
+      e.preventDefault();
+      wrDz.classList.remove('border-blue-500');
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (dropped.length) handleBatchFileUpload(dropped, 'writing');
+    });
     wrFi.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'writing'); wrFi.value = ''; });
 
     const spDz = document.getElementById('sp-dropzone');
@@ -21975,7 +23270,12 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     spDz.addEventListener('click', e => { if (e.target !== spFi) spFi.click(); });
     spDz.addEventListener('dragover', e => { e.preventDefault(); spDz.classList.add('border-blue-500'); });
     spDz.addEventListener('dragleave', () => spDz.classList.remove('border-blue-500'));
-    spDz.addEventListener('drop', e => { e.preventDefault(); spDz.classList.remove('border-blue-500'); if (e.dataTransfer.files.length) handleBatchFileUpload(e.dataTransfer.files, 'speaking'); });
+    spDz.addEventListener('drop', async e => {
+      e.preventDefault();
+      spDz.classList.remove('border-blue-500');
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (dropped.length) handleBatchFileUpload(dropped, 'speaking');
+    });
     spFi.addEventListener('change', e => { if (e.target.files.length) handleBatchFileUpload(e.target.files, 'speaking'); spFi.value = ''; });
 
     document.getElementById('wr-man-img-input').addEventListener('change', e => {
@@ -22126,17 +23426,74 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-close-settings-pop').addEventListener('click', () => {
       document.getElementById('exam-settings-popover').classList.add('hidden');
     });
+    const EXAM_DISPLAY_PREFS_KEY = 'ielvo_exam_display_prefs_v1';
+    window.loadExamDisplayPrefs = function () {
+      try {
+        const raw = localStorage.getItem(EXAM_DISPLAY_PREFS_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        return {
+          contrast: ['light', 'sepia', 'dark', 'yellow'].includes(p.contrast) ? p.contrast : 'light',
+          fontSize: [15, 18, 21].includes(Number(p.fontSize)) ? Number(p.fontSize) : 15,
+          serifPassage: Boolean(p.serifPassage)
+        };
+      } catch (e) {
+        return { contrast: 'light', fontSize: 15, serifPassage: false };
+      }
+    };
+    window.saveExamDisplayPrefs = function (patch) {
+      try {
+        const next = Object.assign(window.loadExamDisplayPrefs(), patch || {});
+        localStorage.setItem(EXAM_DISPLAY_PREFS_KEY, JSON.stringify(next));
+        return next;
+      } catch (e) {
+        return window.loadExamDisplayPrefs();
+      }
+    };
+    function syncPassageFontButtons(isSerif) {
+      const sansBtn = document.getElementById('btn-passage-sans');
+      const serifBtn = document.getElementById('btn-passage-serif');
+      const activeCls = 'passage-font-btn py-1.5 rounded border border-blue-600 bg-blue-50 text-blue-800 font-bold cursor-pointer';
+      const idleCls = 'passage-font-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100 cursor-pointer';
+      if (sansBtn) sansBtn.className = isSerif ? idleCls : activeCls;
+      if (serifBtn) serifBtn.className = isSerif ? activeCls : idleCls;
+    }
+    window.applySavedExamDisplayPrefs = function () {
+      const p = window.loadExamDisplayPrefs();
+      document.body.classList.remove('contrast-dark', 'contrast-yellow', 'contrast-sepia');
+      if (p.contrast === 'dark') document.body.classList.add('contrast-dark');
+      else if (p.contrast === 'yellow') document.body.classList.add('contrast-yellow');
+      else if (p.contrast === 'sepia') document.body.classList.add('contrast-sepia');
+      const sel = document.getElementById('exam-contrast-select');
+      if (sel) sel.value = p.contrast;
+      document.documentElement.style.setProperty('--exam-font-size', p.fontSize + 'px');
+      document.querySelectorAll('.font-size-btn').forEach(b => {
+        const active = Number(b.dataset.font) === p.fontSize;
+        b.className = active
+          ? 'font-size-btn py-1.5 rounded border border-blue-600 bg-blue-50 text-blue-800 font-bold'
+          : 'font-size-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100';
+      });
+      document.body.classList.toggle('exam-passage-serif', p.serifPassage);
+      syncPassageFontButtons(p.serifPassage);
+    };
+
     document.getElementById('exam-contrast-select').addEventListener('change', e => {
-      document.body.classList.remove('contrast-dark', 'contrast-yellow');
-      if (e.target.value === 'dark') document.body.classList.add('contrast-dark');
-      if (e.target.value === 'yellow') document.body.classList.add('contrast-yellow');
+      const val = e.target.value;
+      window.saveExamDisplayPrefs({ contrast: val });
+      window.applySavedExamDisplayPrefs();
     });
     document.querySelectorAll('.font-size-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.documentElement.style.setProperty('--exam-font-size', btn.dataset.font + 'px');
-        document.querySelectorAll('.font-size-btn').forEach(b => b.className = 'font-size-btn py-1.5 rounded border border-slate-300 hover:bg-slate-100');
-        btn.className = 'font-size-btn py-1.5 rounded border border-blue-600 bg-blue-50 text-blue-800 font-bold';
+        window.saveExamDisplayPrefs({ fontSize: Number(btn.dataset.font) || 15 });
+        window.applySavedExamDisplayPrefs();
       });
+    });
+    document.getElementById('btn-passage-sans')?.addEventListener('click', () => {
+      window.saveExamDisplayPrefs({ serifPassage: false });
+      window.applySavedExamDisplayPrefs();
+    });
+    document.getElementById('btn-passage-serif')?.addEventListener('click', () => {
+      window.saveExamDisplayPrefs({ serifPassage: true });
+      window.applySavedExamDisplayPrefs();
     });
 
     document.getElementById('btn-toggle-notes').addEventListener('click', () => document.getElementById('notes-drawer').classList.toggle('hidden'));
@@ -22624,14 +23981,41 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('chk-flag-current').addEventListener('change', e => {
       if (state.activeQuestionId === null) return;
       state.flags[state.activeQuestionId] = e.target.checked;
+      if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
       renderExamPart();
       renderInsperaBottomNav();
     });
     document.getElementById('btn-prev-q').addEventListener('click', () => stepQuestion(-1));
     document.getElementById('btn-next-q').addEventListener('click', () => stepQuestion(1));
 
-    // Selection toolbar & modals
+    // Selection toolbar, right-click CD-IELTS highlight & click-to-edit <mark>
     document.addEventListener('mouseup', () => setTimeout(handleTextSelection, 20));
+    ['left-pane', 'right-pane', 'transcript-body'].forEach(paneDomId => {
+      const paneEl = document.getElementById(paneDomId);
+      if (!paneEl) return;
+      paneEl.addEventListener('contextmenu', e => {
+        if (state.reviewMode) return;
+        const targetEl = e.target && e.target.tagName ? e.target : null;
+        if (targetEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(targetEl.tagName)) return;
+        const selText = window.getSelection() ? window.getSelection().toString().trim() : '';
+        if (selText) {
+          e.preventDefault();
+          handleTextSelection();
+          return;
+        }
+        const markEl = targetEl ? targetEl.closest('mark[data-hl-id]') : null;
+        if (markEl) {
+          e.preventDefault();
+          openHighlightEditToolbar(markEl);
+        }
+      });
+      paneEl.addEventListener('click', e => {
+        const selText = window.getSelection() ? window.getSelection().toString().trim() : '';
+        if (selText) return;
+        const markEl = e.target && e.target.closest ? e.target.closest('mark[data-hl-id]') : null;
+        if (markEl) openHighlightEditToolbar(markEl);
+      });
+    });
     document.getElementById('selection-toolbar').addEventListener('click', e => {
       const hl = e.target.closest('[data-hl]');
       if (hl) applyHighlight(hl.dataset.hl);
@@ -22641,7 +24025,10 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       if (!state.pendingSelection) return;
       document.getElementById('selection-toolbar').classList.add('hidden');
       document.getElementById('note-quote-preview').textContent = state.pendingSelection.text;
-      document.getElementById('note-text-input').value = '';
+      const existingHl = state.pendingSelection.highlightId
+        ? (state.highlights || []).find(h => h && h.id === state.pendingSelection.highlightId)
+        : null;
+      document.getElementById('note-text-input').value = existingHl ? (existingHl.note || '') : '';
       document.getElementById('modal-note').classList.remove('hidden');
     });
     document.getElementById('btn-sel-dict').addEventListener('click', () => { if (state.pendingSelection && isVocabLookupAllowed()) openMiniVocabPopup(state.pendingSelection.text, state.pendingSelection.rect); });
@@ -22649,14 +24036,38 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('btn-note-save').addEventListener('click', () => {
       const txt = document.getElementById('note-text-input').value.trim();
       if (!txt || !state.pendingSelection) return;
-      applyHighlight('hl-yellow');
-      state.notes.push({ id: 'n_' + Date.now(), partLabel: state.activeTest.parts[state.activePartIdx].label, quote: state.pendingSelection.text.slice(0, 140), text: txt });
+      const hlId = applyHighlight('hl-yellow', txt);
+      const existingNoteIdx = hlId ? state.notes.findIndex(n => n.highlightId === hlId) : -1;
+      const partLabel = (state.activeTest && state.activeTest.parts && state.activeTest.parts[state.activePartIdx]) ? state.activeTest.parts[state.activePartIdx].label : 'Part';
+      if (existingNoteIdx >= 0) {
+        state.notes[existingNoteIdx].text = txt;
+      } else {
+        state.notes.push({
+          id: 'n_' + Date.now(),
+          highlightId: hlId || null,
+          partLabel,
+          quote: state.pendingSelection.text.slice(0, 140),
+          text: txt
+        });
+      }
       renderNotesDrawer();
+      if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
       document.getElementById('modal-note').classList.add('hidden');
     });
     document.getElementById('notes-list').addEventListener('click', e => {
       const del = e.target.closest('[data-del-note]');
-      if (del) { state.notes = state.notes.filter(n => n.id !== del.dataset.delNote); renderNotesDrawer(); }
+      if (!del) return;
+      const targetNote = state.notes.find(n => n.id === del.dataset.delNote);
+      state.notes = state.notes.filter(n => n.id !== del.dataset.delNote);
+      if (targetNote && targetNote.highlightId && Array.isArray(state.highlights)) {
+        const hl = state.highlights.find(h => h && h.id === targetNote.highlightId);
+        if (hl) {
+          hl.note = '';
+          repaintExamPaneById(hl.paneId);
+        }
+      }
+      renderNotesDrawer();
+      if (typeof saveActiveExamDraft === 'function') saveActiveExamDraft();
     });
     document.getElementById('btn-dict-close').addEventListener('click', () => document.getElementById('modal-dict').classList.add('hidden'));
     document.getElementById('btn-dict-save-lexi').addEventListener('click', saveWordToLexiIelts);
@@ -22842,8 +24253,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     stopAudio();
     stopSpeakingPhaseAndRecorder(false);
     if (typeof clearAllTeachExamAnnots === 'function') clearAllTeachExamAnnots();
-    document.body.classList.remove('contrast-dark', 'contrast-yellow');
-    document.getElementById('exam-contrast-select').value = 'light';
+    document.body.classList.remove('contrast-dark', 'contrast-yellow', 'contrast-sepia', 'exam-passage-serif');
+    const cSel = document.getElementById('exam-contrast-select');
+    if (cSel) cSel.value = 'light';
     document.getElementById('exam-settings-popover').classList.add('hidden');
     document.getElementById('modal-results').classList.add('hidden');
     document.getElementById('view-results').classList.add('hidden');
@@ -28661,25 +30073,20 @@ service cloud.firestore {
     return `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-semibold">Hạn nộp: ${formatMatDate(dueAt)}</span>`;
   }
 
-  function normalizeAns(s) {
-    return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  }
-
   function isAnswerMatch(userVal, q) {
-    const u = normalizeAns(userVal);
+    const u = normalizeAnswerToken(userVal);
     if (!u) return false;
     if (q.type === 'mcq') {
-      const target = normalizeAns(q.answer);
+      const target = normalizeAnswerToken(q.answer);
       const opts = Array.isArray(q.options) ? q.options : [];
       const letterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(target);
       if (u === target) return true;
-      if (letterIdx >= 0 && opts[letterIdx] && u === normalizeAns(opts[letterIdx])) return true;
+      if (letterIdx >= 0 && opts[letterIdx] && u === normalizeAnswerToken(opts[letterIdx])) return true;
       const uLetterIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(u);
-      if (uLetterIdx >= 0 && opts[uLetterIdx] && normalizeAns(opts[uLetterIdx]) === target) return true;
+      if (uLetterIdx >= 0 && opts[uLetterIdx] && normalizeAnswerToken(opts[uLetterIdx]) === target) return true;
       return false;
     }
-    const accepted = String(q.answer || '').split(/\s*[|]\s*/).map(normalizeAns).filter(Boolean);
-    return accepted.includes(u);
+    return checkAnswer(userVal, q.answer, false);
   }
 
   function buildWatermarkLabel() {
@@ -29565,12 +30972,203 @@ service cloud.firestore {
     renderExercisesBuilder();
   }
 
+  let _matStagedFiles = [];
+
+  function normalizeMatMatchKey(name) {
+    return String(name || '')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[_-]?(exercises?|ex|homework|hw|quiz|keys?)$/i, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u00C0-\u024F]+/g, ' ')
+      .trim();
+  }
+
+  function findDuplicateMaterial(fileName, title, setName, existingList) {
+    const list = Array.isArray(existingList) ? existingList : getMaterials();
+    const normSet = String(setName || '').trim().toLowerCase();
+    const normTitle = String(title || '').trim().toLowerCase();
+    const normFile = String(fileName || '').trim().toLowerCase();
+    return list.find(m => {
+      if (!m) return false;
+      const mSet = String(getMatSetName(m) || '').trim().toLowerCase();
+      if (normSet && mSet && mSet !== normSet) return false;
+      const mTitle = String(m.title || '').trim().toLowerCase();
+      const mFile = String(m.fileName || '').trim().toLowerCase();
+      return (normFile && mFile && mFile === normFile) || (normTitle && mTitle && mTitle === normTitle);
+    }) || null;
+  }
+
+  function renderMaterialStagedList() {
+    const wrap = document.getElementById('mat-staged-list');
+    const clearBtn = document.getElementById('btn-mat-clear-staged');
+    const info = document.getElementById('mat-form-file-info');
+    if (!wrap) return;
+    if (!_matStagedFiles.length) {
+      wrap.classList.add('hidden');
+      wrap.innerHTML = '';
+      clearBtn?.classList.add('hidden');
+      return;
+    }
+    clearBtn?.classList.remove('hidden');
+    wrap.classList.remove('hidden');
+    const setName = (document.getElementById('mat-form-set')?.value || '').trim() || 'Tài liệu chung';
+    const existingList = getMaterials();
+    const strategy = document.getElementById('mat-dup-strategy')?.value || 'skip';
+
+    let dupCount = 0;
+    let oversizeCount = 0;
+    const html = _matStagedFiles.map((item, idx) => {
+      const autoTitle = titleFromFilename(item.file.name) || item.file.name;
+      const dup = findDuplicateMaterial(item.file.name, autoTitle, setName, existingList);
+      if (dup) dupCount++;
+      if (item.isOversize) oversizeCount++;
+      const exCnt = Array.isArray(item.pairedExercises) ? item.pairedExercises.length : 0;
+      const sizeKb = (item.size / 1024).toFixed(0);
+      return `
+        <div class="mat-q-chip px-2.5 py-1.5 rounded-lg bg-white border ${item.isOversize ? 'border-red-300 bg-red-50/40' : (dup ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200')} flex items-center justify-between gap-2 text-[11px]">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="truncate font-semibold text-slate-800">${escapeHtml(autoTitle)}</span>
+              ${exCnt ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">+${exCnt} câu .json</span>` : ''}
+              ${item.isOversize ? '<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold">&gt;12MB</span>' : ''}
+              ${dup ? `<span class="px-1.5 py-0.5 rounded ${strategy === 'overwrite' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'} text-[10px] font-bold">${strategy === 'overwrite' ? 'Sẽ ghi đè' : 'Trùng (bỏ qua)'}</span>` : ''}
+            </div>
+            <div class="text-[10px] text-slate-500 truncate">${escapeHtml(item.relPath)} · ${sizeKb} KB</div>
+          </div>
+          <button type="button" data-mat-remove-staged="${idx}" class="w-5 h-5 rounded hover:bg-red-100 text-slate-400 hover:text-red-600 font-bold flex items-center justify-center shrink-0 cursor-pointer" title="Bỏ file này">×</button>
+        </div>
+      `;
+    }).join('');
+    wrap.innerHTML = html;
+    if (info) {
+      info.innerHTML = `<div class="font-semibold text-slate-700">Hàng đợi: ${_matStagedFiles.length} tài liệu${dupCount ? ` · <span class="text-amber-700">${dupCount} trùng</span>` : ''}${oversizeCount ? ` · <span class="text-red-600">${oversizeCount} quá 12MB</span>` : ''}</div>`;
+    }
+    wrap.querySelectorAll('[data-mat-remove-staged]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const idx = parseInt(btn.dataset.matRemoveStaged, 10);
+        if (!isNaN(idx)) {
+          _matStagedFiles.splice(idx, 1);
+          renderMaterialStagedList();
+        }
+      });
+    });
+  }
+
+  async function ingestMaterialFiles(rawFileList) {
+    const rawFiles = Array.from(rawFileList || []).filter(Boolean);
+    if (!rawFiles.length) return;
+    const info = document.getElementById('mat-form-file-info');
+    if (info) info.innerHTML = '<span class="text-blue-700 font-semibold">Đang quét &amp; giải nén tệp / thư mục...</span>';
+
+    let expanded;
+    try {
+      expanded = await expandArchivesAndFolders(rawFiles, msg => {
+        if (info) info.innerHTML = `<span class="text-blue-700 font-semibold">${escapeHtml(msg)}</span>`;
+      });
+    } catch (err) {
+      if (info) info.innerHTML = `<span class="text-red-600 font-semibold">${escapeHtml(err.message || String(err))}</span>`;
+      showToast(err.message || 'Không giải nén được tệp .zip.', 'error');
+      return;
+    }
+
+    // Auto-fill Set Name from dropped folder / ZIP name if empty
+    const setEl = document.getElementById('mat-form-set');
+    if (setEl && !setEl.value.trim() && expanded.folderHints.length) {
+      setEl.value = expanded.folderHints[0];
+    }
+
+    const docFiles = [];
+    const jsonFiles = [];
+    let skippedUnsupported = 0;
+
+    expanded.files.forEach(f => {
+      const rel = normalizeMediaPath(f._ielvoRelPath || f.webkitRelativePath || f.name);
+      const base = rel.split('/').pop() || f.name;
+      if (/\.(pdf|docx|png|jpe?g|webp)$/i.test(base)) {
+        docFiles.push({ file: f, relPath: rel, base });
+      } else if (/\.json$/i.test(base)) {
+        jsonFiles.push({ file: f, relPath: rel, base });
+      } else {
+        skippedUnsupported++;
+      }
+    });
+
+    // Parse exercise JSONs
+    const parsedJsons = [];
+    for (const jf of jsonFiles) {
+      try {
+        const text = await jf.file.text();
+        const { items, meta } = parseExerciseJsonPayload(text);
+        if (Array.isArray(items) && items.length) {
+          parsedJsons.push({ file: jf.file, relPath: jf.relPath, key: normalizeMatMatchKey(jf.base), items, meta: meta || {} });
+        }
+      } catch (e) {}
+    }
+
+    // Add docs to staging queue (avoiding exact duplicate in same queue by relPath + size)
+    const addedDocs = [];
+    docFiles.forEach(d => {
+      const dupInQueue = _matStagedFiles.some(x => x.relPath === d.relPath && x.size === d.file.size);
+      if (dupInQueue) return;
+      const hash = computeContentHash([d.base, String(d.file.size)]);
+      const entry = {
+        file: d.file,
+        relPath: d.relPath,
+        size: d.file.size,
+        isOversize: d.file.size > 12 * 1024 * 1024,
+        hash,
+        pairedExercises: [],
+        pairedMeta: null
+      };
+      _matStagedFiles.push(entry);
+      addedDocs.push(entry);
+    });
+
+    // Auto-pair exercise JSON files to matching staged documents by normalized basename
+    let pairedCount = 0;
+    const unmatchedJsons = [];
+    parsedJsons.forEach(pj => {
+      const matchTarget = _matStagedFiles.find(doc => normalizeMatMatchKey(doc.file.name) === pj.key);
+      if (matchTarget) {
+        matchTarget.pairedExercises = matchTarget.pairedExercises.concat(pj.items);
+        matchTarget.pairedMeta = pj.meta;
+        pairedCount++;
+      } else {
+        unmatchedJsons.push(pj);
+      }
+    });
+
+    // If only 1 staged doc (or no staged docs) and there are unmatched JSONs, load them into the builder
+    if (unmatchedJsons.length && (_matStagedFiles.length <= 1 || !docFiles.length)) {
+      unmatchedJsons.forEach(pj => {
+        pj.items.forEach(q => _matBuilderItems.push(q));
+        _matExJsonMeta = pj.meta || {};
+        if (setEl && !setEl.value.trim() && pj.meta.setName) setEl.value = pj.meta.setName;
+        const descEl = document.getElementById('mat-form-desc');
+        if (descEl && !descEl.value.trim() && pj.meta.description) descEl.value = pj.meta.description;
+      });
+      renderExercisesBuilder();
+      const exInfoEl = document.getElementById('mat-form-ex-info');
+      if (exInfoEl) exInfoEl.innerHTML = `<span class="text-emerald-700 font-semibold">Đã nạp ${_matBuilderItems.length} câu hỏi từ file .json.</span>`;
+    }
+
+    renderMaterialStagedList();
+    const parts = [];
+    if (addedDocs.length) parts.push(`+${addedDocs.length} tài liệu`);
+    if (pairedCount) parts.push(`tự ghép ${pairedCount} file bài tập .json`);
+    if (skippedUnsupported) parts.push(`bỏ qua ${skippedUnsupported} tệp không hỗ trợ`);
+    if (parts.length) showToast(`Đã đưa vào hàng đợi: ${parts.join(', ')}.`, 'success');
+    else if (!unmatchedJsons.length) showToast('Không tìm thấy tài liệu PDF/DOCX/ảnh/JSON hợp lệ.', 'info');
+  }
+
   function openMaterialForm(matId, defaultSetName) {
     const modal = document.getElementById('modal-material-form');
     if (!modal) return;
     const allMats = getMaterials();
     const item = matId ? allMats.find(m => m.id === matId) : null;
     _matExJsonMeta = null;
+    _matStagedFiles = [];
 
     document.getElementById('mat-form-title').textContent = item ? 'Chỉnh sửa & phân quyền tài liệu' : 'Tải lên tài liệu / Bộ tài liệu';
     document.getElementById('mat-form-id').value = item ? item.id : '';
@@ -29588,7 +31186,10 @@ service cloud.firestore {
     document.getElementById('mat-form-lock-due').checked = Boolean(item && item.lockAfterDue);
     document.getElementById('mat-form-url').value = item ? (item.url || '') : '';
     document.getElementById('mat-form-file').value = '';
+    const matFolderEl = document.getElementById('mat-form-folder');
+    if (matFolderEl) matFolderEl.value = '';
     document.getElementById('mat-form-file-info').innerHTML = item && item.fileName ? `File hiện tại: <strong>${escapeHtml(item.fileName)}</strong>` : '';
+    renderMaterialStagedList();
     const exFileEl = document.getElementById('mat-form-ex-file');
     if (exFileEl) exFileEl.value = '';
     const exInfoEl = document.getElementById('mat-form-ex-info');
@@ -29667,21 +31268,25 @@ service cloud.firestore {
     const urlInput = (document.getElementById('mat-form-url').value || '').trim();
     const enabled = Boolean(document.getElementById('mat-form-enabled').checked);
     const fileInput = document.getElementById('mat-form-file');
-    const files = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+    const rawFallbackFiles = fileInput && fileInput.files ? Array.from(fileInput.files) : [];
+    const stagedList = _matStagedFiles.length
+      ? _matStagedFiles.slice()
+      : rawFallbackFiles.map(f => ({ file: f, relPath: f.name, size: f.size, isOversize: f.size > 12 * 1024 * 1024, pairedExercises: [], pairedMeta: null }));
+    const dupStrategy = document.getElementById('mat-dup-strategy')?.value || 'skip';
     const allowedClassIds = Array.from(document.querySelectorAll('#mat-form-classes .mat-cls-chk:checked')).map(c => c.value);
     const allowedStudentIds = Array.from(document.querySelectorAll('#mat-form-students .mat-stu-chk:checked')).map(c => c.value);
     const exercises = _matBuilderItems.filter(q => (q.prompt || '').trim());
 
     const list = getMaterials();
     const existing = id ? list.find(m => m.id === id) : null;
-    if (!files.length && !urlInput && !(existing && (existing.dbId || existing.url)) && !exercises.length) {
-      return showErr('Vui lòng đính kèm ít nhất 1 file PDF/Word/ảnh, dán link tài liệu, hoặc nạp file bài tập .json.');
+    if (!stagedList.length && !urlInput && !(existing && (existing.dbId || existing.url)) && !exercises.length) {
+      return showErr('Vui lòng đính kèm ít nhất 1 file PDF/Word/ảnh/.zip/thư mục, dán link tài liệu, hoặc nạp file bài tập .json.');
     }
 
     const setName = rawSetName || (_matExJsonMeta && _matExJsonMeta.setName) || category || 'Tài liệu chung';
     const saveBtn = document.getElementById('btn-mat-form-save');
     saveBtn.disabled = true;
-    saveBtn.textContent = files.length > 1 ? `Đang lưu ${files.length} file...` : 'Đang lưu...';
+    saveBtn.textContent = stagedList.length > 1 ? `Đang lưu 0/${stagedList.length} file...` : 'Đang lưu...';
     try {
       const uploadOneFile = async (file, matId) => {
         if (file.size > 12 * 1024 * 1024) {
@@ -29713,42 +31318,94 @@ service cloud.firestore {
         return { dbId, finalUrl, viewUrl, driveFileId, fileName: file.name, mimeType };
       };
 
-      if (!existing && files.length > 1) {
+      if (!existing && stagedList.length > 1) {
         const created = [];
+        let overwrittenCnt = 0;
+        let skippedDupCnt = 0;
+        let skippedErrCnt = 0;
         const baseTs = Date.now();
-        for (let idx = 0; idx < files.length; idx++) {
-          const f = files[idx];
-          const matId = `mat_${baseTs + idx}_${Math.random().toString(36).slice(2, 7)}`;
-          const up = await uploadOneFile(f, matId);
-          created.push({
-            id: matId,
-            title: titleFromFilename(f.name) || f.name,
-            setName,
-            category,
-            description,
-            dueAt: dueAt && !isNaN(dueAt) ? dueAt : 0,
-            lockAfterDue,
-            dbId: up.dbId,
-            url: up.finalUrl || '',
-            viewUrl: up.viewUrl || '',
-            driveFileId: up.driveFileId || '',
-            fileName: up.fileName,
-            mimeType: up.mimeType,
-            exercises: idx === 0 ? exercises : [],
-            enabled,
-            allowedClassIds,
-            allowedStudentIds,
-            createdAt: baseTs + idx,
-            updatedAt: baseTs + idx
-          });
+        for (let idx = 0; idx < stagedList.length; idx++) {
+          const entry = stagedList[idx];
+          const f = entry.file;
+          saveBtn.textContent = `Đang lưu ${idx + 1}/${stagedList.length} file...`;
+          if (entry.isOversize) {
+            skippedErrCnt++;
+            continue;
+          }
+          const autoTitle = titleFromFilename(f.name) || f.name;
+          const dupMat = findDuplicateMaterial(f.name, autoTitle, setName, list);
+          if (dupMat && dupStrategy === 'skip') {
+            skippedDupCnt++;
+            continue;
+          }
+          try {
+            const matId = dupMat ? dupMat.id : `mat_${baseTs + idx}_${Math.random().toString(36).slice(2, 7)}`;
+            const up = await uploadOneFile(f, matId);
+            const pairedEx = Array.isArray(entry.pairedExercises) && entry.pairedExercises.length
+              ? entry.pairedExercises
+              : (idx === 0 && exercises.length ? exercises : []);
+            if (dupMat && dupStrategy === 'overwrite') {
+              const exIdx = list.findIndex(x => x && x.id === dupMat.id);
+              const updatedRec = Object.assign({}, dupMat, {
+                title: autoTitle,
+                setName,
+                category: category || dupMat.category || '',
+                description: description || dupMat.description || '',
+                dbId: up.dbId,
+                url: up.finalUrl || dupMat.url || '',
+                viewUrl: up.viewUrl || dupMat.viewUrl || '',
+                driveFileId: up.driveFileId || dupMat.driveFileId || '',
+                fileName: up.fileName,
+                mimeType: up.mimeType,
+                exercises: pairedEx.length ? pairedEx : (dupMat.exercises || []),
+                allowedClassIds: allowedClassIds.length ? allowedClassIds : (dupMat.allowedClassIds || []),
+                allowedStudentIds: allowedStudentIds.length ? allowedStudentIds : (dupMat.allowedStudentIds || []),
+                updatedAt: baseTs + idx
+              });
+              if (exIdx >= 0) list[exIdx] = updatedRec;
+              overwrittenCnt++;
+            } else {
+              created.push({
+                id: matId,
+                title: autoTitle,
+                setName,
+                category,
+                description,
+                dueAt: dueAt && !isNaN(dueAt) ? dueAt : 0,
+                lockAfterDue,
+                dbId: up.dbId,
+                url: up.finalUrl || '',
+                viewUrl: up.viewUrl || '',
+                driveFileId: up.driveFileId || '',
+                fileName: up.fileName,
+                mimeType: up.mimeType,
+                exercises: pairedEx,
+                enabled,
+                allowedClassIds,
+                allowedStudentIds,
+                createdAt: baseTs + idx,
+                updatedAt: baseTs + idx
+              });
+            }
+          } catch (fileErr) {
+            if (/quota|đầy/i.test(String(fileErr))) throw fileErr;
+            skippedErrCnt++;
+          }
         }
         created.reverse().forEach(r => list.unshift(r));
         saveMaterials(list);
+        _matStagedFiles = [];
         closeMaterialForm();
         _matActiveSet = setName;
         renderMaterials();
-        showToast(`Đã tải lên ${created.length} tài liệu vào bộ "${setName}"!${exercises.length ? ' (Bài tập .json gắn vào file đầu tiên)' : ''}`, 'success');
+        const summaryParts = [];
+        if (created.length) summaryParts.push(`+${created.length} mới`);
+        if (overwrittenCnt) summaryParts.push(`ghi đè ${overwrittenCnt}`);
+        if (skippedDupCnt) summaryParts.push(`bỏ qua ${skippedDupCnt} trùng`);
+        if (skippedErrCnt) summaryParts.push(`${skippedErrCnt} lỗi/>12MB`);
+        showToast(`Bộ "${setName}": ${summaryParts.join(', ') || 'Không có file mới được lưu'}.`, (created.length || overwrittenCnt) ? 'success' : 'info');
       } else {
+        const singleEntry = stagedList.length === 1 ? stagedList[0] : null;
         const matId = existing ? existing.id : `mat_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
         let dbId = existing ? (existing.dbId || '') : '';
         let finalUrl = urlInput || (existing ? (existing.url || '') : '');
@@ -29757,8 +31414,8 @@ service cloud.firestore {
         let fileName = existing ? (existing.fileName || '') : '';
         let mimeType = existing ? (existing.mimeType || '') : '';
 
-        if (files.length === 1) {
-          const up = await uploadOneFile(files[0], matId);
+        if (singleEntry) {
+          const up = await uploadOneFile(singleEntry.file, matId);
           dbId = up.dbId;
           if (up.finalUrl) finalUrl = up.finalUrl;
           viewUrl = up.viewUrl || viewUrl;
@@ -29769,10 +31426,13 @@ service cloud.firestore {
           driveFileId = extractGoogleDriveFileId(finalUrl || viewUrl) || '';
         }
 
-        const autoTitle = files.length === 1
-          ? titleFromFilename(files[0].name)
+        const autoTitle = singleEntry
+          ? titleFromFilename(singleEntry.file.name)
           : ((_matExJsonMeta && _matExJsonMeta.title) || (existing ? existing.title : '') || 'Bài tập ngữ pháp & từ vựng');
         const title = rawTitle || autoTitle;
+        const finalExercises = (singleEntry && Array.isArray(singleEntry.pairedExercises) && singleEntry.pairedExercises.length && !exercises.length)
+          ? singleEntry.pairedExercises
+          : exercises;
 
         const record = {
           id: matId,
@@ -29788,7 +31448,7 @@ service cloud.firestore {
           driveFileId,
           fileName,
           mimeType: mimeType || (finalUrl.toLowerCase().match(/\.docx(\?|$)/) ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : (finalUrl.toLowerCase().match(/\.(png|jpe?g|webp)(\?|$)/) ? 'image/png' : 'application/pdf')),
-          exercises,
+          exercises: finalExercises,
           enabled,
           allowedClassIds,
           allowedStudentIds,
@@ -29799,16 +31459,34 @@ service cloud.firestore {
           const idx = list.findIndex(x => x.id === existing.id);
           list[idx] = record;
         } else {
-          list.unshift(record);
+          const dupSingle = findDuplicateMaterial(fileName, title, setName, list);
+          if (dupSingle && dupStrategy === 'skip') {
+            showToast(`Tài liệu "${title}" đã tồn tại trong bộ "${setName}". Chọn "Ghi đè" nếu muốn thay thế.`, 'info');
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Lưu tài liệu';
+            return;
+          }
+          if (dupSingle && dupStrategy === 'overwrite') {
+            const dIdx = list.findIndex(x => x.id === dupSingle.id);
+            list[dIdx] = Object.assign({}, dupSingle, record, {
+              id: dupSingle.id,
+              allowedClassIds: allowedClassIds.length ? allowedClassIds : (dupSingle.allowedClassIds || []),
+              allowedStudentIds: allowedStudentIds.length ? allowedStudentIds : (dupSingle.allowedStudentIds || []),
+              exercises: finalExercises.length ? finalExercises : (dupSingle.exercises || [])
+            });
+          } else {
+            list.unshift(record);
+          }
         }
         saveMaterials(list);
+        _matStagedFiles = [];
         closeMaterialForm();
         if (!existing && rawSetName) _matActiveSet = setName;
         renderMaterials();
-        showToast(existing ? 'Đã cập nhật tài liệu.' : `Đã thêm "${title}" vào bộ "${setName}".`, 'success');
+        showToast(existing ? 'Đã cập nhật tài liệu.' : `Đã lưu "${title}" vào bộ "${setName}".`, 'success');
       }
     } catch (err) {
-      showErr(err.message || 'Không lưu được tài liệu.');
+      showErr(formatStorageError(err));
     } finally {
       saveBtn.disabled = false;
       saveBtn.textContent = 'Lưu tài liệu';
@@ -30561,14 +32239,133 @@ service cloud.firestore {
   document.getElementById('btn-mat-form-cancel')?.addEventListener('click', closeMaterialForm);
   document.getElementById('btn-mat-form-save')?.addEventListener('click', saveMaterialForm);
 
-  document.getElementById('mat-form-file')?.addEventListener('change', e => {
-    const info = document.getElementById('mat-form-file-info');
-    const files = e.target && e.target.files ? Array.from(e.target.files) : [];
-    if (!info) return;
-    if (!files.length) { info.innerHTML = ''; return; }
-    info.innerHTML = `<div class="font-semibold text-slate-700 mb-1">Đã chọn ${files.length} file (tên tài liệu tự động):</div>` +
-      files.map(f => `<div class="mat-q-chip px-2.5 py-1 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2"><span class="truncate font-medium text-slate-800">${escapeHtml(titleFromFilename(f.name))}</span><span class="text-[10px] text-slate-500 shrink-0">${(f.size / 1024).toFixed(0)} KB</span></div>`).join('');
-  });
+  (function initMatDropAndGlobalOverlay() {
+    const matDz = document.getElementById('mat-dropzone');
+    const matFi = document.getElementById('mat-form-file');
+    const matFolder = document.getElementById('mat-form-folder');
+    matFi?.addEventListener('click', e => e.stopPropagation());
+    matFolder?.addEventListener('click', e => e.stopPropagation());
+    document.getElementById('btn-mat-pick-files')?.addEventListener('click', e => { e.stopPropagation(); matFi?.click(); });
+    document.getElementById('btn-mat-pick-folder')?.addEventListener('click', e => { e.stopPropagation(); matFolder?.click(); });
+    document.getElementById('btn-mat-clear-staged')?.addEventListener('click', e => {
+      e.stopPropagation();
+      _matStagedFiles = [];
+      if (matFi) matFi.value = '';
+      if (matFolder) matFolder.value = '';
+      document.getElementById('mat-form-file-info').innerHTML = '';
+      renderMaterialStagedList();
+    });
+    matDz?.addEventListener('click', e => {
+      if (e.target !== matFi && e.target !== matFolder && !e.target.closest('button')) matFi?.click();
+    });
+    matDz?.addEventListener('dragover', e => { e.preventDefault(); matDz.classList.add('border-blue-500', 'bg-blue-50/40'); });
+    matDz?.addEventListener('dragleave', () => matDz.classList.remove('border-blue-500', 'bg-blue-50/40'));
+    matDz?.addEventListener('drop', async e => {
+      e.preventDefault();
+      e.stopPropagation();
+      matDz.classList.remove('border-blue-500', 'bg-blue-50/40');
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (dropped.length) await ingestMaterialFiles(dropped);
+    });
+    matFi?.addEventListener('change', async e => {
+      if (e.target && e.target.files && e.target.files.length) {
+        await ingestMaterialFiles(e.target.files);
+        e.target.value = '';
+      }
+    });
+    matFolder?.addEventListener('change', async e => {
+      if (e.target && e.target.files && e.target.files.length) {
+        await ingestMaterialFiles(e.target.files);
+        e.target.value = '';
+      }
+    });
+    document.getElementById('mat-dup-strategy')?.addEventListener('change', renderMaterialStagedList);
+    document.getElementById('mat-form-set')?.addEventListener('input', () => {
+      if (_matStagedFiles.length) renderMaterialStagedList();
+    });
+
+    // Context-aware Global Drag & Drop Overlay (ONLY for Import tab, Materials tab, or open Material Modal)
+    const overlay = document.getElementById('global-drop-overlay');
+    const titleEl = document.getElementById('global-drop-title');
+    const subEl = document.getElementById('global-drop-sub');
+    let dragDepth = 0;
+
+    function getActiveDropContext() {
+      const viewExam = document.getElementById('view-exam');
+      if (viewExam && !viewExam.classList.contains('hidden')) return null;
+      const matModal = document.getElementById('modal-material-form');
+      if (matModal && !matModal.classList.contains('hidden')) return 'material-modal';
+      const hub = document.getElementById('view-hub');
+      if (!hub || hub.classList.contains('hidden')) return null;
+      const matTab = document.getElementById('hub-tab-materials');
+      if (matTab && !matTab.classList.contains('hidden')) {
+        if (state && state.currentUser && state.currentUser.role === 'manager') return 'material-tab';
+        return null;
+      }
+      const impTab = document.getElementById('hub-tab-import');
+      if (impTab && !impTab.classList.contains('hidden')) return 'import-tab';
+      return null;
+    }
+
+    const hasDraggedFiles = e => Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes('Files');
+
+    window.addEventListener('dragenter', e => {
+      if (!hasDraggedFiles(e)) return;
+      const ctx = getActiveDropContext();
+      if (!ctx) return;
+      e.preventDefault();
+      dragDepth++;
+      if (overlay) {
+        if (titleEl) {
+          titleEl.textContent = (ctx === 'import-tab')
+            ? 'Thả file / thư mục / gói .zip để nạp đề thi'
+            : 'Thả file / thư mục / gói .zip để tải lên Tài liệu';
+        }
+        if (subEl) {
+          subEl.textContent = (ctx === 'import-tab')
+            ? 'Tự giải nén .zip/.ielts, khớp audio theo 6 tầng, nhận diện đề trùng & hỗ trợ ghi đè.'
+            : 'Tự giải nén .zip, tự điền tên Bộ tài liệu, tự ghép file bài tập .json trùng tên & hỗ trợ ghi đè.';
+        }
+        overlay.classList.remove('hidden');
+      }
+    });
+    window.addEventListener('dragover', e => {
+      if (!hasDraggedFiles(e)) return;
+      if (!getActiveDropContext()) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    });
+    window.addEventListener('dragleave', e => {
+      if (!hasDraggedFiles(e)) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0 && overlay) overlay.classList.add('hidden');
+    });
+    window.addEventListener('drop', async e => {
+      if (!hasDraggedFiles(e)) return;
+      const ctx = getActiveDropContext();
+      dragDepth = 0;
+      if (overlay) overlay.classList.add('hidden');
+      if (!ctx) return;
+      e.preventDefault();
+      if (e.target && e.target.closest && e.target.closest('#mat-dropzone, #dropzone, #ft-dropzone, #wr-dropzone, #sp-dropzone')) return;
+      const dropped = await extractFilesFromDataTransfer(e.dataTransfer);
+      if (!dropped.length) return;
+      if (ctx === 'material-modal') {
+        await ingestMaterialFiles(dropped);
+      } else if (ctx === 'material-tab') {
+        openMaterialForm(null, _matActiveSet || '');
+        await ingestMaterialFiles(dropped);
+      } else if (ctx === 'import-tab') {
+        const panelFt = document.getElementById('imp-panel-fulltest');
+        const panelWr = document.getElementById('imp-panel-writing');
+        const panelSp = document.getElementById('imp-panel-speaking');
+        const kind = (panelFt && !panelFt.classList.contains('hidden')) ? 'fulltest'
+          : ((panelWr && !panelWr.classList.contains('hidden')) ? 'writing'
+          : ((panelSp && !panelSp.classList.contains('hidden')) ? 'speaking' : 'lr'));
+        handleBatchFileUpload(dropped, kind);
+      }
+    });
+  })();
 
   document.getElementById('mat-form-ex-file')?.addEventListener('change', async e => {
     const file = e.target && e.target.files ? e.target.files[0] : null;
@@ -34295,54 +36092,173 @@ service cloud.firestore {
       scrollTeachPaneByPage(_teachActivePane, 1);
     }
   });
-  // ===== PART 4 RUNTIME HELPERS: EXAM AUTO-SAVE DRAFTS, HEADER THEME, SNIPPETS =====
+  // ===== PART 20: RICH INDEXEDDB + LOCALSTORAGE EXAM DRAFTS & RESUME MODAL =====
   let _examDraftTimer = null;
+  let _pendingDraftForModal = null;
+  let _draftRestartArmed = false;
+
   function getExamDraftKey(test) {
     const uid = (state && state.currentUser) ? state.currentUser.id : 'guest';
     return test && test.id ? `${uid}::${test.id}` : '';
   }
+
+  function buildActiveExamDraftPayload() {
+    const audioEl = document.getElementById('custom-audio-el');
+    const audioPos = (state.activeTest && state.activeTest.module === 'listening') ? {
+      playlistIdx: state.audioPlaylistIdx || 0,
+      currentTime: (audioEl && Number.isFinite(audioEl.currentTime)) ? Math.floor(audioEl.currentTime) : 0,
+      ttsStepIdx: state.audioCurrentStepIdx || 0
+    } : null;
+    return {
+      answers: Object.assign({}, state.answers),
+      activePartIdx: state.activePartIdx || 0,
+      secondsLeft: typeof state.secondsLeft === 'number' ? state.secondsLeft : null,
+      elapsedSeconds: state.elapsedSeconds || 0,
+      partSeconds: Object.assign({}, state.partSeconds),
+      flags: Object.assign({}, state.flags),
+      highlights: Array.isArray(state.highlights) ? state.highlights.slice() : [],
+      notes: Array.isArray(state.notes) ? state.notes.slice() : [],
+      audioPos,
+      savedAt: Date.now()
+    };
+  }
+
   function saveActiveExamDraft() {
     if (!state || state.reviewMode || !state.activeTest || state.activeTest.module === 'speaking') return;
+    if (_pendingDraftForModal) return; // Don't clobber existing draft before user chooses Resume/Restart
     clearTimeout(_examDraftTimer);
     _examDraftTimer = setTimeout(() => {
       try {
         const k = getExamDraftKey(state.activeTest);
         if (!k) return;
-        const map = safeGet(STORAGE_KEYS.EXAM_DRAFTS, {}) || {};
-        map[k] = {
-          answers: Object.assign({}, state.answers),
-          activePartIdx: state.activePartIdx || 0,
-          savedAt: Date.now()
-        };
-        const keys = Object.keys(map);
-        if (keys.length > 25) {
-          keys.sort((a, b) => (map[a].savedAt || 0) - (map[b].savedAt || 0)).slice(0, keys.length - 25).forEach(dk => delete map[dk]);
+        const payload = buildActiveExamDraftPayload();
+        // Save full rich draft to IndexedDB drive_meta store (keeps AudioDB v2 intact)
+        if (typeof saveDriveMetaToIDB === 'function') {
+          saveDriveMetaToIDB(`exam_draft::${k}`, payload).catch(() => {});
         }
-        localStorage.setItem(STORAGE_KEYS.EXAM_DRAFTS, JSON.stringify(map));
+        // Mirror compact copy to localStorage for instant synchronous lookup
+        try {
+          const map = safeGet(STORAGE_KEYS.EXAM_DRAFTS, {}) || {};
+          map[k] = Object.assign({}, payload, {
+            highlights: (payload.highlights || []).slice(0, 120),
+            notes: (payload.notes || []).slice(0, 60)
+          });
+          const keys = Object.keys(map);
+          if (keys.length > 25) {
+            keys.sort((a, b) => (map[a].savedAt || 0) - (map[b].savedAt || 0)).slice(0, keys.length - 25).forEach(dk => delete map[dk]);
+          }
+          localStorage.setItem(STORAGE_KEYS.EXAM_DRAFTS, JSON.stringify(map));
+        } catch (lsErr) {}
       } catch (e) {}
     }, 350);
   }
-  function restoreExamDraftIfAny(test) {
+
+  function isDraftMeaningful(draft) {
+    if (!draft || typeof draft !== 'object') return false;
+    const DRAFT_MAX_AGE_MS = 7 * 24 * 3600 * 1000;
+    if (Date.now() - (draft.savedAt || 0) > DRAFT_MAX_AGE_MS) return false;
+    const hasAns = draft.answers && Object.values(draft.answers).some(v => String(v || '').trim().length > 0);
+    const hasHl = Array.isArray(draft.highlights) && draft.highlights.length > 0;
+    const hasNotes = Array.isArray(draft.notes) && draft.notes.length > 0;
+    const hasFlags = draft.flags && Object.values(draft.flags).some(Boolean);
+    return Boolean(hasAns || hasHl || hasNotes || hasFlags);
+  }
+
+  function applyLoadedExamDraft(draft) {
+    if (!draft) return;
+    state.answers = Object.assign({}, draft.answers || {});
+    state.flags = Object.assign({}, draft.flags || {});
+    state.highlights = Array.isArray(draft.highlights) ? draft.highlights.slice() : [];
+    state.notes = Array.isArray(draft.notes) ? draft.notes.slice() : [];
+    if (typeof draft.secondsLeft === 'number' && draft.secondsLeft > 0) state.secondsLeft = draft.secondsLeft;
+    if (typeof draft.elapsedSeconds === 'number' && draft.elapsedSeconds >= 0) state.elapsedSeconds = draft.elapsedSeconds;
+    if (draft.partSeconds && typeof draft.partSeconds === 'object') state.partSeconds = Object.assign({}, draft.partSeconds);
+    const maxPart = Math.max(0, ((state.activeTest && state.activeTest.parts) || []).length - 1);
+    state.activePartIdx = Math.max(0, Math.min(maxPart, draft.activePartIdx || 0));
+    if (draft.audioPos) state._pendingResumeAudioPos = draft.audioPos;
+    renderExamPart();
+    renderInsperaBottomNav();
+    renderNotesDrawer();
+    updateTimerDisplay();
+    showToast('Đã khôi phục bài làm dang dở (đáp án, highlight, ghi chú & thời gian)!', 'success');
+  }
+
+  function openResumeDraftModal(test, draft) {
+    const modal = document.getElementById('modal-resume-draft');
+    const summaryEl = document.getElementById('resume-draft-summary');
+    const restartBtn = document.getElementById('btn-draft-restart');
+    if (!modal) { applyLoadedExamDraft(draft); return; }
+    _pendingDraftForModal = { test, draft };
+    _draftRestartArmed = false;
+    if (restartBtn) restartBtn.textContent = 'Làm lại từ đầu';
+    const ansCnt = draft.answers ? Object.values(draft.answers).filter(v => String(v || '').trim().length > 0).length : 0;
+    const totalQ = (typeof getAllQuestions === 'function') ? getAllQuestions(test).length : 0;
+    const timeStr = (typeof draft.secondsLeft === 'number' && draft.secondsLeft > 0) ? formatTime(draft.secondsLeft) : '--:--';
+    const hlCnt = Array.isArray(draft.highlights) ? draft.highlights.length : 0;
+    if (summaryEl) {
+      summaryEl.textContent = `Đã lưu ${ansCnt}${totalQ ? '/' + totalQ : ''} câu trả lời${hlCnt ? ` · ${hlCnt} highlight` : ''} · còn ${timeStr}. Bạn muốn tiếp tục hay xóa bản nháp làm lại?`;
+    }
+    state.timerPaused = true;
+    modal.classList.remove('hidden');
+  }
+
+  document.getElementById('btn-draft-resume')?.addEventListener('click', () => {
+    const pending = _pendingDraftForModal;
+    _pendingDraftForModal = null;
+    _draftRestartArmed = false;
+    document.getElementById('modal-resume-draft')?.classList.add('hidden');
+    if (pending && pending.draft) applyLoadedExamDraft(pending.draft);
+    state.timerPaused = false;
+  });
+
+  document.getElementById('btn-draft-restart')?.addEventListener('click', () => {
+    const btn = document.getElementById('btn-draft-restart');
+    if (!_draftRestartArmed) {
+      _draftRestartArmed = true;
+      if (btn) btn.textContent = 'Bấm lần nữa để xóa bản nháp';
+      return;
+    }
+    const pending = _pendingDraftForModal;
+    _pendingDraftForModal = null;
+    _draftRestartArmed = false;
+    document.getElementById('modal-resume-draft')?.classList.add('hidden');
+    if (pending && pending.test) clearActiveExamDraft(pending.test);
+    state.timerPaused = false;
+    showToast('Đã xóa bản nháp cũ, bắt đầu làm mới.', 'info');
+  });
+
+  function promptResumeExamDraftIfAny(test) {
     try {
       const k = getExamDraftKey(test);
       if (!k) return false;
       const map = safeGet(STORAGE_KEYS.EXAM_DRAFTS, {}) || {};
-      const draft = map[k];
-      if (!draft || !draft.answers || typeof draft.answers !== 'object') return false;
-      if (Date.now() - (draft.savedAt || 0) > 86400000) {
-        delete map[k];
-        localStorage.setItem(STORAGE_KEYS.EXAM_DRAFTS, JSON.stringify(map));
-        return false;
+      const lsDraft = map[k] || null;
+      if (lsDraft && isDraftMeaningful(lsDraft)) {
+        setTimeout(() => {
+          if (state.activeTest && state.activeTest.id === test.id && !state.reviewMode) {
+            openResumeDraftModal(test, lsDraft);
+          }
+        }, 60);
+        return true;
       }
-      const hasVal = Object.values(draft.answers).some(v => String(v || '').trim().length > 0);
-      if (!hasVal) return false;
-      state.answers = Object.assign({}, draft.answers);
-      showToast('Đã khôi phục bài làm dang dở gần nhất!', 'info');
-      return true;
+      // Async fallback to IndexedDB drive_meta store
+      if (typeof loadDriveMetaFromIDB === 'function') {
+        loadDriveMetaFromIDB(`exam_draft::${k}`).then(idbDraft => {
+          if (idbDraft && isDraftMeaningful(idbDraft) && state.activeTest && state.activeTest.id === test.id && !state.reviewMode && !_pendingDraftForModal) {
+            openResumeDraftModal(test, idbDraft);
+          }
+        }).catch(() => {});
+      }
+      return false;
     } catch (e) {
       return false;
     }
   }
+
+  function restoreExamDraftIfAny(test) {
+    return promptResumeExamDraftIfAny(test);
+  }
+
   function clearActiveExamDraft(test) {
     try {
       clearTimeout(_examDraftTimer);
@@ -34352,6 +36268,9 @@ service cloud.firestore {
       if (k in map) {
         delete map[k];
         localStorage.setItem(STORAGE_KEYS.EXAM_DRAFTS, JSON.stringify(map));
+      }
+      if (typeof saveDriveMetaToIDB === 'function') {
+        saveDriveMetaToIDB(`exam_draft::${k}`, null).catch(() => {});
       }
     } catch (e) {}
   }
