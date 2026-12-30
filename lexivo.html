@@ -4523,7 +4523,7 @@
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn-ghost" id="shuffleBtn">Xáo trộn</button>
           <button type="button" class="btn-ghost manager-only" id="editCurrentCardBtn">Sửa thẻ</button>
-          <button type="button" class="btn-ghost manager-only" id="deleteCurrentCardBtn" style="color: #dc2626; border-color: #fca5a5;">Xóa thẻ</button>
+          <button type="button" class="btn-ghost" id="deleteCurrentCardBtn" style="color: #dc2626; border-color: #fca5a5;">Xóa thẻ</button>
           <button type="button" class="btn-ghost" id="resetSrsBtn">Đặt lại lịch SRS</button>
         </div>
 
@@ -4618,7 +4618,7 @@
           <button type="button" class="btn-mini" id="corpusAddWordBtn">+ Thêm từ</button>
           <button type="button" class="btn-mini neutral manager-only" id="corpusCsvBtn">CSV</button>
           <button type="button" class="btn-mini neutral" id="openSyncFromCorpusBtn" title="Đồng bộ Cloud & Sao lưu JSON">Đồng bộ</button>
-          <button type="button" class="btn-mini danger hidden manager-only" id="corpusDeleteDeckBtn" title="Xóa bộ thẻ đang lọc">Xóa bộ</button>
+          <button type="button" class="btn-mini danger hidden" id="corpusDeleteDeckBtn" title="Xóa bộ thẻ đang lọc">Xóa bộ</button>
         </div>
       </div>
 
@@ -6616,15 +6616,16 @@
       corpusDeckFilter.value = decks.includes(prevCorpusVal) ? prevCorpusVal : "ALL";
       corpusCountBadge.textContent = String(vocabCorpus.length);
 
-      const canDeleteStudyDeck = activeDeck !== "ALL" && decks.includes(activeDeck);
+      const canDeleteStudyDeck = typeof isDeckDeletableByCurrentUser === "function" ? isDeckDeletableByCurrentUser(activeDeck) : (activeDeck !== "ALL" && decks.includes(activeDeck));
       openDeleteDeckBtn.classList.toggle("hidden", !canDeleteStudyDeck);
-      const canDeleteCorpusDeck = corpusDeckFilter.value !== "ALL" && decks.includes(corpusDeckFilter.value);
+      const canDeleteCorpusDeck = typeof isDeckDeletableByCurrentUser === "function" ? isDeckDeletableByCurrentUser(corpusDeckFilter.value) : (corpusDeckFilter.value !== "ALL" && decks.includes(corpusDeckFilter.value));
       corpusDeleteDeckBtn.classList.toggle("hidden", !canDeleteCorpusDeck);
     }
 
     function renderCompactDeckList() {
       const selectedDeck = corpusDeckFilter.value || "ALL";
-      corpusDeleteDeckBtn.classList.toggle("hidden", selectedDeck === "ALL" || !decks.includes(selectedDeck));
+      const canDel = typeof isDeckDeletableByCurrentUser === "function" ? isDeckDeletableByCurrentUser(selectedDeck) : (selectedDeck !== "ALL" && decks.includes(selectedDeck));
+      corpusDeleteDeckBtn.classList.toggle("hidden", !canDel);
       const baseItems = getDeckItems(selectedDeck);
       const q = (corpusSearchInput.value || "").trim().toLowerCase();
 
@@ -6820,6 +6821,8 @@
       studySecondaryBarEl.classList.remove("hidden");
 
       const item = studyQueue[currentIndex];
+      const canDelCard = isLexivoTeacher() || Boolean(item && item._localOnly);
+      deleteCurrentCardBtn?.classList.toggle("hidden", !canDelCard);
 
       counterEl.textContent = `Còn ${studyQueue.length} thẻ cần ôn`;
       const denom = Math.max(1, sessionTotal);
@@ -10224,9 +10227,12 @@
     }
 
     function openDeleteWordModal(wordId) {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên không được xóa từ."); return; }
       const target = vocabCorpus.find((w) => w.id === wordId);
       if (!target) return;
+      if (typeof isStudentLocked === "function" && isStudentLocked() && !target._localOnly) {
+        showToast("Chế độ Học viên chỉ được xóa từ do bạn tự thêm.");
+        return;
+      }
       deletingWordId = wordId;
       deleteWordDesc.textContent = `Bạn có chắc muốn xóa từ "${target.word}" khỏi kho từ vựng không? Lịch ôn SRS của từ này cũng sẽ bị xóa.`;
       deleteWordModal.classList.remove("hidden");
@@ -10250,10 +10256,20 @@
       showToast(`Đã xóa từ "${target ? target.word : ""}" khỏi kho.`);
     }
 
+    function isDeckDeletableByCurrentUser(deckName) {
+      if (!deckName || deckName === "ALL" || !decks.includes(deckName)) return false;
+      if (!(typeof isStudentLocked === "function" && isStudentLocked())) return true;
+      const items = getDeckItems(deckName);
+      return items.length === 0 || items.every((w) => Boolean(w._localOnly));
+    }
+
     function openDeleteDeckModal(deckName) {
-      if (typeof isStudentLocked === "function" && isStudentLocked()) { showToast("Chế độ Học viên không được xóa bộ thẻ."); return; }
       const targetDeck = typeof deckName === "string" ? deckName : activeDeck;
       if (!targetDeck || targetDeck === "ALL" || !decks.includes(targetDeck)) return;
+      if (!isDeckDeletableByCurrentUser(targetDeck)) {
+        showToast("Chế độ Học viên chỉ được xóa bộ thẻ cá nhân (không có từ do giáo viên cấp).");
+        return;
+      }
       deletingDeckName = targetDeck;
       const count = getDeckItems(targetDeck).length;
       deleteDeckDesc.textContent = count > 0

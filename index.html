@@ -16,6 +16,19 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
+    html { scrollbar-gutter: stable; }
+    .mat-docx-page { position: relative; }
+    .mat-doc-watermark-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+      background-repeat: repeat;
+      background-size: 260px 180px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='130' y='98' text-anchor='middle' transform='rotate(-28 130 98)' font-family='system-ui,-apple-system,sans-serif' font-size='34' font-weight='800' letter-spacing='3' fill='rgba(15,23,42,0.075)'%3EIELvo%3C/text%3E%3C/svg%3E");
+    }
+
     :root {
       --exam-bg: #ffffff;
       --exam-surface: #f8fafc;
@@ -819,40 +832,22 @@
       animation: ielvoFlagBtnPop 240ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Staggered card entrance & hover lift for Library & Classroom cards */
+    /* Hover lift for Library & Classroom cards (no entrance jitter) */
     #test-list-grid .grid > div,
     #classroom-container .grid > div[data-open-class-detail] {
-      animation: ielvoCardIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 200ms ease;
     }
-    #test-list-grid .grid > div:nth-child(2) { animation-delay: 25ms; }
-    #test-list-grid .grid > div:nth-child(3) { animation-delay: 50ms; }
-    #test-list-grid .grid > div:nth-child(4) { animation-delay: 75ms; }
-    #test-list-grid .grid > div:nth-child(5) { animation-delay: 100ms; }
-    #test-list-grid .grid > div:nth-child(6) { animation-delay: 125ms; }
-    #test-list-grid .grid > div:nth-child(7) { animation-delay: 150ms; }
-    #test-list-grid .grid > div:nth-child(8) { animation-delay: 175ms; }
-    #test-list-grid .grid > div:nth-child(n+9) { animation-delay: 200ms; }
     #test-list-grid .grid > div:hover,
     #classroom-container .grid > div[data-open-class-detail]:hover {
       transform: translateY(-3px);
       box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.14);
     }
 
-    /* Smooth view, tab & finish screen switching */
-    #view-auth:not(.hidden),
-    #view-hub:not(.hidden),
-    #view-lobby:not(.hidden),
-    #view-results:not(.hidden),
-    #hub-tab-library:not(.hidden),
-    #hub-tab-classroom:not(.hidden),
-    #hub-tab-import:not(.hidden),
-    #hub-tab-history:not(.hidden),
-    #hub-tab-settings:not(.hidden),
+    /* Subtle fade only for secondary panels (no vertical jump on view/tab switches) */
     #import-preview-card:not(.hidden),
     #batch-import-report:not(.hidden),
     #exam-finish-screen:not(.hidden) {
-      animation: ielvoFadeUp 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: ielvoModalFade 160ms ease-out both;
     }
     .ielvo-pane-anim {
       animation: ielvoPaneSwap 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -2527,11 +2522,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     color: #ffffff;
   }
 
-  /* Hub tab fade-in */
-  #hub-tab-home:not(.hidden),
-  #hub-tab-materials:not(.hidden) {
-    animation: ielvoFadeUp 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+  /* Hub tabs stay steady without vertical jump */
 
   /* Auth cosmic input placeholders */
   #view-auth input::placeholder {
@@ -3639,11 +3630,7 @@ body:not(.role-manager) .td-corner-popover { display: none !important; }
     will-change: opacity, transform, filter;
   }
   #view-hub.ielvo-hub-entering {
-    animation: ielvoHubEnter 520ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
-    will-change: opacity, transform;
-  }
-  #view-hub.ielvo-hub-entering > main {
-    animation: ielvoAuthPanelIn 480ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+    animation: ielvoModalFade 160ms ease-out both !important;
   }
   #form-auth-login:not(.hidden),
   #form-auth-register:not(.hidden),
@@ -5117,9 +5104,12 @@ html.dark-theme #th-desk-banner,
               <span id="notif-unread-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-[#0b1026] text-[10px] font-extrabold flex items-center justify-center hidden">0</span>
             </button>
             <div id="notif-dropdown" class="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200 shadow-2xl z-50 overflow-hidden hidden text-slate-900">
-              <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Thông báo</span>
-                <button type="button" id="btn-notif-read-all" class="text-[11px] font-semibold text-blue-600 hover:underline">Đánh dấu đã đọc</button>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" id="btn-notif-read-all" class="text-[11px] font-semibold text-blue-600 hover:underline">Đánh dấu đã đọc</button>
+                  <button type="button" id="btn-notif-clear-all" class="text-[11px] font-semibold text-red-600 hover:underline">Xóa hết</button>
+                </div>
               </div>
               <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 custom-scroll"><div class="p-6 text-center text-xs text-slate-500">Chưa có thông báo nào.</div></div>
             </div>
@@ -5370,7 +5360,7 @@ html.dark-theme #th-desk-banner,
               <input type="file" id="file-input" class="hidden" multiple="" accept=".zip,.ielts,.json,.txt,.md,.docx,.pdf,.csv">
               <input type="file" id="folder-input" class="hidden" webkitdirectory="" directory="" multiple="">
               <p class="text-sm font-semibold text-slate-800">Chọn hoặc kéo thả tệp đề / gói .zip / cả thư mục (.zip, .ielts, .json, .txt, .md, .docx, .pdf)</p>
-              <p class="text-xs text-slate-500">Hỗ trợ đề chuẩn IELvo và gói IELTS-OPEN (kèm catalog.csv/json, tự ghép audio &amp; ảnh)</p>
+              <p class="text-xs text-slate-500">Hỗ trợ gói đề chuẩn IELvo (JSON/ZIP kèm catalog.csv/json, tự ghép audio &amp; ảnh)</p>
               <div class="pt-1 flex flex-wrap items-center justify-center gap-2">
                 <button type="button" id="btn-imp-pick-files" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chọn file / .zip</button>
                 <button type="button" id="btn-imp-pick-folder" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold transition">Chọn cả thư mục</button>
@@ -5818,9 +5808,9 @@ What are the drawbacks of mass tourism?"></textarea>
         </div>
 
         <div class="study-card rounded-2xl p-5 space-y-3">
-          <h2 class="text-base font-bold text-slate-900">Đồng bộ từ vựng với LexiIELTS</h2>
-          <p class="text-xs text-slate-600">Tra từ trên bài đọc hoặc transcript và bấm "Lưu vào LexiIELTS" sẽ ghi trực tiếp vào <code class="bg-slate-100 px-1 py-0.5 rounded">ielts_vocab_corpus_v1</code> mà không ảnh hưởng dữ liệu cũ.</p>
-          <div id="lexi-sync-stats" class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">Hiện có <strong>6</strong> từ vựng và <strong>3</strong> bộ thẻ trong bộ nhớ LexiIELTS trên trình duyệt này.</div>
+          <h2 class="text-base font-bold text-slate-900">Đồng bộ từ vựng với Lexivo</h2>
+          <p class="text-xs text-slate-600">Tra từ trên bài đọc hoặc transcript và bấm "Lưu vào Lexivo" sẽ ghi trực tiếp vào <code class="bg-slate-100 px-1 py-0.5 rounded">ielts_vocab_corpus_v1</code> mà không ảnh hưởng dữ liệu cũ.</p>
+          <div id="lexi-sync-stats" class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">Hiện có <strong>6</strong> từ vựng và <strong>3</strong> bộ thẻ trong bộ nhớ Lexivo trên trình duyệt này.</div>
         </div>
         </div>
       </section>
@@ -6202,7 +6192,7 @@ What are the drawbacks of mass tourism?"></textarea>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase text-blue-900">Chấm IELTS Writing AI (Task 1)</span>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gem</button>
+                    <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gemini</button>
                     <button type="button" id="btn-ai-grade-writing" data-grade-part="wt1" class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
                   </div>
                 </div>
@@ -6841,7 +6831,7 @@ Write ONE WORD ONLY for each answer.</div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
         <a id="dict-cambridge-link" href="#" target="_blank" rel="noopener" class="text-xs font-semibold text-blue-600 hover:underline">Mở trên Cambridge</a>
-        <button type="button" id="btn-dict-save-lexi" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Lưu vào bộ học LexiIELTS</button>
+        <button type="button" id="btn-dict-save-lexi" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Lưu vào bộ học Lexivo</button>
       </div>
     </div>
   </div>
@@ -6881,8 +6871,8 @@ Write ONE WORD ONLY for each answer.</div>
     <div class="bg-white rounded-2xl max-w-3xl w-full h-[82vh] max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3 shrink-0">
         <div>
-          <h3 class="text-sm sm:text-base font-bold">Sổ từ đã lưu (Đồng bộ LexiIELTS)</h3>
-          <p class="text-[11px] text-slate-300">Từ vựng tra từ bài Reading &amp; Listening Transcript được lưu chung với app từ vựng LexiIELTS</p>
+          <h3 class="text-sm sm:text-base font-bold">Sổ từ đã lưu (Đồng bộ Lexivo)</h3>
+          <p class="text-[11px] text-slate-300">Từ vựng tra từ bài Reading &amp; Listening Transcript được lưu chung với app từ vựng Lexivo</p>
         </div>
         <button type="button" id="btn-vb-close" class="text-slate-300 hover:text-white text-xl font-bold px-2">×</button>
       </div>
@@ -6890,12 +6880,13 @@ Write ONE WORD ONLY for each answer.</div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-semibold text-slate-600">Bộ học:</span>
           <select id="vb-deck-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800 max-w-[220px]"></select>
+          <button type="button" id="btn-vb-delete-deck" class="hidden px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 font-semibold shrink-0 cursor-pointer">Xóa bộ thẻ</button>
           <div class="flex items-center gap-1">
             <input type="text" id="vb-new-deck-input" placeholder="Tên bộ từ mới..." class="w-36 sm:w-44 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
             <button type="button" id="btn-vb-create-deck" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shrink-0">+ Tạo bộ</button>
           </div>
         </div>
-        <button type="button" id="btn-vb-export-csv" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Xuất CSV nhập LexiIELTS</button>
+        <button type="button" id="btn-vb-export-csv" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Xuất CSV nhập Lexivo</button>
       </div>
       <div id="vb-words-list" class="flex-1 overflow-y-auto p-4 space-y-2 text-xs custom-scroll"></div>
     </div>
@@ -6936,7 +6927,7 @@ Write ONE WORD ONLY for each answer.</div>
           <div class="space-y-1.5">
             <label for="cloud-fb-config-input" class="block font-bold text-slate-800">Firebase Config (dán JSON hoặc đoạn <code>firebaseConfig</code> từ Firebase Console)</label>
             <textarea id="cloud-fb-config-input" rows="5" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="{&quot;apiKey&quot;: &quot;...&quot;, &quot;authDomain&quot;: &quot;...&quot;, &quot;projectId&quot;: &quot;...&quot;, &quot;appId&quot;: &quot;...&quot;}"></textarea>
-            <p class="text-[11px] text-slate-500">Có thể dùng chung luôn dự án Firebase hiện tại của app từ vựng LexiIELTS (dữ liệu Mock Test lưu riêng trong collection <code>lexi_ielts_mock</code>).</p>
+            <p class="text-[11px] text-slate-500">Có thể dùng chung luôn dự án Firebase hiện tại của app từ vựng Lexivo (dữ liệu Mock Test lưu riêng trong collection <code>lexi_ielts_mock</code>).</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -7950,7 +7941,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
       </div><div class="mat-text-content" data-placeholder="Nhập ghi chú..." contenteditable="true" style="color: rgb(239, 68, 68); font-size: 18px;">adhdadad</div><div class="mat-text-resize-corner" title="Kéo để phóng to / thu nhỏ"></div><div class="mat-text-resize-right" title="Kéo để đổi chiều rộng"></div></div></div></div></div>
     </div>
     <div class="px-4 py-1.5 bg-slate-900 border-t border-slate-800 text-[11px] text-slate-400 flex items-center justify-between gap-2 shrink-0">
-      <span id="mat-viewer-wm-note" class="truncate">Bản quyền thuộc IELvo - Đang xem bởi: Nguyễn Minh Anh | hocvien1 | 23/12/2026 17:02</span>
+      <span id="mat-viewer-wm-note" class="truncate">Bản quyền thuộc IELvo</span>
       <span class="hidden sm:inline text-slate-500 shrink-0">Chế độ xem bảo mật</span>
     </div>
   </div>
@@ -10382,7 +10373,7 @@ In 2010, biomass was the highest at around 22%, followed by wind at 18% and sola
     el.innerHTML = `
       <div class="rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2.5 space-y-2">
         <div class="flex items-center justify-between gap-2 text-[11px]">
-          <span class="font-bold text-blue-900">Từ vựng LexiIELTS gợi ý (tập đưa vào bài)</span>
+          <span class="font-bold text-blue-900">Từ vựng Lexivo gợi ý (tập đưa vào bài)</span>
           <span class="px-2 py-0.5 rounded-full bg-white border border-blue-200 text-blue-800 font-bold">Đã dùng ${usedCount}/${words.length}</span>
         </div>
         <div class="flex flex-wrap gap-1.5">
@@ -12036,6 +12027,48 @@ ${numberedScript}`;
     return true;
   }
 
+  function deleteTestBook(bookName, onlyModule = null) {
+    const clean = String(bookName || '').trim();
+    if (!clean) return false;
+    const matches = (state.tests || []).filter(t => {
+      if (!t || t.fromFullTest) return false;
+      if (onlyModule && onlyModule !== 'all' && t.module !== onlyModule) return false;
+      const grp = (t.module === 'listening' || t.module === 'reading' || t.module === 'writing')
+        ? (t._customBook || extractCollectionName(t.source))
+        : 'IELTS Speaking';
+      return grp === clean;
+    });
+    if (!matches.length) return false;
+    openConfirm(
+      `Xóa bộ đề "${clean}"?`,
+      `Toàn bộ ${matches.length} đề thi trong bộ này sẽ bị xóa khỏi kho đề.`,
+      () => {
+        const delIds = new Set(matches.map(t => t.id));
+        const delBuiltins = safeGet(STORAGE_KEYS.DELETED_BUILTINS, []);
+        let builtinChanged = false;
+        matches.forEach(t => {
+          if (BUILTIN_TESTS.some(bt => bt.id === t.id)) {
+            if (!delBuiltins.includes(t.id)) { delBuiltins.push(t.id); builtinChanged = true; }
+          } else {
+            recordDeletedId(t.id);
+            if (typeof deleteTestFromOfflineIDB === 'function') deleteTestFromOfflineIDB(t.id);
+          }
+        });
+        if (builtinChanged) safeSet(STORAGE_KEYS.DELETED_BUILTINS, delBuiltins);
+        const custom = safeGet(STORAGE_KEYS.TESTS, []).filter(t => !delIds.has(t.id));
+        safeSet(STORAGE_KEYS.TESTS, custom);
+        if (state.libActiveBook === clean) state.libActiveBook = null;
+        if (state.libCollection === clean) state.libCollection = 'all';
+        if (typeof _teachExamState !== 'undefined' && _teachExamState && _teachExamState.activeBook === clean) _teachExamState.activeBook = null;
+        reloadStateTests();
+        renderLibrary(true);
+        if (typeof renderTeachExams === 'function' && !document.getElementById('teach-exams')?.classList.contains('hidden')) renderTeachExams();
+        showToast(`Đã xóa bộ đề "${clean}" (${matches.length} đề).`, 'info');
+      }
+    );
+    return true;
+  }
+
   function renameTestItem(testId, newTitle, partIdx = null) {
     const cleanNew = String(newTitle || '').trim();
     if (!testId || !cleanNew) return false;
@@ -12115,6 +12148,30 @@ ${numberedScript}`;
     if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
     if (typeof renderTeachMaterials === 'function' && !document.getElementById('teach-materials')?.classList.contains('hidden')) renderTeachMaterials();
     showToast(`Đã đổi tên bộ tài liệu thành "${cleanNew}"`, 'success');
+    return true;
+  }
+
+  function deleteMaterialSet(setName) {
+    const clean = String(setName || '').trim();
+    if (!clean) return false;
+    const list = getMaterials();
+    const targets = list.filter(m => getMatSetName(m) === clean);
+    if (!targets.length) return false;
+    openConfirm(
+      `Xóa bộ tài liệu "${clean}"?`,
+      `Toàn bộ ${targets.length} tài liệu trong bộ này sẽ bị xóa khỏi hệ thống.`,
+      () => {
+        const delIds = new Set(targets.map(m => m.id));
+        targets.forEach(m => { if (m.id) recordDeletedId(m.id); });
+        const next = list.filter(m => !delIds.has(m.id));
+        saveMaterials(next);
+        if (_matActiveSet === clean) _matActiveSet = null;
+        if (typeof _tmState !== 'undefined' && _tmState && _tmState.activeSet === clean) _tmState.activeSet = null;
+        if (typeof renderMaterials === 'function' && state.hubTab === 'materials') renderMaterials();
+        if (typeof renderTeachMaterials === 'function' && !document.getElementById('teach-materials')?.classList.contains('hidden')) renderTeachMaterials();
+        showToast(`Đã xóa bộ tài liệu "${clean}" (${targets.length} tài liệu).`, 'info');
+      }
+    );
     return true;
   }
 
@@ -12301,28 +12358,16 @@ ${numberedScript}`;
       }
     }
 
+    let _lastRevealedPanel = null;
     function tabReveal(panelEl) {
-      if (!panelEl || !canAnimate()) return;
+      if (!panelEl || panelEl === _lastRevealedPanel || !canAnimate()) return;
+      _lastRevealedPanel = panelEl;
       try {
-        const { animate, stagger } = window.anime;
-        animate(panelEl, {
-          y: [10, 0],
-          opacity: [0, 1],
-          duration: 260,
-          ease: 'outExpo'
+        window.anime.animate(panelEl, {
+          opacity: [0.92, 1],
+          duration: 140,
+          ease: 'outQuad'
         });
-        const cards = Array.from(panelEl.querySelectorAll('.study-card, .hub-card'))
-          .filter(c => c.offsetParent !== null)
-          .slice(0, 10);
-        if (cards.length > 0) {
-          animate(cards, {
-            y: [12, 0],
-            opacity: [0, 1],
-            delay: stagger(30),
-            duration: 320,
-            ease: 'outQuart'
-          });
-        }
       } catch (e) {}
     }
 
@@ -12476,24 +12521,14 @@ ${numberedScript}`;
     function animateHomeHero(wrapEl) {
       if (!wrapEl || !canAnimate()) return;
       try {
-        const { animate, stagger } = window.anime;
-        const heroCards = Array.from(wrapEl.querySelectorAll('.cosmic-glass, .home-skill-tile')).slice(0, 12);
-        if (heroCards.length > 0) {
-          animate(heroCards, {
-            y: [14, 0],
-            opacity: [0, 1],
-            delay: stagger(38),
-            duration: 360,
-            ease: 'outQuart'
-          });
-        }
+        const { animate } = window.anime;
         wrapEl.querySelectorAll('[data-kpi-count]').forEach(el => {
           const target = parseInt(el.dataset.kpiCount, 10);
           if (!Number.isFinite(target) || target <= 0) return;
           const counter = { val: 0 };
           animate(counter, {
             val: target,
-            duration: 650,
+            duration: 500,
             ease: 'outExpo',
             onUpdate: () => { el.textContent = String(Math.round(counter.val)); },
             onComplete: () => { el.textContent = String(target); }
@@ -12502,43 +12537,20 @@ ${numberedScript}`;
       } catch (e) {}
     }
 
-    function animateLibraryGrid(gridEl) {
-      if (!gridEl || !canAnimate()) return;
-      try {
-        const { animate, stagger } = window.anime;
-        const cards = Array.from(gridEl.querySelectorAll('.grid > div')).slice(0, 12);
-        if (!cards.length) return;
-        cards.forEach(c => { c.style.animation = 'none'; });
-        animate(cards, {
-          y: [12, 0],
-          opacity: [0, 1],
-          delay: stagger(28),
-          duration: 300,
-          ease: 'outQuart'
-        });
-      } catch (e) {}
+    function animateLibraryGrid() {
+      // Disabled entrance stagger to prevent flash/jitter on tab switches and re-renders.
     }
 
     function animateHistoryOverview() {
       if (!canAnimate()) return;
       try {
-        const { animate, stagger } = window.anime;
-        const kpis = Array.from(document.querySelectorAll('#history-overview-cards > div'));
-        if (kpis.length > 0) {
-          animate(kpis, {
-            y: [10, 0],
-            opacity: [0, 1],
-            delay: stagger(35),
-            duration: 320,
-            ease: 'outQuart'
-          });
-        }
+        const { animate } = window.anime;
         const bars = Array.from(document.querySelectorAll('#history-weakness-radar [data-weak-bar]'));
         bars.forEach(bar => {
           const pct = Math.max(0, Math.min(100, parseFloat(bar.dataset.weakBar) || 0));
           animate(bar, {
             width: ['0%', `${pct}%`],
-            duration: 550,
+            duration: 450,
             ease: 'outQuart'
           });
         });
@@ -12546,63 +12558,25 @@ ${numberedScript}`;
     }
 
     function animateAuthEntrance() {
-      const authEl = document.getElementById('view-auth');
-      if (!authEl || authEl.classList.contains('hidden') || !canAnimate(true)) return;
-      try {
-        const { animate, stagger } = window.anime;
-        const nodes = Array.from(authEl.querySelectorAll('h1, .cosmic-glass')).slice(0, 6);
-        if (nodes.length > 0) {
-          animate(nodes, {
-            y: [16, 0],
-            opacity: [0, 1],
-            delay: stagger(65),
-            duration: 460,
-            ease: 'outQuart'
-          });
-        }
-      } catch (e) {}
+      // Keep auth screen steady on load (no opacity-0 / translateY flash).
     }
 
-    function animateSectionCards(containerEl, selector = '.rounded-xl, .study-card') {
-      if (!containerEl || !canAnimate()) return;
-      try {
-        const { animate, stagger } = window.anime;
-        const nodes = Array.from(containerEl.querySelectorAll(selector))
-          .filter(el => el.offsetParent !== null && !el.parentElement?.closest(selector))
-          .slice(0, 12);
-        if (!nodes.length) return;
-        animate(nodes, {
-          y: [10, 0],
-          opacity: [0, 1],
-          delay: stagger(30),
-          duration: 300,
-          ease: 'outQuart'
-        });
-      } catch (e) {}
+    function animateSectionCards() {
+      // Disabled entrance stagger to prevent flash/jitter on Classroom/Materials re-renders.
     }
 
     function animateTeachHome() {
       const root = document.getElementById('teach-home');
       if (!root || root.classList.contains('hidden') || !canAnimate()) return;
       try {
-        const { animate, stagger } = window.anime;
-        const nodes = Array.from(root.querySelectorAll('.th-hero-metric, .th-studio-card, .th-tool-tile, #th-desk-banner')).slice(0, 14);
-        if (nodes.length > 0) {
-          animate(nodes, {
-            y: [14, 0],
-            opacity: [0, 1],
-            delay: stagger(35),
-            duration: 360,
-            ease: 'outQuart'
-          });
-        }
+        const { animate } = window.anime;
         root.querySelectorAll('[data-kpi-count]').forEach(el => {
           const target = parseInt(el.dataset.kpiCount, 10);
           if (!Number.isFinite(target) || target <= 0) return;
           const counter = { val: 0 };
           animate(counter, {
             val: target,
-            duration: 620,
+            duration: 480,
             ease: 'outExpo',
             onUpdate: () => { el.textContent = String(Math.round(counter.val)); },
             onComplete: () => { el.textContent = String(target); }
@@ -13655,10 +13629,25 @@ ${numberedScript}`;
     window.IelvoMotion?.animateHomeHero(wrap);
   }
 
+  const _scrollPosMemo = Object.create(null);
+  function saveScrollPos(key) {
+    if (!key) return;
+    _scrollPosMemo[key] = window.scrollY || document.documentElement.scrollTop || 0;
+  }
+  function restoreScrollPos(key, fallbackTop = null) {
+    const y = (key && Number.isFinite(_scrollPosMemo[key])) ? _scrollPosMemo[key] : fallbackTop;
+    if (y === null || y === undefined) return;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'auto' }));
+  }
+
   function switchHubTab(tabName) {
     if ((tabName === 'import' || tabName === 'settings') && state.currentUser && state.currentUser.role !== 'manager') {
       showToast('Chỉ tài khoản Manager mới có quyền truy cập mục này.', 'info');
       tabName = 'home';
+    }
+    const hubVisible = !document.getElementById('view-hub')?.classList.contains('hidden');
+    if (hubVisible && state.hubTab && state.hubTab !== tabName) {
+      saveScrollPos('hub:' + state.hubTab);
     }
     state.hubTab = tabName;
     let activeTabBtn = null;
@@ -13675,7 +13664,6 @@ ${numberedScript}`;
     if (tabName === 'home') renderHomepage();
     if (tabName === 'library') {
       renderLibrary(false);
-      window.IelvoMotion?.animateLibraryGrid(document.getElementById('test-list-grid'));
     }
     if (tabName === 'classroom') renderClassroom();
     if (tabName === 'materials') renderMaterials();
@@ -13685,6 +13673,7 @@ ${numberedScript}`;
       syncUiThemeButtons();
     }
     window.IelvoMotion?.tabReveal(document.getElementById(`hub-tab-${tabName}`));
+    if (hubVisible) restoreScrollPos('hub:' + tabName);
   }
 
   function getWritingDisplayTitle(test) {
@@ -14381,7 +14370,7 @@ ${numberedScript}`;
             const spTopic = inferSpeakingPartTopic(p, t.topic) || 'General';
             if (state.libPart !== 'all' && state.libPart !== pNum) return;
             if (state.libTopic !== 'all' && state.libTopic !== spTopic) return;
-            const preview = p.cueCard ? p.cueCard : (p.questionsText || []).slice(0, 3).join(' | ');
+            const preview = p.cueCard ? p.cueCard : (p.questionsText || []).map((qt, qi) => `${qi + 1}. ${qt}`).join('\n');
             const hay = `part ${pNum} ${spTopic} ${t.source || ''} ${preview}`.toLowerCase();
             if (q && !hay.includes(q)) return;
             units.push({
@@ -14394,6 +14383,7 @@ ${numberedScript}`;
               source: t.source || '',
               headline: p._customTitle ? String(p._customTitle).trim() : `Topic: ${spTopic}`,
               preview,
+              fullPreview: true,
               topic: '',
               tags: [],
               btnLabel: `Luyện Part ${pNum}`,
@@ -14650,7 +14640,10 @@ ${numberedScript}`;
               <span class="text-slate-400 font-normal">/</span>
               <span ${isMgr ? `data-rename-book="${escapeHtml(effectiveActiveBook)}" title="Nhấp đúp để đổi tên bộ đề"` : ''} class="text-slate-900 ${isMgr ? 'cursor-text hover:underline decoration-dotted' : ''}">${escapeHtml(effectiveActiveBook)}</span>
             </div>
-            <span class="text-xs font-medium text-slate-500">${shownTests.length} đề</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-slate-500">${shownTests.length} đề</span>
+              <button type="button" data-delete-book="${escapeHtml(effectiveActiveBook)}" class="manager-only px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold cursor-pointer">Xóa bộ đề</button>
+            </div>
           </div>
           ${pillLabels.length > 1 ? `
             <div class="flex flex-wrap items-center gap-2">
@@ -14674,6 +14667,13 @@ ${numberedScript}`;
           if (sel) sel.value = 'all';
         }
         renderLibrary(false);
+        restoreScrollPos('hub:library:books');
+      });
+      container.querySelectorAll('[data-delete-book]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          deleteTestBook(btn.dataset.deleteBook, state.moduleFilter !== 'all' ? state.moduleFilter : null);
+        });
       });
       container.querySelectorAll('[data-book-test-pill]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -14729,20 +14729,28 @@ ${numberedScript}`;
               </div>
               <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
                 <button type="button" data-open-book="${escapeHtml(grpName)}" class="flex-1 px-3 py-2 rounded-xl btn-cobalt text-xs font-bold transition">Mở bộ đề →</button>
+                <button type="button" data-delete-book="${escapeHtml(grpName)}" class="manager-only px-2.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa bộ</button>
               </div>
             </div>
           `;
         }).join('')}
       </div>
     `;
+    container.querySelectorAll('[data-delete-book]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        deleteTestBook(btn.dataset.deleteBook, state.moduleFilter !== 'all' ? state.moduleFilter : null);
+      });
+    });
     let _bookOpenTimer = null;
     container.querySelectorAll('[data-open-book]').forEach(el => {
       el.addEventListener('click', (e) => {
-        if (e.target && (e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
+        if (e.target && (e.target.closest('[data-delete-book]') || e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
         e.stopPropagation();
         const bName = el.dataset.openBook;
         if (el.tagName === 'BUTTON') {
           if (_bookOpenTimer) { clearTimeout(_bookOpenTimer); _bookOpenTimer = null; }
+          saveScrollPos('hub:library:books');
           state.libActiveBook = bName;
           state.libBookTestFilter = 'all';
           renderLibrary(false);
@@ -14752,12 +14760,14 @@ ${numberedScript}`;
           if (_bookOpenTimer) clearTimeout(_bookOpenTimer);
           _bookOpenTimer = setTimeout(() => {
             _bookOpenTimer = null;
+            saveScrollPos('hub:library:books');
             state.libActiveBook = bName;
             state.libBookTestFilter = 'all';
             renderLibrary(false);
           }, 230);
           return;
         }
+        saveScrollPos('hub:library:books');
         state.libActiveBook = bName;
         state.libBookTestFilter = 'all';
         renderLibrary(false);
@@ -15117,7 +15127,7 @@ ${numberedScript}`;
     const box = document.getElementById('lexi-sync-stats');
     const corpus = safeGet(STORAGE_KEYS.LEXI_CORPUS, []);
     const decks = safeGet(STORAGE_KEYS.LEXI_DECKS, []);
-    box.innerHTML = `Hiện có <strong>${Array.isArray(corpus) ? corpus.length : 0}</strong> từ vựng và <strong>${Array.isArray(decks) ? decks.length : 0}</strong> bộ thẻ trong bộ nhớ LexiIELTS trên trình duyệt này.`;
+    box.innerHTML = `Hiện có <strong>${Array.isArray(corpus) ? corpus.length : 0}</strong> từ vựng và <strong>${Array.isArray(decks) ? decks.length : 0}</strong> bộ thẻ trong bộ nhớ Lexivo trên trình duyệt này.`;
   }
 
   // =========================================================================
@@ -15125,6 +15135,10 @@ ${numberedScript}`;
   // =========================================================================
   function openFullTestLobby(resetSession = true, fullTestId = null) {
     if (typeof clearAllTeachExamAnnots === 'function') clearAllTeachExamAnnots();
+    if (!document.getElementById('view-hub')?.classList.contains('hidden') && typeof saveScrollPos === 'function') {
+      state._returnHubTab = state.hubTab || 'library';
+      saveScrollPos('hub:' + state._returnHubTab);
+    }
     if (fullTestId) state.activeFullTestId = fullTestId;
     if (resetSession) {
       state.fullTestMode = true;
@@ -15457,6 +15471,15 @@ ${numberedScript}`;
     const firstQ = getAllQuestions(test)[0];
     state.activeQuestionId = firstQ ? firstQ.id : null;
 
+    const _hubVis = !document.getElementById('view-hub')?.classList.contains('hidden');
+    const _teachVis = !document.getElementById('view-teach')?.classList.contains('hidden');
+    if (_hubVis && typeof saveScrollPos === 'function') {
+      state._returnHubTab = state.hubTab || 'library';
+      saveScrollPos('hub:' + state._returnHubTab);
+    } else if (_teachVis && typeof saveScrollPos === 'function') {
+      saveScrollPos('teach:exams');
+    }
+
     document.getElementById('view-hub').classList.add('hidden');
     document.getElementById('view-lobby').classList.add('hidden');
     document.getElementById('view-results').classList.add('hidden');
@@ -15492,6 +15515,8 @@ ${numberedScript}`;
       if (test.module === 'listening') {
         // Show pre-start gate; do NOT start timer or audio until student clicks Play
         state.listeningGateActive = true;
+        state._listeningAudioEndedOnce = false;
+        state.listeningTargetTotalSec = 0;
         document.getElementById('exam-timer-display').textContent = formatTime(state.secondsLeft);
         const msgEl = document.getElementById('lis-gate-message');
         if (msgEl) {
@@ -15500,6 +15525,14 @@ ${numberedScript}`;
             : 'You will be listening to an audio clip in Practice Mode. You can pause, seek, and adjust playback speed while answering the questions.';
         }
         if (lisGate) lisGate.classList.remove('hidden');
+        if (typeof getTestListeningPlaylist === 'function') {
+          const pl = getTestListeningPlaylist(test);
+          if (pl.length && typeof preloadAudioPlaylistDurations === 'function') {
+            state.audioPlaylist = pl;
+            state.audioUsingFile = true;
+            preloadAudioPlaylistDurations(pl);
+          }
+        }
         if (typeof prefetchListeningTestAudio === 'function') prefetchListeningTestAudio(test, 0);
       } else {
         startTimer();
@@ -16038,11 +16071,12 @@ ${numberedScript}`;
           ${state.reviewMode ? `
             <div class="space-y-3 pt-2 border-t border-slate-200">
               ${part.guide ? `<div class="p-3.5 rounded bg-emerald-50 border border-emerald-200 text-slate-900 text-xs space-y-1"><div class="font-bold uppercase text-emerald-800">Gợi ý dàn ý</div><p class="leading-relaxed">${escapeHtml(part.guide)}</p></div>` : ''}
+              ${canCurrentUserUseAiGrading() ? `
               <div class="p-4 rounded-lg border border-blue-200 bg-blue-50/60 text-slate-900 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase text-blue-900">Chấm IELTS Writing AI (${taskLabel})</span>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gem</button>
+                    <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gemini</button>
                     <button type="button" id="btn-ai-grade-writing" data-grade-part="${part.id}" class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
                   </div>
                 </div>
@@ -16052,6 +16086,7 @@ ${numberedScript}`;
                 </div>
                 <div id="writing-ai-report" class="text-xs space-y-2.5"></div>
               </div>
+              ` : ''}
             </div>
           ` : ''}
         </div>
@@ -18239,7 +18274,7 @@ ${numberedScript}`;
       out.push({
         id: String(item.id ?? item.testId ?? item.test_id ?? '').trim() || `imp-${rawSkill}-${computeContentHash(hashParts)}`,
         title,
-        source: item.subtitle || (item.metadata && item.metadata.collection) || 'IELTS-OPEN Pack',
+        source: item.subtitle || (item.metadata && item.metadata.collection) || 'IELvo Pack',
         module: rawSkill,
         durationMinutes,
         contentHash: item.contentHash || computeContentHash(hashParts),
@@ -18999,7 +19034,7 @@ ${numberedScript}`;
           <div class="font-bold text-slate-900">${escapeHtml(p.label)} - ${countWords(state.answers[p.id] || '')} từ</div>
           <div class="text-slate-600">${escapeHtml(p.guide || '')}</div>
         </div>
-      `).join('') + (record.module === 'writing'
+      `).join('') + (record.module === 'writing' && canCurrentUserUseAiGrading()
         ? `<div class="pt-2 flex flex-wrap items-center gap-2"><button type="button" id="btn-modal-ai-grade" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI ngay</button><span class="text-[11px] text-slate-500">Chấm theo Band Descriptors (tư duy giám khảo)</span></div>`
         : '');
       document.getElementById('btn-modal-ai-grade')?.addEventListener('click', async () => {
@@ -19162,6 +19197,7 @@ ${numberedScript}`;
           ${(test?.parts || []).map(p => {
             const isT2 = p.taskNum === 2 || p.id === 'wt2' || /\b2\b/.test(p.label || '') || (p.minWords && p.minWords >= 200);
             const wc = countWords(state.answers[p.id] || '');
+            const allowAi = canCurrentUserUseAiGrading();
             const isMgrWr = Boolean(state.currentUser && state.currentUser.role === 'manager');
             const wrQuotaPill = isMgrWr
               ? '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">Không giới hạn (GV)</span>'
@@ -19173,10 +19209,12 @@ ${numberedScript}`;
                     <div class="font-bold text-slate-900 text-sm">${isT2 ? 'Writing Task 2' : 'Writing Task 1'} (${wc} từ)</div>
                     <div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(p.instructions || '')}</div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    ${wrQuotaPill}
-                    <button type="button" data-res-grade-wr="${p.id}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI</button>
-                  </div>
+                  ${allowAi ? `
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${wrQuotaPill}
+                      <button type="button" data-res-grade-wr="${p.id}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI</button>
+                    </div>
+                  ` : ''}
                 </div>
                 <div id="res-wr-ai-${p.id}" class="text-xs space-y-2.5"></div>
               </div>
@@ -19187,6 +19225,7 @@ ${numberedScript}`;
     } else if (record.module === 'speaking') {
       const spSlots = getSpeakingSlotsForTest(test, record);
       const answeredCnt = spSlots.filter(s => Boolean(state.speakingRecordings[s.recKey])).length;
+      const allowAi = canCurrentUserUseAiGrading();
       const overallQuota = getSpeakingAiQuotaStatus(record.testId || (test && test.id), 'overall');
       const overallQuotaPill = overallQuota.isManager
         ? '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">Không giới hạn (GV)</span>'
@@ -19206,22 +19245,24 @@ ${numberedScript}`;
             <div class="text-3xl font-extrabold text-slate-900 mt-1">${formatTime(record.elapsedSeconds)}</div>
           </div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Chấm tổng thể Speaking (4 tiêu chí IELTS)</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">Nếu nộp giữa chừng, AI chỉ chấm các câu đã ghi âm/ghi chú. Trả lời lại từng câu không giới hạn; chấm AI giới hạn 2 lần/tuần cho mỗi câu (Học viên).</div>
+        ${allowAi ? `
+          <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Chấm tổng thể Speaking (4 tiêu chí IELTS)</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Nếu nộp giữa chừng, AI chỉ chấm các câu đã ghi âm/ghi chú. Trả lời lại từng câu không giới hạn; chấm AI giới hạn 2 lần/tuần cho mỗi câu (Học viên).</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${overallQuotaPill}
+                <button type="button" id="btn-res-grade-speaking" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">Chấm tổng thể bằng AI</button>
+              </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              ${overallQuotaPill}
-              <button type="button" id="btn-res-grade-speaking" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer">Chấm tổng thể bằng AI</button>
-            </div>
+            <div id="res-sp-ai-report" class="text-xs space-y-2.5"></div>
           </div>
-          <div id="res-sp-ai-report" class="text-xs space-y-2.5"></div>
-        </div>
+        ` : ''}
         <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">Từng câu hỏi: Trả lời lại &amp; Chấm AI lẻ (4 tiêu chí)</div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-700">${allowAi ? 'Từng câu hỏi: Trả lời lại &amp; Chấm AI lẻ (4 tiêu chí)' : 'Từng câu hỏi: Nghe lại &amp; Trả lời lại'}</div>
             <span class="text-[11px] text-slate-500">Ghi âm lại không giới hạn</span>
           </div>
           <div class="space-y-3">
@@ -19410,6 +19451,14 @@ ${numberedScript}`;
     return `${uid}::${testId || 'unknown'}::${slotKey || 'overall'}`;
   }
 
+  function canCurrentUserUseAiGrading() {
+    const u = state.currentUser;
+    if (!u) return false;
+    if (u.role === 'manager') return true;
+    const live = (state.users || []).find(x => x && (x.id === u.id || (u.username && (x.username || '').toLowerCase() === (u.username || '').toLowerCase()))) || u;
+    return live.allowAiGrading === true;
+  }
+
   function getSpeakingAiQuotaStatus(testId, slotKey) {
     const isManager = Boolean(state.currentUser && state.currentUser.role === 'manager');
     const map = safeGet(SP_AI_QUOTA_KEY, {}) || {};
@@ -19590,9 +19639,9 @@ ${numberedScript}`;
             <div class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(slot.questionText || '')}</div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            ${quotaBadge}
+            ${canCurrentUserUseAiGrading() ? quotaBadge : ''}
             <button type="button" data-res-rerecord-sp="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg ${isRecThis ? 'bg-red-600 text-white' : 'bg-slate-900 hover:bg-blue-700 text-white'} text-[11px] font-bold transition cursor-pointer">${isRecThis ? 'Dừng & Lưu' : (r ? 'Trả lời lại' : 'Trả lời ngay')}</button>
-            <button type="button" data-res-grade-sp-q="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer">Chấm AI câu này</button>
+            ${canCurrentUserUseAiGrading() ? `<button type="button" data-res-grade-sp-q="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold transition cursor-pointer">Chấm AI câu này</button>` : ''}
             ${r ? `<button type="button" data-res-transcribe-sp="${escapeHtml(k)}" class="manager-only px-2.5 py-1.5 rounded-lg border border-blue-300 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold cursor-pointer">Transcribe AI</button>` : ''}
             ${r ? `<button type="button" data-res-dl-sp="${escapeHtml(k)}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold cursor-pointer">Lưu file</button>` : ''}
           </div>
@@ -19726,6 +19775,12 @@ ${numberedScript}`;
     const quota = getSpeakingAiQuotaStatus(tid, recKey);
     const reportEl = document.getElementById(`res-sp-q-ai-${recKey}`);
     if (!reportEl) return;
+    if (typeof canCurrentUserUseAiGrading === 'function' && !canCurrentUserUseAiGrading()) {
+      const denyMsg = 'Tính năng chấm bài bằng AI chưa được giáo viên cấp quyền cho tài khoản của bạn.';
+      showToast(denyMsg, 'info');
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(denyMsg)}</div>`;
+      return;
+    }
     if (!quota.canGrade) {
       const msg = `Bạn đã dùng hết ${quota.max} lượt chấm AI cho câu này trong tuần. Lượt mới mở lại từ ngày ${quota.nextResetDateStr}. Bạn vẫn có thể trả lời lại không giới hạn.`;
       showToast(msg, 'info');
@@ -19835,6 +19890,12 @@ ${numberedScript}`;
     const tid = (rec && rec.testId) || (state.activeTest && state.activeTest.id) || 'unknown';
     const reportEl = document.getElementById('res-sp-ai-report');
     if (!reportEl) return;
+    if (typeof canCurrentUserUseAiGrading === 'function' && !canCurrentUserUseAiGrading()) {
+      const denyMsg = 'Tính năng chấm bài bằng AI chưa được giáo viên cấp quyền cho tài khoản của bạn.';
+      showToast(denyMsg, 'info');
+      reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(denyMsg)}</div>`;
+      return;
+    }
     const quota = getSpeakingAiQuotaStatus(tid, 'overall');
     if (!quota.canGrade) {
       const msg = `Bạn đã dùng hết ${quota.max} lượt chấm tổng thể Speaking trong tuần. Lượt mới mở lại từ ngày ${quota.nextResetDateStr}.`;
@@ -19989,8 +20050,31 @@ ${numberedScript}`;
     if (dotEl) dotEl.classList.toggle('hidden', !isPlaying);
   }
 
+  function syncListeningCountdownToAudioDuration() {
+    if (!state.activeTest || state.activeTest.module !== 'listening' || state.reviewMode || state._listeningAudioEndedOnce) return;
+    let totalAudioSec = 0;
+    if (state.audioUsingFile && Array.isArray(state.audioPlaylist) && state.audioPlaylist.length) {
+      const durs = Array.isArray(state.audioPlaylistDurations) ? state.audioPlaylistDurations : [];
+      if (state.audioPlaylist.length === 1) {
+        const v = getPlaylistVirtualTimeInfo();
+        totalAudioSec = v.total > 0 ? v.total : Number(durs[0] || 0);
+      } else {
+        const allKnown = durs.length === state.audioPlaylist.length && durs.every(d => Number.isFinite(d) && d > 0);
+        if (allKnown) totalAudioSec = durs.reduce((a, b) => a + b, 0);
+      }
+    } else if (!state.audioUsingFile && Array.isArray(state.audioQueue) && state.audioQueue.length) {
+      totalAudioSec = estimateListeningTtsTimeline().totalSec;
+    }
+    if (Number.isFinite(totalAudioSec) && totalAudioSec > 0) {
+      const targetTotalSec = Math.ceil(totalAudioSec) + 120;
+      state.listeningTargetTotalSec = targetTotalSec;
+      state.secondsLeft = Math.max(0, targetTotalSec - (state.elapsedSeconds || 0));
+      if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
+    }
+  }
+
   function preloadAudioPlaylistDurations(playlist) {
-    if (!Array.isArray(playlist) || playlist.length <= 1) return;
+    if (!Array.isArray(playlist) || !playlist.length) return;
     state.audioPlaylistDurations = playlist.map(() => 0);
     playlist.forEach((track, i) => {
       resolveAudioSourceDetailed(track.url).then(info => {
@@ -20005,6 +20089,7 @@ ${numberedScript}`;
           if (isFinite(probe.duration) && probe.duration > 0 && state.audioPlaylist === playlist) {
             state.audioPlaylistDurations[i] = probe.duration;
             syncAudioTimelineUI();
+            syncListeningCountdownToAudioDuration();
           }
         }, { once: true });
         probe.src = firstCand;
@@ -20017,7 +20102,8 @@ ${numberedScript}`;
     const audioEl = document.getElementById('custom-audio-el');
     if (!playlist.length || !audioEl) return { cur: 0, total: 0, pct: 0, multi: false };
     if (playlist.length === 1) {
-      const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 0;
+      const cachedDur = Number((state.audioPlaylistDurations && state.audioPlaylistDurations[0]) || 0);
+      const dur = isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : (isFinite(cachedDur) && cachedDur > 0 ? cachedDur : 0);
       const cur = Math.max(0, audioEl.currentTime || 0);
       return { cur, total: dur, pct: dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0, multi: false };
     }
@@ -20060,6 +20146,7 @@ ${numberedScript}`;
         if (firstForPart >= 0) state.audioCurrentStepIdx = firstForPart;
       }
       state.audioQueueActive = true;
+      syncListeningCountdownToAudioDuration();
       if (autoPlay && 'speechSynthesis' in window) {
         state.audioPaused = false;
         if (statusEl) statusEl.textContent = 'Giọng đọc AI (chưa có MP3 Cloud)';
@@ -20135,6 +20222,7 @@ ${numberedScript}`;
           audioEl.currentTime = Math.min(Math.max(0, audioEl.duration - 0.05), seekOffsetSec);
         }
         if (!wantAutoPlay && statusEl) statusEl.textContent = `Sẵn sàng phát${multiLabel}`;
+        if (typeof syncListeningCountdownToAudioDuration === 'function') syncListeningCountdownToAudioDuration();
         syncAudioTimelineUI();
       };
       audioEl.onplay = () => {
@@ -20178,6 +20266,10 @@ ${numberedScript}`;
           playListeningPlaylistAt(state.audioPlaylistIdx + 1);
         } else {
           state.audioLoadingHoldTimer = false;
+          if (!state.reviewMode && state.activeTest && state.activeTest.module === 'listening' && !state._listeningAudioEndedOnce) {
+            state._listeningAudioEndedOnce = true;
+            state.secondsLeft = 120;
+          }
           if (typeof updateTimerDisplay === 'function') updateTimerDisplay();
           state.audioPaused = false;
           if (statusEl) statusEl.textContent = 'Hết audio - 2 phút kiểm tra bài';
@@ -22085,6 +22177,7 @@ ${numberedScript}`;
         decks.map(d => `<option value="${escapeHtml(d)}" ${d === prevVal ? 'selected' : ''}>${escapeHtml(d)} (${counts[d] || 0} từ)</option>`).join('');
     }
     const activeDeck = sel ? sel.value : 'all';
+    document.getElementById('btn-vb-delete-deck')?.classList.toggle('hidden', !activeDeck || activeDeck === 'all');
     const filtered = (Array.isArray(corpus) ? corpus : []).filter(w => activeDeck === 'all' || (w.deck || 'IELTS Mock') === activeDeck);
     const listEl = document.getElementById('vb-words-list');
     if (!listEl) return;
@@ -22140,12 +22233,12 @@ ${numberedScript}`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `lexi-ielts-vocab-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `lexivo-vocab-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast(`Đã xuất ${list.length} từ sang file CSV chuẩn LexiIELTS.`, 'success');
+    showToast(`Đã xuất ${list.length} từ sang file CSV chuẩn Lexivo.`, 'success');
   }
 
   // =========================================================================
@@ -23684,12 +23777,16 @@ ${numberedScript}`;
       });
       document.getElementById('btn-copy-huyforum-prompt')?.addEventListener('click', async () => {
         const essay = (state.answers[part.id] || '').trim();
-        const isT2 = part.taskNum === 2 || part.id === 'wt2' || /\b2\b/.test(part.label || '') || (part.minWords && part.minWords >= 200);
-        const textToCopy = `IELTS Writing ${isT2 ? 'Task 2' : 'Task 1'}\n\nĐề bài:\n${part.instructions || ''}\n\nBài viết (${countWords(essay)} từ):\n${essay}`;
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          showToast('Đã copy đề và bài viết để dán trực tiếp vào Gem Huyforum.', 'success');
-        } catch (e) {
+        const pre = analyzeWritingForExaminerV41(part, essay);
+        const hasVisualRaw = !pre.isT2 && Boolean(part.chartSvg || part.diagramSvg || part.visualSvg || part.chartImg || part.imageData || part.imageUrl || part.chartUrl || part.diagramImg);
+        const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, hasVisualRaw);
+        const fullPrompt = `${systemInstruction}\n\n---\n\n${userPrompt}`;
+        const res = await copyWritingFullPackageForGemini(part, essay, fullPrompt, document.getElementById('writing-ai-report'));
+        if (res.copiedText) {
+          showToast(res.hasVisual
+            ? 'Đã copy full đề, bài làm & hình Task 1 để dán vào Gemini (có nút copy/tải riêng hình nếu cần).'
+            : 'Đã copy full đề và bài viết (Examiner v4.1) để dán vào Gemini.', 'success');
+        } else {
           showToast('Không thể copy tự động trên trình duyệt này.', 'info');
         }
       });
@@ -24066,10 +24163,15 @@ ${numberedScript}`;
   function buildWritingExaminerSkillV41(part, essay, pre, hasChartImage = false) {
     const c1 = pre.firstCritKey;
     const systemInstruction = [
-      'Ban la giam khao IELTS Writing chinh thuc huan luyen theo he thong IELvo Human-Examiner Scoring Engine v4.1 (Cambridge/BC/IDP May 2023 Band Descriptors, 35 Anti-AI-Bias rules, 18 Per-Criterion Ceilings, 4-Tier Jagged Profile Protocol, Vietnamese L1 Error Profile).',
+      'Ban la giam khao IELTS Writing chinh thuc huan luyen theo he thong IELvo Human-Examiner Scoring Engine v4.1 (Cambridge/BC/IDP May 2023 Band Descriptors - ban moi nhat, 35 Anti-AI-Bias rules, 18 Per-Criterion Ceilings, 4-Tier Jagged Profile Protocol, Vietnamese L1 Error Profile).',
       'NGUYEN TAC BAT BIEN:',
       '1. INTEGER-ONLY SCALE: 4 tieu chi le (' + c1 + ', CC, LR, GRA) CHI DUOC LA SO NGUYEN TU 0 DEN 9 (cam tuyet doi .5 nhu 6.5, 7.5).',
       '2. BEST-FIT & BOLDED LIMITING FEATURES (May 2023): Thoa man du dac tinh tich cuc; vi pham 1 yeu to gioi han in dam o band thap chi khoa tran CHINH tieu chi do (KHONG keo tut tieu chi doc lap khac).',
+      '   - Task 1 TA (May 2023): Band 6 can co gang neu mot overview phu hop (relevant overview attempted); Band 7 can overview ro rang + nhom so lieu neu xu huong/khac biet; Band 5 bo yeu cau overview nhung khoa tran in dam neu thieu so lieu hoac khong co du lieu minh hoa.',
+      '   - Task 2 TR (May 2023): De bai hoi "main parts of the prompt" (khong con "all parts"); Band 5 in dam neu tra loi chua day du; da bo cau cu ve "no conclusions" o Band 5.',
+      '   - CC (May 2023): Band 9 cho phep su lien ket rat hiem khi lo ra ("may very rarely draw attention").',
+      '   - LR (May 2023): Band 9 cho phep so sot cuc hiem ("extremely rare lapses"); Band 6 ghi nhan "risk-taker" (thu tu vung rong du co vai loi); Band 2-4 khoa tran ngon ngu hoc thuoc/sao chep de; Band 3 neu bai qua ngan khong du danh gia.',
+      '   - GRA (May 2023): Band 9 cho phep loi cuc hiem it anh huong; Band 3 neu qua it van ban de danh gia ngu phap.',
       '3. SINGLE-CRITERION OWNERSHIP (ANTI_BIAS_09 - CAM PHAT KEP):',
       '   - LR doc quyen: spelling, word formation, collocation, word choice, register.',
       '   - GRA doc quyen: tense/aspect, subject-verb agreement, articles (a/an/the), clause syntax, punctuation.',
@@ -24233,41 +24335,46 @@ ${essay}`;
       : 'KHONG CO AUDIO GOC (MODALITY: TRANSCRIPT_ONLY - ZERO-PR-FROM-TRANSCRIPTS): CAM TUYET DOI suy doan hay bia diem PR tu van ban! Bat buoc xuat "PR": { "band": null, "na": true, "evidence": "Khong co audio", "note": "PR = N/A (Audio Required) - Khong cham phat am tu transcript." }. CHI cham so nguyen 0-9 cho 3 tieu chi FC, LR, GRA.';
 
     const systemInstruction = [
-      'Ban la giam khao IELTS Speaking chinh thuc huan luyen theo IELvo Human-Examiner Scoring Engine v4.1 (British Council May 2023 Speaking Descriptors PDF, ANTI_BIAS_28).',
+      'Ban la giam khao IELTS Speaking chinh thuc huan luyen theo IELvo Human-Examiner Scoring Engine v4.1 (IELTS Speaking Band Descriptors - ban May 2023 va cap nhat PDF thang 09/2025, ANTI_BIAS_28).',
       'NGUYEN TAC BAT BIEN:',
-      '1. INTEGER-ONLY SCALE: Cac tieu chi duoc cham CHI nhan so nguyen 0-9 (CAM .5 cho tieu chi le).',
+      '1. INTEGER-ONLY SCALE & SEPT 2025 DESCRIPTORS RULES:',
+      '   - Cac tieu chi duoc cham CHI nhan so nguyen 0-9 (CAM .5 cho tieu chi le).',
+      '   - Speaking scale KHONG co bold limiting features (khac Writing). Thi sinh phai dap ung du dac tinh tich cuc (fit-all-positive-features) cua band do; cham trung binh xuyen suot ca 3 part (average performance across all 3 parts), khong chi lay khoanh khac tot nhat hay te nhat.',
+      '   - Cap nhat 09/2025 Band 0: Mo rong cho ca thi sinh khong hoan thanh bai thi / tu choi noi (khong chi vang mat).',
       '2. ' + prRule,
       '3. SINGLE-CRITERION OWNERSHIP (ANTI_BIAS_09):',
       '   - Vietnamese final /s/ and /z/ deletion (Hanoi study: 28.4%) CHI duoc tinh o PR (tru khi co bang chung ngu phap hinh thai he thong). CAM phat kep o GRA.',
       '   - FC doc quyen: pause location, speech rate, turn length, self-correction, coherence.',
       '   - LR doc quyen: collocation, natural precision, idiomatic flexibility.',
       '   - GRA doc quyen: clause syntax, tense, agreement, articles.',
-      '4. FLUENCY & FILLERS (ANTI_BIAS_02, 25, 33):',
-      '   - Vi tri ngat nghi quan trong hon so lan ngat: ngat tai ranh gioi menh de la lap ke hoach y (tuong thich Band 8-9). Chi tru FC khi ngat im lang giua menh de (>=250ms) day dac hoac cau gio sieu ngon ngu ("how to say?").',
-      '   - KHONG phat co hoc "um/uh/well/you know/sort of" (nhu anchor Suhee Kang B9.0).',
-      '5. SPOKEN GRAMMAR & SLIP TOLERANCE (ANTI_BIAS_05, 26, 29):',
+      '4. FLUENCY, HESITATION B8-B9 VS B6-B7 & FILLERS (May 2023 / 09/2025, ANTI_BIAS_02, 25, 33):',
+      '   - Band 8-9: Ngat nghi/tu sua chu yeu de tim Y (content-related hesitation), khong phai de tim tu vung/ngu phap (language-related hesitation).',
+      '   - Band 7 vs Band 6: O Band 7, hesitation/self-correction KHONG lam gay mach coherence; o Band 6 thi co the lam gay mach.',
+      '   - Vi tri ngat nghi quan trong hon so lan ngat: ngat tai ranh gioi menh de la binh thuong. KHONG phat co hoc filler tu nhien "um/uh/well/you know/sort of" (anchor Suhee Kang B9.0).',
+      '5. PRONUNCIATION SCALE (09/2025 DETAILED): Cham dua tren do de hieu (intelligibility over native accent), meaningful chunking, trong am tu/cau, nhip stress-timed (B5->B7), ngu dieu dien ngon (B7->B9), connected speech va do kiem soat am don le.',
+      '6. SPOKEN GRAMMAR & SLIP TOLERANCE (ANTI_BIAS_05, 26, 29):',
       '   - Cong nhan ellipsis, cau khong dong tu, contractions, informal idioms la hop le.',
       '   - Band 9 toi da 1 loi rat hiem; Band 8 cho phep vai slip co ban khong he thong.',
-      '6. PART 3 & MEMORISED GUARDRAILS (ANTI_BIAS_21, 32, CAP_17, 18):',
+      '7. PART 3 & MEMORISED GUARDRAILS (ANTI_BIAS_21, 32, CAP_17, 18):',
       '   - Loai tru tu vung giam khao vua noi trong cau hoi Part 3 khoi diem cong LR.',
-      '   - Neu phat hien "vach ngan" giua tu C2/template hoc thuoc va nen ngu phap tu phat vo (nhu Puria B5.5), loai bo phan hoc thuoc va khoa trần LR/CC/FC <= 5-6 (CAP_17).',
+      '   - Neu phat hien "vach ngan" giua tu C2/template hoc thuoc va nen ngu phap tu phat vo (nhu Puria B5.5), loai bo phan hoc thuoc va khoa tran LR/CC/FC <= 5-6 (CAP_17).',
       '   - Neu tut >=1.5 band o Part 3 truu tuong du Part 1-2 tron tru -> khoa FC/LR/GRA <= 6 (CAP_18).',
-      '7. ASR GUARDRAIL (ANTI_BIAS_23, 24, 35): Giong Viet de bi ASR nhan sai (MER cao gap ~20 lan) hoac nuot am yeu khi noi nhanh -> canh bao neu nghi ngo loi ASR thay vi tu dong tru diem GRA.',
-      '8. EVIDENCE-FIRST & ANTI-SMOOTHING (ANTI_BIAS_14, 16): Trich dan cau noi nguyen van truoc khi chot diem nguyen; chap nhan jagged profile hop le delta=2 (VD: Magda 7/7/7/9, Diane 8/9/7/9).',
-      '9. NGON NGU: Tieng Viet ngan gon, chi dung dau gach noi thuong (-), TUYET DOI KHONG dung em-dash (—) hoac en-dash (–).'
+      '8. ASR GUARDRAIL (ANTI_BIAS_23, 24, 35): Giong Viet de bi ASR nhan sai (MER cao gap ~20 lan) hoac nuot am yeu khi noi nhanh -> canh bao neu nghi ngo loi ASR thay vi tu dong tru diem GRA.',
+      '9. EVIDENCE-FIRST & ANTI-SMOOTHING (ANTI_BIAS_14, 16): Trich dan cau noi nguyen van truoc khi chot diem nguyen; chap nhan jagged profile hop le delta=2 (VD: Magda 7/7/7/9, Diane 8/9/7/9).',
+      '10. NGON NGU: Tieng Viet ngan gon, chi dung dau gach noi thuong (-), TUYET DOI KHONG dung em-dash (—) hoac en-dash (–).'
     ].join('\n');
 
     const userPrompt = `${scopeLine}
 TRA VE DUY NHAT JSON HOP LE:
 {
-  ${mode === 'single' ? '"transcript": "Noi dung thi sinh noi (neu co audio)",' : ''}
+  ${mode === 'single' ? '"transcript": "Chep NGUYEN VAN RAW VERBATIM moi tu thi sinh noi (giu nguyen filler words uh/um/er/like/you know, lap tu, ngat chung ..., self-correction va loi ngu phap goc, khong loc)",' : ''}
   "examinerVerdict": "Nhan xet tong quan 2-3 cau theo goc nhin giam khao.",
   "criteria": {
     "FC": { "band": 7, "evidence": "Trich dan cum noi/vi tri ngat", "note": "Luan giai 1-2 cau" },
     "LR": { "band": 7, "evidence": "Trich dan tu vung/collocation", "note": "Luan giai 1-2 cau" },
     "GRA": { "band": 6, "evidence": "Trich dan cau truc/loi L2", "note": "Luan giai 1-2 cau" },
     "PR": ${hasAudio
-      ? '{ "band": 7, "evidence": "Ghi nhan stress/intonation/final sounds", "note": "Do de hieu & prosody 1-2 cau" }'
+      ? '{ "band": 7, "evidence": "Ghi nhan stress/intonation/chunking/final sounds", "note": "Do de hieu & prosody 1-2 cau" }'
       : '{ "band": null, "na": true, "evidence": "Khong co audio", "note": "PR = N/A (Audio Required)" }'}
   },
   "capsTriggered": [{ "id": "CAP_13", "criterion": "FC", "cap": 6, "reason": "Ly do ngan (tra [] neu khong co)" }],
@@ -24375,6 +24482,12 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
   async function gradeWritingWithAI(part, targetEl = null) {
     const isManager = Boolean(state.currentUser && state.currentUser.role === 'manager');
     const reportEl = targetEl || document.getElementById('writing-ai-report');
+    if (typeof canCurrentUserUseAiGrading === 'function' && !canCurrentUserUseAiGrading()) {
+      const denyMsg = 'Tính năng chấm bài bằng AI chưa được giáo viên cấp quyền cho tài khoản của bạn.';
+      showToast(denyMsg, 'info');
+      if (reportEl) reportEl.innerHTML = `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${escapeHtml(denyMsg)}</div>`;
+      return;
+    }
     const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
     if (!resolvedKey) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
@@ -24462,7 +24575,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       showToast(`Đã chấm xong ${isT2 ? 'Task 2' : 'Task 1'} - Band ${finalGrade.overall}`, 'success');
     } catch (err) {
       window.IelvoAiUi?.stopThinkingLoader(reportEl);
-      const detail = `${err.message || 'Lỗi kết nối'}. Hãy kiểm tra lại Gemini API Key trong Cài đặt AI hoặc bấm "Copy sang Gem" để chấm nhanh.`;
+      const detail = `${err.message || 'Lỗi kết nối'}. Hãy kiểm tra lại Gemini API Key trong Cài đặt AI hoặc bấm "Copy sang Gemini" để chấm nhanh.`;
       reportEl.innerHTML = window.IelvoAiUi
         ? window.IelvoAiUi.renderErrorCard('Chưa chấm được bài Writing', detail)
         : `<div class="text-red-700 font-medium">Chưa chấm được bài: ${escapeHtml(detail)}</div>`;
@@ -25729,7 +25842,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         runRetake();
       }
     });
-    document.getElementById('btn-results-home')?.addEventListener('click', () => exitToHub('library'));
+    document.getElementById('btn-results-home')?.addEventListener('click', () => exitToHub());
     document.getElementById('btn-results-brand-home')?.addEventListener('click', () => exitToHub('home'));
     document.getElementById('btn-lobby-brand-home')?.addEventListener('click', () => exitToHub('home'));
     document.getElementById('btn-exam-brand-home')?.addEventListener('click', () => {
@@ -26237,6 +26350,28 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     };
     document.getElementById('btn-vb-create-deck')?.addEventListener('click', handleVbCreateDeck);
     document.getElementById('vb-new-deck-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleVbCreateDeck(); } });
+    document.getElementById('btn-vb-delete-deck')?.addEventListener('click', () => {
+      const sel = document.getElementById('vb-deck-filter');
+      const deckName = sel ? sel.value : 'all';
+      if (!deckName || deckName === 'all') return;
+      const curCorpus = safeGet(STORAGE_KEYS.LEXI_CORPUS, []);
+      const wordCnt = (Array.isArray(curCorpus) ? curCorpus : []).filter(w => (w.deck || 'IELTS Mock') === deckName).length;
+      openConfirm(
+        `Xóa bộ thẻ "${deckName}"?`,
+        `Bộ thẻ này và toàn bộ ${wordCnt} từ bên trong sẽ bị xóa.`,
+        () => {
+          const nextDecks = (safeGet(STORAGE_KEYS.LEXI_DECKS, []) || []).filter(d => d !== deckName);
+          const nextCorpus = (Array.isArray(curCorpus) ? curCorpus : []).filter(w => (w.deck || 'IELTS Mock') !== deckName);
+          safeSet(STORAGE_KEYS.LEXI_DECKS, nextDecks);
+          safeSet(STORAGE_KEYS.LEXI_CORPUS, nextCorpus);
+          if (sel) sel.value = 'all';
+          updateVocabBookBadge();
+          if (typeof updateLexiSyncStats === 'function') updateLexiSyncStats();
+          renderVocabBookList();
+          showToast(`Đã xóa bộ thẻ "${deckName}".`, 'info');
+        }
+      );
+    });
     document.getElementById('btn-vmp-uk')?.addEventListener('click', () => {
       const e = state.currentDictEntry;
       if (!e) return;
@@ -26368,7 +26503,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     if (target) jumpToQuestion(target.id, target.partIdx);
   }
 
-  function exitToHub(targetTab = 'library') {
+  function exitToHub(targetTab = null) {
     stopTimer();
     stopAudio();
     stopSpeakingPhaseAndRecorder(false);
@@ -26382,9 +26517,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     document.getElementById('view-exam').classList.add('hidden');
     document.getElementById('view-lobby').classList.add('hidden');
     document.getElementById('view-hub').classList.remove('hidden');
-    const dest = typeof targetTab === 'string' ? targetTab : 'library';
+    const dest = (typeof targetTab === 'string' && targetTab) ? targetTab : (state._returnHubTab || 'library');
     if (typeof switchHubTab === 'function') switchHubTab(dest);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    restoreScrollPos('hub:' + dest);
   }
 
   function countWords(str) {
@@ -27768,19 +27903,35 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         : (n.type && n.type.startsWith('deadline') ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700');
       const iconLabel = n.type === 'graded' ? 'Chấm' : (n.type && n.type.startsWith('deadline') ? 'Hạn' : 'Bài');
       return `
-        <button type="button" data-notif-id="${n.id}" class="w-full text-left px-4 py-3 hover:bg-slate-50 transition flex items-start gap-3 ${n.read ? 'opacity-70' : 'bg-blue-50/40'}">
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 mt-0.5 ${iconBg}">${iconLabel}</span>
-          <div class="min-w-0 flex-1">
-            <div class="text-xs font-bold text-slate-900 flex items-center justify-between gap-2">
-              <span class="truncate">${escapeHtml(n.title)}</span>
-              ${!n.read ? '<span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>' : ''}
+        <div class="flex items-stretch hover:bg-slate-50 transition ${n.read ? 'opacity-70' : 'bg-blue-50/40'}">
+          <button type="button" data-notif-id="${n.id}" class="flex-1 text-left px-4 py-3 flex items-start gap-3 min-w-0">
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 mt-0.5 ${iconBg}">${iconLabel}</span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-slate-900 flex items-center justify-between gap-2">
+                <span class="truncate">${escapeHtml(n.title)}</span>
+                ${!n.read ? '<span class="w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>' : ''}
+              </div>
+              <div class="text-xs text-slate-600 mt-0.5 leading-snug">${escapeHtml(n.message)}</div>
+              <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(n.dateStr || '')}</div>
             </div>
-            <div class="text-xs text-slate-600 mt-0.5 leading-snug">${escapeHtml(n.message)}</div>
-            <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(n.dateStr || '')}</div>
-          </div>
-        </button>
+          </button>
+          <button type="button" data-del-notif="${escapeHtml(n.id)}" title="Xóa thông báo" aria-label="Xóa thông báo" class="px-2.5 text-slate-400 hover:text-red-600 hover:bg-red-50 text-base font-bold shrink-0 cursor-pointer transition">&times;</button>
+        </div>
       `;
     }).join('');
+
+    listEl.querySelectorAll('[data-del-notif]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const nid = btn.dataset.delNotif;
+        if (!nid) return;
+        recordDeletedId(nid);
+        state.notifications = (state.notifications || []).filter(x => x.id !== nid);
+        safeSet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
+        renderNotifications();
+      });
+    });
 
     listEl.querySelectorAll('[data-notif-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -28073,6 +28224,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
                           <select data-move-stu-cls="${stu.id}" class="px-2 py-1 rounded border border-slate-300 bg-white text-[11px]">
                             ${state.classes.map(c => `<option value="${c.id}" ${stu.classId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
                           </select>
+                          <button type="button" data-toggle-stu-ai="${stu.id}" class="px-2 py-1 rounded border text-[11px] font-semibold whitespace-nowrap ${stu.allowAiGrading ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-slate-300 bg-slate-50 text-slate-600 hover:bg-slate-100'}" title="Bật/tắt quyền dùng AI chấm Writing &amp; Speaking cho học viên này (vẫn giới hạn lượt/tuần)">${stu.allowAiGrading ? 'AI: Đã cấp' : 'AI: Tắt'}</button>
                           <button type="button" data-open-stu-report="${stu.id}" class="px-2 py-1 rounded border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 text-[11px] font-semibold whitespace-nowrap">Báo cáo</button>
                           <button type="button" data-del-student="${stu.id}" class="px-2 py-1 rounded border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-semibold whitespace-nowrap">Xóa</button>
                         </div>
@@ -28467,6 +28619,23 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     container.querySelectorAll('[data-open-stu-report]').forEach(btn => {
       btn.addEventListener('click', () => openStudentProgressReport(btn.dataset.openStuReport));
     });
+    container.querySelectorAll('[data-toggle-stu-ai]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sid = btn.dataset.toggleStuAi;
+        const stu = state.users.find(u => u.id === sid);
+        if (!stu) return;
+        stu.allowAiGrading = !Boolean(stu.allowAiGrading);
+        stu.updatedAt = Date.now();
+        safeSet(STORAGE_KEYS.USERS, state.users);
+        showToast(
+          stu.allowAiGrading
+            ? `Đã cấp quyền chấm bài bằng AI cho ${stu.name} (theo giới hạn lượt/tuần).`
+            : `Đã tắt quyền chấm bài bằng AI của ${stu.name}.`,
+          stu.allowAiGrading ? 'success' : 'info'
+        );
+        renderClassroom();
+      });
+    });
     container.querySelectorAll('[data-del-student]').forEach(btn => {
       btn.addEventListener('click', () => {
         recordDeletedId(btn.dataset.delStudent);
@@ -28704,7 +28873,7 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       ? getGeminiSafeAudioMime({ type: mimeType || (blob && blob.type) || '' }, '')
       : ((mimeType || (blob && blob.type) || 'audio/webm').split(';')[0]);
     const contentParts = [
-      { text: 'Transcribe this IELTS Speaking audio verbatim in English. Return ONLY the plain English transcript text with natural punctuation, no explanations or timestamps.' },
+      { text: 'Transcribe this IELTS Speaking audio RAW VERBATIM in English. DO NOT clean up, filter, or paraphrase anything. Include EVERY spoken word exactly as heard: filler words (uh, um, er, ah, like, you know, well, I mean, sort of), false starts, cut-off words, repetitions, stutters, self-corrections (keep both the mistake and the correction), noticeable pauses marked as (...), and all original grammar errors. Return ONLY the raw verbatim transcript text, no explanations or timestamps.' },
       { inlineData: { mimeType: safeMime, data: b64 } }
     ];
     const { text } = await callGeminiApi(contentParts, { temperature: 0.1, maxOutputTokens: 2048 }, { useThinking: false });
@@ -29364,6 +29533,145 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     showToast('Đã áp dụng điểm 4 tiêu chí từ AI.', 'success');
   }
 
+  async function renderWritingVisualToPngBlob(part) {
+    if (!part) return null;
+    const isT2 = part.taskNum === 2 || part.id === 'wt2' || /\b2\b/.test(part.label || '') || (part.minWords && part.minWords >= 200);
+    if (isT2) return null;
+    const rawSvg = String(part.chartSvg || part.diagramSvg || part.visualSvg || '').trim();
+    const rawImg = String(part.chartImg || part.imageData || part.imageUrl || part.chartUrl || part.diagramImg || '').trim();
+    if (!rawSvg && !rawImg) return null;
+
+    const canvasToOut = (canvas) => new Promise((resolve) => {
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        canvas.toBlob((blob) => resolve(blob ? { pngBlob: blob, dataUrl } : null), 'image/png');
+      } catch (e) {
+        resolve(null);
+      }
+    });
+
+    const loadImgToPng = (srcUrl) => new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = async () => {
+        try {
+          const w = Math.max(1, Math.min(1600, img.naturalWidth || img.width || 800));
+          const h = Math.max(1, Math.min(1200, img.naturalHeight || img.height || 500));
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(await canvasToOut(c));
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = () => resolve(null);
+      img.src = srcUrl;
+    });
+
+    if (rawSvg) {
+      try {
+        const safeSvg = typeof sanitizeExamHtml === 'function' ? sanitizeExamHtml(rawSvg, { allowSvg: true }) : rawSvg;
+        const svgBlob = new Blob([safeSvg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const out = await loadImgToPng(url);
+        URL.revokeObjectURL(url);
+        if (out) return out;
+      } catch (e) {}
+    }
+
+    if (rawImg) {
+      const out = await loadImgToPng(rawImg);
+      if (out) return out;
+      if (/^data:image\/png;base64,/i.test(rawImg)) {
+        try {
+          const resp = await fetch(rawImg);
+          const pngBlob = await resp.blob();
+          return { pngBlob, dataUrl: rawImg };
+        } catch (e) {}
+      }
+    }
+    return null;
+  }
+
+  async function copyWritingFullPackageForGemini(part, essay, fullPromptText, actionHostEl = null) {
+    const visual = await renderWritingVisualToPngBlob(part);
+    let copiedRich = false;
+    let copiedText = false;
+    try {
+      if (visual && visual.dataUrl && typeof ClipboardItem !== 'undefined' && navigator.clipboard && navigator.clipboard.write) {
+        const htmlBody = `<div style="font-family:sans-serif;white-space:pre-wrap;">${escapeHtml(fullPromptText)}</div><div style="margin-top:12px;"><img src="${visual.dataUrl}" alt="Task 1 visual" style="max-width:100%;height:auto;" /></div>`;
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            'text/plain': new Blob([fullPromptText], { type: 'text/plain' }),
+            'text/html': new Blob([htmlBody], { type: 'text/html' })
+          })
+        ]);
+        copiedRich = true;
+        copiedText = true;
+      }
+    } catch (e) {}
+
+    if (!copiedText) {
+      try {
+        await navigator.clipboard.writeText(fullPromptText);
+        copiedText = true;
+      } catch (e) {
+        if (typeof copyTextSafe === 'function') {
+          copyTextSafe(fullPromptText, 'Đã sao chép prompt chấm Writing — dán vào Gemini.');
+          copiedText = true;
+        }
+      }
+    }
+
+    if (actionHostEl && visual && visual.pngBlob) {
+      const existingBar = actionHostEl.querySelector('.wr-gemini-visual-copy-bar');
+      if (existingBar) existingBar.remove();
+      const bar = document.createElement('div');
+      bar.className = 'wr-gemini-visual-copy-bar mt-2 p-2.5 rounded-lg border border-blue-200 bg-blue-50/80 flex flex-wrap items-center gap-2.5 text-[11px]';
+      bar.innerHTML = `
+        <img src="${visual.dataUrl}" alt="Task 1 visual" class="h-14 w-auto rounded border border-slate-200 bg-white object-contain shrink-0" />
+        <div class="flex-1 min-w-[160px] text-slate-700 leading-snug">
+          <div class="font-bold text-blue-900">Đã đính kèm hình Task 1 (biểu đồ/map/process)</div>
+          <div class="text-[10.5px] text-slate-600">Nếu Gemini chưa hiện hình sau khi dán, bấm nút bên cạnh rồi nhấn Ctrl+V.</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" data-copy-t1-img="1" class="px-2.5 py-1.5 rounded bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer">Copy hình biểu đồ/Map (dán vào Gemini)</button>
+          <button type="button" data-dl-t1-img="1" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">Tải hình PNG</button>
+        </div>
+      `;
+      bar.querySelector('[data-copy-t1-img]')?.addEventListener('click', async () => {
+        try {
+          if (typeof ClipboardItem !== 'undefined' && navigator.clipboard && navigator.clipboard.write) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': visual.pngBlob })]);
+            showToast('Đã copy hình biểu đồ/Map — nhấn Ctrl+V vào khung chat Gemini!', 'success');
+          } else {
+            throw new Error('no-clipboard-item');
+          }
+        } catch (err) {
+          showToast('Trình duyệt không hỗ trợ copy ảnh trực tiếp — hãy bấm "Tải hình PNG" để kéo thả vào Gemini.', 'info');
+        }
+      });
+      bar.querySelector('[data-dl-t1-img]')?.addEventListener('click', () => {
+        const u = URL.createObjectURL(visual.pngBlob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = `ielvo-task1-visual-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 2000);
+      });
+      actionHostEl.prepend(bar);
+    }
+
+    return { copiedText, copiedRich, hasVisual: Boolean(visual) };
+  }
+
   async function pushTeacherWritingToGemini() {
     if (!wrReviewCtx || !wrReviewCtx.isManager) return;
     const part = wrReviewCtx.parts.find(p => p.id === wrReviewCtx.activePartId) || wrReviewCtx.parts[0];
@@ -29371,12 +29679,15 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     saveCurrentWrCanvasToCtx();
     const essay = (wrReviewCtx.sub.answers && wrReviewCtx.sub.answers[part.id]) || extractCleanTextFromHtml(wrReviewCtx.taskHtmlMap[part.id] || '');
     const pre = analyzeWritingForExaminerV41(part, essay);
-    const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, false);
+    const hasVisualRaw = !pre.isT2 && Boolean(part.chartSvg || part.diagramSvg || part.visualSvg || part.chartImg || part.imageData || part.imageUrl || part.chartUrl || part.diagramImg);
+    const { systemInstruction, userPrompt } = buildWritingExaminerSkillV41(part, essay, pre, hasVisualRaw);
     const fullPrompt = `${systemInstruction}\n\n---\n\n${userPrompt}`;
-    try {
-      await navigator.clipboard.writeText(fullPrompt);
-      showToast('Đã sao chép prompt chấm Writing Examiner v4.1 — đang mở Gemini...', 'success');
-    } catch (e) {
+    const res = await copyWritingFullPackageForGemini(part, essay, fullPrompt, document.getElementById('wr-rev-ai-report'));
+    if (res.copiedText) {
+      showToast(res.hasVisual
+        ? 'Đã copy full đề, bài làm & hình Task 1 — đang mở Gemini (có nút copy/tải riêng hình nếu cần).'
+        : 'Đã sao chép full đề & bài làm (Examiner v4.1) — đang mở Gemini...', 'success');
+    } else {
       showToast('Không copy tự động được, vui lòng thử lại hoặc dùng Chấm bằng AI.', 'info');
     }
     try { window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer'); } catch (e) {}
@@ -30414,6 +30725,17 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       state.notifications.forEach(n => { if (n.targetUserId === state.currentUser.id) n.read = true; });
       safeSet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
       renderNotifications();
+    });
+    document.getElementById('btn-notif-clear-all')?.addEventListener('click', () => {
+      if (!state.currentUser) return;
+      const uid = state.currentUser.id;
+      const mine = (state.notifications || []).filter(n => n.targetUserId === uid);
+      if (!mine.length) return;
+      mine.forEach(n => recordDeletedId(n.id));
+      state.notifications = (state.notifications || []).filter(n => n.targetUserId !== uid);
+      safeSet(STORAGE_KEYS.NOTIFICATIONS, state.notifications);
+      renderNotifications();
+      showToast('Đã xóa tất cả thông báo.', 'info');
     });
 
     // Writing review toolbar & modal controls
@@ -32872,10 +33194,7 @@ service cloud.firestore {
   }
 
   function buildWatermarkLabel() {
-    const u = state.currentUser || {};
-    const name = u.name || u.displayName || 'Học viên';
-    const handle = u.username || u.email || u.id || '';
-    return `${name} | ${handle} | ${formatMatDate(Date.now())}`;
+    return 'IELvo';
   }
 
   const MAT_HIGHLIGHTS_KEY = 'lexi_mock_mat_highlights_v1';
@@ -32929,13 +33248,26 @@ service cloud.firestore {
     if (!ctx) return;
     const w = canvas.width;
     const h = canvas.height;
+    const label = String(text || 'IELvo').trim() || 'IELvo';
+    const fontSize = Math.max(22, Math.min(44, Math.round(w / 22)));
+    const stepX = Math.max(180, Math.round(fontSize * 6.5));
+    const stepY = Math.max(130, Math.round(fontSize * 4.5));
     ctx.save();
-    const fontSize = Math.max(11, Math.min(16, Math.round(w / 62)));
-    ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(text, w - Math.round(fontSize * 1.1), h - Math.round(fontSize * 0.8));
+    ctx.font = `800 ${fontSize}px system-ui, -apple-system, sans-serif`;
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.075)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const angle = (-28 * Math.PI) / 180;
+    for (let y = -stepY; y < h + stepY; y += stepY) {
+      const rowOffset = Math.floor((y / stepY)) % 2 === 0 ? 0 : Math.round(stepX / 2);
+      for (let x = -stepX + rowOffset; x < w + stepX; x += stepX) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillText(label, 0, 0);
+        ctx.restore();
+      }
+    }
     ctx.restore();
   }
 
@@ -33421,6 +33753,10 @@ service cloud.firestore {
     return _matPdfJsPromise;
   }
 
+  function compareMatNamesAsc(a, b) {
+    return String(a || '').trim().localeCompare(String(b || '').trim(), 'vi', { numeric: true, sensitivity: 'base' });
+  }
+
   function renderMaterials() {
     const container = document.getElementById('materials-container');
     if (!container) return;
@@ -33453,7 +33789,7 @@ service cloud.firestore {
         (m.description || '').toLowerCase().includes(q)
       );
     }
-    visible.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    visible.sort((a, b) => compareMatNamesAsc(a.title || a.fileName || '', b.title || b.fileName || ''));
 
     // Validate active set still exists in visible list
     if (_matActiveSet && !visible.some(m => getMatSetName(m) === _matActiveSet) && !hasSearch) {
@@ -33496,11 +33832,7 @@ service cloud.firestore {
         if (!setMap.has(sn)) setMap.set(sn, []);
         setMap.get(sn).push(m);
       });
-      const sets = Array.from(setMap.entries()).sort((a, b) => {
-        const maxA = Math.max(...a[1].map(x => x.updatedAt || x.createdAt || 0));
-        const maxB = Math.max(...b[1].map(x => x.updatedAt || x.createdAt || 0));
-        return maxB - maxA;
-      });
+      const sets = Array.from(setMap.entries()).sort((a, b) => compareMatNamesAsc(a[0], b[0]));
       bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${sets.map(([sn, items]) => {
         const exTotal = items.reduce((sum, x) => sum + (Array.isArray(x.exercises) ? x.exercises.length : 0), 0);
         const fileTotal = items.filter(x => x.dbId || x.url || x.isBuiltinSamplePdf).length;
@@ -33535,14 +33867,16 @@ service cloud.firestore {
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <button type="button" data-open-mat-set="${escapeHtml(sn)}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Mở bộ tài liệu</button>
-              ${isMgr ? `<button type="button" data-mat-set-perm="${escapeHtml(sn)}" class="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold">Cấp quyền cả bộ</button>` : ''}
+              ${isMgr ? `<div class="flex items-center gap-1.5"><button type="button" data-mat-set-perm="${escapeHtml(sn)}" class="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold">Cấp quyền</button><button type="button" data-del-mat-set="${escapeHtml(sn)}" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold cursor-pointer">Xóa bộ</button></div>` : ''}
             </div>
           </div>
         `;
       }).join('')}</div>`;
     } else {
       // DRILL-DOWN: Materials inside active set (or flat search results)
-      const listItems = hasSearch ? visible : visible.filter(m => getMatSetName(m) === _matActiveSet);
+      const listItems = (hasSearch ? visible : visible.filter(m => getMatSetName(m) === _matActiveSet))
+        .slice()
+        .sort((a, b) => compareMatNamesAsc(a.title || a.fileName || '', b.title || b.fileName || ''));
       const breadcrumbHtml = !hasSearch ? `
         <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2.5 min-w-0">
@@ -33556,6 +33890,7 @@ service cloud.firestore {
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btn-mat-set-perm-inline" class="px-3 py-1.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold">Cấp quyền cả bộ</button>
               <button type="button" id="btn-mat-add-to-set" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">+ Tải lên vào bộ này</button>
+              <button type="button" data-del-mat-set="${escapeHtml(_matActiveSet)}" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa bộ</button>
             </div>
           ` : ''}
         </div>
@@ -33637,6 +33972,7 @@ service cloud.firestore {
     document.getElementById('btn-mat-back-sets')?.addEventListener('click', () => {
       _matActiveSet = null;
       renderMaterials();
+      restoreScrollPos('hub:materials:sets');
     });
     document.getElementById('btn-mat-add-to-set')?.addEventListener('click', () => openMaterialForm(null, _matActiveSet || ''));
     document.getElementById('btn-mat-set-perm-inline')?.addEventListener('click', () => {
@@ -33648,13 +33984,21 @@ service cloud.firestore {
         openMaterialSetAccessModal(btn.dataset.matSetPerm);
       });
     });
+    container.querySelectorAll('[data-del-mat-set]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        deleteMaterialSet(btn.dataset.delMatSet);
+      });
+    });
     let _matOpenTimer = null;
     container.querySelectorAll('[data-open-mat-set]').forEach(el => {
       el.addEventListener('click', e => {
-        if (e.target && (e.target.closest('[data-mat-set-perm]') || e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
+        if (e.target && (e.target.closest('[data-mat-set-perm]') || e.target.closest('[data-del-mat-set]') || e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
         const setName = el.dataset.openMatSet;
         if (el.tagName === 'BUTTON') {
           if (_matOpenTimer) { clearTimeout(_matOpenTimer); _matOpenTimer = null; }
+          saveScrollPos('hub:materials:sets');
           _matActiveSet = setName;
           renderMaterials();
           return;
@@ -33663,11 +34007,13 @@ service cloud.firestore {
           if (_matOpenTimer) clearTimeout(_matOpenTimer);
           _matOpenTimer = setTimeout(() => {
             _matOpenTimer = null;
+            saveScrollPos('hub:materials:sets');
             _matActiveSet = setName;
             renderMaterials();
           }, 230);
           return;
         }
+        saveScrollPos('hub:materials:sets');
         _matActiveSet = setName;
         renderMaterials();
       });
@@ -34883,12 +35229,11 @@ service cloud.firestore {
     const infoEl = document.getElementById('mat-viewer-page-info');
     if (infoEl) infoEl.textContent = 'Chỉ đọc';
     const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(fid)}/preview`;
-    const wm = escapeHtml(buildWatermarkLabel());
     pagesEl.innerHTML = `
       <div class="w-full max-w-[920px] mx-auto relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl" style="height: calc(100vh - 120px); min-height: 520px;">
         <iframe src="${previewUrl}" class="w-full h-full border-0 bg-white" allow="autoplay"></iframe>
         <div style="position:absolute;top:0;right:0;width:64px;height:56px;z-index:20;background:transparent;" title="Đã khóa tải xuống & mở ngoài"></div>
-        <div style="position:absolute;left:12px;right:12px;bottom:8px;z-index:20;text-align:right;font-size:11px;font-weight:600;color:rgba(15,23,42,0.55);pointer-events:none;text-shadow:0 1px 2px rgba(255,255,255,0.85);">${wm}</div>
+        <div class="mat-doc-watermark-overlay" aria-hidden="true"></div>
       </div>
     `;
   }
@@ -34904,7 +35249,7 @@ service cloud.firestore {
     const pagesEl = document.getElementById('mat-viewer-pages');
     const infoEl = document.getElementById('mat-viewer-page-info');
     document.getElementById('mat-viewer-title').textContent = item.title || 'Tài liệu';
-    document.getElementById('mat-viewer-wm-note').textContent = `Bản quyền thuộc IELvo - Đang xem bởi: ${buildWatermarkLabel()}`;
+    document.getElementById('mat-viewer-wm-note').textContent = 'Bản quyền thuộc IELvo';
     pagesEl.classList.add('w-max');
     pagesEl.classList.remove('w-full');
     pagesEl.innerHTML = '';
@@ -34976,7 +35321,7 @@ service cloud.firestore {
           const docBox = document.createElement('div');
           docBox.className = 'mat-docx-page';
           docBox.innerHTML = (res.value || '<p class="text-slate-500 italic">Tài liệu trống.</p>') +
-            `<div style="position:absolute;right:18px;bottom:10px;font-size:11px;font-weight:600;color:rgba(15,23,42,0.28);pointer-events:none;">${escapeHtml(buildWatermarkLabel())}</div>`;
+            `<div class="mat-doc-watermark-overlay" aria-hidden="true"></div>`;
           wrap.appendChild(docBox);
           pagesEl.appendChild(wrap);
           requestAnimationFrame(() => {
@@ -34998,7 +35343,7 @@ service cloud.firestore {
           const docBox = document.createElement('div');
           docBox.className = 'mat-docx-page';
           docBox.innerHTML = (res.value || '<p class="text-slate-500 italic">Tài liệu trống.</p>') +
-            `<div style="position:absolute;right:18px;bottom:10px;font-size:11px;font-weight:600;color:rgba(15,23,42,0.28);pointer-events:none;">${escapeHtml(buildWatermarkLabel())}</div>`;
+            `<div class="mat-doc-watermark-overlay" aria-hidden="true"></div>`;
           wrap.appendChild(docBox);
           pagesEl.appendChild(wrap);
           requestAnimationFrame(() => {
@@ -35929,6 +36274,7 @@ service cloud.firestore {
     state.reviewMode = false;
     syncTeachExamOverlayVisibility();
     openTeachExams(true);
+    restoreScrollPos('teach:exams');
   }
 
   function toggleTeachExamCheckAnswers() {
@@ -36551,11 +36897,43 @@ service cloud.firestore {
             <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(cardTitle)}</h4>
             ${tags.length ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${tags.slice(0, 4).map(tag => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
           </div>
-          <div class="pt-2.5 border-t border-slate-100">
-            <button type="button" data-te-start-test="${escapeHtml(t.id)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">${_teachExamPlaylistCb ? '+ Thêm vào bài giảng' : 'Mở đề chữa bài'}</button>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center gap-2">
+            <button type="button" data-te-start-test="${escapeHtml(t.id)}" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">${_teachExamPlaylistCb ? '+ Thêm vào bài giảng' : 'Mở đề chữa bài'}</button>
+            <button type="button" data-te-del-test="${escapeHtml(t.id)}" class="px-2.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa</button>
           </div>
         </div>
       `;
+    };
+
+    const bindTeDeletes = () => {
+      container.querySelectorAll('[data-te-del-test]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          const delId = btn.dataset.teDelTest;
+          openConfirm('Xóa đề thi này?', 'Đề thi sẽ bị xóa khỏi kho đề.', () => {
+            if (BUILTIN_TESTS.some(t => t.id === delId)) {
+              const delBuiltins = safeGet(STORAGE_KEYS.DELETED_BUILTINS, []);
+              if (!delBuiltins.includes(delId)) delBuiltins.push(delId);
+              safeSet(STORAGE_KEYS.DELETED_BUILTINS, delBuiltins);
+            } else {
+              recordDeletedId(delId);
+              const custom = safeGet(STORAGE_KEYS.TESTS, []).filter(t => t.id !== delId);
+              safeSet(STORAGE_KEYS.TESTS, custom);
+              if (typeof deleteTestFromOfflineIDB === 'function') deleteTestFromOfflineIDB(delId);
+            }
+            reloadStateTests();
+            renderTeachExams();
+            renderLibrary(false);
+            showToast('Đã xóa đề khỏi kho.', 'info');
+          });
+        });
+      });
+      container.querySelectorAll('[data-te-del-book]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          deleteTestBook(btn.dataset.teDelBook, _teachExamState.filter !== 'all' ? _teachExamState.filter : null);
+        });
+      });
     };
 
     if (_teachExamState.mode === 'single') {
@@ -36566,6 +36944,7 @@ service cloud.firestore {
       }
       container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${singles.map(renderTeCard).join('')}</div>`;
       bindLaunchers();
+      bindTeDeletes();
       return;
     }
 
@@ -36583,6 +36962,7 @@ service cloud.firestore {
     if (q) {
       container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${filteredFull.map(renderTeCard).join('')}</div>`;
       bindLaunchers();
+      bindTeDeletes();
       return;
     }
 
@@ -36610,7 +36990,10 @@ service cloud.firestore {
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
               <span>Tất cả bộ</span><span class="text-slate-400 font-normal">/</span><span class="text-slate-900">${escapeHtml(_teachExamState.activeBook)}</span>
             </button>
-            <span class="text-xs font-medium text-slate-500">${shown.length} đề</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-medium text-slate-500">${shown.length} đề</span>
+              <button type="button" data-te-del-book="${escapeHtml(_teachExamState.activeBook)}" class="px-2.5 py-1 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold cursor-pointer">Xóa bộ đề</button>
+            </div>
           </div>
           ${pillLabels.length > 1 ? `
             <div class="flex flex-wrap items-center gap-2">
@@ -36621,9 +37004,15 @@ service cloud.firestore {
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${shown.map(renderTeCard).join('')}</div>
         </div>
       `;
-      document.getElementById('btn-te-back-books')?.addEventListener('click', () => { _teachExamState.activeBook = null; _teachExamState.bookTestFilter = 'all'; renderTeachExams(); });
+      document.getElementById('btn-te-back-books')?.addEventListener('click', () => {
+        _teachExamState.activeBook = null;
+        _teachExamState.bookTestFilter = 'all';
+        renderTeachExams();
+        restoreScrollPos('teach:exams:books');
+      });
       container.querySelectorAll('[data-te-pill]').forEach(btn => btn.addEventListener('click', () => { _teachExamState.bookTestFilter = btn.dataset.tePill || 'all'; renderTeachExams(); }));
       bindLaunchers();
+      bindTeDeletes();
       return;
     }
 
@@ -36652,17 +37041,21 @@ service cloud.firestore {
                 <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2">${escapeHtml(grpName)}</h4>
                 <div class="space-y-1 text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5 border border-slate-100">${previewRows}${moreRow}</div>
               </div>
-              <div class="pt-2 border-t border-slate-100">
-                <button type="button" data-te-open-book="${escapeHtml(grpName)}" class="w-full px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Mở bộ đề</button>
+              <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+                <button type="button" data-te-open-book="${escapeHtml(grpName)}" class="flex-1 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Mở bộ đề</button>
+                <button type="button" data-te-del-book="${escapeHtml(grpName)}" class="px-2.5 py-2 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa bộ</button>
               </div>
             </div>
           `;
         }).join('')}
       </div>
     `;
+    bindTeDeletes();
     container.querySelectorAll('[data-te-open-book]').forEach(el => {
       el.addEventListener('click', e => {
+        if (e.target && e.target.closest('[data-te-del-book]')) return;
         e.stopPropagation();
+        saveScrollPos('teach:exams:books');
         _teachExamState.activeBook = el.dataset.teOpenBook;
         _teachExamState.bookTestFilter = 'all';
         renderTeachExams();
@@ -37563,7 +37956,7 @@ service cloud.firestore {
         (m.category || '').toLowerCase().includes(q)
       );
     }
-    mats.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    mats.sort((a, b) => compareMatNamesAsc(a.title || a.fileName || '', b.title || b.fileName || ''));
 
     if (_tmState.activeSet && !mats.some(m => getMatSetName(m) === _tmState.activeSet) && !hasSearch) {
       _tmState.activeSet = null;
@@ -37581,11 +37974,7 @@ service cloud.firestore {
         if (!setMap.has(sn)) setMap.set(sn, []);
         setMap.get(sn).push(m);
       });
-      const sets = Array.from(setMap.entries()).sort((a, b) => {
-        const maxA = Math.max(...a[1].map(x => x.updatedAt || x.createdAt || 0));
-        const maxB = Math.max(...b[1].map(x => x.updatedAt || x.createdAt || 0));
-        return maxB - maxA;
-      });
+      const sets = Array.from(setMap.entries()).sort((a, b) => compareMatNamesAsc(a[0], b[0]));
       grid.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${sets.map(([sn, items]) => {
         const fileTotal = items.filter(x => x.dbId || x.url || x.isBuiltinSamplePdf).length;
         const exTotal = items.reduce((sum, x) => sum + (Array.isArray(x.exercises) ? x.exercises.length : 0), 0);
@@ -37599,28 +37988,37 @@ service cloud.firestore {
                 ${exTotal > 0 ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">${exTotal} câu BT</span>` : ''}
               </div>
             </div>
-            <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <button type="button" data-tm-open-set="${escapeHtml(sn)}" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">Mở bộ tài liệu</button>
+              <button type="button" data-tm-del-set="${escapeHtml(sn)}" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold cursor-pointer">Xóa bộ</button>
             </div>
           </div>
         `;
       }).join('')}</div>`;
       let _tmOpenTimer = null;
+      grid.querySelectorAll('[data-tm-del-set]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault(); e.stopPropagation();
+          deleteMaterialSet(btn.dataset.tmDelSet);
+        });
+      });
       grid.querySelectorAll('[data-tm-open-set]').forEach(el => {
         el.addEventListener('click', e => {
-          if (e.target && (e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
+          if (e.target && (e.target.closest('[data-tm-del-set]') || e.target.closest('.inline-rename-input') || e.target.closest('[data-renaming="1"]'))) return;
           const sn = el.dataset.tmOpenSet;
           if (el.tagName === 'BUTTON') {
             if (_tmOpenTimer) { clearTimeout(_tmOpenTimer); _tmOpenTimer = null; }
+            saveScrollPos('teach:materials:sets');
             _tmState.activeSet = sn;
             renderTeachMaterials();
             return;
           }
           if (e.target && e.target.closest('[data-tm-rename-set]')) {
             if (_tmOpenTimer) clearTimeout(_tmOpenTimer);
-            _tmOpenTimer = setTimeout(() => { _tmOpenTimer = null; _tmState.activeSet = sn; renderTeachMaterials(); }, 230);
+            _tmOpenTimer = setTimeout(() => { _tmOpenTimer = null; saveScrollPos('teach:materials:sets'); _tmState.activeSet = sn; renderTeachMaterials(); }, 230);
             return;
           }
+          saveScrollPos('teach:materials:sets');
           _tmState.activeSet = sn;
           renderTeachMaterials();
         });
@@ -37636,14 +38034,19 @@ service cloud.firestore {
       return;
     }
 
-    const listItems = hasSearch ? mats : mats.filter(m => getMatSetName(m) === _tmState.activeSet);
+    const listItems = (hasSearch ? mats : mats.filter(m => getMatSetName(m) === _tmState.activeSet))
+      .slice()
+      .sort((a, b) => compareMatNamesAsc(a.title || a.fileName || '', b.title || b.fileName || ''));
     const bar = !hasSearch ? `
       <div class="mat-set-header-bar bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <button type="button" id="btn-tm-back-sets" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold shrink-0 cursor-pointer">&larr; Tất cả bộ tài liệu</button>
           <span data-tm-rename-set="${escapeHtml(_tmState.activeSet)}" title="Nhấp đúp để đổi tên bộ tài liệu" class="font-extrabold text-slate-900 truncate cursor-text hover:underline decoration-dotted">${escapeHtml(_tmState.activeSet)}</span>
         </div>
-        <span class="text-xs text-slate-500">${listItems.length} tài liệu</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-500">${listItems.length} tài liệu</span>
+          <button type="button" data-tm-del-set="${escapeHtml(_tmState.activeSet)}" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-semibold cursor-pointer">Xóa bộ</button>
+        </div>
       </div>
     ` : `<div class="text-xs font-bold text-slate-600 px-1">Kết quả tìm kiếm (${listItems.length})</div>`;
 
@@ -37661,11 +38064,35 @@ service cloud.firestore {
               ${clsNames.length ? `<span>${escapeHtml(clsNames.join(', '))}</span>` : ''}
             </div>
           </div>
-          <button type="button" data-tm-pick-mat="${escapeHtml(m.id)}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0 cursor-pointer">${isPl ? '+ Thêm vào bài giảng' : 'Trình chiếu'}</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-tm-pick-mat="${escapeHtml(m.id)}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">${isPl ? '+ Thêm vào bài giảng' : 'Trình chiếu'}</button>
+            <button type="button" data-tm-del-mat="${escapeHtml(m.id)}" class="px-2.5 py-2 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold cursor-pointer">Xóa</button>
+          </div>
         </div>
       `;
     }).join('')}</div>`;
 
+    grid.querySelectorAll('[data-tm-del-set]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        deleteMaterialSet(btn.dataset.tmDelSet);
+      });
+    });
+    grid.querySelectorAll('[data-tm-del-mat]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        const mid = btn.dataset.tmDelMat;
+        const m = getMaterials().find(x => x.id === mid);
+        if (!m) return;
+        openConfirm('Xóa tài liệu?', `Bạn có chắc muốn xóa "${m.title || 'Tài liệu'}"?`, () => {
+          recordDeletedId(mid);
+          saveMaterials(getMaterials().filter(x => x.id !== mid));
+          if (typeof renderTeachMaterials === 'function') renderTeachMaterials();
+          if (typeof renderMaterials === 'function') renderMaterials();
+          showToast('Đã xóa tài liệu.', 'info');
+        });
+      });
+    });
     grid.querySelectorAll('[data-tm-rename-set]').forEach(el => {
       el.addEventListener('dblclick', e => {
         e.preventDefault(); e.stopPropagation();
@@ -37686,6 +38113,7 @@ service cloud.firestore {
     document.getElementById('btn-tm-back-sets')?.addEventListener('click', () => {
       _tmState.activeSet = null;
       renderTeachMaterials();
+      restoreScrollPos('teach:materials:sets');
     });
     grid.querySelectorAll('[data-tm-pick-mat]').forEach(btn => {
       btn.addEventListener('click', () => {

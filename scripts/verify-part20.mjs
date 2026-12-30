@@ -456,4 +456,74 @@ test('AI key sync, Speaking real-audio hydration, and student Writing AI buttons
   resWrBtnMatches.forEach(tag => assert.ok(!/\bmanager-only\b/.test(tag), `Results Writing AI button must not be manager-only: ${tag}`));
 });
 
+test('v18 features: AI permission gate, universal deletes, scroll/jitter, watermark, branding, sort, criteria, verbatim, dynamic Listening timer', () => {
+  const lexivo = fs.readFileSync(path.join(ROOT, 'lexivo.html'), 'utf8');
+  assert.ok(sw.includes("const CACHE_NAME = 'ielvo-v2-shell-v18'"), 'sw.js must be bumped to v18');
+
+  // 1. Student AI grading permission gate
+  assert.ok(html.includes('function canCurrentUserUseAiGrading('), 'Missing canCurrentUserUseAiGrading');
+  assert.ok(html.includes('data-toggle-stu-ai'), 'Missing teacher per-student AI toggle');
+  assert.ok(html.includes('allowAiGrading'), 'Missing allowAiGrading flag');
+
+  // 2. Universal delete controls (notifications, books, material sets, vocab decks, Lexivo)
+  assert.ok(html.includes('id="btn-notif-clear-all"'), 'Missing notification clear all button');
+  assert.ok(html.includes('data-del-notif'), 'Missing per-notification delete button');
+  assert.ok(html.includes('function deleteTestBook('), 'Missing deleteTestBook');
+  assert.ok(html.includes('function deleteMaterialSet('), 'Missing deleteMaterialSet');
+  assert.ok(html.includes('id="btn-vb-delete-deck"'), 'Missing Vocab Book delete deck button');
+  assert.ok(html.includes('data-delete-book'), 'Missing Library book delete control');
+  assert.ok(html.includes('data-del-mat-set'), 'Missing Material set delete control');
+  assert.ok(lexivo.includes('function isDeckDeletableByCurrentUser('), 'Missing Lexivo student deck delete helper');
+
+  // 3 & 4. Jitter fix & scroll position preservation
+  assert.ok(html.includes('scrollbar-gutter: stable'), 'Missing scrollbar-gutter: stable');
+  assert.ok(html.includes('_scrollPosMemo'), 'Missing _scrollPosMemo');
+  assert.ok(html.includes('function saveScrollPos(') && html.includes('function restoreScrollPos('), 'Missing save/restoreScrollPos');
+
+  // 5. Full-page tiled diagonal IELvo watermark
+  assert.ok(/function buildWatermarkLabel\(\)\s*\{\s*return 'IELvo';\s*\}/.test(html), 'buildWatermarkLabel must return IELvo');
+  assert.ok(html.includes('mat-doc-watermark-overlay'), 'Missing mat-doc-watermark-overlay');
+
+  // 6 & 10. Branding cleanup (zero user-facing IELTS-OPEN / LexiIELTS / Gem Huyforum)
+  const visibleHtml = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '');
+  assert.ok(!/IELTS-OPEN/i.test(visibleHtml), 'Visible HTML must not contain IELTS-OPEN');
+  assert.ok(!/LexiIELTS/i.test(visibleHtml), 'Visible HTML must not contain LexiIELTS');
+  assert.ok(!/Gem Huyforum/i.test(visibleHtml), 'Visible HTML must not contain Gem Huyforum');
+  const visibleLexivo = lexivo
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '');
+  assert.ok(!/IELTS-OPEN/i.test(visibleLexivo), 'Visible lexivo.html must not contain IELTS-OPEN');
+  assert.ok(!/LexiIELTS/i.test(visibleLexivo), 'Visible lexivo.html must not contain LexiIELTS');
+
+  // 7. Latest official criteria (May 2023 + Sept 2025 PDF)
+  assert.ok(html.includes('May 2023'), 'Writing/Speaking criteria must reference May 2023');
+  assert.ok(/09\/2025|Sept(?:ember)? 2025/i.test(html), 'Speaking criteria must reference Sept 2025 update');
+
+  // 8. Full Gemini copy package with Task 1 chart image
+  assert.ok(html.includes('renderWritingVisualToPngBlob'), 'Missing renderWritingVisualToPngBlob');
+  assert.ok(html.includes('copyWritingFullPackageForGemini'), 'Missing copyWritingFullPackageForGemini');
+
+  // 9. Raw verbatim Speaking transcribe
+  const trStart = html.indexOf('async function transcribeBlobWithGemini(');
+  assert.ok(trStart > 0, 'Missing transcribeBlobWithGemini');
+  const trSlice = html.slice(trStart, trStart + 2500);
+  assert.ok(/RAW VERBATIM/i.test(trSlice), 'transcribeBlobWithGemini must request RAW VERBATIM transcript');
+
+  // 11. Alphabetical material sorting
+  assert.ok(html.includes('function compareMatNamesAsc('), 'Missing compareMatNamesAsc');
+
+  // 12. Speaking card newline formatting (no " | " join for questionsText)
+  assert.ok(html.includes("(p.questionsText || []).map((qt, qi) => `${qi + 1}. ${qt}`).join('\\n')"), 'Speaking buildUnits must join questions with newline');
+  assert.ok(!html.includes("(p.questionsText || []).join(' | ')"), 'Speaking buildUnits must not join questions with " | "');
+
+  // 13. Dynamic Listening countdown timer (audio + 120s)
+  assert.ok(html.includes('function syncListeningCountdownToAudioDuration('), 'Missing syncListeningCountdownToAudioDuration');
+  assert.ok(html.includes('state.secondsLeft = 120'), 'Missing final-track 120s check time');
+  assert.ok(html.includes('Math.ceil(totalAudioSec) + 120'), 'Missing audioDuration + 120 formula');
+});
+
 console.log(`\nSummary: ${passed} passed${process.exitCode ? ' (WITH FAILURES)' : ', 0 failed'}.`);
