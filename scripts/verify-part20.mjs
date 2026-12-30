@@ -426,4 +426,34 @@ test('Writing Task 1 lazy charts, clean Task 2 cards, and accurate topic classif
   assert.ok(!html.includes("const explicit = (text || '').match(/(?:topic|chủ đề|theme)\\s*[:\\-]\\s*([^\\n]{2,45})/i);"), 'Broken topic regex must be gone');
 });
 
+test('AI key sync, Speaking real-audio hydration, and student Writing AI buttons are wired', () => {
+  assert.ok(html.includes('async function ensureGeminiKeyReady()'), 'Missing ensureGeminiKeyReady');
+  assert.ok(html.includes('async function syncManagerAiSettingsToCloudIfNeeded('), 'Missing syncManagerAiSettingsToCloudIfNeeded');
+  assert.ok(html.includes('function getGeminiSafeAudioMime('), 'Missing getGeminiSafeAudioMime');
+
+  const loadBlobStart = html.indexOf('async function loadAudioBlobFromDB(');
+  const loadBlobSlice = html.slice(loadBlobStart, loadBlobStart + 3500);
+  assert.ok(loadBlobSlice.includes('fetchGoogleDriveBlobViaScript'), 'loadAudioBlobFromDB must call fetchGoogleDriveBlobViaScript for Drive recordings');
+
+  const spSingleStart = html.indexOf('async function gradeSingleSpeakingQuestionWithAI(');
+  const spOverallStart = html.indexOf('async function gradeSpeakingWithAI(');
+  const spSingleSlice = html.slice(spSingleStart, spOverallStart);
+  const spOverallSlice = html.slice(spOverallStart, spOverallStart + 4500);
+  assert.ok(spSingleSlice.includes('resolveRecordingBlob') && spSingleSlice.includes('getGeminiSafeAudioMime'), 'gradeSingleSpeakingQuestionWithAI must hydrate audio blobs and normalize MIME');
+  assert.ok(spOverallSlice.includes('resolveRecordingBlob') && spOverallSlice.includes('getGeminiSafeAudioMime'), 'gradeSpeakingWithAI must hydrate audio blobs and normalize MIME');
+
+  // Verify none of the 4 Writing AI buttons carry manager-only
+  const wrBtnMatches = html.match(/<button[^>]*id="btn-ai-grade-writing"[^>]*>/g) || [];
+  assert.equal(wrBtnMatches.length, 2, `Expected 2 #btn-ai-grade-writing buttons, found ${wrBtnMatches.length}`);
+  wrBtnMatches.forEach(tag => assert.ok(!/\bmanager-only\b/.test(tag), `Student button must not be manager-only: ${tag}`));
+
+  const modalBtnMatches = html.match(/<button[^>]*id="btn-modal-ai-grade"[^>]*>/g) || [];
+  assert.equal(modalBtnMatches.length, 1, `Expected 1 #btn-modal-ai-grade button, found ${modalBtnMatches.length}`);
+  modalBtnMatches.forEach(tag => assert.ok(!/\bmanager-only\b/.test(tag), `Modal Writing AI button must not be manager-only: ${tag}`));
+
+  const resWrBtnMatches = html.match(/<button[^>]*data-res-grade-wr="[^"]*"[^>]*>/g) || [];
+  assert.equal(resWrBtnMatches.length, 1, `Expected 1 [data-res-grade-wr] button, found ${resWrBtnMatches.length}`);
+  resWrBtnMatches.forEach(tag => assert.ok(!/\bmanager-only\b/.test(tag), `Results Writing AI button must not be manager-only: ${tag}`));
+});
+
 console.log(`\nSummary: ${passed} passed${process.exitCode ? ' (WITH FAILURES)' : ', 0 failed'}.`);

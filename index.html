@@ -6203,7 +6203,7 @@ What are the drawbacks of mass tourism?"></textarea>
                   <span class="text-xs font-bold uppercase text-blue-900">Chấm IELTS Writing AI (Task 1)</span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gem</button>
-                    <button type="button" id="btn-ai-grade-writing" data-grade-part="wt1" class="manager-only px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
+                    <button type="button" id="btn-ai-grade-writing" data-grade-part="wt1" class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
                   </div>
                 </div>
                 <div id="writing-ai-key-prompt" class="hidden flex flex-wrap items-center gap-2">
@@ -16043,7 +16043,7 @@ ${numberedScript}`;
                   <span class="text-xs font-bold uppercase text-blue-900">Chấm IELTS Writing AI (${taskLabel})</span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" id="btn-copy-huyforum-prompt" class="px-2.5 py-1.5 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-[11px] font-semibold transition">Copy sang Gem</button>
-                    <button type="button" id="btn-ai-grade-writing" data-grade-part="${part.id}" class="manager-only px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
+                    <button type="button" id="btn-ai-grade-writing" data-grade-part="${part.id}" class="px-3.5 py-1.5 rounded bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold transition">Chấm bài bằng AI</button>
                   </div>
                 </div>
                 <div id="writing-ai-key-prompt" class="hidden flex flex-wrap items-center gap-2">
@@ -18561,35 +18561,70 @@ ${numberedScript}`;
         req.onsuccess = () => resolve(req.result || null);
         req.onerror = () => resolve(null);
       });
-      if (localRec && localRec.blob) {
+      if (localRec && localRec.blob && localRec.blob.size > 0) {
         return { ...localRec, remoteUrl: remoteUrl || '', viewUrl: viewUrl || '' };
       }
     } catch (e) {}
-    // Fallback: load synced recording from R2 or Google Drive via MEDIA_URL_MAP
-    if (remoteUrl) {
-      try {
-        const resp = await fetch(remoteUrl);
-        if (resp.ok) {
-          const blob = await resp.blob();
+    // Fallback: load synced recording from Google Drive proxy or R2 via MEDIA_URL_MAP
+    if (remoteUrl || viewUrl) {
+      const fid = typeof extractGoogleDriveFileId === 'function'
+        ? (extractGoogleDriveFileId(remoteUrl) || extractGoogleDriveFileId(viewUrl))
+        : '';
+      const isDrive = Boolean(fid) || (remoteUrl || '').includes('drive.google.com') || (viewUrl || '').includes('drive.google.com');
+      const saveLocalCopy = async (blobToSave) => {
+        try {
+          const db = await openAudioDB();
+          await new Promise(resolve => {
+            const tx = db.transaction('recordings', 'readwrite');
+            tx.objectStore('recordings').put({ id, blob: blobToSave, meta: { remoteUrl, viewUrl }, savedAt: Date.now() });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (e2) {}
+      };
+      if (fid) {
+        try {
+          const db = await openAudioDB();
+          const gdriveCached = await new Promise(resolve => {
+            const tx = db.transaction('recordings', 'readonly');
+            const req = tx.objectStore('recordings').get(`gdrive_${fid}`);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          });
+          if (gdriveCached && gdriveCached.blob && gdriveCached.blob.size > 0) {
+            await saveLocalCopy(gdriveCached.blob);
+            return { id, blob: gdriveCached.blob, meta: gdriveCached.meta || { remoteUrl, viewUrl }, remoteUrl, viewUrl };
+          }
+        } catch (e) {}
+        if (typeof isDriveUploadConfigured === 'function' && isDriveUploadConfigured() && navigator.onLine && typeof fetchGoogleDriveBlobViaScript === 'function') {
           try {
-            const db = await openAudioDB();
-            await new Promise(resolve => {
-              const tx = db.transaction('recordings', 'readwrite');
-              tx.objectStore('recordings').put({ id, blob, meta: { remoteUrl, viewUrl }, savedAt: Date.now() });
-              tx.oncomplete = () => resolve();
-              tx.onerror = () => resolve();
-            });
-          } catch (e2) {}
-          return { id, blob, remoteUrl, viewUrl };
+            const dBlob = await fetchGoogleDriveBlobViaScript(fid);
+            if (dBlob && dBlob.size > 0) {
+              await saveLocalCopy(dBlob);
+              return { id, blob: dBlob, remoteUrl, viewUrl };
+            }
+          } catch (e) {}
         }
-      } catch (e) {}
+      }
+      if (remoteUrl && !isDrive) {
+        try {
+          const resp = await fetch(remoteUrl);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            if (blob && blob.size > 0) {
+              await saveLocalCopy(blob);
+              return { id, blob, remoteUrl, viewUrl };
+            }
+          }
+        } catch (e) {}
+      }
       // CORS fallback for Google Drive links: return remoteUrl/viewUrl so UI can render a direct playback/open link
       return {
         id,
         blob: null,
-        remoteUrl,
+        remoteUrl: remoteUrl || viewUrl,
         viewUrl: viewUrl || remoteUrl,
-        isDrive: remoteUrl.includes('drive.google.com') || (viewUrl || '').includes('drive.google.com')
+        isDrive
       };
     }
     return null;
@@ -18597,22 +18632,18 @@ ${numberedScript}`;
 
   async function restoreSpeakingRecordingsFromDB(dbEntries) {
     try {
-      const db = await openAudioDB();
-      for (const entry of dbEntries) {
-        const rec = await new Promise(res => {
-          const tx = db.transaction('recordings', 'readonly');
-          const req = tx.objectStore('recordings').get(entry.dbId);
-          req.onsuccess = () => res(req.result || null);
-          req.onerror = () => res(null);
-        });
-        if (rec && rec.blob) {
+      for (const entry of (dbEntries || [])) {
+        if (!entry || !entry.dbId) continue;
+        const rec = await loadAudioBlobFromDB(entry.dbId);
+        if (rec && rec.blob && rec.blob.size > 0) {
           state.speakingRecordings[entry.recKey] = {
             blob: rec.blob,
             url: URL.createObjectURL(rec.blob),
-            mimeType: rec.blob.type || 'audio/webm',
+            mimeType: getGeminiSafeAudioMime(rec.blob, entry.filename || entry.dbId || ''),
             durationSec: entry.durationSec || rec.meta?.durationSec || 0,
             partLabel: entry.partLabel || rec.meta?.partLabel || '',
             questionText: entry.questionText || rec.meta?.questionText || '',
+            transcript: entry.transcript || rec.meta?.transcript || '',
             dbId: entry.dbId
           };
         }
@@ -18630,6 +18661,30 @@ ${numberedScript}`;
       reader.onerror = reject;
       reader.readAsDataURL(blob);
     });
+  }
+
+  function getGeminiSafeAudioMime(blob, fallbackName = '') {
+    let raw = String((blob && blob.type) || '').split(';')[0].trim().toLowerCase();
+    const fn = String(fallbackName || '').trim().toLowerCase();
+    const map = {
+      'audio/x-m4a': 'audio/mp4',
+      'audio/m4a': 'audio/mp4',
+      'audio/mp4a-latm': 'audio/mp4',
+      'audio/mp3': 'audio/mpeg',
+      'audio/x-wav': 'audio/wav',
+      'video/webm': 'audio/webm',
+      'video/mp4': 'audio/mp4'
+    };
+    if (map[raw]) raw = map[raw];
+    if (!raw || raw === 'application/octet-stream') {
+      if (/\.(m4a|mp4|aac)(\?|$)/i.test(fn)) return 'audio/mp4';
+      if (/\.mp3(\?|$)/i.test(fn)) return 'audio/mpeg';
+      if (/\.wav(\?|$)/i.test(fn)) return 'audio/wav';
+      if (/\.ogg(\?|$)/i.test(fn)) return 'audio/ogg';
+      if (/\.flac(\?|$)/i.test(fn)) return 'audio/flac';
+      return 'audio/webm';
+    }
+    return raw;
   }
 
   function clearSpeakingPhaseTimer() {
@@ -18945,15 +19000,22 @@ ${numberedScript}`;
           <div class="text-slate-600">${escapeHtml(p.guide || '')}</div>
         </div>
       `).join('') + (record.module === 'writing'
-        ? `<div class="pt-2 flex flex-wrap items-center gap-2"><button type="button" id="btn-modal-ai-grade" class="manager-only px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI ngay</button><span class="text-[11px] text-slate-500">Chấm theo Band Descriptors (tư duy giám khảo)</span></div>`
+        ? `<div class="pt-2 flex flex-wrap items-center gap-2"><button type="button" id="btn-modal-ai-grade" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI ngay</button><span class="text-[11px] text-slate-500">Chấm theo Band Descriptors (tư duy giám khảo)</span></div>`
         : '');
-      document.getElementById('btn-modal-ai-grade')?.addEventListener('click', () => {
+      document.getElementById('btn-modal-ai-grade')?.addEventListener('click', async () => {
         document.getElementById('modal-results').classList.add('hidden');
         const activePart = state.activeTest.parts[state.activePartIdx] || state.activeTest.parts[0];
-        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
-        if (!(state.settings.geminiKey || '').trim()) {
-          document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
-          document.getElementById('inline-gemini-key')?.focus();
+        const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+        if (!resolvedKey) {
+          if (state.currentUser && state.currentUser.role === 'student') {
+            const msg = 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.';
+            showToast(msg, 'info');
+            const rep = document.getElementById('writing-ai-report');
+            if (rep) rep.innerHTML = `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${escapeHtml(msg)}</div>`;
+          } else {
+            document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
+            document.getElementById('inline-gemini-key')?.focus();
+          }
           return;
         }
         if (activePart) gradeWritingWithAI(activePart);
@@ -19100,6 +19162,10 @@ ${numberedScript}`;
           ${(test?.parts || []).map(p => {
             const isT2 = p.taskNum === 2 || p.id === 'wt2' || /\b2\b/.test(p.label || '') || (p.minWords && p.minWords >= 200);
             const wc = countWords(state.answers[p.id] || '');
+            const isMgrWr = Boolean(state.currentUser && state.currentUser.role === 'manager');
+            const wrQuotaPill = isMgrWr
+              ? '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-bold">Không giới hạn (GV)</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">1 lượt/tuần cho mỗi đề</span>';
             return `
               <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
@@ -19107,7 +19173,10 @@ ${numberedScript}`;
                     <div class="font-bold text-slate-900 text-sm">${isT2 ? 'Writing Task 2' : 'Writing Task 1'} (${wc} từ)</div>
                     <div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(p.instructions || '')}</div>
                   </div>
-                  <button type="button" data-res-grade-wr="${p.id}" class="manager-only px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI</button>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${wrQuotaPill}
+                    <button type="button" data-res-grade-wr="${p.id}" class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Chấm bài bằng AI</button>
+                  </div>
                 </div>
                 <div id="res-wr-ai-${p.id}" class="text-xs space-y-2.5"></div>
               </div>
@@ -19297,11 +19366,9 @@ ${numberedScript}`;
       if (record.aiGrades && record.aiGrades[pid]) {
         renderWritingAiReportInto(record.aiGrades[pid], document.getElementById(`res-wr-ai-${pid}`));
       }
-      btn.addEventListener('click', () => {
-        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
-          hydrateAiSettingsFromStorage();
-        }
-        if (!(state.settings.geminiKey || '').trim()) {
+      btn.addEventListener('click', async () => {
+        const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+        if (!resolvedKey) {
           if (state.currentUser && state.currentUser.role === 'student') {
             const msg = 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.';
             showToast(msg, 'info');
@@ -19666,8 +19733,8 @@ ${numberedScript}`;
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (prevGrade ? renderSpeakingCriteriaReportHtml(prevGrade, 'Band câu này (lần chấm gần nhất)', true) : '');
       return;
     }
-    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
-    if (!(state.settings.geminiKey || '').trim()) {
+    const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+    if (!resolvedKey) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
         ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
         : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
@@ -19675,16 +19742,36 @@ ${numberedScript}`;
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
       return;
     }
-    const r = state.speakingRecordings[recKey];
+    let r = state.speakingRecordings[recKey];
+    const rkMeta = Array.isArray(rec.recordingKeys) ? rec.recordingKeys.find(x => x && x.recKey === recKey) : null;
+    if ((!r || !r.blob || !r.blob.size) && rkMeta && typeof resolveRecordingBlob === 'function') {
+      try {
+        const resolvedBlob = await resolveRecordingBlob(rkMeta);
+        if (resolvedBlob && resolvedBlob.size > 0) {
+          const safeMime = typeof getGeminiSafeAudioMime === 'function' ? getGeminiSafeAudioMime(resolvedBlob, rkMeta.filename || rkMeta.dbId || '') : (resolvedBlob.type || 'audio/webm');
+          r = Object.assign({}, r || {}, {
+            blob: resolvedBlob,
+            url: (r && r.url) || URL.createObjectURL(resolvedBlob),
+            mimeType: safeMime,
+            durationSec: (r && r.durationSec) || rkMeta.durationSec || 0,
+            partLabel: (r && r.partLabel) || rkMeta.partLabel || '',
+            questionText: (r && r.questionText) || rkMeta.questionText || '',
+            transcript: (r && r.transcript) || rkMeta.transcript || '',
+            dbId: rkMeta.dbId || (r && r.dbId) || ''
+          });
+          state.speakingRecordings[recKey] = r;
+        }
+      } catch (e) {}
+    }
     const slots = getSpeakingSlotsForTest(state.activeTest, rec);
-    const slot = slots.find(s => s.recKey === recKey) || { recKey, partLabel: r?.partLabel || recKey, questionText: r?.questionText || '' };
-    const noteText = (r && r.transcript) || (state.answers[slot.partId] || '').trim();
+    const slot = slots.find(s => s.recKey === recKey) || { recKey, partLabel: r?.partLabel || rkMeta?.partLabel || recKey, questionText: r?.questionText || rkMeta?.questionText || '' };
+    const noteText = (r && r.transcript) || (rkMeta && rkMeta.transcript) || (state.answers[slot.partId] || '').trim();
     if (!r && !noteText) {
       showToast('Hãy ghi âm câu trả lời trước khi bấm Chấm AI câu này.', 'info');
       return;
     }
 
-    const hasAudio = Boolean(r && r.blob && r.blob.size < 6 * 1024 * 1024);
+    const hasAudio = Boolean(r && r.blob && r.blob.size > 0 && r.blob.size < 12 * 1024 * 1024);
     if (window.IelvoAiUi) {
       window.IelvoAiUi.mountThinkingLoader(reportEl, {
         phases: [
@@ -19709,7 +19796,10 @@ ${numberedScript}`;
       const contentParts = [{ text: userPrompt }];
       if (hasAudio) {
         const b64 = await blobToBase64(r.blob);
-        contentParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
+        const safeMime = typeof getGeminiSafeAudioMime === 'function'
+          ? getGeminiSafeAudioMime(r.blob, r.filename || r.dbId || '')
+          : ((r.mimeType || 'audio/webm').split(';')[0]);
+        contentParts.push({ inlineData: { mimeType: safeMime, data: b64 } });
       }
       const { text, model } = await callGeminiApi(contentParts, {
         responseMimeType: 'application/json',
@@ -19752,14 +19842,39 @@ ${numberedScript}`;
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>` + (rec && rec.speakingAiGrade ? renderSpeakingCriteriaReportHtml(rec.speakingAiGrade, 'Band Speaking (lần chấm gần nhất)', false) : '');
       return;
     }
-    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
-    if (!(state.settings.geminiKey || '').trim()) {
+    const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+    if (!resolvedKey) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
         ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
         : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
       showToast(msg, 'info');
       reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
       return;
+    }
+    // Hydrate any missing in-memory speaking recordings from rec.recordingKeys (IndexedDB / Drive)
+    if (rec && Array.isArray(rec.recordingKeys) && typeof resolveRecordingBlob === 'function') {
+      for (const rkMeta of rec.recordingKeys) {
+        if (!rkMeta || !rkMeta.recKey) continue;
+        const cur = state.speakingRecordings[rkMeta.recKey];
+        if (!cur || !cur.blob || !cur.blob.size) {
+          try {
+            const resolvedBlob = await resolveRecordingBlob(rkMeta);
+            if (resolvedBlob && resolvedBlob.size > 0) {
+              const safeMime = typeof getGeminiSafeAudioMime === 'function' ? getGeminiSafeAudioMime(resolvedBlob, rkMeta.filename || rkMeta.dbId || '') : (resolvedBlob.type || 'audio/webm');
+              state.speakingRecordings[rkMeta.recKey] = Object.assign({}, cur || {}, {
+                blob: resolvedBlob,
+                url: (cur && cur.url) || URL.createObjectURL(resolvedBlob),
+                mimeType: safeMime,
+                durationSec: (cur && cur.durationSec) || rkMeta.durationSec || 0,
+                partLabel: (cur && cur.partLabel) || rkMeta.partLabel || '',
+                questionText: (cur && cur.questionText) || rkMeta.questionText || '',
+                transcript: (cur && cur.transcript) || rkMeta.transcript || '',
+                dbId: rkMeta.dbId || (cur && cur.dbId) || ''
+              });
+            }
+          } catch (e) {}
+        }
+      }
     }
     const recEntries = Object.entries(state.speakingRecordings);
     const notesAll = (state.activeTest?.parts || []).map(p => `${p.label}: ${(state.answers[p.id] || '').trim()}`).filter(s => !s.endsWith(': ')).join('\n');
@@ -19772,10 +19887,13 @@ ${numberedScript}`;
       const audioParts = [];
       let attachedAudioCount = 0;
       for (const [, r] of recEntries.slice(0, 8)) {
-        if (r && r.blob && r.blob.size < 6 * 1024 * 1024) {
+        if (r && r.blob && r.blob.size > 0 && r.blob.size < 12 * 1024 * 1024) {
           const b64 = await blobToBase64(r.blob);
+          const safeMime = typeof getGeminiSafeAudioMime === 'function'
+            ? getGeminiSafeAudioMime(r.blob, r.filename || r.dbId || '')
+            : ((r.mimeType || 'audio/webm').split(';')[0]);
           audioParts.push({ text: `[Audio - ${r.partLabel} - ${r.questionText}]` });
-          audioParts.push({ inlineData: { mimeType: (r.mimeType || 'audio/webm').split(';')[0], data: b64 } });
+          audioParts.push({ inlineData: { mimeType: safeMime, data: b64 } });
           attachedAudioCount++;
         }
       }
@@ -23548,11 +23666,18 @@ ${numberedScript}`;
       if (rec && rec.aiGrades && rec.aiGrades[part.id]) {
         renderWritingAiReport(rec.aiGrades[part.id]);
       }
-      document.getElementById('btn-ai-grade-writing')?.addEventListener('click', () => {
-        if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') hydrateAiSettingsFromStorage();
-        if (!(state.settings.geminiKey || '').trim()) {
-          document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
-          document.getElementById('inline-gemini-key')?.focus();
+      document.getElementById('btn-ai-grade-writing')?.addEventListener('click', async () => {
+        const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+        if (!resolvedKey) {
+          if (state.currentUser && state.currentUser.role === 'student') {
+            const msg = 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.';
+            showToast(msg, 'info');
+            const rep = document.getElementById('writing-ai-report');
+            if (rep) rep.innerHTML = `<div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">${escapeHtml(msg)}</div>`;
+          } else {
+            document.getElementById('writing-ai-key-prompt')?.classList.remove('hidden');
+            document.getElementById('inline-gemini-key')?.focus();
+          }
           return;
         }
         gradeWritingWithAI(part);
@@ -23692,7 +23817,9 @@ ${numberedScript}`;
 
   async function callGeminiApi(promptText, genConfig = {}, opts = {}) {
     let key = (state.settings.geminiKey || '').trim();
-    if (!key && typeof hydrateAiSettingsFromStorage === 'function') {
+    if (!key && typeof ensureGeminiKeyReady === 'function') {
+      key = await ensureGeminiKeyReady();
+    } else if (!key && typeof hydrateAiSettingsFromStorage === 'function') {
       hydrateAiSettingsFromStorage();
       key = (state.settings.geminiKey || '').trim();
     }
@@ -24248,10 +24375,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
   async function gradeWritingWithAI(part, targetEl = null) {
     const isManager = Boolean(state.currentUser && state.currentUser.role === 'manager');
     const reportEl = targetEl || document.getElementById('writing-ai-report');
-    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
-      hydrateAiSettingsFromStorage();
-    }
-    if (!(state.settings.geminiKey || '').trim()) {
+    const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+    if (!resolvedKey) {
       const msg = (state.currentUser && state.currentUser.role === 'student')
         ? 'Giáo viên chưa cấu hình khóa Gemini AI. Vui lòng liên hệ giáo viên.'
         : 'Vui lòng nhập Gemini API Key trong Cài đặt AI trước khi chấm.';
@@ -25325,13 +25450,17 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         renderLibrary(false);
       });
     });
-    document.getElementById('btn-save-settings').addEventListener('click', () => {
+    document.getElementById('btn-save-settings').addEventListener('click', async () => {
       state.settings.geminiKey = document.getElementById('gemini-key-input').value.trim();
       state.settings.geminiModel = document.getElementById('gemini-model-select')?.value || 'auto';
       state.settings.thinkingLevel = document.getElementById('gemini-thinking-select')?.value || 'HIGH';
       state.settings.updatedAt = Date.now();
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
-      showToast('Đã lưu cài đặt AI.', 'success');
+      let synced = false;
+      if (_cloudConnected && navigator.onLine && typeof syncManagerAiSettingsToCloudIfNeeded === 'function') {
+        synced = await syncManagerAiSettingsToCloudIfNeeded(true);
+      }
+      showToast(synced ? 'Đã lưu cài đặt AI & đồng bộ lên Cloud cho học viên.' : 'Đã lưu cài đặt AI.', 'success');
     });
     document.getElementById('btn-test-gemini')?.addEventListener('click', async () => {
       const st = document.getElementById('gemini-test-status');
@@ -25340,6 +25469,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       state.settings.thinkingLevel = document.getElementById('gemini-thinking-select')?.value || 'HIGH';
       state.settings.updatedAt = Date.now();
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
+      if (_cloudConnected && navigator.onLine && typeof syncManagerAiSettingsToCloudIfNeeded === 'function') {
+        syncManagerAiSettingsToCloudIfNeeded(true).catch(() => {});
+      }
       st.classList.remove('hidden');
       st.className = 'text-xs text-blue-700 font-medium';
       st.textContent = 'Đang kiểm tra kết nối tới Gemini API...';
@@ -25353,11 +25485,14 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
         st.textContent = `Kết nối thất bại: ${err.message}`;
       }
     });
-    document.getElementById('btn-clear-key').addEventListener('click', () => {
+    document.getElementById('btn-clear-key').addEventListener('click', async () => {
       state.settings.geminiKey = '';
       state.settings.updatedAt = Date.now();
       document.getElementById('gemini-key-input').value = '';
       safeSet(STORAGE_KEYS.SETTINGS, state.settings);
+      if (_cloudConnected && navigator.onLine && typeof syncManagerAiSettingsToCloudIfNeeded === 'function') {
+        syncManagerAiSettingsToCloudIfNeeded(true).catch(() => {});
+      }
       showToast('Đã xóa API key.', 'info');
     });
 
@@ -26481,6 +26616,9 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     renderLibrary(true);
     if (state.hubTab === 'classroom') renderClassroom();
     renderHistory();
+    if (user.role === 'manager' && typeof syncManagerAiSettingsToCloudIfNeeded === 'function') {
+      syncManagerAiSettingsToCloudIfNeeded(false).catch(() => {});
+    }
     showToast(`Xin chào ${user.name}!`, 'success');
     return true;
   }
@@ -28557,14 +28695,17 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
   }
 
   async function transcribeBlobWithGemini(blob, mimeType) {
-    const key = (state.settings.geminiKey || '').trim();
+    const key = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
     if (!key) {
       throw new Error('Vui lòng nhập Gemini API Key trong tab Cài đặt AI để dùng Transcribe AI.');
     }
     const b64 = await blobToBase64(blob);
+    const safeMime = typeof getGeminiSafeAudioMime === 'function'
+      ? getGeminiSafeAudioMime({ type: mimeType || (blob && blob.type) || '' }, '')
+      : ((mimeType || (blob && blob.type) || 'audio/webm').split(';')[0]);
     const contentParts = [
       { text: 'Transcribe this IELTS Speaking audio verbatim in English. Return ONLY the plain English transcript text with natural punctuation, no explanations or timestamps.' },
-      { inlineData: { mimeType: (mimeType || blob.type || 'audio/webm').split(';')[0], data: b64 } }
+      { inlineData: { mimeType: safeMime, data: b64 } }
     ];
     const { text } = await callGeminiApi(contentParts, { temperature: 0.1, maxOutputTokens: 2048 }, { useThinking: false });
     return (text || '').trim();
@@ -29246,10 +29387,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
     const part = wrReviewCtx.parts.find(p => p.id === wrReviewCtx.activePartId) || wrReviewCtx.parts[0];
     if (!part) return;
     const reportEl = document.getElementById('wr-rev-ai-report');
-    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
-      hydrateAiSettingsFromStorage();
-    }
-    if (!(state.settings.geminiKey || '').trim()) {
+    const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+    if (!resolvedKey) {
       const msg = 'Chưa cấu hình Gemini API Key. Hãy nhập key trong mục Cài đặt AI hoặc dùng nút "Đẩy qua Gemini".';
       showToast(msg, 'info');
       if (reportEl) reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
@@ -30101,10 +30240,8 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
   async function gradeTeacherSpeakingSubmissionWithAI() {
     if (!spReviewCtx || !spReviewCtx.isManager) return;
     const reportEl = document.getElementById('sp-rev-ai-report');
-    if (!(state.settings.geminiKey || '').trim() && typeof hydrateAiSettingsFromStorage === 'function') {
-      hydrateAiSettingsFromStorage();
-    }
-    if (!(state.settings.geminiKey || '').trim()) {
+    const resolvedKey = typeof ensureGeminiKeyReady === 'function' ? await ensureGeminiKeyReady() : (state.settings.geminiKey || '').trim();
+    if (!resolvedKey) {
       const msg = 'Chưa cấu hình Gemini API Key. Hãy nhập key trong mục Cài đặt AI hoặc dùng nút "Đẩy qua Gemini".';
       showToast(msg, 'info');
       if (reportEl) reportEl.innerHTML = `<div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">${escapeHtml(msg)}</div>`;
@@ -30119,10 +30256,11 @@ ${notesText ? '\nGhi chu / transcript hien co:\n' + notesText : ''}`;
       for (const r of (spReviewCtx.recordings || []).slice(0, 8)) {
         try {
           const blob = await resolveRecordingBlob(r);
-          if (blob && blob.size < 6 * 1024 * 1024) {
+          if (blob && blob.size > 0 && blob.size < 12 * 1024 * 1024) {
             const b64 = await blobToBase64(blob);
+            const safeMime = typeof getGeminiSafeAudioMime === 'function' ? getGeminiSafeAudioMime(blob, r.filename || r.dbId || '') : ((blob.type || 'audio/webm').split(';')[0]);
             audioParts.push({ text: `[Audio - ${r.partLabel || ''} - ${r.questionText || ''}]` });
-            audioParts.push({ inlineData: { mimeType: (blob.type || 'audio/webm').split(';')[0], data: b64 } });
+            audioParts.push({ inlineData: { mimeType: safeMime, data: b64 } });
             attachedAudioCount++;
           }
         } catch (e) {}
@@ -31674,6 +31812,74 @@ service cloud.firestore {
     }
   }
 
+  let _ensureGeminiKeyInflight = null;
+  async function ensureGeminiKeyReady() {
+    hydrateAiSettingsFromStorage();
+    let key = String((state.settings && state.settings.geminiKey) || '').trim();
+    if (key) return key;
+    if (!navigator.onLine) return '';
+    if (_ensureGeminiKeyInflight) return _ensureGeminiKeyInflight;
+    _ensureGeminiKeyInflight = (async () => {
+      try {
+        if ((!_cloudDb || !_cloudConnected) && typeof getCloudConfig === 'function' && getCloudConfig() && typeof initCloudSync === 'function') {
+          await initCloudSync(true);
+        }
+        if (!_cloudDb || !_cloudConnected) return '';
+        const snap = await _cloudDb.collection(CLOUD_COLLECTION).doc('ai_settings').get();
+        if (!snap || !snap.exists) return '';
+        const decoded = await readCloudDoc('ai_settings', snap.data());
+        if (decoded && typeof decoded === 'object') {
+          const merged = typeof smartMergeCloudPayload === 'function'
+            ? smartMergeCloudPayload(STORAGE_KEYS.SETTINGS, safeGet(STORAGE_KEYS.SETTINGS, null), decoded)
+            : decoded;
+          const prevPulling = _cloudPulling;
+          _cloudPulling = true;
+          try {
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(merged));
+          } finally {
+            _cloudPulling = prevPulling;
+          }
+          hydrateAiSettingsFromStorage();
+        }
+      } catch (e) {}
+      return String((state.settings && state.settings.geminiKey) || '').trim();
+    })();
+    try {
+      return await _ensureGeminiKeyInflight;
+    } finally {
+      _ensureGeminiKeyInflight = null;
+    }
+  }
+
+  async function syncManagerAiSettingsToCloudIfNeeded(forcePush = false) {
+    try {
+      if (!state.currentUser || state.currentUser.role !== 'manager' || !navigator.onLine) return false;
+      if ((!_cloudDb || !_cloudConnected) && typeof getCloudConfig === 'function' && getCloudConfig() && typeof initCloudSync === 'function') {
+        await initCloudSync(true);
+      }
+      if (!_cloudDb || !_cloudConnected) return false;
+      hydrateAiSettingsFromStorage();
+      const local = Object.assign({}, safeGet(STORAGE_KEYS.SETTINGS, null) || {}, state.settings || {});
+      const lKey = String(local.geminiKey || '').trim();
+      const lTs = Number(local.updatedAt || 0) || 0;
+      if (!forcePush && !lKey) return false;
+      if (!forcePush) {
+        const snap = await _cloudDb.collection(CLOUD_COLLECTION).doc('ai_settings').get();
+        if (snap && snap.exists) {
+          const remote = await readCloudDoc('ai_settings', snap.data());
+          const rKey = String((remote && remote.geminiKey) || '').trim();
+          const rTs = Number((remote && remote.updatedAt) || 0) || 0;
+          if (rKey || (rTs > lTs && rTs > 0)) return false;
+        }
+      }
+      if (!local.updatedAt) local.updatedAt = Date.now();
+      await writeCloudDoc('ai_settings', local, state.currentUser.username || 'manager');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function refreshAppStateAfterCloudSync() {
     hydrateAiSettingsFromStorage();
     reloadStateTests();
@@ -31878,7 +32084,11 @@ service cloud.firestore {
           if (!sKey || (Array.isArray(pendingKeys) && pendingKeys.includes(sKey))) continue;
           const decoded = await readCloudDoc(chg.doc.id, chg.doc.data(), allDocsMap);
           if (decoded !== undefined) {
-            const incoming = JSON.stringify(decoded);
+            let toStore = decoded;
+            if (sKey === STORAGE_KEYS.SETTINGS && typeof smartMergeCloudPayload === 'function') {
+              toStore = smartMergeCloudPayload(sKey, safeGet(sKey, null), decoded);
+            }
+            const incoming = JSON.stringify(toStore);
             if (localStorage.getItem(sKey) !== incoming) {
               localStorage.setItem(sKey, incoming);
               changed = true;
@@ -32054,12 +32264,19 @@ service cloud.firestore {
         if (!sKey) continue;
         const decoded = await readCloudDoc(docId, data, allDocsMap);
         if (decoded !== undefined) {
-          localStorage.setItem(sKey, JSON.stringify(decoded));
+          let toStore = decoded;
+          if (sKey === STORAGE_KEYS.SETTINGS && typeof smartMergeCloudPayload === 'function') {
+            toStore = smartMergeCloudPayload(sKey, safeGet(sKey, null), decoded);
+          }
+          localStorage.setItem(sKey, JSON.stringify(toStore));
           updatedCount++;
         }
       }
       if (updatedCount > 0) {
         refreshAppStateAfterCloudSync();
+      }
+      if (state.currentUser && state.currentUser.role === 'manager' && typeof syncManagerAiSettingsToCloudIfNeeded === 'function') {
+        syncManagerAiSettingsToCloudIfNeeded(false).catch(() => {});
       }
       const cfg = getCloudConfig();
       const r2Tag = isR2Configured() ? ' + Cloudflare R2' : (isDriveUploadConfigured() ? ' + Google Drive' : ' (chưa gắn Drive/R2)');
